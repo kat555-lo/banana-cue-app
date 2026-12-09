@@ -1,0 +1,14 @@
+{
+  "name": "banana-cue",
+  "private": true,
+  "type": "module",
+  "description": "Banana Cue — stage talkback for bands: tap a pad, your phone speaks the cue into the monitor mix.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "netlify dev --port 8889"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/server": "^0.1.6"
+  }
+}

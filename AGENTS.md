@@ -1,0 +1,30 @@
+# AGENTS.md — Banana Cue
+
+## Architecture
+- `public/index.html` holds the whole front-end (markup, CSS, one IIFE script) with no build step and no framework. Keep it that way unless asked.
+- `public/sw.js` is the offline cache. Bump `CACHE` when you change precached assets. It never caches `/api/*`.
+- `public/manifest.webmanifest` plus the PNG icons, which are generated from `public/img/banana-cue-logo.jpg`.
+- `netlify/server/index.mjs` is a Netlify Server handler on `/api/presets` and `/api/presets/*`.
+  - `POST` validates and sanitizes a preset, then stores it in the Netlify Blobs store `presets` under a 6-character code.
+  - `GET /api/presets/:code` returns the preset. The response is CDN-cached because presets are immutable.
+- `netlify.toml` publishes `public/`.
+
+## State
+- All user state lives in `localStorage` under the key `bananacue_v1`. The app reads the legacy `bandcue_v1` key once as a fallback.
+- The fields are pads, targets, voice settings, `theme`, `presetName` and `presets` (the on-device library).
+- More fields: `setlists:[{name,songs:[{title,bpm,sig,key,note}]}]` with `sl`/`song` (active indexes), `grid` (pad page size), `filter` (pad category), metronome prefs (`metSound`, `metVol`, `metAccent`, `metDuck`, `metWake`, `countBars` 1|2, `countKeep`), `autoAnnounce`, `resetTarget`, `clockMode`/`showStart`.
+- The preset format is `{v:1,name,pads:[{label,text,color}],targets:[],settings:{rate,pitch,volume,repeat,chime,prefix},setlist?:{name,songs}}`. `setlist` is optional (max 100 songs, 60-char title, BPM 30–300, sig from a fixed list).
+- The client and the server each sanitize presets with matching limits: 100 pads, 40/300-character label/text, 12 targets.
+
+## Conventions
+- The UI language is Thai.
+- Theme colours are CSS variables. `--acc` is an RGB triplet used as `rgb(var(--acc) / a)`. Themes are `[data-theme=…]` blocks.
+  - The pad colour `amber` follows the theme accent.
+  - A tiny inline script in `<head>` applies the saved theme before first paint.
+- Landscape-first for iPhone 14 (844×390). The app is a fixed full-screen grid with no page scroll: top bar (LCD — tapping it opens the typed-message sheet, clock, ON AIR, replay, STOP, ☰ settings drawer), left column (members top-to-bottom, setlist + metronome card), stage (category filters, pager, pads). Portrait shows a rotate hint plus a stacked fallback layout. The manifest orientation is `landscape`.
+  - Inputs are at least 16px so iOS does not zoom.
+  - Safe-area insets are respected.
+  - Sheets are limited to the viewport height.
+- Pads are one horizontal scroll-snap grid. Each pad gets an explicit `grid-row`/`grid-column` (page × columns), so a swipe moves one page. A hidden `.filler` keeps the last page full width.
+- In edit mode the whole pad drags freely (a fixed `.ghost` follows the finger, with `touch-action:none` on pads only in edit mode). Holding at the left/right edge flips the page. The ‹ › buttons nudge by one. Reordering inside a category filter writes back into those pads' original slots.
+- The metronome uses a Web Audio look-ahead scheduler. BPM and time signature come from the current song. It ducks while TTS is speaking and can hold a wake lock.
