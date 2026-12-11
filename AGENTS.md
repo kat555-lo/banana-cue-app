@@ -8,11 +8,14 @@
   - `POST` validates and sanitizes a preset, then stores it in the Netlify Blobs store `presets` under a 6-character code.
   - `GET /api/presets/:code` returns the preset. The response is CDN-cached because presets are immutable.
 - `netlify.toml` publishes `public/`.
+- The data page (`#dview`, a full-screen overlay opened from the 🎵 ดาต้า tab or key D) plays stereo backing tracks where one channel is the click and the other the music. Audio files are stored only on the device in IndexedDB (`bananacue_data` / store `files`, key = track id, value = ArrayBuffer); the current file is decoded to an AudioBuffer, split with a ChannelSplitter, and each half has its own gain + StereoPanner into a master that follows `mix.track` vol/mute.
 
 ## State
 - All user state lives in `localStorage` under the key `bananacue_v1`. The app reads the legacy `bandcue_v1` key once as a fallback.
 - The fields are pads, targets, voice settings, `theme`, `presetName` and `presets` (the on-device library).
 - More fields: `setlists:[{name,songs:[{title,bpm,sig,key,note}]}]` with `sl`/`song` (active indexes), `grid` (pad page size), `filter` (pad category), metronome prefs (`metSound` click|beep|wood|stick, `metVol`, `subVol`, `metSub` 1–4, `metAccent`, `metFlash`, `metDuck`, `metWake`, `countBars` 1|2, `countKeep`), `mode` (`cue`|`met`, which page the stage shows), `metPads:[{label,bpm,sig,sub,color}]` (max 60), `mix:{met:{pan,mute},chime:{pan,vol,mute},track:{pan,vol,mute}}`, `autoAnnounce`, `resetTarget`, `clockMode`/`showStart`.
+- `data:{tracks:[{id,title,bpm,key,dur,clickCh 0|1,marks:[{t,n}]}],cur,zoom,autoNext,autoPlay,ch:{click:{vol,pan,mute},music:{vol,pan,mute}}}` is the data page. Click side and BPM are auto-detected on import. Data tracks are not part of presets.
+- `metDuck` defaults to false (`duckOff` marks the one-time migration). iOS interrupts Web Audio while `speechSynthesis` talks, so `keepAlive()` resumes the context whenever the metronome or a data track is running.
 - The preset format is `{v:1,name,pads:[{label,text,color}],targets:[],settings:{rate,pitch,volume,repeat,chime,prefix},setlist?:{name,songs}}`. `setlist` is optional (max 100 songs, 60-char title, BPM 30–300, sig from a fixed list). `metPads` is optional (max 60, label 40, BPM 30–300, sub 1–4).
 - The client and the server each sanitize presets with matching limits: 100 pads, 40/300-character label/text, 12 targets.
 
