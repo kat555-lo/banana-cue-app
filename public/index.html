@@ -148,19 +148,19 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
 /* ---------- stage: toolbar + pads ---------- */
 .stage{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:0}
-.toolbar{flex:none;display:flex;align-items:center;gap:5px;height:24px;min-width:0}
+.toolbar{flex:none;display:flex;align-items:center;gap:6px;height:34px;min-width:0}
 .filters{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;height:100%;align-items:center}
 .filters::-webkit-scrollbar{display:none}
-.fchip{--c:var(--c-amber);flex:none;height:24px;padding:0 10px;border-radius:99px;background:transparent;border:1px solid var(--edge);color:var(--muted);font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fchip{--c:var(--c-amber);flex:none;height:28px;padding:0 10px;border-radius:99px;background:transparent;border:1px solid var(--edge);color:var(--muted);font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .fchip i{width:7px;height:7px;border-radius:50%;background:var(--c)}
 .fchip em{font:600 11px var(--display);font-style:normal;color:var(--dim)}
 .fchip.on{border-color:color-mix(in srgb,var(--c) 70%,transparent);color:var(--text);background:color-mix(in srgb,var(--c) 10%,transparent)}
 .fchip.on em{color:var(--c)}
-.pager{flex:none;display:flex;align-items:center;border:1px solid var(--edge);border-radius:99px;background:transparent;height:24px;padding:0 2px}
-.pager button{width:28px;height:22px;border-radius:99px;color:var(--muted);font:600 15px var(--display)}
+.pager{flex:none;display:flex;align-items:center;border:1px solid var(--edge);border-radius:99px;background:transparent;height:30px;padding:0 2px}
+.pager button{width:32px;height:28px;border-radius:99px;color:var(--muted);font:600 15px var(--display)}
 .pager button:active{background:var(--metal2)}
 .pager span{min-width:36px;text-align:center;font:600 12px var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
-.tool{flex:none;height:24px;padding:0 11px;border-radius:99px;border:1px solid var(--edge);background:transparent;font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.tool{flex:none;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--edge);background:transparent;font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
 .tool.acc{color:var(--muted)}
 .tool.on{background:var(--amber);color:var(--on-acc);border-color:var(--amber);font-weight:600}
 .padwrap{position:relative;flex:1;min-height:0}
@@ -202,15 +202,17 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .pad.add.imp{border-style:dotted;font-size:13.5px}
 
 /* mode switch (cue pads ↔ metronome pads) */
-.modes{flex:none;display:flex;height:24px;border:1px solid var(--edge2);border-radius:99px;padding:1px;background:#0f0f0d}
-.modes button{height:100%;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
-.modes button.on{background:rgb(var(--acc));color:var(--on-acc)}
-.modes button .mi{font-size:12px;line-height:1}
-.modes button.playing{color:var(--red)}.modes button.playing .mi{animation:pulse 1s infinite}
+.modes{flex:none;display:flex;height:34px;border:1px solid var(--edge2);border-radius:11px;padding:2px;gap:2px;background:#0f0f0d}
+.modes button{position:relative;height:100%;padding:0 13px;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;transition:background .12s,color .12s}
+.modes button:active{background:var(--metal2)}
+.modes button.on{background:rgb(var(--acc));color:var(--on-acc);box-shadow:0 2px 10px rgb(var(--acc) / .25)}
+.modes button .mi{font-size:15px;line-height:1}
+@media (max-width:900px) and (orientation:landscape){.toolbar .tool .lb{display:none}.toolbar .modes button{padding:0 10px}}
+.modes button.playing::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:pulse 1s infinite}
 .subs{flex:1;min-width:0;display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:none;height:100%}
 .subs::-webkit-scrollbar{display:none}
 .subs>small{flex:none;font:600 9px var(--display);letter-spacing:.18em;color:var(--dim);margin:0 2px 0 4px}
-.subs button{flex:none;height:24px;min-width:38px;padding:0 9px;border-radius:99px;border:1px solid var(--edge);color:var(--muted);font:600 13px var(--display);display:flex;align-items:center;justify-content:center;gap:4px}
+.subs button{flex:none;height:28px;min-width:38px;padding:0 9px;border-radius:99px;border:1px solid var(--edge);color:var(--muted);font:600 13px var(--display);display:flex;align-items:center;justify-content:center;gap:4px}
 .subs button.on{border-color:rgb(var(--acc) / .7);color:var(--amber);background:rgb(var(--acc) / .1)}
 .subs .src{flex:none;margin-left:auto;font-size:11.5px;color:var(--dim);white-space:nowrap;padding-right:2px}
 .subs .src b{color:var(--amber);font-weight:600}
@@ -384,7 +386,7 @@ details.bulk[open]{display:grid;gap:10px}
  .nav{height:30px}.bpm{height:36px}.bpm b{font-size:18px}.slbtn{height:38px}
  .sl{gap:5px;padding:6px}.song .nx{display:none}
 }
-@media (max-height:330px){.toolbar{height:22px}.fchip,.pager,.tool{height:22px}}
+@media (max-height:330px){.toolbar{height:30px}.modes{height:30px}.fchip,.pager,.tool{height:26px}}
 @media (max-width:760px) and (orientation:landscape){.nm span{display:none}.nm b{font-size:15px}.onair span:last-child{display:none}.onair{padding:0 13px}.stopbtn{padding:0 16px}}
 @media (max-width:700px) and (orientation:landscape){.nm{display:none}.brand{width:auto}.tool .lb{display:none}.modes .lb{display:none}}
 
@@ -411,74 +413,106 @@ details.bulk[open]{display:grid;gap:10px}
 .dview{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;gap:6px;
  padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .dview.show{display:flex;animation:pop .18s}
-.dtop{flex:none;display:flex;align-items:stretch;gap:6px;height:40px;min-width:0}
-.dtop .back{flex:none;padding:0 12px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;color:var(--muted)}
-.dtop .back:active{background:var(--metal2)}
-.dtitle{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:0 4px;font:600 15px var(--display);color:var(--text);white-space:nowrap;overflow:hidden}
-.dtitle .ic{color:var(--muted)}
-.dtitle .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.live-b{flex:none;padding:3px 9px;border-radius:99px;background:#ffffff14;color:var(--dim);font:700 10.5px var(--display);letter-spacing:.16em}
-.live-b.on{background:var(--red);color:#fff;animation:pulse 1s infinite}
-.dtop .clock{min-width:66px}
-.dtracks{flex:none;height:116px;display:flex;gap:8px;min-width:0}
-.dleft{flex:none;width:clamp(96px,13vw,130px);display:flex;flex-direction:column;gap:5px}
-.dpill{flex:none;height:28px;border-radius:99px;border:1px solid var(--edge);background:#121211;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
-.dadd{flex:1;min-height:0;border-radius:11px;border:1px solid var(--edge2);background:#141412;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text);font-weight:600;font-size:13.5px}
-.dadd b{color:var(--c-blue);font-size:17px;line-height:1}
+.dtop{flex:none;display:flex;align-items:stretch;gap:6px;height:42px;min-width:0}
+.dtop .modes{height:auto}
+.dnow{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 12px 0 4px;text-align:left;transition:border-color .15s,background .15s}
+.dnow:active{background:#171715}
+.dnow .pos{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:44px;height:32px;border-radius:7px;background:#0b0b0a;border:1px solid var(--edge)}
+.dnow .pos small{font:600 8px var(--display);letter-spacing:.2em;color:var(--dim)}
+.dnow .pos b{font:700 13px/1 var(--display);color:var(--text);font-variant-numeric:tabular-nums}
+.dnow .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dnow .tt b{font:700 17px/1.15 var(--display);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnow .tt small{font:500 11px var(--display);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnow .tt small em{font-style:normal;color:rgb(var(--acc) / .85)}
+.dnow .eq{flex:none;display:none;align-items:flex-end;gap:2px;height:16px}
+.dnow .eq i{width:3px;height:100%;border-radius:2px;background:rgb(var(--acc));transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+.dnow .eq i:nth-child(2){animation-delay:-.3s}.dnow .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.dview.playing .dnow{border-color:rgb(var(--acc) / .55);background:rgb(var(--acc) / .06)}
+.dview.playing .dnow .tt b{color:var(--amber)}
+.dview.playing .dnow .eq{display:flex}
+.dtop .clock b{font-size:15px}
+.dtop .tbtn.on{color:var(--amber);border-color:rgb(var(--acc) / .6)}
+.dtracks{flex:none;height:86px;display:flex;gap:8px;min-width:0}
+.dadd{flex:none;width:clamp(78px,10vw,104px);border-radius:11px;border:1.5px dashed var(--edge2);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text);font-weight:600;font-size:13px}
+.dadd b{color:var(--amber);font-size:20px;line-height:1}
 .dadd small{font:500 10.5px var(--display);color:var(--dim)}
 .dadd:active{background:var(--metal2)}
-.dlist{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.dlist{flex:1;min-width:0;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 .dlist::-webkit-scrollbar{display:none}
-.dcard{flex:none;width:clamp(150px,22vw,210px);display:flex;flex-direction:column;gap:4px;text-align:left;scroll-snap-align:start;position:relative}
-.dcard .art{position:relative;flex:1;min-height:0;border-radius:11px;border:1px solid var(--edge);background:#161614;display:grid;place-items:center;font-size:30px;color:#5d6876;overflow:hidden}
-.dcard .art canvas{position:absolute;inset:auto 0 0 0;width:100%;height:45%;opacity:.5}
-.dcard.cur .art{border:2px solid var(--text);color:var(--c-blue)}
-.dcard.queued .art{border:2px dashed rgb(var(--acc))}
-.dcard .nm{display:flex;align-items:center;gap:5px;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden}
-.dcard .nm span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.dcard.cur .nm{color:var(--text)}
-.dcard .nm i{flex:none;font-style:normal;color:var(--c-blue);font-size:11px;display:none}
-.dcard.cur .nm i{display:inline}
-.dcard small{font:500 11.5px var(--display);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard{flex:none;width:clamp(150px,21vw,200px);position:relative;display:flex;flex-direction:column;gap:3px;padding:8px 10px 8px 14px;border-radius:11px;text-align:left;scroll-snap-align:start;overflow:hidden;
+ background:#131312;border:1px solid var(--edge);transition:border-color .15s,background .15s}
+.dcard::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--edge2)}
+.dcard:active{background:var(--metal2)}
+.dcard canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:40%;opacity:.35;pointer-events:none}
+.dcard .k{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 10px var(--display);letter-spacing:.12em;color:var(--dim);position:relative}
+.dcard .k em{font-style:normal;letter-spacing:.08em}
+.dcard .ti{position:relative;font-weight:700;font-size:14.5px;line-height:1.2;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.dcard small{position:relative;margin-top:auto;font:500 11px var(--display);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard.cur{border-color:rgb(var(--acc) / .75);background:rgb(var(--acc) / .07)}
+.dcard.cur::before{background:rgb(var(--acc))}
+.dcard.cur .ti{color:var(--text)}
+.dcard.cur .k em{color:var(--amber)}
 .dcard.cur small{color:var(--muted)}
+.dcard.nxt .k em{color:var(--text)}
+.dcard.queued{border:1.5px dashed rgb(var(--acc))}
 .dcard .del,.dcard .mvl,.dcard .mvr{display:none;position:absolute;top:6px;width:30px;height:30px;border-radius:50%;place-items:center;font-size:14px;z-index:2}
-.dcard .del{left:6px;background:#e5392d;color:#fff;border:2px solid #fff}
-.dcard .mvl,.dcard .mvr{background:#000a;border:1px solid var(--edge2);color:var(--text)}
+.dcard .del{right:6px;background:#e5392d;color:#fff;border:2px solid #fff}
+.dcard .mvl,.dcard .mvr{bottom:6px;top:auto;background:#000c;border:1px solid var(--edge2);color:var(--text)}
 .dcard .mvl{right:42px}.dcard .mvr{right:6px}
+.dedit .dcard{border-style:dashed}
 .dedit .dcard .del,.dedit .dcard .mvl,.dedit .dcard .mvr{display:grid}
 .dempty{flex:1;min-width:0;border:1.5px dashed var(--edge2);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:14px;text-align:center;padding:8px}
 .dempty small{color:var(--dim);font-size:12px}
-.dwave{position:relative;flex:1;min-height:70px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);margin:0 calc(-1 * max(10px,env(safe-area-inset-right))) 0 calc(-1 * max(10px,env(safe-area-inset-left)));background:#0e0e0d;touch-action:none;overflow:hidden}
+.dwave{position:relative;flex:1;min-height:64px;border:1px solid var(--edge);border-radius:12px;background:#0e0e0d;touch-action:none;overflow:hidden}
 .dwave canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dwave .wbtn{position:absolute;bottom:8px;height:38px;padding:0 13px;border-radius:11px;background:#1d1d1bcc;border:1px solid var(--edge2);display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;color:var(--text);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dwave .wbtn{position:absolute;bottom:7px;height:36px;padding:0 12px;border-radius:10px;background:#1b1b19d9;border:1px solid var(--edge2);display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;color:var(--text);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .dwave .wbtn:active{background:var(--metal2)}
-.dwave .wbtn b{color:var(--c-blue)}
-.dwave .wset{left:max(10px,env(safe-area-inset-left));width:40px;padding:0;justify-content:center;font-size:17px}
-.dwave .wmark{right:calc(max(10px,env(safe-area-inset-right)) + 104px)}
-.dwave .wzoom{right:calc(max(10px,env(safe-area-inset-right)) + 52px);width:44px;padding:0;justify-content:center;font:600 12px var(--display);color:var(--muted)}
-.dwave .wlist{right:max(10px,env(safe-area-inset-right));width:44px;padding:0;justify-content:center;font-size:17px}
+.dwave .wbtn b{color:var(--amber)}
+.dwave .wset{left:7px;width:38px;padding:0;justify-content:center;font-size:16px;color:var(--muted)}
+.dwave .wmark{right:100px}
+.dwave .wzoom{right:53px;width:42px;padding:0;justify-content:center;font:600 12px var(--display);color:var(--muted)}
+.dwave .wlist{right:7px;width:42px;padding:0;justify-content:center;font-size:16px}
 .dwave .wmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px;pointer-events:none;text-align:center;padding:0 60px}
-.dbar{flex:none;height:64px;display:flex;gap:6px;min-width:0}
-.dtime{flex:none;width:clamp(118px,16vw,150px);display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
-.dtime small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dtime b{font:700 clamp(20px,3vw,26px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--text)}
-.dtime span{font:500 12px var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
-.dbtn{flex:1;min-width:0;border-radius:10px;background:#161614;border:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text);font-size:22px;line-height:1;position:relative}
+.dwarn{position:absolute;top:22px;right:7px;z-index:2;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 10px;border-radius:9px;background:#3a1310ee;border:1px solid #ff4b3e88;color:#ffd0cb;font-size:12.5px;font-weight:600}
+.dwarn button{padding:5px 10px;border-radius:7px;background:var(--red);color:#fff;font-weight:700;font-size:12.5px}
+.dsecs{flex:none;height:32px;display:flex;gap:6px;min-width:0}
+.dloop{flex:none;height:100%;padding:0 11px;border-radius:9px;border:1px solid var(--edge);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.dloop.on{background:rgb(var(--acc));color:var(--on-acc);border-color:transparent}
+.dsec{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.dsec::-webkit-scrollbar{display:none}
+.dsec button{flex:none;height:100%;padding:0 11px;border-radius:9px;border:1px solid var(--edge);background:#121211;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.dsec button em{font:500 11px var(--display);font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+.dsec button.on{border-color:rgb(var(--acc) / .7);color:var(--text);background:rgb(var(--acc) / .1)}
+.dsec button.on em{color:var(--amber)}
+.dsec button:active{background:var(--metal2)}
+.dsec p{margin:0;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar{flex:none;height:62px;display:flex;gap:6px;min-width:0}
+.dtime{flex:none;width:clamp(112px,15vw,148px);display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:0 10px;border-radius:10px;border:1px solid var(--edge);background:#0b0b0a}
+.dtime b{font:700 clamp(22px,3.2vw,28px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--text)}
+.dview.playing .dtime b{color:var(--amber)}
+.dtime span{display:flex;justify-content:space-between;gap:6px;font:600 11.5px var(--display);font-variant-numeric:tabular-nums}
+.dtime em{font-style:normal;color:var(--text)}
+.dtime i{font-style:normal;color:var(--dim)}
+.dtime.end em{color:var(--red)}
+.dbtn{flex:1;min-width:0;border-radius:10px;background:#141413;border:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text);font-size:21px;line-height:1;position:relative}
 .dbtn small{font:600 9.5px var(--display);letter-spacing:.08em;color:var(--dim)}
 .dbtn:active{background:var(--metal2)}
-.dbtn.play{flex:2.2;background:#262624;border-color:var(--edge2);color:var(--c-blue);font-size:28px}
-.dbtn.play.on{color:var(--amber);box-shadow:0 0 0 2px rgb(var(--acc) / .7) inset}
+.dbtn.play{flex:2.2;background:rgb(var(--acc));border:0;color:var(--on-acc);font-size:28px}
+.dbtn.play:active{filter:brightness(.9);transform:translateY(1px)}
+.dbtn.play.on{background:transparent;color:var(--amber);box-shadow:0 0 0 2px rgb(var(--acc)) inset;animation:glow 1s infinite}
 .dbtn.fade.on{color:var(--amber);border-color:rgb(var(--acc) / .6)}
-.dbtn.info{flex:1.25}
-.dbtn.info b{font:600 11px var(--body);color:var(--muted)}
-.dbtn.info span{font:600 15px var(--display);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mrow{display:grid;grid-template-columns:62px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px;border-radius:11px;background:var(--metal);border:1px solid var(--edge)}
-.mrow .tm{font:600 13px var(--display);color:var(--amber);text-align:center;font-variant-numeric:tabular-nums}
-.mrow input{padding:8px 10px}
-.mrow .x{width:34px;height:34px}
-.mquick{display:flex;gap:6px;flex-wrap:wrap}
-@media (max-height:370px){.dtracks{height:100px}.dbar{height:56px}.dtop{height:38px}}
-@media (orientation:portrait){.dtracks{height:120px}.dbar{flex-wrap:wrap;height:auto}.dbar>*{height:56px}.dtime{width:100%;height:auto}}
+.dbtn.ch.off{background:#ff4b3e1a;border-color:#ff4b3e77;color:var(--red);text-decoration:line-through}
+.dbtn.ch.off small{color:var(--red)}
+.ahealth{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:#121210}
+#audioHealth{display:grid;gap:2px;min-width:0}
+#audioHealth span{font-weight:600;font-size:14px}
+#audioHealth span.ok{color:var(--c-green)}#audioHealth span.bad{color:var(--red)}
+#audioHealth small{font:500 11.5px var(--display);color:var(--muted)}
+@media (max-width:900px) and (orientation:landscape){.dtop .modes .lb{display:none}.dtop .modes button{padding:0 11px}.dloop span{display:none}}
+@media (max-height:370px){.dtracks{height:74px}.dbar{height:54px}.dtop{height:38px}.dsecs{height:30px}.dcard{padding:6px 9px 6px 13px}}
+@media (orientation:portrait){.dtop .modes .lb{display:inline}.dtop{flex-wrap:wrap;height:auto}.dtop .modes{flex-basis:100%;height:38px}.dtop .modes button{flex:1;justify-content:center}.dtop>*{min-height:42px}.dtop .clock,.dtop .onair{display:none}
+ .dtracks{height:96px}.dbar{flex-wrap:wrap;height:auto}.dbar>*{height:54px}.dtime{width:100%;height:auto;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -746,38 +780,43 @@ details.bulk[open]{display:grid;gap:10px}
 <!-- data (backing track) page -->
 <section class="dview" id="dview" aria-label="เปิดดาต้า" aria-hidden="true">
  <header class="dtop">
-  <button class="box back" id="dBack" aria-label="กลับไปปุ่มด่วน">‹ <span>ปุ่มด่วน</span></button>
-  <div class="dtitle"><span class="ic">♫</span><span class="ttl">ดาต้า</span><span class="live-b" id="dLive">LIVE</span></div>
+  <div class="modes dmodes" id="dModes" role="tablist" aria-label="สลับหน้า"><button data-m="cue" role="tab"><span class="mi">💬</span><span class="lb">ปุ่มด่วน</span></button><button data-m="met" role="tab"><span class="mi">♩</span><span class="lb">เมโทรนอม</span></button><button data-m="data" role="tab" class="on" aria-selected="true"><span class="mi">🎵</span><span class="lb">ดาต้า</span></button></div>
+  <button class="box dnow" id="dNowBtn" aria-label="ตั้งค่าเพลงนี้ (ชื่อ BPM คีย์)">
+   <span class="pos"><small>เพลง</small><b id="dPos">0/0</b></span>
+   <span class="tt"><b id="dName">ยังไม่มีเพลง</b><small id="dMeta">แตะ ⊕ เพิ่มดาต้า</small></span>
+   <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
   <div class="box onair" id="dOnair"><span class="led"></span><span>ON AIR</span></div>
+  <div class="box clock"><small>เวลา</small><b id="dClock">--:--</b></div>
   <button class="box tbtn" id="dEdit" aria-label="แก้ไขรายการ"><span class="ic">✎</span><small>แก้ไข</small></button>
   <button class="box tbtn" id="dMenu" aria-label="เมนูตั้งค่า"><span class="burger"><i></i><i></i><i></i></span></button>
  </header>
  <div class="dtracks">
-  <div class="dleft">
-   <div class="dpill" id="dPos">♪ 0/0</div>
-   <div class="dpill" id="dClock">🕘 --:--</div>
-   <button class="dadd" id="dAdd"><b>⊕</b>เพิ่มดาต้า<small id="dCount">0 เพลง</small></button>
-  </div>
+  <button class="dadd" id="dAdd"><b>⊕</b><span>เพิ่มดาต้า</span><small id="dCount">0 เพลง</small></button>
   <div class="dlist" id="dList"></div>
  </div>
  <div class="dwave" id="dWave">
   <canvas id="dCanvas"></canvas>
   <div class="wmsg" id="dMsg">เพิ่มไฟล์ดาต้า (สเตอริโอ: ข้างหนึ่งคลิก ข้างหนึ่งเพลง)</div>
+  <div class="dwarn" id="dWarn" hidden><span>⚠ นาฬิกาเสียงเพี้ยน</span><button id="dFix">รีเซ็ตเสียง</button></div>
   <button class="wbtn wset" id="dSet" aria-label="ตั้งค่าเพลงนี้">⚙︎</button>
   <button class="wbtn wmark" id="dMark"><b>🔖</b>มาร์ก</button>
   <button class="wbtn wzoom" id="dZoom" aria-label="ซูมเวฟ">16s</button>
   <button class="wbtn wlist" id="dMarks" aria-label="รายการมาร์ก">☰</button>
  </div>
+ <div class="dsecs">
+  <button class="dloop" id="dLoop" aria-label="วนท่อนนี้">🔁<span>วนท่อน</span></button>
+  <div class="dsec" id="dSecs"></div>
+ </div>
  <div class="dbar">
-  <div class="dtime"><small id="dName">—</small><b id="dNow">00:00:00</b><span id="dDur">/ 00:00</span></div>
-  <button class="dbtn" id="dMix" aria-label="มิกเซอร์ดาต้า">🎚<small>มิกซ์</small></button>
-  <button class="dbtn" id="dPads" aria-label="ปุ่มด่วน">💬<small>คิว</small></button>
+  <div class="dtime" id="dtime"><b id="dNow">00:00</b><span><em id="dLeft">-00:00</em><i id="dDur">/ 00:00</i></span></div>
+  <button class="dbtn ch" id="dMuteClick" aria-label="ปิด/เปิดเสียงคลิก">🥁<small>คลิก</small></button>
+  <button class="dbtn ch" id="dMuteMusic" aria-label="ปิด/เปิดเสียงเพลง">🎵<small>เพลง</small></button>
   <button class="dbtn" id="dStop" aria-label="หยุดและกลับไปต้นเพลง">■<small>หยุด</small></button>
   <button class="dbtn play" id="dPlay" aria-label="เล่น">▶</button>
   <button class="dbtn fade" id="dFade" aria-label="เฟดออก 4 วินาที">◺<small id="dFadeT">FADE 4s</small></button>
   <button class="dbtn" id="dNext" aria-label="เพลงถัดไป">⏭<small>ถัดไป</small></button>
-  <button class="dbtn info" id="dBpm"><b>เทมโป้</b><span id="dBpmV">—</span></button>
-  <button class="dbtn info" id="dKey"><b>คีย์</b><span id="dKeyV">—</span></button>
+  <button class="dbtn" id="dMix" aria-label="มิกเซอร์ดาต้า">🎚<small>มิกซ์</small></button>
  </div>
  <input type="file" id="dFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.aif,.aiff,.flac,.caf" multiple hidden>
 </section>
@@ -793,6 +832,8 @@ details.bulk[open]{display:grid;gap:10px}
    <div class="switch"><div>จบเพลงแล้วเตรียมเพลงถัดไป<small>เลื่อนไปเพลงต่อไปรอไว้ที่ต้นเพลง</small></div><button class="tog" id="dAutoNext" aria-label="เตรียมเพลงถัดไป"></button></div>
    <div class="switch"><div>เล่นเพลงถัดไปต่อทันที<small>ไม่มีช่วงหยุดระหว่างเพลง</small></div><button class="tog" id="dAutoPlay" aria-label="เล่นต่อทันที"></button></div>
   </div>
+  <div class="ahealth"><div id="audioHealth"></div><button class="btn sm" id="dReset">🔄 รีเซ็ตระบบเสียง</button></div>
+  <p class="hint">ถ้าเพลงหรือเมโทรนอมฟังดูเร็ว/ช้า/เพี้ยนผิดปกติ (มักเกิดหลังเสียบหูฟัง บลูทูธ การ์ดเสียง หรือมีสายเข้า) แตะรีเซ็ต แอปจะเปิดระบบเสียงใหม่แล้วเล่นต่อจากจุดเดิม · แอปตรวจและแก้ให้อัตโนมัติด้วย</p>
   <button class="btn" id="dxMain">🎚️ มิกเซอร์หลัก (แพนเมโทรนอม / “ติ๊ง”)</button>
  </div>
 </div>
@@ -928,11 +969,19 @@ details.bulk[open]{display:grid;gap:10px}
  // Buses: "met" (metronome), "chime", "track" (reserved for the future song/backing-track player).
  // The device voice (speechSynthesis) cannot be routed through Web Audio, so it always plays centre.
  let actx=null;const bus={};
+ // Large output buffer ("playback"): a backing-track player needs steady audio, not the lowest
+ // latency. The tiny "interactive" buffer underran on iPhone while the UI was busy (crackles,
+ // wobble). Clicks and tracks are scheduled ahead, so the extra few ms are never heard late.
+ const newCtx=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{return new C({latencyHint:"playback"})}catch(e){try{return new C()}catch(e2){return null}}};
  const unlockAudio=()=>{
-  try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){} // iOS 17+: play even with the silent switch on
   try{
-   if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C){try{actx=new C({latencyHint:"interactive"})}catch(e){actx=new C()}}}
-   if(actx&&!actx._watch){actx._watch=1;actx.addEventListener("statechange",()=>{if(audioBusy())keepAlive()})}
+   if(!actx){
+    // Set the iOS 17+ audio session once, BEFORE the context exists. Changing it while sound is
+    // playing makes iOS reconfigure the audio hardware mid-song (a glitch / tempo jump every time).
+    try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}
+    actx=newCtx();
+   }
+   if(actx&&!actx._watch){actx._watch=1;actx.addEventListener("statechange",()=>{clk.s=null;if(audioBusy())keepAlive();paintAudioHealth()})}
    if(actx&&actx.state!=="running"){const r=actx.resume();r&&r.catch&&r.catch(()=>{})}
   }catch(e){}
  };
@@ -944,6 +993,59 @@ details.bulk[open]{display:grid;gap:10px}
   if(!actx||actx.state==="running"||actx.state==="closed")return;
   try{const r=actx.resume();r&&r.catch&&r.catch(()=>{})}catch(e){}
   clearTimeout(aliveT);aliveT=setTimeout(()=>{if(audioBusy())keepAlive()},250);
+ }
+ // Any tap is a user gesture iOS accepts for restarting audio, so use every one while sound should play.
+ document.addEventListener("pointerdown",()=>{if(actx&&actx.state!=="running"&&actx.state!=="closed"&&(audioBusy()||clk.tap)){const pend=clk.tap;clk.tap=false;unlockAudio();setTimeout(()=>{paintAudioHealth();if(pend)resumeAfterRebuild()},150)}},true);
+
+ /* ---------- audio clock watchdog ----------
+  * Known iOS Safari fault: after the audio route or hardware sample rate changes (speech voice,
+  * headphones / Bluetooth / USB interface plugged in, a call, another app), an AudioContext can keep
+  * running at its old sample rate. Then the WHOLE app plays at the wrong speed — metronome and audio
+  * files alike — and often wobbles. It is not the metronome code: the context's own clock is off.
+  * We measure the context clock against real time; if it runs >3% off for two windows in a row,
+  * the audio engine is rebuilt and playback continues from the same spot. */
+ const clk={s:null,bad:0,rate:1,fixes:0,tap:false,lastFix:0,auto:0};
+ const clkRead=()=>{
+  try{if(actx.getOutputTimestamp){const o=actx.getOutputTimestamp();if(o&&o.performanceTime>0&&o.contextTime>0)return{c:o.contextTime,p:o.performanceTime/1000}}}catch(e){}
+  return{c:actx.currentTime,p:performance.now()/1000};
+ };
+ setInterval(()=>{
+  if(!actx||actx.state!=="running"||!audioBusy()||speaking||document.visibilityState!=="visible"){clk.s=null;return}
+  const r=clkRead();if(!clk.s){clk.s=r;return}
+  const dp_=r.p-clk.s.p;if(dp_<6)return;
+  const rate=(r.c-clk.s.c)/dp_;clk.s=r;
+  if(rate<.5){clk.bad=0;return} // stalled (interruption), keepAlive handles that
+  clk.rate=rate;paintAudioHealth();
+  // at most 2 automatic rebuilds in a row (then just warn), so a lasting fault cannot glitch the show over and over
+  if(Math.abs(rate-1)>.03){if(++clk.bad>=2&&Date.now()-clk.lastFix>15000){clk.bad=0;if(Date.now()-clk.lastFix>180000)clk.auto=0;if(clk.auto<2){clk.auto++;rebuildAudio(true)}}}else{clk.bad=0;clk.auto=0}
+ },1000);
+ function resumeAfterRebuild(){
+  if(!actx||actx.state!=="running")return;
+  if(met.on&&met.ready){met.q=[];met.aK=met.k;met.aT=actx.currentTime+.06;schedule()}
+  if(dp.wantResume&&!dp.playing){dp.wantResume=false;dPlay()}
+ }
+ function rebuildAudio(auto){
+  clk.lastFix=Date.now();clk.fixes++;
+  const wasData=dp.playing;
+  if(wasData){dp.off=dPos();const s=dp.src;dp.src=null;dp.playing=false;try{s.stop()}catch(e){}}
+  cancelFade();cancelTicks();
+  const old=actx;actx=null;Object.keys(bus).forEach(k=>delete bus[k]);met.duck=null;dp.nodes=null;clickBuf=null;clk.s=null;clk.bad=0;clk.rate=1;
+  try{old&&old.close&&old.close().catch(()=>{})}catch(e){}
+  unlockAudio();
+  if(!actx){toast("เปิดระบบเสียงใหม่ไม่ได้ · ลองปิดแล้วเปิดแอปใหม่");return}
+  dp.wantResume=wasData;
+  let fin=false;const done=()=>{if(fin)return;paintAudioHealth();if(actx&&actx.state==="running")fin=true;if(actx&&actx.state==="running"){resumeAfterRebuild();toast(auto?"🔧 ตรวจพบนาฬิกาเสียงเพี้ยน · รีเซ็ตระบบเสียงให้แล้ว":"รีเซ็ตระบบเสียงแล้ว")}else{clk.tap=true;toast("🔧 รีเซ็ตระบบเสียงแล้ว · แตะจอ 1 ครั้งเพื่อเล่นต่อ")}};
+  if(actx.state==="running")done();else{const r=actx.resume();if(r&&r.then)r.then(done,done);setTimeout(done,400)}
+  paintDataT();
+ }
+ function paintAudioHealth(){
+  const off=Math.abs(clk.rate-1)>.03,box=$("audioHealth");
+  if(box){
+   const sr=actx?Math.round(actx.sampleRate/100)/10+" kHz":"—",lat=actx?Math.round(((actx.outputLatency||0)+(actx.baseLatency||0))*1000)+" ms":"—";
+   box.innerHTML="";
+   box.append(el("span",off?"bad":"ok",off?"⚠ นาฬิกาเสียงเพี้ยน "+((clk.rate-1)*100).toFixed(1)+"%":"✓ นาฬิกาเสียงตรง"),el("small","",sr+" · ดีเลย์ "+lat+" · สถานะ "+(actx?actx.state:"ยังไม่เปิด")+(clk.fixes?" · รีเซ็ตแล้ว "+clk.fixes+" ครั้ง":"")));
+  }
+  const w=$("dWarn");if(w)w.hidden=!off&&!clk.tap;
  }
  const busVol=k=>{const m=st.mix[k];return m.mute?0:k==="met"?st.metVol:m.vol};
  function getBus(k){
@@ -1566,12 +1668,20 @@ details.bulk[open]{display:grid;gap:10px}
  }
  const setBpm=v=>{
   v=clamp(Math.round(v),30,300);
-  if(met.src){met.src.bpm=v;const i=st.metPads.indexOf(met.src);if(i>=0)updMetPad(i)}
+  if(met.src){
+   met.src.bpm=v;const i=st.metPads.indexOf(met.src);
+   // update the pad in place: rebuilding it on every step (70 ms while held) restarted its
+   // animation and lost the live beat display
+   const e=i>=0&&isMet()?padsBox.querySelector('.mpad[data-i="'+i+'"]'):null;
+   if(e){const b=e.querySelector(".t b");if(b)b.textContent=v;if(!met.src.label){const q=e.querySelector(".q");if(q)q.textContent=v+" BPM"}}
+  }
   else{const s=curSong();if(s)s.bpm=v;else st.bpm=v}
   saveSoon();paintBpm();
  };
- hold($("bpmDown"),()=>setBpm(curBpm()-1));
- hold($("bpmUp"),()=>setBpm(curBpm()+1));
+ // step from the tempo that is actually playing (a metronome pad's own BPM when one is selected),
+ // not from the setlist song, which made a pad jump to the song's tempo on the first tap
+ hold($("bpmDown"),()=>setBpm(srcBpm()-1));
+ hold($("bpmUp"),()=>setBpm(srcBpm()+1));
  let taps=[],tapHinted=false;
  $("bpm").onclick=()=>{
   const v=tapTempo(taps);
@@ -1990,12 +2100,18 @@ details.bulk[open]{display:grid;gap:10px}
  })();
 
  const PPS=100; // waveform bins per second
- const dp={buf:null,id:"",src:null,playing:false,t0:0,off:0,pk:null,loading:"",nodes:null,fading:0,fadeIv:0,locked:false,drag:null,raf:0,queued:-1,queuedT:0};
+ const dp={buf:null,id:"",src:null,playing:false,t0:0,off:0,pk:null,loading:"",nodes:null,fading:0,fadeIv:0,locked:false,drag:null,raf:0,queued:-1,queuedT:0,loop:null,wantResume:false,sec:-2,lastDraw:0};
  function dataPlaying(){return !!dp.playing}
  const dDur=()=>dp.buf?dp.buf.duration:(DT()?.dur||0);
- const dPos=()=>dp.drag?dp.drag.t:dp.playing&&actx?clamp(dp.off+Math.max(0,actx.currentTime-dp.t0),0,dDur()):dp.off;
+ function dPos(){
+  if(dp.drag)return dp.drag.t;
+  if(!dp.playing||!actx)return dp.off;
+  const raw=dp.off+Math.max(0,actx.currentTime-dp.t0),L=dp.loop;
+  // a looping source plays off → b once, then a → b forever
+  if(L&&dp.src&&dp.src.loop&&raw>=L.b)return L.a+((raw-L.b)%(L.b-L.a));
+  return clamp(raw,0,dDur());
+ }
  const fmtMS=s=>{s=Math.max(0,s||0);return pad2(s/60|0)+":"+pad2(s%60|0)};
- const fmtCS=s=>{s=Math.max(0,s||0);return pad2(s/60|0)+":"+pad2(s%60|0)+":"+pad2((s%1)*100|0)};
  const masterVol=()=>st.mix.track.mute?0:st.mix.track.vol;
  const chVolD=k=>D.ch[k].mute?0:D.ch[k].vol;
  function dNodes(){
@@ -2039,7 +2155,7 @@ details.bulk[open]{display:grid;gap:10px}
  async function loadTrack(i,{play=false}={}){
   const t=D.tracks[i];if(!t)return;
   if(dp.id===t.id&&dp.buf){if(play)dPlay();return}
-  dStop(true);D.cur=i;save();dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
+  dStop(true);D.cur=i;save();dp.loop=null;dp.sec=-2;dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
   unlockAudio();
   try{
    const ab=await idb.get(t.id);if(!ab)throw new Error("missing");
@@ -2061,6 +2177,8 @@ details.bulk[open]{display:grid;gap:10px}
    const c=t.clickCh===1?1:0;sp.connect(n.click.g,c);sp.connect(n.music.g,1-c);
   }else src.connect(n.music.g);
   n.m.gain.cancelScheduledValues(actx.currentTime);n.m.gain.setValueAtTime(masterVol(),actx.currentTime);
+  if(dp.loop&&(dp.off<dp.loop.a-.01||dp.off>=dp.loop.b))dp.loop=null; // started outside the loop: drop it
+  if(dp.loop){src.loopStart=dp.loop.a;src.loopEnd=dp.loop.b;src.loop=true}
   const at=actx.currentTime+.03;src.start(at,dp.off);dp.t0=at;dp.src=src;dp.playing=true;
   src.onended=()=>{if(dp.src!==src)return;dp.playing=false;dp.src=null;dp.off=dDur();dEnded()};
   if(actx.state!=="running")keepAlive();
@@ -2104,50 +2222,63 @@ details.bulk[open]{display:grid;gap:10px}
  /* waveform */
  const cv=$("dCanvas"),wave=$("dWave");
  const HEAD=.35; // playhead position across the width
+ let wcol={k:""};
+ const waveCols=()=>{ // theme colours, read once per theme instead of every frame
+  const k=document.documentElement.dataset.theme||"";if(wcol.k===k)return wcol;
+  const cs=getComputedStyle(document.documentElement),trip=cs.getPropertyValue("--acc").trim().split(/\s+/).join(",");
+  return wcol={k,trip,acc:"rgb("+trip+")",hi:cs.getPropertyValue("--acc-hi").trim()||"#fff",mus:"#a49d8e",disp:cs.getPropertyValue("--display"),body:cs.getPropertyValue("--body")};
+ };
  function drawWave(){
   const dpr=Math.min(2,devicePixelRatio||1),W=wave.clientWidth,H=wave.clientHeight;if(!W||!H)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
-  const cs=getComputedStyle(document.documentElement),trip=cs.getPropertyValue("--acc").trim().split(/\s+/).join(","),acc="rgb("+trip+")",mus="#6f8aa6";
-  const dur=dDur(),pos=dPos(),OV=14,top=OV+6,h=H-top,mid=top+h/2,px=W*HEAD,pps=W/(D.zoom||16);
-  // overview strip (whole song) with progress and markers
+  const C=waveCols(),trip=C.trip,acc=C.acc,mus=C.mus;
+  const dur=dDur(),pos=dPos(),OV=14,top=OV+6,h=H-top,mid=top+h/2,px=W*HEAD,pps=W/(D.zoom||16),X=t=>px+(t-pos)*pps;
+  const marks=DT()?.marks||[];
+  // overview strip (whole song) with progress, loop and markers
   c.fillStyle="#ffffff0d";c.fillRect(0,0,W,OV);
   if(dur){
-   c.fillStyle="rgba("+trip+",.35)";c.fillRect(0,0,W*pos/dur,OV);
-   (DT()?.marks||[]).forEach(m=>{c.fillStyle="#7fb6ff";c.fillRect(W*m.t/dur-1,0,2,OV)});
+   c.fillStyle="rgba("+trip+",.38)";c.fillRect(0,0,W*pos/dur,OV);
+   if(dp.loop){c.fillStyle="rgba("+trip+",.6)";c.fillRect(W*dp.loop.a/dur,OV-3,W*(dp.loop.b-dp.loop.a)/dur,3)}
+   marks.forEach(m=>{c.fillStyle=C.hi;c.fillRect(W*m.t/dur-1,0,2,OV)});
   }
+  if(dp.loop){const a=X(dp.loop.a),b=X(dp.loop.b);c.fillStyle="rgba("+trip+",.08)";c.fillRect(a,top,b-a,h);c.fillStyle="rgba("+trip+",.7)";c.fillRect(a-1,top,2,h);c.fillRect(b-1,top,2,h)}
   c.fillStyle="#ffffff10";c.fillRect(0,mid,W,1);
   if(dp.pk){
-   const t=DT(),ci=t?.clickCh===1?1:0,lanes=[[dp.pk[ci],acc,top,h/2],[dp.pk[1-ci],mus,mid,h/2]];
-   lanes.forEach(([pk,col,y0,lh])=>{
+   const t=DT(),ci=t?.clickCh===1?1:0,lanes=[[dp.pk[ci],acc,top,h/2,D.ch.click.mute],[dp.pk[1-ci],mus,mid,h/2,D.ch.music.mute]];
+   lanes.forEach(([pk,col,y0,lh,muted])=>{
     c.fillStyle=col;const m=lh/2-4,cy=y0+lh/2;
     for(let x=0;x<W;x++){
      const ta=pos+(x-px)/pps,tb=pos+(x+1-px)/pps;if(tb<0||ta>dur)continue;
      let a=Math.max(0,Math.floor(ta*PPS)),b=Math.min(pk.length,Math.ceil(tb*PPS)),v=0;for(let i=a;i<b;i++)if(pk[i]>v)v=pk[i];
-     if(v>.004){c.globalAlpha=x<px?.4:.9;const hh=Math.max(1,Math.min(1,v)*m);c.fillRect(x,cy-hh,1,hh*2)}
+     if(v>.004){c.globalAlpha=(x<px?.35:.9)*(muted?.3:1);const hh=Math.max(1,Math.min(1,v)*m);c.fillRect(x,cy-hh,1,hh*2)}
     }
     c.globalAlpha=1;
    });
-   c.font="600 10px "+cs.getPropertyValue("--display");c.fillStyle="#ffffff55";
-   c.fillText("คลิก "+(ci?"R":"L"),8,top+12);c.fillText("เพลง "+(ci?"L":"R"),8,mid+12);
+   c.font="600 10px "+C.disp;c.fillStyle="#ffffff66";c.textAlign="right"; // right side: marker tags use the left
+   c.fillText("คลิก "+(ci?"R":"L")+(D.ch.click.mute?" · ปิดอยู่":""),W-10,top+12);c.fillText("เพลง "+(ci?"L":"R")+(D.ch.music.mute?" · ปิดอยู่":""),W-10,mid+12);c.textAlign="left";
   }
   // markers
-  (DT()?.marks||[]).forEach(m=>{
-   const x=px+(m.t-pos)*pps;if(x<-80||x>W)return;
-   c.fillStyle="#7fb6ff";c.fillRect(x,top,1.5,h);
-   c.font="600 11px "+cs.getPropertyValue("--body");const tw=c.measureText(m.n).width+10;
-   c.fillStyle="#1f3550";c.fillRect(x,top,tw,17);c.fillStyle="#cfe3ff";c.fillText(m.n,x+5,top+12);
+  marks.forEach(m=>{
+   const x=X(m.t);if(x<-120||x>W)return;
+   c.fillStyle=C.hi;c.fillRect(x,top,1.5,h);
+   c.font="600 11px "+C.body;const tw=c.measureText(m.n).width+10;
+   c.fillStyle=acc;c.fillRect(x,top,tw,17);c.fillStyle="#1a1400";c.fillText(m.n,x+5,top+12);
   });
   // playhead
-  c.fillStyle="#ffffffcc";c.fillRect(px-1,top,2,h);
+  c.fillStyle="#ffffffdd";c.fillRect(px-1,top,2,h);
  }
  function loopData(){
   cancelAnimationFrame(dp.raf);
-  const f=()=>{paintTime();drawWave();if(dp.playing||dp.drag)dp.raf=requestAnimationFrame(f)};
+  // ~30 fps is plenty for the waveform and halves the work the phone does while music plays
+  const f=ts=>{if(!dp.drag&&ts-dp.lastDraw<30){dp.raf=requestAnimationFrame(f);return}dp.lastDraw=ts;paintTime();drawWave();if(dp.playing||dp.drag)dp.raf=requestAnimationFrame(f)};
   if($("dview").classList.contains("show"))dp.raf=requestAnimationFrame(f);
  }
  function paintTime(){
-  $("dNow").textContent=fmtCS(dPos());
+  const p=dPos(),d=dDur(),left=Math.max(0,d-p);
+  $("dNow").textContent=fmtMS(p);$("dLeft").textContent="-"+fmtMS(left);
+  $("dtime").classList.toggle("end",dp.playing&&!dp.loop&&d>0&&left<15);
+  const k=secAt(p);if(k!==dp.sec){dp.sec=k;paintSecs()}
  }
  wave.addEventListener("pointerdown",e=>{
   if(e.target.closest("button")||!dp.buf)return;
@@ -2169,40 +2300,88 @@ details.bulk[open]{display:grid;gap:10px}
   if(!pk)return;const W=canvas.width=120,H=canvas.height=30,c=canvas.getContext("2d"),a=pk,n=a.length;
   c.fillStyle="#6f8aa6";for(let x=0;x<W;x++){let v=0;for(let i=Math.floor(x*n/W);i<Math.floor((x+1)*n/W);i++)if(a[i]>v)v=a[i];c.fillRect(x,H-v*H,1,v*H)}
  }
+ // keep a horizontal strip's scroll position across a re-render and bring the active item into view
+ // (scrollIntoView could also scroll the fixed page on iOS)
+ const keepInView=(box,item)=>{if(!item)return;const br=box.getBoundingClientRect(),cr=item.getBoundingClientRect();
+  if(cr.left<br.left)box.scrollLeft+=cr.left-br.left-8;else if(cr.right>br.right)box.scrollLeft+=cr.right-br.right+8};
+ const curState=t=>dp.loading===t.id?"⏳ กำลังเปิด":dp.playing?"▶ กำลังเล่น":"● พร้อม";
  function renderData(){
   fixCur();
-  const box=$("dList");box.innerHTML="";$("dview").classList.toggle("dedit",dEditing);
+  const box=$("dList"),sl=box.scrollLeft;box.innerHTML="";$("dview").classList.toggle("dedit",dEditing);
   D.tracks.forEach((t,i)=>{
-   const b=el("div","dcard"+(i===D.cur?" cur":"")+(i===dp.queued?" queued":""));b.setAttribute("role","button");b.tabIndex=0;
-   const art=el("div","art",i===D.cur&&dp.loading===t.id?"⏳":"♫");
-   if(i===D.cur&&dp.pk){const k=el("canvas");miniWave(k,dp.pk[t.clickCh===1?0:1]);art.append(k)}
+   const cur=i===D.cur,b=el("div","dcard"+(cur?" cur":"")+(i===D.cur+1?" nxt":"")+(i===dp.queued?" queued":""));b.setAttribute("role","button");b.tabIndex=0;
+   if(cur&&dp.pk){const k=el("canvas");miniWave(k,dp.pk[t.clickCh===1?0:1]);b.append(k)}
+   const st_=cur?curState(t):i===D.cur+1?"ถัดไป":i===dp.queued?"แตะอีกครั้ง":"";
+   const k=el("span","k");k.append(el("span","",pad2(i+1)),el("em","",st_));
    const del=el("button","del","✕");del.setAttribute("aria-label","ลบ "+t.title);del.onclick=e=>{e.stopPropagation();delTrack(i)};
    const ml=el("button","mvl","‹"),mr=el("button","mvr","›");
    ml.onclick=e=>{e.stopPropagation();moveTrack(i,-1)};mr.onclick=e=>{e.stopPropagation();moveTrack(i,1)};
-   const nm=el("div","nm");nm.append(el("i","","▶"),el("span","",(i+1)+". "+t.title));
-   b.append(art,del,ml,mr,nm,el("small","",[t.key||"—",(t.bpm?t.bpm+" BPM":"— BPM"),fmtMS(t.dur)].join(" · ")));
+   b.append(k,el("b","ti",t.title),el("small","",[t.bpm?t.bpm+" BPM":"— BPM",t.key||"",fmtMS(t.dur)].filter(Boolean).join(" · ")),del,ml,mr);
    b.onclick=()=>pickTrack(i);
    box.append(b);
   });
   if(!D.tracks.length){const e=el("button","dempty");e.append(document.createTextNode("แตะเพื่อเพิ่มไฟล์ดาต้า"),el("small","","MP3 / WAV / M4A สเตอริโอ · ข้างหนึ่งคลิก ข้างหนึ่งเพลง · เก็บไว้ในเครื่อง ใช้ได้แม้ไม่มีเน็ต"));e.onclick=()=>$("dFile").click();box.append(e)}
   $("dCount").textContent=D.tracks.length+" เพลง";
-  paintDataT();drawWave();
+  box.scrollLeft=sl;keepInView(box,box.querySelector(".dcard.cur"));
+  dp.sec=-2;paintDataT();drawWave();
  }
  function paintDataT(){
-  const t=DT();
-  $("dPos").textContent="♪ "+(t?D.cur+1:0)+"/"+D.tracks.length;
-  $("dName").textContent=t?t.title:"—";$("dDur").textContent="/ "+fmtMS(dDur());
-  $("dBpmV").textContent=t&&t.bpm?t.bpm:"—";$("dKeyV").textContent=t&&t.key?t.key:"—";
+  const t=DT(),nx=D.tracks[D.cur+1];
+  $("dPos").textContent=(t?D.cur+1:0)+"/"+D.tracks.length;
+  $("dName").textContent=t?t.title:"ยังไม่มีเพลง";
+  const meta=$("dMeta");meta.innerHTML="";
+  if(t){
+   meta.append(document.createTextNode([t.bpm?t.bpm+" BPM":"— BPM",t.key?"คีย์ "+t.key:"",t.dur||dp.buf?fmtMS(dDur()):""].filter(Boolean).join(" · ")));
+   meta.append(document.createTextNode(" · "),el("em","",nx?"ถัดไป: "+nx.title:"เพลงสุดท้าย"));
+  }else meta.textContent="แตะ ⊕ เพิ่มดาต้า";
+  $("dDur").textContent="/ "+fmtMS(dDur());
   const p=$("dPlay");p.classList.toggle("on",dp.playing);p.textContent=dp.playing?"❚❚":"▶";p.setAttribute("aria-label",dp.playing?"พัก":"เล่น");
-  $("dLive").classList.toggle("on",dp.playing);$("modes").querySelector('[data-m="data"]').classList.toggle("playing",dp.playing);
+  $("dview").classList.toggle("playing",dp.playing);
+  const tab=$("modes").querySelector('[data-m="data"]');tab.classList.toggle("playing",dp.playing);tab.title=dp.playing&&t?"กำลังเล่น: "+t.title:"";
   $("dMsg").hidden=!!dp.pk;$("dMsg").textContent=!t?"เพิ่มไฟล์ดาต้า (สเตอริโอ: ข้างหนึ่งคลิก ข้างหนึ่งเพลง)":dp.loading?"กำลังเปิดไฟล์…":"แตะ ▶ เพื่อเล่น";
   $("dNext").disabled=D.cur>=D.tracks.length-1;
+  $("dMuteClick").classList.toggle("off",!!D.ch.click.mute);$("dMuteMusic").classList.toggle("off",!!D.ch.music.mute);
+  $("dLoop").classList.toggle("on",!!dp.loop);
+  const ce=$("dList").querySelector(".dcard.cur .k em");if(ce&&t)ce.textContent=curState(t);
   paintTime();
   if("mediaSession" in navigator){try{if(navigator.mediaSession.setPositionState&&dp.buf)navigator.mediaSession.setPositionState({duration:dDur(),position:Math.min(dPos(),dDur()),playbackRate:1});navigator.mediaSession.metadata=t?new MediaMetadata({title:t.title,artist:"Banana Cue · ดาต้า"}):null;navigator.mediaSession.playbackState=dp.playing?"playing":"paused"}catch(e){}}
  }
+ /* sections (from markers): tap to jump, 🔁 loops the section that is playing */
+ const secs=()=>{const t=DT(),d=dDur();if(!t||!d)return[];const m=t.marks.filter(x=>x.t<d-.05),out=[];
+  if(!m.length||m[0].t>.05)out.push({n:"ต้นเพลง",a:0});m.forEach(x=>out.push({n:x.n,a:x.t}));
+  out.forEach((x,i)=>x.b=i<out.length-1?out[i+1].a:d);return out};
+ const secAt=p=>{const S=secs();let k=-1;S.forEach((x,i)=>{if(p>=x.a-.005)k=i});return k};
+ function paintSecs(){
+  const box=$("dSecs"),S=secs(),k=dp.sec;box.innerHTML="";
+  if(!DT()||!dp.buf){box.append(el("p","",""));return}
+  if(S.length<2&&!DT().marks.length){box.append(el("p","","แตะ 🔖 มาร์ก ระหว่างเล่นเพื่อแบ่งท่อน แล้วแตะชื่อท่อนเพื่อกระโดดไปได้ทันที"));return}
+  S.forEach((x,i)=>{const b=el("button",i===k?"on":"");b.append(document.createTextNode(x.n),el("em","",fmtMS(x.a)));b.onclick=()=>jumpSec(i);box.append(b)});
+  keepInView(box,box.children[k]);
+ }
+ function jumpSec(i){
+  const x=secs()[i];if(!x)return;
+  if(dp.loop)dp.loop={a:x.a,b:x.b};
+  dSeek(x.a);dp.sec=-2;paintDataT();
+ }
+ function setLoop(on){
+  if(!dp.buf){toast("เปิดเพลงก่อน");return}
+  const p=dPos();
+  if(on){const x=secs()[secAt(p)]||{a:0,b:dDur(),n:"ทั้งเพลง"};if(x.b-x.a<.2)return;
+   if(dp.playing){dp.off=p;dp.t0=actx.currentTime}dp.loop={a:x.a,b:x.b};
+   if(dp.src){dp.src.loopStart=x.a;dp.src.loopEnd=x.b;dp.src.loop=true}
+   toast("🔁 วน “"+(x.n||"ท่อนนี้")+"” "+fmtMS(x.a)+"–"+fmtMS(x.b));
+  }else{
+   if(dp.playing){dp.off=p;dp.t0=actx.currentTime}
+   if(dp.src)dp.src.loop=false;dp.loop=null;toast("เลิกวนท่อน · เล่นต่อไปตามปกติ");
+  }
+  paintDataT();drawWave();
+ }
+ $("dLoop").onclick=()=>setLoop(!dp.loop);
+ const muteCh=k=>{D.ch[k].mute=!D.ch[k].mute;save();dataMix();paintDataT();drawWave();toast((k==="click"?"🥁 คลิก":"🎵 เพลง")+(D.ch[k].mute?" ปิดเสียง":" เปิดเสียง"))};
+ $("dMuteClick").onclick=()=>muteCh("click");$("dMuteMusic").onclick=()=>muteCh("music");
  function pickTrack(i){
   if(dEditing){openTrackSet(i);return}
-  if(i===D.cur)return;
+  if(i===D.cur){if(!dp.buf&&!dp.loading)loadTrack(i);return} // retry a file that failed to open
   if(dp.playing&&!(dp.queued===i&&Date.now()-dp.queuedT<2500)){ // guard against an accidental tap mid-song
    dp.queued=i;dp.queuedT=Date.now();renderData();toast("กำลังเล่นอยู่ · แตะอีกครั้งเพื่อเปลี่ยนเพลง");
    setTimeout(()=>{if(dp.queued===i&&Date.now()-dp.queuedT>=2400){dp.queued=-1;renderData()}},2600);return;
@@ -2234,7 +2413,7 @@ details.bulk[open]{display:grid;gap:10px}
     const title=f.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim().slice(0,60)||"เพลง";
     D.tracks.push({id,title,bpm:a.bpm,key:"",dur:buf.duration,clickCh:a.clickCh,marks:[]});save();added++;
     if(buf.numberOfChannels<2)toast("“"+title+"” เป็นโมโน · เล่นได้แต่แยกคลิกไม่ได้");
-    if(!dp.buf&&!dp.playing){D.cur=D.tracks.length-1;dp.buf=buf;dp.pk=pk;dp.id=id;dp.off=0}
+    if(!dp.buf&&!dp.playing){D.cur=D.tracks.length-1;dp.buf=buf;dp.pk=pk;dp.id=id;dp.off=0;dp.loop=null;dp.loading=""} // also cancel a load still running, or it would replace this file
     renderData();
    }catch(e){toast(e&&e.name==="QuotaExceededError"?"พื้นที่ในเครื่องเต็ม · ลบเพลงที่ไม่ใช้ก่อน":"เปิด “"+f.name+"” ไม่ได้ · ใช้ไฟล์ MP3 / WAV / M4A")}
   }
@@ -2261,22 +2440,22 @@ details.bulk[open]{display:grid;gap:10px}
   renderData();
  };
  $("dtDel").onclick=()=>{closeM("dtmodal");delTrack(dtIdx)};
- $("dSet").onclick=$("dBpm").onclick=$("dKey").onclick=()=>openTrackSet(D.cur);
+ $("dSet").onclick=$("dNowBtn").onclick=()=>openTrackSet(D.cur);
 
  /* markers */
  const MQUICK=["อินโทร","เวิร์ส","พรีฮุก","ฮุก","โซโล่","บริดจ์","เอาท์โทร"];
  function addMark(name){
   const t=DT();if(!t||!dp.buf)return;const p=dPos();
   t.marks.push({t:Math.round(p*100)/100,n:(name||"มาร์ก "+(t.marks.length+1)).slice(0,24)});
-  t.marks.sort((a,b)=>a.t-b.t);save();drawWave();toast("🔖 "+(name||"มาร์ก")+" · "+fmtMS(p));
+  t.marks.sort((a,b)=>a.t-b.t);save();dp.sec=-2;paintDataT();drawWave();toast("🔖 "+(name||"มาร์ก")+" · "+fmtMS(p));
  }
  function renderMarks(){
   const t=DT(),box=$("dmList");box.innerHTML="";
   if(!t||!t.marks.length){box.append(el("p","empty","ยังไม่มีมาร์ก"));return}
   t.marks.forEach((m,i)=>{
    const r=el("div","mrow"),go=el("button","tm",fmtMS(m.t)),inp=el("input"),x=el("button","x","✕");
-   inp.type="text";inp.maxLength=24;inp.value=m.n;inp.oninput=()=>{m.n=inp.value.slice(0,24);saveSoon()};
-   go.onclick=()=>{dSeek(m.t);closeM("dmmodal")};x.onclick=()=>{t.marks.splice(i,1);save();renderMarks();drawWave()};
+   inp.type="text";inp.maxLength=24;inp.value=m.n;inp.oninput=()=>{m.n=inp.value.slice(0,24);saveSoon();dp.sec=-2;paintTime()};
+   go.onclick=()=>{dSeek(m.t);closeM("dmmodal")};x.onclick=()=>{t.marks.splice(i,1);save();renderMarks();dp.sec=-2;paintDataT();drawWave()};
    const pl=el("button","btn sm","▶");pl.onclick=()=>{dSeek(m.t);if(!dp.playing)dPlay();closeM("dmmodal")};
    r.append(go,inp,pl,x);box.append(r);
   });
@@ -2312,7 +2491,7 @@ details.bulk[open]{display:grid;gap:10px}
  });
  $("dAutoNext").onclick=()=>{D.autoNext=!D.autoNext;save();renderDMix()};
  $("dAutoPlay").onclick=()=>{D.autoPlay=!D.autoPlay;if(D.autoPlay)D.autoNext=true;save();renderDMix()};
- $("dMix").onclick=()=>{unlockAudio();renderDMix();openM("dxmodal")};
+ $("dMix").onclick=()=>{unlockAudio();renderDMix();paintAudioHealth();openM("dxmodal")};
  $("dxMain").onclick=()=>{closeM("dxmodal");unlockAudio();renderMixer();openM("xmodal")};
 
  /* open / close + transport */
@@ -2323,9 +2502,11 @@ details.bulk[open]{display:grid;gap:10px}
  }
  function closeData(){const v=$("dview");v.classList.remove("show");v.setAttribute("aria-hidden","true");cancelAnimationFrame(dp.raf);if(dEditing){dEditing=false;$("dview").classList.remove("dedit")}}
  const dataOpen=()=>$("dview").classList.contains("show");
- const tickDClock=()=>{const d=new Date();$("dClock").textContent="🕘 "+pad2(d.getHours())+":"+pad2(d.getMinutes())};
+ const tickDClock=()=>{const d=new Date();$("dClock").textContent=pad2(d.getHours())+":"+pad2(d.getMinutes())};
  setInterval(()=>{if(dataOpen())tickDClock()},5000);
- $("dBack").onclick=$("dPads").onclick=closeData;
+ [...$("dModes").children].forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="data")return;closeData();setMode(m)});
+ $("dFix").onclick=()=>rebuildAudio(false);
+ $("dReset").onclick=()=>{rebuildAudio(false);setTimeout(paintAudioHealth,500)};
  $("dMenu").onclick=()=>openM("menu");
  $("dEdit").onclick=()=>{dEditing=!dEditing;$("dEdit").classList.toggle("on",dEditing);$("dEdit").querySelector("small").textContent=dEditing?"เสร็จ":"แก้ไข";renderData();if(dEditing)toast("แตะเพลงเพื่อแก้ชื่อ/BPM/คีย์ · ‹ › เรียงลำดับ · ✕ ลบ")};
  $("dPlay").onclick=()=>dp.playing?dPause():dPlay();
@@ -2351,6 +2532,7 @@ details.bulk[open]{display:grid;gap:10px}
    else if(k==="ArrowRight"||k==="PageDown"){e.preventDefault();dNext()}
    else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();if(D.cur>0)loadTrack(D.cur-1)}
    else if(k==="KeyB")addMark();
+   else if(k==="KeyL")setLoop(!dp.loop);
    else if(k==="KeyF")dFade();
    else if(k==="KeyS")dStop();
    return;
