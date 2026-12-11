@@ -12,8 +12,8 @@
 ## State
 - All user state lives in `localStorage` under the key `bananacue_v1`. The app reads the legacy `bandcue_v1` key once as a fallback.
 - The fields are pads, targets, voice settings, `theme`, `presetName` and `presets` (the on-device library).
-- More fields: `setlists:[{name,songs:[{title,bpm,sig,key,note}]}]` with `sl`/`song` (active indexes), `grid` (pad page size), `filter` (pad category), metronome prefs (`metSound`, `metVol`, `metAccent`, `metDuck`, `metWake`, `countBars` 1|2, `countKeep`), `autoAnnounce`, `resetTarget`, `clockMode`/`showStart`.
-- The preset format is `{v:1,name,pads:[{label,text,color}],targets:[],settings:{rate,pitch,volume,repeat,chime,prefix},setlist?:{name,songs}}`. `setlist` is optional (max 100 songs, 60-char title, BPM 30–300, sig from a fixed list).
+- More fields: `setlists:[{name,songs:[{title,bpm,sig,key,note}]}]` with `sl`/`song` (active indexes), `grid` (pad page size), `filter` (pad category), metronome prefs (`metSound` click|beep|wood|stick, `metVol`, `subVol`, `metSub` 1–4, `metAccent`, `metFlash`, `metDuck`, `metWake`, `countBars` 1|2, `countKeep`), `mode` (`cue`|`met`, which page the stage shows), `metPads:[{label,bpm,sig,sub,color}]` (max 60), `mix:{met:{pan,mute},chime:{pan,vol,mute},track:{pan,vol,mute}}`, `autoAnnounce`, `resetTarget`, `clockMode`/`showStart`.
+- The preset format is `{v:1,name,pads:[{label,text,color}],targets:[],settings:{rate,pitch,volume,repeat,chime,prefix},setlist?:{name,songs}}`. `setlist` is optional (max 100 songs, 60-char title, BPM 30–300, sig from a fixed list). `metPads` is optional (max 60, label 40, BPM 30–300, sub 1–4).
 - The client and the server each sanitize presets with matching limits: 100 pads, 40/300-character label/text, 12 targets.
 
 ## Conventions
@@ -28,3 +28,6 @@
 - Pads are one horizontal scroll-snap grid. Each pad gets an explicit `grid-row`/`grid-column` (page × columns), so a swipe moves one page. A hidden `.filler` keeps the last page full width.
 - In edit mode the whole pad drags freely (a fixed `.ghost` follows the finger, with `touch-action:none` on pads only in edit mode). Holding at the left/right edge flips the page. The ‹ › buttons nudge by one. Reordering inside a category filter writes back into those pads' original slots.
 - The metronome uses a Web Audio look-ahead scheduler. BPM and time signature come from the current song. It ducks while TTS is speaking and can hold a wake lock.
+- Audio: every Web Audio source goes through its own bus (`getBus(k)`: gain → StereoPanner → destination) so it can be panned in the mixer sheet. Buses are `met`, `chime` and `track` (reserved for a future song/backing-track player). `speechSynthesis` cannot be routed through Web Audio, so the voice is always centre.
+- The metronome plays pre-rendered AudioBuffers at exact context times. Tick k is at `aT + (k − aK) × dur` (never accumulated); tempo/subdivision changes re-anchor at the next tick. A Blob Web Worker drives the scheduler (setInterval fallback).
+- The stage has two pages switched by the `.modes` pill (or key M): cue pads and metronome pads. Both share the same grid/paging/drag code via `LIST()`/`setList()`.

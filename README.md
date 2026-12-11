@@ -13,6 +13,9 @@ shouting across the stage. It is built for an iPhone 14 held one-handed on stage
   - **Load**: enter a code or paste a link, preview the preset, then replace or append pads and pick which parts to apply. Presets can also be loaded from a `.json` file.
   - **On this device**: a library of saved presets you can switch between offline. Before a preset replaces your pads, the current pads are saved here automatically.
   - **Offline sharing**: export the preset as a `.json` file to send over AirDrop or LINE.
+- **Metronome page**: switch the pad area between cue pads and metronome pads. Each metronome pad stores BPM, time signature, subdivision and colour; tap to start, tap again to stop. Pads can be created from the current setlist.
+- **Precise metronome**: sample-accurate pre-rendered clicks on a drift-free time grid, driven by a Web Worker; subdivisions, group accents for 6/8 and 12/8, beat flash, four click sounds.
+- **Mixer**: pan the metronome, chime and (future) song track left/right independently, with volume and mute per source.
 - **App themes**: Banana (default), Amber, Mint, Ice, Rose and Mono.
 - Voice, speed, pitch, volume, repeat, a chime before each cue, and a screen wake lock.
 - Works offline after the first visit (service worker).
