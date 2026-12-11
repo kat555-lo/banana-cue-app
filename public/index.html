@@ -114,8 +114,13 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .sl .h{display:flex;justify-content:space-between;align-items:center;gap:6px;font:600 9px var(--display);letter-spacing:.2em;color:var(--dim);padding:0 2px}
 .sl .h .hl{min-width:0;white-space:nowrap;overflow:hidden}.sl .h i{font-style:normal}.sl.run .h .lb{display:none}.sl.run .h em{margin-left:0}
 .sl .h em{font-style:normal;color:var(--muted);letter-spacing:.08em;margin-left:4px}
-.sl .h .r{display:flex;align-items:center;gap:8px}
+.sl .h .r{display:flex;align-items:center;gap:4px;flex:none}
 .sl .h #slTime{color:var(--amber);letter-spacing:.06em}
+.sl .h .slhealth{display:flex;align-items:center;gap:4px;padding:3px 4px;font:600 10px var(--body);color:var(--dim)}
+.slhealth i{width:7px;height:7px;border-radius:50%;background:#5a574f}
+.slhealth.ok i{background:#3ecf6e;box-shadow:0 0 6px #3ecf6e88}
+.sl .h .slhealth.bad{color:#fff;background:var(--red);border-radius:6px;padding:3px 7px}.slhealth.bad i{background:#fff}
+.clock.hold{transform:scale(.94);transition:transform .5s}
 .sl .h button{color:var(--muted);font:600 11px var(--body);letter-spacing:0;padding:3px 2px}
 .song{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;gap:4px;align-items:center}
 .nav{height:34px;border-radius:8px;background:transparent;border:1px solid var(--edge);color:var(--muted);font:600 17px var(--display);display:grid;place-items:center}
@@ -219,8 +224,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
 /* metronome pads */
 .mpad{padding:9px 12px 9px 16px;gap:2px}
-.mpad .t{display:flex;align-items:baseline;gap:5px;margin:auto 0 0;-webkit-line-clamp:unset}
-.mpad .t b{font:700 clamp(24px,min(34cqh,22cqw),64px)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--c)}
+.mpad .t{display:flex;align-items:baseline;gap:5px;margin:auto 0 0;-webkit-line-clamp:unset;overflow:visible;line-height:1.15;padding-bottom:.06em;white-space:nowrap;overflow-wrap:normal;min-width:0}
+.mpad .t small{min-width:0;overflow:hidden}
+.mpad .t b{flex:none;font:700 clamp(18px,min(34cqh,22cqw),64px)/1.1 var(--display);font-variant-numeric:tabular-nums;color:var(--c)}
 .mpad .t small{font:600 clamp(9px,min(8cqh,6cqw),13px) var(--display);letter-spacing:.14em;color:var(--dim)}
 .mpad .t .bn{margin-left:auto;font:700 clamp(22px,min(32cqh,20cqw),60px)/1 var(--display);color:var(--text);opacity:0}
 .mpad.live .t .bn{opacity:1}
@@ -520,7 +526,7 @@ details.bulk[open]{display:grid;gap:10px}
  <header class="top">
   <div class="brand"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span>STAGE TALKBACK</span></span></div>
   <button class="box lcd" id="lcd" aria-label="แตะเพื่อพิมพ์ข้อความบอกเพื่อน"><span class="lt" aria-live="polite"><small id="lcdLabel">LAST CUE</small><span class="tx" id="lcdText">แตะตรงนี้เพื่อพิมพ์บอกเพื่อน</span></span></button>
-  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
+  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
   <div class="box onair" id="onair"><span class="led"></span><span>ON AIR</span></div>
   <button class="box tbtn" id="replay" disabled aria-label="พูดซ้ำ"><span class="ic">↺</span><small>ซ้ำ</small></button>
   <button class="stopbtn" id="stop" aria-label="หยุดเสียง"><i></i>STOP</button>
@@ -531,7 +537,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="sidehead"><span>ส่งถึง</span><b id="targetName">ทุกคน</b></div>
   <div class="members" id="targets"></div>
   <section class="sl" id="slCard" aria-label="เซ็ตลิสต์และเมโทรนอม">
-   <div class="h"><span class="hl"><i class="lb">SETLIST</i><em id="slPos"></em></span><span class="r"><span id="slTime"></span><button id="slEdit">แก้ไข</button></span></div>
+   <div class="h"><span class="hl"><i class="lb">SETLIST</i><em id="slPos"></em></span><span class="r"><span id="slTime"></span><button class="slhealth" id="slHealth" title="สถานะนาฬิกาเสียง · แตะเพื่อดู/รีเซ็ต" aria-label="สถานะนาฬิกาเสียง"><i></i><span></span></button><button id="slEdit">แก้ไข</button></span></div>
    <div class="song"><button class="nav" id="songPrev" aria-label="เพลงก่อนหน้า">‹</button><div class="ti"><b id="songTitle">—</b><small id="songMeta"></small><span class="nx" id="songUp"></span></div><button class="nav" id="songNext" aria-label="เพลงถัดไป">›</button></div>
    <div class="bpmrow"><button class="nav" id="bpmDown" aria-label="ลด BPM">−</button><button class="bpm" id="bpm" title="แตะตามจังหวะเพื่อตั้ง BPM (Tap tempo)" aria-label="Tap tempo"><b><span id="bpmVal">120</span><small>BPM</small></b><span class="dots" id="dots"></span></button><button class="nav" id="bpmUp" aria-label="เพิ่ม BPM">+</button></div>
    <div class="slbtns"><button class="slbtn ann" id="announce" title="ประกาศชื่อเพลง" aria-label="ประกาศชื่อเพลง">📣</button><button class="slbtn cnt" id="countIn" title="นับเข้า: คลิกตามจังหวะเพลงแล้วหยุดเอง" aria-label="นับเข้า">1234</button><button class="slbtn play" id="metBtn"><span class="pi">▶</span><span>เล่น</span></button></div>
@@ -607,7 +613,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="sec">ธีม &amp; เวลา</div>
   <div class="themes" id="themes"></div>
-  <div class="switch"><div>เวลาโชว์<small>แตะนาฬิกามุมบนเพื่อสลับ เวลา / เวลาโชว์</small></div><button class="btn sm" id="showReset">เริ่มนับใหม่</button></div>
+  <div class="switch"><div>เวลาโชว์<small>แตะนาฬิกามุมบนเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิด</small></div><span style="display:flex;gap:6px"><button class="btn sm" id="showStop">ปิด</button><button class="btn sm" id="showReset">เริ่มนับใหม่</button></span></div>
 
   <div class="sec">อื่นๆ</div>
   <button class="btn wide" id="installBtn">📲 ติดตั้งแอปลงเครื่อง (iPhone / Android)</button>
@@ -691,6 +697,8 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="btnrow" id="mixPresets"></div>
   <div id="chans" style="display:grid;gap:8px"></div>
   <p class="hint" id="panNote" hidden><b>เครื่องนี้แพนเสียงไม่ได้</b> · เบราว์เซอร์รุ่นเก่าไม่รองรับ ลองอัปเดต iOS / Chrome</p>
+  <div class="ahealth"><div class="ahbox"></div><button class="btn sm" id="xReset">🔄 รีเซ็ตระบบเสียง</button></div>
+  <p class="hint">ถ้าเมโทรนอมหรือเพลงฟังดูเร็ว/ช้า/เพี้ยนผิดปกติ แตะรีเซ็ต แอปจะเปิดระบบเสียงใหม่แล้วเล่นต่อจากจังหวะเดิม · แอปตรวจและแก้ให้อัตโนมัติด้วย</p>
  </div>
 </div>
 
@@ -832,7 +840,7 @@ details.bulk[open]{display:grid;gap:10px}
    <div class="switch"><div>จบเพลงแล้วเตรียมเพลงถัดไป<small>เลื่อนไปเพลงต่อไปรอไว้ที่ต้นเพลง</small></div><button class="tog" id="dAutoNext" aria-label="เตรียมเพลงถัดไป"></button></div>
    <div class="switch"><div>เล่นเพลงถัดไปต่อทันที<small>ไม่มีช่วงหยุดระหว่างเพลง</small></div><button class="tog" id="dAutoPlay" aria-label="เล่นต่อทันที"></button></div>
   </div>
-  <div class="ahealth"><div id="audioHealth"></div><button class="btn sm" id="dReset">🔄 รีเซ็ตระบบเสียง</button></div>
+  <div class="ahealth"><div class="ahbox" id="audioHealth"></div><button class="btn sm" id="dReset">🔄 รีเซ็ตระบบเสียง</button></div>
   <p class="hint">ถ้าเพลงหรือเมโทรนอมฟังดูเร็ว/ช้า/เพี้ยนผิดปกติ (มักเกิดหลังเสียบหูฟัง บลูทูธ การ์ดเสียง หรือมีสายเข้า) แตะรีเซ็ต แอปจะเปิดระบบเสียงใหม่แล้วเล่นต่อจากจุดเดิม · แอปตรวจและแก้ให้อัตโนมัติด้วย</p>
   <button class="btn" id="dxMain">🎚️ มิกเซอร์หลัก (แพนเมโทรนอม / “ติ๊ง”)</button>
  </div>
@@ -1039,12 +1047,14 @@ details.bulk[open]{display:grid;gap:10px}
   paintDataT();
  }
  function paintAudioHealth(){
-  const off=Math.abs(clk.rate-1)>.03,box=$("audioHealth");
-  if(box){
-   const sr=actx?Math.round(actx.sampleRate/100)/10+" kHz":"—",lat=actx?Math.round(((actx.outputLatency||0)+(actx.baseLatency||0))*1000)+" ms":"—";
+  const off=Math.abs(clk.rate-1)>.03,pct=((clk.rate-1)*100).toFixed(1);
+  const sr=actx?Math.round(actx.sampleRate/100)/10+" kHz":"—",lat=actx?Math.round(((actx.outputLatency||0)+(actx.baseLatency||0))*1000)+" ms":"—";
+  document.querySelectorAll(".ahbox").forEach(box=>{
    box.innerHTML="";
-   box.append(el("span",off?"bad":"ok",off?"⚠ นาฬิกาเสียงเพี้ยน "+((clk.rate-1)*100).toFixed(1)+"%":"✓ นาฬิกาเสียงตรง"),el("small","",sr+" · ดีเลย์ "+lat+" · สถานะ "+(actx?actx.state:"ยังไม่เปิด")+(clk.fixes?" · รีเซ็ตแล้ว "+clk.fixes+" ครั้ง":"")));
-  }
+   box.append(el("span",off?"bad":"ok",off?"⚠ นาฬิกาเสียงเพี้ยน "+pct+"%":"✓ นาฬิกาเสียงตรง"),el("small","",sr+" · ดีเลย์ "+lat+" · สถานะ "+(actx?actx.state:"ยังไม่เปิด")+(clk.fixes?" · รีเซ็ตแล้ว "+clk.fixes+" ครั้ง":"")));
+  });
+  const hb=$("slHealth");
+  if(hb){const live=!!actx&&actx.state==="running";hb.className="slhealth"+(off||clk.tap?" bad":live?" ok":"");hb.lastChild.textContent=off?"เพี้ยน "+pct+"%":clk.tap?"แตะเพื่อเล่นต่อ":"";}
   const w=$("dWarn");if(w)w.hidden=!off&&!clk.tap;
  }
  const busVol=k=>{const m=st.mix[k];return m.mute?0:k==="met"?st.metVol:m.vol};
@@ -1884,11 +1894,19 @@ details.bulk[open]{display:grid;gap:10px}
   $("slTime").textContent=!met.on?"":c?"นับเข้า…":"ห้อง "+Math.max(1,met.bar)+" · "+fmtDur(Date.now()-met.startAt);
  }
  setInterval(tickClock,1000);
- $("clock").onclick=()=>{
+ // tap: switch clock / show timer · hold 0.7 s: stop the show timer (it is only a start timestamp, nothing keeps running)
+ let clkHold=0,clkHeld=false;const clkEl=$("clock");
+ const stopShow=()=>{clkHeld=true;clkEl.classList.remove("hold");if(!st.showStart){toast("เวลาโชว์ไม่ได้เปิดอยู่");return}st.showStart=0;st.clockMode="time";save();tickClock();if(navigator.vibrate)navigator.vibrate(30);toast("⏹ ปิดเวลาโชว์แล้ว")};
+ clkEl.addEventListener("pointerdown",()=>{clkHeld=false;clkEl.classList.add("hold");clearTimeout(clkHold);clkHold=setTimeout(stopShow,700)});
+ ["pointerup","pointercancel","pointerleave"].forEach(t=>clkEl.addEventListener(t,()=>{clearTimeout(clkHold);clkEl.classList.remove("hold")}));
+ clkEl.addEventListener("contextmenu",e=>e.preventDefault());
+ clkEl.onclick=()=>{
+  if(clkHeld){clkHeld=false;return}
   if(st.clockMode==="show")st.clockMode="time";
-  else{st.clockMode="show";if(!st.showStart){st.showStart=Date.now();toast("เริ่มจับเวลาโชว์")}}
+  else{st.clockMode="show";if(!st.showStart){st.showStart=Date.now();toast("เริ่มจับเวลาโชว์ · กดค้างเพื่อปิด")}}
   save();tickClock();
  };
+ $("showStop").onclick=()=>{if(!st.showStart){toast("เวลาโชว์ไม่ได้เปิดอยู่");return}st.showStart=0;st.clockMode="time";save();tickClock();toast("⏹ ปิดเวลาโชว์แล้ว")};
  $("showReset").onclick=()=>{if(confirm("เริ่มจับเวลาโชว์ใหม่จาก 0?")){st.showStart=Date.now();st.clockMode="show";save();tickClock();toast("เริ่มจับเวลาโชว์ใหม่แล้ว")}};
 
  /* ---------- presets: send / load ---------- */
@@ -2507,6 +2525,9 @@ details.bulk[open]{display:grid;gap:10px}
  [...$("dModes").children].forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="data")return;closeData();setMode(m)});
  $("dFix").onclick=()=>rebuildAudio(false);
  $("dReset").onclick=()=>{rebuildAudio(false);setTimeout(paintAudioHealth,500)};
+ $("xReset").onclick=()=>{rebuildAudio(false);setTimeout(paintAudioHealth,500)};
+ $("slHealth").onclick=e=>{e.stopPropagation();unlockAudio();renderMixer();paintAudioHealth();openM("xmodal")};
+ paintAudioHealth();
  $("dMenu").onclick=()=>openM("menu");
  $("dEdit").onclick=()=>{dEditing=!dEditing;$("dEdit").classList.toggle("on",dEditing);$("dEdit").querySelector("small").textContent=dEditing?"เสร็จ":"แก้ไข";renderData();if(dEditing)toast("แตะเพลงเพื่อแก้ชื่อ/BPM/คีย์ · ‹ › เรียงลำดับ · ✕ ลบ")};
  $("dPlay").onclick=()=>dp.playing?dPause():dPlay();
