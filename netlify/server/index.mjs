@@ -59,6 +59,16 @@ function sanitize(raw) {
       .filter((x) => x.title);
     if (songs.length) out.setlist = { name: str(sl.name, 60) || "เซ็ตลิสต์", songs };
   }
+  if (Array.isArray(raw.metPads)) {
+    const metPads = raw.metPads.slice(0, 60).map((x) => ({
+      label: str(x?.label, 40),
+      bpm: Math.round(num(x?.bpm, 30, 300) ?? 120),
+      sig: SIGS.has(x?.sig) ? x.sig : "4/4",
+      sub: [1, 2, 3, 4].includes(x?.sub) ? x.sub : 1,
+      color: COLORS.has(x?.color) ? x.color : "amber",
+    }));
+    if (metPads.length) out.metPads = metPads;
+  }
   return out;
 }
 
