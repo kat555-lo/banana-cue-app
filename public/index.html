@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Banana Cue">
 <meta name="format-detection" content="telephone=no">
-<title>Banana Cue · เสียงสื่อสารบนเวที</title>
+<title>Banana Cue · เมโทรนอมและดาต้าสำหรับเวที</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -56,7 +56,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
 /* ---------- top bar ---------- */
 .top{grid-column:1/-1;display:flex;align-items:stretch;gap:6px;height:42px;min-width:0}
-.brand{flex:none;width:var(--side);margin-right:2px;display:flex;align-items:center;gap:8px;min-width:0}
+.brand{flex:1;width:auto;margin-right:2px;display:flex;align-items:center;gap:8px;min-width:0}
 .logo{flex:none;width:34px;height:34px;border-radius:9px;background:#000;border:1px solid var(--edge2);overflow:hidden;display:grid;place-items:center}
 .logo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18)}
 .nm{display:flex;flex-direction:column;gap:2px;line-height:1;min-width:0}
@@ -89,7 +89,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .stopbtn i{width:10px;height:10px;border-radius:2px;background:#fff}
 .stopbtn:active{transform:translateY(1px);filter:brightness(.92)}
 
-/* ---------- left column: members + setlist ---------- */
+/* ---------- left column: setlist + metronome ---------- */
 .side{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
 .sidehead{display:none;justify-content:space-between;align-items:center;padding:0 3px;font:600 9.5px var(--display);letter-spacing:.2em;color:var(--dim)}
 .sidehead b{color:var(--amber);letter-spacing:.06em;font-size:11px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -108,7 +108,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .mem.on::after{content:"✓";font-size:14px;font-weight:700;margin-left:-2px}
 .mem.all.on::after{display:none}
 
-.sl{flex:none;padding:7px;display:grid;gap:5px;border-radius:11px;border:1px solid var(--edge);background:#121211;transition:box-shadow .08s}
+.sl{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr) auto auto;padding:7px;display:grid;gap:5px;border-radius:11px;border:1px solid var(--edge);background:#121211;transition:box-shadow .08s}
 .sl.down{animation:down .18s}
 @keyframes down{0%{box-shadow:0 0 0 1px rgb(var(--acc) / .7)}100%{box-shadow:0 0 0 0 transparent}}
 .sl .h{display:flex;justify-content:space-between;align-items:center;gap:6px;font:600 9px var(--display);letter-spacing:.2em;color:var(--dim);padding:0 2px}
@@ -138,7 +138,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .dots i{width:6px;height:6px;border-radius:50%;background:#3a382f;transition:background .05s}
 .dots i.on{background:var(--amber)}
 .dots i.on:first-child{background:#fff}
-.slbtns{display:grid;grid-template-columns:34px 38px minmax(0,1fr);gap:4px}
+.slbtns{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px}
 .slbtn{height:42px;border-radius:9px;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid var(--edge);white-space:nowrap;overflow:hidden;min-width:0}
 .slbtn:active{filter:brightness(1.2)}
 .slbtn.ann{font-size:16px}
@@ -206,7 +206,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .pad.add::before{display:none}
 .pad.add.imp{border-style:dotted;font-size:13.5px}
 
-/* mode switch (cue pads ↔ metronome pads) */
+/* metronome and data navigation */
 .modes{flex:none;display:flex;height:34px;border:1px solid var(--edge2);border-radius:11px;padding:2px;gap:2px;background:#0f0f0d}
 .modes button{position:relative;height:100%;padding:0 13px;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;transition:background .12s,color .12s}
 .modes button:active{background:var(--metal2)}
@@ -524,31 +524,24 @@ details.bulk[open]{display:grid;gap:10px}
 <body>
 <div class="app">
  <header class="top">
-  <div class="brand"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span>STAGE TALKBACK</span></span></div>
-  <button class="box lcd" id="lcd" aria-label="แตะเพื่อพิมพ์ข้อความบอกเพื่อน"><span class="lt" aria-live="polite"><small id="lcdLabel">LAST CUE</small><span class="tx" id="lcdText">แตะตรงนี้เพื่อพิมพ์บอกเพื่อน</span></span></button>
+  <div class="brand"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span>METRONOME · DATA</span></span></div>
   <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
-  <div class="box onair" id="onair"><span class="led"></span><span>ON AIR</span></div>
-  <button class="box tbtn" id="replay" disabled aria-label="พูดซ้ำ"><span class="ic">↺</span><small>ซ้ำ</small></button>
-  <button class="stopbtn" id="stop" aria-label="หยุดเสียง"><i></i>STOP</button>
   <button class="box tbtn menu" id="menuBtn" aria-label="เมนูตั้งค่า"><span class="burger"><i></i><i></i><i></i></span></button>
  </header>
 
  <aside class="side">
-  <div class="sidehead"><span>ส่งถึง</span><b id="targetName">ทุกคน</b></div>
-  <div class="members" id="targets"></div>
   <section class="sl" id="slCard" aria-label="เซ็ตลิสต์และเมโทรนอม">
    <div class="h"><span class="hl"><i class="lb">SETLIST</i><em id="slPos"></em></span><span class="r"><span id="slTime"></span><button class="slhealth" id="slHealth" title="สถานะนาฬิกาเสียง · แตะเพื่อดู/รีเซ็ต" aria-label="สถานะนาฬิกาเสียง"><i></i><span></span></button><button id="slEdit">แก้ไข</button></span></div>
    <div class="song"><button class="nav" id="songPrev" aria-label="เพลงก่อนหน้า">‹</button><div class="ti"><b id="songTitle">—</b><small id="songMeta"></small><span class="nx" id="songUp"></span></div><button class="nav" id="songNext" aria-label="เพลงถัดไป">›</button></div>
    <div class="bpmrow"><button class="nav" id="bpmDown" aria-label="ลด BPM">−</button><button class="bpm" id="bpm" title="แตะตามจังหวะเพื่อตั้ง BPM (Tap tempo)" aria-label="Tap tempo"><b><span id="bpmVal">120</span><small>BPM</small></b><span class="dots" id="dots"></span></button><button class="nav" id="bpmUp" aria-label="เพิ่ม BPM">+</button></div>
-   <div class="slbtns"><button class="slbtn ann" id="announce" title="ประกาศชื่อเพลง" aria-label="ประกาศชื่อเพลง">📣</button><button class="slbtn cnt" id="countIn" title="นับเข้า: คลิกตามจังหวะเพลงแล้วหยุดเอง" aria-label="นับเข้า">1234</button><button class="slbtn play" id="metBtn"><span class="pi">▶</span><span>เล่น</span></button></div>
+   <div class="slbtns"><button class="slbtn cnt" id="countIn" title="นับเข้า: คลิกตามจังหวะเพลงแล้วหยุดเอง" aria-label="นับเข้า">1234</button><button class="slbtn play" id="metBtn"><span class="pi">▶</span><span>เล่น</span></button></div>
   </section>
  </aside>
 
  <main class="stage">
   <div class="toolbar">
-   <div class="modes" id="modes" role="tablist" aria-label="สลับหน้า"><button data-m="cue" role="tab"><span class="mi">💬</span><span class="lb">ปุ่มด่วน</span></button><button data-m="met" role="tab"><span class="mi">♩</span><span class="lb">เมโทรนอม</span></button><button data-m="data" role="tab"><span class="mi">🎵</span><span class="lb">ดาต้า</span></button></div>
-   <div class="filters" id="filters"></div>
-   <div class="subs" id="subs" hidden><small>แบ่ง</small></div>
+   <div class="modes" id="modes" role="tablist" aria-label="สลับหน้า"><button data-m="met" role="tab" class="on" aria-selected="true"><span class="mi">♩</span><span class="lb">เมโทรนอม</span></button><button data-m="data" role="tab"><span class="mi">🎵</span><span class="lb">ดาต้า</span></button></div>
+   <div class="subs" id="subs"><small>แบ่ง</small></div>
    <div class="pager"><button id="pgPrev" aria-label="หน้าก่อน">‹</button><span id="pgNum">1/1</span><button id="pgNext" aria-label="หน้าถัดไป">›</button></div>
    <button class="tool acc" id="editToggle">✎<span class="lb"> แก้ไข</span></button>
   </div>
@@ -570,33 +563,12 @@ details.bulk[open]{display:grid;gap:10px}
    <button class="qbtn" id="setlistBtn"><span class="e">🎵</span><span>เซ็ตลิสต์<small id="qSetlist">—</small></span></button>
    <button class="qbtn" id="presetBtn"><span class="e">💾</span><span>พรีเซ็ท<small>ส่ง / โหลด / บันทึก</small></span></button>
    <button class="qbtn" id="wakeTog"><span class="e">☀︎</span><span>กันจอดับ<small id="wakeState">ปิดอยู่</small></span></button>
-   <button class="qbtn" id="test"><span class="e">🔊</span><span>ทดสอบเสียง<small>หนึ่ง สอง สาม</small></span></button>
-   <button class="qbtn" id="mixBtn" style="grid-column:1/-1"><span class="e">🎚️</span><span>มิกเซอร์ · แพนเสียงซ้าย/ขวา<small id="qMix">แยกเมโทรนอม เสียงเตือน แทร็กเพลง</small></span></button>
+   <button class="qbtn" id="mixBtn" style="grid-column:1/-1"><span class="e">🎚️</span><span>มิกเซอร์ · แพนเสียงซ้าย/ขวา<small id="qMix">แยกเมโทรนอมและดาต้า</small></span></button>
   </div>
 
-  <div class="sec">ปุ่มด่วน</div>
-  <div class="field"><label>ขนาดปุ่ม <small>คอลัมน์ × แถว ต่อหน้า</small></label><div class="seg" id="gridSeg"></div></div>
-  <p class="hint">ปัดซ้าย–ขวาบนปุ่มเพื่อเปลี่ยนหน้า · กด <b>แก้ไข</b> แล้วลากปุ่มไปวางตรงไหนก็ได้ ลากไปค้างที่ขอบจอเพื่อย้ายข้ามหน้า</p>
-
-  <div class="sec">สมาชิกวง</div>
-  <div class="field"><label>รายชื่อ <small>ลาก ⠿ เพื่อเรียงลำดับ · สูงสุด 12 คน</small></label>
-   <div class="plist" id="memList"></div></div>
-  <div class="inline"><input type="text" id="memIn" maxlength="30" placeholder="เพิ่มชื่อ เช่น แซกโซโฟน" enterkeyhint="done"><button class="btn go" id="memAdd">เพิ่ม</button></div>
-  <div>
-   <div class="switch"><div>กลับไปส่งถึง “ทุกคน” หลังพูด<small>เลือกคนแล้วพูดครั้งเดียว ไม่ต้องกดกลับเอง</small></div><button class="tog" id="resetTarget" aria-label="กลับไปทุกคนหลังพูด"></button></div>
-   <div class="switch"><div>พูดชื่อคนที่ส่งถึงนำหน้า<small>เช่น “กลอง… เร่งจังหวะขึ้นหน่อย”</small></div><button class="tog" id="prefix" aria-label="พูดชื่อนำหน้า"></button></div>
-  </div>
-
-  <div class="sec">เสียงพูด</div>
-  <div class="field"><label for="voice">เสียง</label><select id="voice"><option value="">กำลังค้นหาเสียงในเครื่อง…</option></select></div>
-  <div class="field"><label for="rate">ความเร็ว <b id="rateVal">1.0x</b></label><input id="rate" type="range" min=".6" max="1.6" step=".05" value="1"></div>
-  <div class="row2">
-   <div class="field"><label for="pitch">ระดับเสียง <b id="pitchVal">1.0</b></label><input id="pitch" type="range" min=".6" max="1.5" step=".05" value="1"></div>
-   <div class="field"><label for="volume">ความดัง <b id="volVal">100%</b></label><input id="volume" type="range" min=".1" max="1" step=".05" value="1"></div>
-  </div>
-  <div class="field"><label>พูดซ้ำ</label><div class="seg" id="repeat"><button data-v="1">1 ครั้ง</button><button data-v="2">2 ครั้ง</button><button data-v="3">3 ครั้ง</button></div></div>
-  <div class="switch"><div>เสียงเตือนก่อนพูด<small>“ติ๊ง” สั้นๆ ให้เพื่อนรู้ตัวก่อนฟัง</small></div><button class="tog" id="chime" aria-label="เสียงเตือนก่อนพูด"></button></div>
-
+  <div class="sec">การ์ดเมโทรนอม</div>
+  <div class="field"><label>ขนาดการ์ดเมโทรนอม <small>คอลัมน์ × แถว ต่อหน้า</small></label><div class="seg" id="gridSeg"></div></div>
+  <p class="hint">ปัดซ้าย–ขวาเพื่อเปลี่ยนหน้า · กด <b>แก้ไข</b> แล้วลากการ์ดเมโทรนอมเพื่อจัดเรียง · ลากไปค้างที่ขอบจอเพื่อย้ายข้ามหน้า</p>
   <div class="sec">เมโทรนอม</div>
   <div class="field"><label>เสียงคลิก</label><div class="seg" id="metSound"><button data-s="click">คลิก</button><button data-s="beep">บีป</button><button data-s="wood">ไม้</button><button data-s="stick">สติ๊ก</button></div></div>
   <div class="field"><label for="metVol">ความดังเมโทรนอม <b id="metVolVal">80%</b></label><input id="metVol" type="range" min=".05" max="1" step=".05" value=".8"></div>
@@ -606,9 +578,7 @@ details.bulk[open]{display:grid;gap:10px}
    <div class="switch"><div>นับเข้าแล้วเล่นคลิกต่อ<small>ปิดไว้ = คลิกแค่ช่วงนับ แล้วเงียบให้วงเล่นเอง</small></div><button class="tog" id="countKeep" aria-label="นับเข้าแล้วเล่นคลิกต่อ"></button></div>
    <div class="switch"><div>เน้นจังหวะแรกของห้อง<small>คลิกแรกเสียงสูงกว่า ไฟขาว · 6/8 12/8 เน้นทุก 3 จังหวะเพิ่ม</small></div><button class="tog" id="metAccent" aria-label="เน้นจังหวะแรก"></button></div>
    <div class="switch"><div>ไฟกะพริบตามจังหวะ<small>ปุ่มเมโทรนอมที่เล่นอยู่กะพริบทุกจังหวะ ดูได้แม้เสียงดัง</small></div><button class="tog" id="metFlash" aria-label="ไฟกะพริบตามจังหวะ"></button></div>
-   <div class="switch"><div>ลดเสียงคลิกตอนพูด<small>ปิดไว้ (ค่าเริ่มต้น) = คลิกดังเท่าเดิมตลอดแม้กำลังพูดคิว</small></div><button class="tog" id="metDuck" aria-label="ลดเสียงคลิกตอนพูด"></button></div>
    <div class="switch"><div>กันจอดับเมื่อเปิดเมโทรนอม<small>จอดับแล้วเสียงคลิกจะหยุด</small></div><button class="tog" id="metWake" aria-label="กันจอดับเมื่อเปิดเมโทรนอม"></button></div>
-   <div class="switch"><div>ประกาศชื่อเพลงเมื่อเปลี่ยนเพลง<small>กด ‹ › แล้วพูด “เพลงต่อไป …” ให้อัตโนมัติ</small></div><button class="tog" id="autoAnnounce" aria-label="ประกาศชื่อเพลงอัตโนมัติ"></button></div>
   </div>
 
   <div class="sec">ธีม &amp; เวลา</div>
@@ -617,19 +587,8 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="sec">อื่นๆ</div>
   <button class="btn wide" id="installBtn">📲 ติดตั้งแอปลงเครื่อง (iPhone / Android)</button>
-  <button class="btn danger" id="reset">คืนค่าปุ่มด่วนเริ่มต้น</button>
-  <p class="hint"><b>คีย์บอร์ด / แป้นเหยียบบลูทูธ:</b> <span class="kbd">←</span><span class="kbd">→</span> หรือ PageUp/PageDown เปลี่ยนเพลง · <span class="kbd">Space</span> เปิด/ปิดเมโทรนอม · <span class="kbd">C</span> นับเข้า · <span class="kbd">1</span>–<span class="kbd">9</span> กดปุ่มด่วนในหน้านั้น · <span class="kbd">↑</span><span class="kbd">↓</span> เปลี่ยนหน้า · <span class="kbd">A</span> ประกาศเพลง · <span class="kbd">M</span> สลับหน้า ปุ่มด่วน/เมโทรนอม · <span class="kbd">Esc</span> หยุด</p>
-  <p class="hint"><b>ต่อเข้ามิกเซอร์:</b> ใช้สาย 3.5mm/USB-C/Lightning เข้าช่อง Line ของมิกเซอร์ แล้วส่งเข้า Aux/มอนิเตอร์ของเพื่อนในวง เปิดเสียงโทรศัพท์สุดแล้วคุมระดับที่มิกเซอร์ iOS 17 ขึ้นไปเมโทรนอมดังได้แม้เปิดโหมดเงียบ ถ้ารุ่นเก่ากว่าไม่ได้ยินเสียง “ติ๊ง” หรือเมโทรนอม ให้ปิดโหมดเงียบของ iPhone · <b>แยกซ้าย/ขวา:</b> ใช้สาย TRS → 2×TS (Y-cable) แล้วตั้งแพนในมิกเซอร์ของแอป เช่น คลิกซ้ายเข้าหูมือกลอง</p>
-  <p class="hint"><b>ไม่มีเสียงไทย?</b> iPhone: การตั้งค่า → การช่วยการเข้าถึง → เนื้อหาที่พูด → เสียง → ไทย · Android: ติดตั้ง Google Text-to-Speech แล้วเพิ่มภาษาไทย</p>
- </div>
-</div>
-
-<!-- typed message -->
-<div class="modal" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
- <div class="sheet">
-  <div class="head"><h3 id="cTitle">พิมพ์ข้อความ</h3><span class="to">ส่งถึง <b id="composeTo">ทุกคน</b></span><button class="x" data-close aria-label="ปิด">✕</button></div>
-  <div class="inline"><textarea id="message" rows="2" maxlength="300" placeholder="พิมพ์แล้วกด ส่งเสียง หรือกด Enter" enterkeyhint="send"></textarea><button class="btn go" id="speak" style="min-width:90px">ส่งเสียง</button></div>
-  <div class="history" id="history"></div>
+  <p class="hint"><b>คีย์บอร์ด / แป้นเหยียบบลูทูธ:</b> <span class="kbd">←</span><span class="kbd">→</span> หรือ PageUp/PageDown เปลี่ยนเพลง · <span class="kbd">Space</span> เปิด/ปิดเมโทรนอม · <span class="kbd">C</span> นับเข้า · <span class="kbd">↑</span><span class="kbd">↓</span> เปลี่ยนหน้า · <span class="kbd">M</span> เปิด/กลับจากดาต้า · <span class="kbd">Esc</span> หยุดการเล่น</p>
+  <p class="hint"><b>ต่อเข้ามิกเซอร์:</b> ใช้สาย 3.5mm/USB-C/Lightning เข้าช่อง Line ของมิกเซอร์ แล้วส่งเข้า Aux/มอนิเตอร์ เปิดเสียงโทรศัพท์สุดแล้วคุมระดับที่มิกเซอร์ iOS 17 ขึ้นไปเมโทรนอมดังได้แม้เปิดโหมดเงียบ · <b>แยกซ้าย/ขวา:</b> ใช้สาย TRS → 2×TS (Y-cable) แล้วตั้งแพนคลิก/ดาต้าในมิกเซอร์ของแอป</p>
  </div>
 </div>
 
@@ -661,17 +620,6 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="field"><label>จังหวะ</label><div class="seg" id="songSig"></div></div>
   <div class="field"><label for="songNote">โน้ตช่วยจำ <small>แสดงบนจอเมื่อเลือกเพลง</small></label><input type="text" id="songNote" maxlength="120" placeholder="เช่น เข้าพร้อมกลอง วนฮุก 2 รอบ"></div>
   <div class="btnrow"><button class="btn danger" id="songDelete">ลบ</button><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="songSave">บันทึก</button></div>
- </div>
-</div>
-
-<!-- pad editor -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
- <div class="sheet">
-  <h3 id="sheetTitle">เพิ่มปุ่มด่วน</h3>
-  <div class="field"><label for="padLabel">ชื่อปุ่ม</label><input type="text" id="padLabel" maxlength="40" placeholder="เช่น วนฮุกอีกรอบ"></div>
-  <div class="field"><label for="padText">ข้อความที่จะพูด <small>เว้นว่าง = พูดชื่อปุ่ม</small></label><textarea id="padText" rows="2" maxlength="300" placeholder="เช่น วนท่อนฮุกอีกหนึ่งรอบ"></textarea></div>
-  <div class="field"><label>หมวด / สี</label><div class="swatches" id="swatches"></div></div>
-  <div class="btnrow"><button class="btn danger" id="padDelete">ลบ</button><button class="btn" id="padDup">ทำซ้ำ</button><button class="btn" id="padTry">🔊 ฟัง</button><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="padSave">บันทึก</button></div>
  </div>
 </div>
 
@@ -710,7 +658,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="ppane on" data-pane="send">
    <div class="field"><label for="pName">ชื่อพรีเซ็ท</label><input type="text" id="pName" maxlength="60" placeholder="เช่น โชว์ร้านเหล้า เสาร์นี้"></div>
-   <p class="hint">ส่งปุ่มด่วน <b id="pCount">0</b> ปุ่ม ปุ่มเมโทรนอม <b id="pMetCount">0</b> ปุ่ม เซ็ตลิสต์ <b id="pSlInfo">—</b> รายชื่อในวง และการตั้งค่าเสียง ให้เพื่อนในวงโหลดไปใช้ได้ทันที</p>
+   <p class="hint">แชร์ปุ่มเมโทรนอม <b id="pMetCount">0</b> ปุ่ม และเซ็ตลิสต์ <b id="pSlInfo">—</b> ให้เพื่อนในวงโหลดไปใช้ได้ทันที</p>
    <button class="btn go wide" id="pSend">📤 สร้างรหัส &amp; ลิงก์สำหรับส่ง</button>
    <div class="card" id="pResult" hidden>
     <div class="codebox"><div><small>รหัสพรีเซ็ท</small><b id="pCode">——————</b></div><button class="btn" id="pCopyCode">คัดลอก</button></div>
@@ -729,15 +677,10 @@ details.bulk[open]{display:grid;gap:10px}
     <h4>ตัวอย่าง</h4>
     <b id="pvName" style="font-size:17px"></b>
     <small id="pvMeta" style="color:var(--muted)"></small>
-    <div class="chips" id="pvPads"></div>
     <div class="checks">
-     <label><input type="checkbox" id="ckPads" checked> ปุ่มด่วน</label>
      <label><input type="checkbox" id="ckSetlist" checked> เซ็ตลิสต์</label>
      <label><input type="checkbox" id="ckMet" checked> ปุ่มเมโทรนอม</label>
-     <label><input type="checkbox" id="ckTargets" checked> รายชื่อในวง</label>
-     <label><input type="checkbox" id="ckSettings" checked> การตั้งค่าเสียง (ความเร็ว ระดับ ความดัง ฯลฯ)</label>
     </div>
-    <div class="field"><label>ปุ่มด่วน</label><div class="seg" id="pMode"><button data-m="replace" class="on">แทนที่ทั้งหมด</button><button data-m="append">เพิ่มต่อท้าย</button></div></div>
     <button class="btn go wide" id="pApply">⬇︎ โหลดพรีเซ็ทนี้</button>
     <button class="btn" id="pKeep">บันทึกไว้ในเครื่องอย่างเดียว</button>
    </div>
@@ -746,7 +689,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="ppane" data-pane="mine">
    <button class="btn go wide" id="pSaveLocal">+ บันทึกตอนนี้เป็นพรีเซ็ท</button>
    <div class="plist" id="pList"></div>
-   <p class="hint">พรีเซ็ทในเครื่องใช้ได้แม้ไม่มีอินเทอร์เน็ต · เหมาะสำหรับแยกชุดปุ่มตามงาน/วง</p>
+   <p class="hint">พรีเซ็ทในเครื่องใช้ได้แม้ไม่มีอินเทอร์เน็ต · ใช้เก็บเซ็ตลิสต์และค่าปุ่มเมโทรนอม</p>
   </div>
  </div>
 </div>
@@ -781,14 +724,14 @@ details.bulk[open]{display:grid;gap:10px}
 <div class="rotate" aria-hidden="true">
  <div class="phone"></div>
  <h2>หมุนโทรศัพท์เป็นแนวนอน</h2>
- <p>Banana Cue ออกแบบมาให้ใช้แนวนอน ปุ่มใหญ่ กดง่ายบนเวที · ถ้าจอไม่หมุน ให้ปิด “ล็อกการหมุนหน้าจอ” ในศูนย์ควบคุม</p>
+ <p>Banana Cue ออกแบบมาให้ใช้แนวนอนสำหรับเมโทรนอมและดาต้าบนเวที · ถ้าจอไม่หมุน ให้ปิด “ล็อกการหมุนหน้าจอ” ในศูนย์ควบคุม</p>
  <button class="btn" id="portraitOk">ใช้แนวตั้งต่อ</button>
 </div>
 
 <!-- data (backing track) page -->
 <section class="dview" id="dview" aria-label="เปิดดาต้า" aria-hidden="true">
  <header class="dtop">
-  <div class="modes dmodes" id="dModes" role="tablist" aria-label="สลับหน้า"><button data-m="cue" role="tab"><span class="mi">💬</span><span class="lb">ปุ่มด่วน</span></button><button data-m="met" role="tab"><span class="mi">♩</span><span class="lb">เมโทรนอม</span></button><button data-m="data" role="tab" class="on" aria-selected="true"><span class="mi">🎵</span><span class="lb">ดาต้า</span></button></div>
+  <div class="modes dmodes" id="dModes" role="tablist" aria-label="สลับหน้า"><button data-m="met" role="tab"><span class="mi">♩</span><span class="lb">เมโทรนอม</span></button><button data-m="data" role="tab" class="on" aria-selected="true"><span class="mi">🎵</span><span class="lb">ดาต้า</span></button></div>
   <button class="box dnow" id="dNowBtn" aria-label="ตั้งค่าเพลงนี้ (ชื่อ BPM คีย์)">
    <span class="pos"><small>เพลง</small><b id="dPos">0/0</b></span>
    <span class="tt"><b id="dName">ยังไม่มีเพลง</b><small id="dMeta">แตะ ⊕ เพิ่มดาต้า</small></span>
@@ -894,27 +837,7 @@ details.bulk[open]{display:grid;gap:10px}
   const med=[...iv].sort((a,b)=>a-b)[iv.length>>1],ok=iv.filter(x=>Math.abs(x-med)<=med*.25);
   return clamp(Math.round(60000/(ok.reduce((a,b)=>a+b,0)/ok.length)),30,300);
  };
- const synth=window.speechSynthesis;
  const COLORS=["amber","red","green","blue","violet"];
- const COLOR_TAG={amber:"เพลง",red:"ด่วน",green:"โครงสร้าง",blue:"มอนิเตอร์",violet:"ทั่วไป"};
- const DEFAULT_PADS=[
-  {label:"เพลงต่อไป",text:"เตรียมเพลงต่อไป",color:"amber"},
-  {label:"นับเข้า 1 2 3 4",text:"หนึ่ง สอง สาม สี่",color:"amber"},
-  {label:"เร่งจังหวะขึ้น",text:"เร่งจังหวะขึ้นหน่อย",color:"amber"},
-  {label:"ช้าลงหน่อย",text:"ช้าลงหน่อย",color:"amber"},
-  {label:"เข้าฮุก",text:"เข้าฮุก",color:"green"},
-  {label:"วนฮุกอีกรอบ",text:"วนท่อนฮุกอีกหนึ่งรอบ",color:"green"},
-  {label:"ส่งโซโล่",text:"ส่งโซโล่",color:"green"},
-  {label:"จบรอบนี้",text:"จบเพลงรอบนี้",color:"red"},
-  {label:"หยุดก่อน!",text:"หยุดก่อน หยุดก่อน",color:"red"},
-  {label:"เพิ่มเสียงในหูฉัน",text:"ขอเพิ่มเสียงในมอนิเตอร์",color:"blue"},
-  {label:"ลดเสียงในหูฉัน",text:"ขอลดเสียงในมอนิเตอร์",color:"blue"},
-  {label:"เสียงหอน",text:"เสียงหอน เช็คไมค์ด่วน",color:"red"},
-  {label:"เบาลงทั้งวง",text:"ทั้งวงเบาลงหน่อย",color:"violet"},
-  {label:"พักดื่มน้ำ",text:"พักดื่มน้ำสักครู่",color:"violet"},
-  {label:"เพลงสุดท้าย",text:"เพลงนี้เพลงสุดท้าย",color:"violet"},
-  {label:"เยี่ยมมาก 👍",text:"เยี่ยมมาก",color:"violet"}
- ];
  const DEFAULT_METPADS=[
   {label:"บัลลาด",bpm:72,sig:"4/4",sub:2,color:"blue"},
   {label:"ช้า",bpm:84,sig:"4/4",sub:1,color:"blue"},
@@ -927,10 +850,9 @@ details.bulk[open]{display:grid;gap:10px}
  ];
  const SUBS=[[1,"♩","ไม่แบ่ง"],[2,"♪♪","เขบ็ต 1 ชั้น"],[3,"3","สามพยางค์"],[4,"♬","เขบ็ต 2 ชั้น"]];
  const COLOR_NAME={amber:"สีธีม",red:"แดง",green:"เขียว",blue:"ฟ้า",violet:"ม่วง"};
- const MIX_DEF={met:{pan:0,mute:false},chime:{pan:0,vol:.8,mute:false},track:{pan:0,vol:.8,mute:false}};
+ const MIX_DEF={met:{pan:0,mute:false},track:{pan:0,vol:.8,mute:false}};
  const cleanMetPad=p=>({label:typeof p?.label==="string"?p.label.trim().slice(0,40):"",bpm:clamp(Math.round(+p?.bpm||120),30,300),
   sig:SIGS.includes(p?.sig)?p.sig:"4/4",sub:[1,2,3,4].includes(p?.sub)?p.sub:1,color:COLORS.includes(p?.color)?p.color:"amber"});
- const DEFAULT_TARGETS=["กลอง","เบส","กีตาร์","คีย์บอร์ด","ร้องนำ"];
  const SIGS=["2/4","3/4","4/4","5/4","6/8","7/8","12/8"];
  const DEFAULT_SETLIST={name:"เซ็ตลิสต์ตัวอย่าง",songs:[
   {title:"เพลงเปิดโชว์",bpm:126,sig:"4/4",key:"E",note:"เข้าพร้อมกลอง"},
@@ -941,22 +863,26 @@ details.bulk[open]{display:grid;gap:10px}
  const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const clone=o=>JSON.parse(JSON.stringify(o));
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY))||{}}catch(e){return{}}};
- const st=Object.assign({pads:clone(DEFAULT_PADS),targets:clone(DEFAULT_TARGETS),target:"",history:[],voice:"",rate:1,pitch:1,volume:1,repeat:1,chime:true,prefix:true,
-  theme:"banana",presetName:"",presets:[],grid:"3x2",filter:"all",resetTarget:false,
+ const st=Object.assign({theme:"banana",presetName:"",presets:[],grid:"3x2",
   setlists:[clone(DEFAULT_SETLIST)],sl:0,song:0,bpm:120,
-  metSound:"click",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"cue",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metDuck:false,metWake:true,autoAnnounce:false,clockMode:"time",showStart:0},load());
- if(!Array.isArray(st.pads))st.pads=clone(DEFAULT_PADS);
- if(!Array.isArray(st.targets))st.targets=clone(DEFAULT_TARGETS);
+  metSound:"click",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,clockMode:"time",showStart:0},load());
+ // Migrate old installations: preserve setlists, metronome settings/pads and data, discard removed cue/TTS settings.
+ ["pads","targets","target","history","voice","rate","pitch","volume","repeat","chime","prefix","resetTarget","filter","metDuck","duckOff","autoAnnounce"].forEach(k=>delete st[k]);
+ st.mode="met";
  if(!Array.isArray(st.setlists)||!st.setlists.length)st.setlists=[clone(DEFAULT_SETLIST)];
  st.setlists.forEach(s=>{if(!Array.isArray(s.songs))s.songs=[];if(!s.name)s.name="เซ็ตลิสต์"});
  st.sl=clamp(st.sl|0,0,st.setlists.length-1);
  if(!GRIDS[st.grid])st.grid="3x2";
  st.metPads=(Array.isArray(st.metPads)?st.metPads:clone(DEFAULT_METPADS)).slice(0,60).map(cleanMetPad);
+ st.presets=(Array.isArray(st.presets)?st.presets:[]).map(p=>{
+  const setlist=p?.setlist&&Array.isArray(p.setlist.songs)&&p.setlist.songs.length?clone(p.setlist):null;
+  const metPads=(Array.isArray(p?.metPads)?p.metPads:[]).slice(0,60).map(cleanMetPad);
+  return {v:1,name:typeof p?.name==="string"?p.name.slice(0,60):"พรีเซ็ท",savedAt:Number.isFinite(+p?.savedAt)?+p.savedAt:Date.now(),setlist,metPads};
+ }).filter(p=>p.setlist||p.metPads.length).slice(0,30);
  if(!SND_OK.includes(st.metSound))st.metSound="click";
- if(!st.duckOff){st.metDuck=false;st.duckOff=1} // v8: clicks no longer get quieter while a cue speaks
- if(st.mode!=="met")st.mode="cue";
  st.mix=Object.fromEntries(Object.keys(MIX_DEF).map(k=>[k,Object.assign({},MIX_DEF[k],st.mix&&typeof st.mix[k]==="object"?st.mix[k]:{})]));
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ save();
  let saveT=0;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(save,300)};
  const curSL=()=>st.setlists[st.sl];
  const fixSong=()=>{st.song=clamp(st.song|0,0,Math.max(0,curSL().songs.length-1))};fixSong();
@@ -973,9 +899,8 @@ details.bulk[open]{display:grid;gap:10px}
  const closeM=id=>$(id).classList.remove("show");
  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))closeM(m.id)}));
 
- /* ---------- audio engine: every source has its own bus (gain → stereo pan → out) ---------- */
- // Buses: "met" (metronome), "chime", "track" (reserved for the future song/backing-track player).
- // The device voice (speechSynthesis) cannot be routed through Web Audio, so it always plays centre.
+ /* ---------- audio engine: metronome and stereo data buses ---------- */
+ // Independent buses preserve left/right mixer control for the metronome and backing-track data.
  let actx=null;const bus={};
  // Large output buffer ("playback"): a backing-track player needs steady audio, not the lowest
  // latency. The tiny "interactive" buffer underran on iPhone while the UI was busy (crackles,
@@ -993,8 +918,7 @@ details.bulk[open]{display:grid;gap:10px}
    if(actx&&actx.state!=="running"){const r=actx.resume();r&&r.catch&&r.catch(()=>{})}
   }catch(e){}
  };
- // iOS pauses ("interrupts") Web Audio while speechSynthesis talks and often never resumes it,
- // so the metronome / data track went silent after a cue. Resume immediately and keep retrying.
+ // Resume Web Audio after iOS audio-session interruptions while the metronome or data track is active.
  let aliveT=0;
  const audioBusy=()=>met.on||dataPlaying();
  function keepAlive(){
@@ -1006,8 +930,8 @@ details.bulk[open]{display:grid;gap:10px}
  document.addEventListener("pointerdown",()=>{if(actx&&actx.state!=="running"&&actx.state!=="closed"&&(audioBusy()||clk.tap)){const pend=clk.tap;clk.tap=false;unlockAudio();setTimeout(()=>{paintAudioHealth();if(pend)resumeAfterRebuild()},150)}},true);
 
  /* ---------- audio clock watchdog ----------
-  * Known iOS Safari fault: after the audio route or hardware sample rate changes (speech voice,
-  * headphones / Bluetooth / USB interface plugged in, a call, another app), an AudioContext can keep
+  * Known iOS Safari fault: after the audio route or hardware sample rate changes (headphones / Bluetooth /
+  * USB interface plugged in, a call, another app), an AudioContext can keep
   * running at its old sample rate. Then the WHOLE app plays at the wrong speed — metronome and audio
   * files alike — and often wobbles. It is not the metronome code: the context's own clock is off.
   * We measure the context clock against real time; if it runs >3% off for two windows in a row,
@@ -1018,7 +942,7 @@ details.bulk[open]{display:grid;gap:10px}
   return{c:actx.currentTime,p:performance.now()/1000};
  };
  setInterval(()=>{
-  if(!actx||actx.state!=="running"||!audioBusy()||speaking||document.visibilityState!=="visible"){clk.s=null;return}
+  if(!actx||actx.state!=="running"||!audioBusy()||document.visibilityState!=="visible"){clk.s=null;return}
   const r=clkRead();if(!clk.s){clk.s=r;return}
   const dp_=r.p-clk.s.p;if(dp_<6)return;
   const rate=(r.c-clk.s.c)/dp_;clk.s=r;
@@ -1037,7 +961,7 @@ details.bulk[open]{display:grid;gap:10px}
   const wasData=dp.playing;
   if(wasData){dp.off=dPos();const s=dp.src;dp.src=null;dp.playing=false;try{s.stop()}catch(e){}}
   cancelFade();cancelTicks();
-  const old=actx;actx=null;Object.keys(bus).forEach(k=>delete bus[k]);met.duck=null;dp.nodes=null;clickBuf=null;clk.s=null;clk.bad=0;clk.rate=1;
+  const old=actx;actx=null;Object.keys(bus).forEach(k=>delete bus[k]);dp.nodes=null;clickBuf=null;clk.s=null;clk.bad=0;clk.rate=1;
   try{old&&old.close&&old.close().catch(()=>{})}catch(e){}
   unlockAudio();
   if(!actx){toast("เปิดระบบเสียงใหม่ไม่ได้ · ลองปิดแล้วเปิดแอปใหม่");return}
@@ -1073,14 +997,7 @@ details.bulk[open]{display:grid;gap:10px}
   Object.entries(bus).forEach(([k,b])=>{b.g.gain.setTargetAtTime(busVol(k),t,.015);if(b.p)b.p.pan.setTargetAtTime(clamp(st.mix[k].pan,-1,1),t,.015)});
   dataMix();
  }
- const chime=()=>{
-  if(!actx||st.mix.chime.mute)return 0;
-  const t=actx.currentTime+.01,g=actx.createGain();
-  g.connect(getBus("chime"));
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.45);
-  [1318.5,1975.5].forEach((f,i)=>{const o=actx.createOscillator();o.type="sine";o.frequency.value=f;o.connect(g);o.start(t+i*.09);o.stop(t+.5)});
-  return 380;
- };
+
 
  /* ---------- metronome ----------
   * Sample-accurate: every click is a pre-rendered AudioBuffer started at an exact AudioContext time.
@@ -1117,16 +1034,13 @@ details.bulk[open]{display:grid;gap:10px}
   });
   clickKey=key;return clickBuf;
  }
- const met={on:false,ready:false,srcs:new Set(),duck:null,raf:0,timer:0,startAt:0,lockedByMet:false,count:null,endAt:0,bar:0,
+ const met={on:false,ready:false,srcs:new Set(),raf:0,timer:0,startAt:0,lockedByMet:false,count:null,endAt:0,bar:0,
   aT:0,aK:0,k:0,dur:0,beat:0,s:0,sub:1,q:[],src:null,flashT:0};
  const LOOK=.16; // seconds scheduled ahead
- let speaking=false;
  const srcBpm=()=>met.src?met.src.bpm:curBpm();
  const srcSig=()=>met.src?met.src.sig:curSig();
  const srcSub=()=>clamp((met.src?met.src.sub:st.metSub)|0||1,1,4);
- const duckLevel=()=>speaking&&st.metDuck?.3:1;
- const metOut=()=>{if(!met.duck){met.duck=actx.createGain();met.duck.gain.value=duckLevel();met.duck.connect(getBus("met"))}return met.duck};
- const setMetLevel=()=>{if(met.duck&&actx)met.duck.gain.setTargetAtTime(duckLevel(),actx.currentTime,.04);applyMix()};
+ const metOut=()=>getBus("met");
  // v: 0 = bar accent, 1 = beat, 2 = group accent (6/8, 12/8), 3 = subdivision
  function playTick(t,v){
   const b=clickBufs(),src=actx.createBufferSource(),g=actx.createGain();
@@ -1232,92 +1146,6 @@ details.bulk[open]{display:grid;gap:10px}
   paintMetPads();
  }
 
- /* ---------- speech ---------- */
- let voices=[],lastText="",speakTimer=null,liveCount=0,livePad=-1;
- const setLive=on=>{
-  speaking=on;if(audioBusy())keepAlive();$("onair").classList.toggle("live",on);$("lcd").classList.toggle("live",on);setMetLevel();
-  if(!on){livePad=-1;document.querySelectorAll(".pad.live").forEach(p=>p.classList.remove("live"))}
-  else if(livePad>=0)$("pads").querySelector('.pad[data-i="'+livePad+'"]')?.classList.add("live");
- };
- const show=(label,text,err)=>{$("lcdLabel").textContent=label;$("lcdText").textContent=text;$("lcd").classList.toggle("err",!!err)};
- const speak=(raw,{useTarget=true,pad=-1}={})=>{
-  const text=(raw||"").trim();
-  if(!text){show("—","พิมพ์ข้อความก่อนนะ",true);return}
-  if(!synth){show("ERROR","เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง",true);return}
-  unlockAudio();
-  synth.cancel();clearTimeout(speakTimer);setLive(false);
-  const target=useTarget&&st.target?st.target:"";
-  const spoken=(target&&st.prefix?target+"… ":"")+text;
-  lastText=text;$("replay").disabled=false;livePad=pad;
-  show(target?"→ "+target:"→ ทุกคน",text);
-  if(target&&st.resetTarget){st.target="";save();renderTargets()}
-  const delay=st.chime?chime():0;
-  speakTimer=setTimeout(()=>{
-   try{synth.resume()}catch(e){}
-   const v=voices.find(x=>x.voiceURI===st.voice);
-   liveCount=st.repeat;
-   for(let i=0;i<st.repeat;i++){
-    const u=new SpeechSynthesisUtterance(spoken);
-    if(v)u.voice=v;
-    u.lang=v?.lang||"th-TH";
-    u.rate=st.rate;u.pitch=st.pitch;u.volume=st.volume;
-    u.onstart=()=>{setLive(true);setTimeout(keepAlive,60)};
-    u.onend=()=>{if(--liveCount<=0)setLive(false)};
-    u.onerror=e=>{setLive(false);if(e.error&&e.error!=="interrupted"&&e.error!=="canceled")show("ERROR","เล่นเสียงไม่สำเร็จ ("+e.error+") · ลองเปลี่ยนเสียงพูดในตั้งค่า",true)};
-    synth.speak(u);
-   }
-   setTimeout(()=>{try{synth.resume()}catch(e){}},120); // iOS Safari sometimes leaves the queue paused
-  },delay);
- };
- const stop=()=>{clearTimeout(speakTimer);if(synth)synth.cancel();setLive(false);show("STOPPED","หยุดเสียงแล้ว")};
-
- function loadVoices(){
-  if(!synth)return;
-  voices=synth.getVoices();
-  const sel=$("voice");sel.innerHTML="";
-  const isTh=v=>v.lang.toLowerCase().startsWith("th");
-  const thai=voices.filter(isTh),rest=voices.filter(v=>!isTh(v));
-  const auto=el("option","",thai.length?"อัตโนมัติ (เสียงไทยของเครื่อง)":"อัตโนมัติ (ไม่พบเสียงไทยในเครื่อง)");auto.value="";sel.append(auto);
-  [...thai,...rest].forEach(v=>{const o=el("option","",(isTh(v)?"🇹🇭 ":"")+v.name+" · "+v.lang);o.value=v.voiceURI;sel.append(o)});
-  if(st.voice&&!voices.some(v=>v.voiceURI===st.voice))st.voice="";
-  sel.value=st.voice;
- }
- if(synth){loadVoices();synth.addEventListener?.("voiceschanged",loadVoices)}else $("voice").innerHTML='<option>ไม่รองรับบนเบราว์เซอร์นี้</option>';
-
- /* ---------- members (left column) ---------- */
- function renderTargets(){
-  if(st.target&&!st.targets.includes(st.target))st.target="";
-  const box=$("targets");box.innerHTML="";let onEl=null;
-  [["","ทุกคน"],...st.targets.map(t=>[t,t])].forEach(([v,n])=>{
-   const b=el("button","mem"+(v?"":" all")+(st.target===v?" on":""));b.append(el("i"),el("span","",n));if(!v)b.append(el("em","","ALL"));
-   b.onclick=()=>{st.target=(v&&st.target===v)?"":v;save();renderTargets()};
-   if(st.target===v)onEl=b;box.append(b);
-  });
-  $("targetName").textContent=st.target||"ทุกคน";$("composeTo").textContent=st.target||"ทุกคน";
-  onEl&&onEl.scrollIntoView?.({block:"nearest",inline:"nearest"});
- }
- function renderMemEdit(){
-  const box=$("memList");box.innerHTML="";
-  st.targets.forEach((t,i)=>{
-   const r=el("div","erow");r.dataset.i=i;
-   const inp=el("input");inp.type="text";inp.value=t;inp.maxLength=30;inp.setAttribute("aria-label","ชื่อ "+t);
-   inp.onchange=()=>{const v=inp.value.trim().slice(0,30);if(!v||(v!==t&&st.targets.includes(v))){inp.value=t;return}if(st.target===t)st.target=v;st.targets[i]=v;save();renderTargets()};
-   const x=el("button","x","✕");x.setAttribute("aria-label","ลบ "+t);
-   x.onclick=()=>{st.targets.splice(i,1);save();renderTargets();renderMemEdit()};
-   r.append(el("span","grip","⠿"),inp,x);box.append(r);
-  });
-  if(!st.targets.length)box.append(el("p","empty","ยังไม่มีรายชื่อ · ส่งถึงทุกคนอย่างเดียว"));
-  $("memAdd").disabled=st.targets.length>=12;
- }
- const addMember=()=>{
-  const v=$("memIn").value.trim().slice(0,30);if(!v)return;
-  if(st.targets.includes(v)){toast("มีชื่อนี้แล้ว");return}
-  if(st.targets.length>=12){toast("ใส่ได้สูงสุด 12 คน");return}
-  st.targets.push(v);$("memIn").value="";save();renderTargets();renderMemEdit();
- };
- $("memAdd").onclick=addMember;
- $("memIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();addMember()}});
-
  /* generic vertical drag-to-reorder for lists (grip handle only) */
  function listDrag(box,commit){
   box.addEventListener("pointerdown",e=>{
@@ -1341,70 +1169,31 @@ details.bulk[open]{display:grid;gap:10px}
    grip.addEventListener("pointermove",move);grip.addEventListener("pointerup",up);grip.addEventListener("pointercancel",up);
   });
  }
- listDrag($("memList"),order=>{st.targets=order.map(i=>st.targets[i]);save();renderTargets();renderMemEdit()});
 
  /* ---------- pads: filters, paging, swipe ---------- */
  let editMode=false,page=0,pages=1,dragMoved=false;
  const dims=()=>{let[C,R]=GRIDS[st.grid];if(portrait.matches&&C>R)[C,R]=[R,C];return[C,R]};
- const isMet=()=>st.mode==="met";
- const LIST=()=>isMet()?st.metPads:st.pads;
- const setList=a=>{if(isMet())st.metPads=a;else st.pads=a};
- const visible=()=>LIST().map((p,i)=>({p,i})).filter(x=>isMet()||st.filter==="all"||x.p.color===st.filter);
+ const isMet=()=>true;
+ const LIST=()=>st.metPads;
+ const setList=a=>{st.metPads=a};
+ const visible=()=>LIST().map((p,i)=>({p,i}));
  const padsBox=$("pads");
  const pageW=()=>padsBox.clientWidth+(parseFloat(getComputedStyle(padsBox).columnGap)||0);
- function renderFilters(){
-  const box=$("filters");box.innerHTML="";
-  const counts={};st.pads.forEach(p=>counts[p.color]=(counts[p.color]||0)+1);
-  if(st.filter!=="all"&&!counts[st.filter])st.filter="all";
-  const mk=(id,name,n)=>{
-   const b=el("button","fchip"+(id==="all"?"":" c-"+id)+(st.filter===id?" on":""));
-   if(id!=="all")b.append(el("i"));b.append(el("span","",name),el("em","",n));
-   b.onclick=()=>{if(st.filter===id)return;st.filter=id;save();page=0;renderPads(true)};box.append(b);
-  };
-  mk("all","ทั้งหมด",st.pads.length);
-  COLORS.forEach(c=>counts[c]&&mk(c,COLOR_TAG[c],counts[c]));
- }
- function padEl(p,i,j,per){
-  const b=el("button","pad c-"+(COLORS.includes(p.color)?p.color:"amber"));b.dataset.i=i;
-  b.style.animationDelay=(j%per*28)+"ms";
-  const k=el("span","k");k.append(el("span","",pad2(i+1)+" · "+(COLOR_TAG[p.color]||"")));
-  if(editMode){const mv=el("span","mv"),l=el("i","","‹"),r=el("i","","›");l.dataset.mv="-1";r.dataset.mv="1";l.setAttribute("aria-label","ย้ายไปก่อนหน้า");r.setAttribute("aria-label","ย้ายไปถัดไป");mv.append(l,r);k.append(mv)}
-  b.append(k,el("span","t",p.label));
-  if(p.text&&p.text!==p.label)b.append(el("span","q","“"+p.text+"”"));
-  if(editMode)b.append(el("span","grip","⠿"));
-  if(i===livePad)b.classList.add("live");
-  b.addEventListener("click",e=>{
-   if(editMode){
-    if(dragMoved)return;
-    const mv=e.target.closest("[data-mv]");if(mv){nudge(i,+mv.dataset.mv);return}
-    openPadSheet(i);return;
-   }
-   b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),500);
-   navigator.vibrate?.(10);
-   speak(p.text||p.label,{pad:i});
-  });
-  return b;
- }
  function renderPads(anim){
-  renderFilters();
   const[C,R]=dims(),per=C*R;
   padsBox.innerHTML="";padsBox.style.setProperty("--C",C);padsBox.style.setProperty("--R",R);
   padsBox.classList.toggle("editing",editMode);padsBox.classList.toggle("anim",!!anim);
   const vis=visible();
-  const met_=isMet(),openNew=()=>met_?openMetSheet(null):openPadSheet(null);
-  vis.forEach(({p,i},j)=>padsBox.append(met_?metPadEl(p,i,j,per):padEl(p,i,j,per)));
+  vis.forEach(({p,i},j)=>padsBox.append(metPadEl(p,i,j,per)));
   if(editMode){
-   const a=el("button","pad add",met_?"+ เพิ่มปุ่มเมโทรนอม":"+ เพิ่มปุ่ม");a.onclick=openNew;padsBox.append(a);
-   if(met_){const b=el("button","pad add imp","⇩ สร้างจากเซ็ตลิสต์ “"+curSL().name+"”");b.onclick=importSetlist;padsBox.append(b)}
-  }
-  else if(!vis.length){const a=el("button","pad add",LIST().length?"ไม่มีปุ่มในหมวดนี้":"ยังไม่มีปุ่ม · แตะเพื่อเพิ่ม");a.onclick=()=>{setEdit(true);openNew()};padsBox.append(a)}
+   const a=el("button","pad add","+ เพิ่มปุ่มเมโทรนอม");a.onclick=()=>openMetSheet(null);padsBox.append(a);
+   const b=el("button","pad add imp","⇩ สร้างจากเซ็ตลิสต์ “"+curSL().name+"”");b.onclick=importSetlist;padsBox.append(b);
+  }else if(!vis.length){const a=el("button","pad add","ยังไม่มีปุ่มเมโทรนอม · แตะเพื่อเพิ่ม");a.onclick=()=>{setEdit(true);openMetSheet(null)};padsBox.append(a)}
   padsBox.append(el("span","filler"));
-  layoutPads();
-  page=clamp(page,0,pages-1);
-  padsBox.scrollLeft=page*pageW();
-  paintPager();
+  layoutPads();page=clamp(page,0,pages-1);padsBox.scrollLeft=page*pageW();paintPager();
   if(anim)setTimeout(()=>padsBox.classList.remove("anim"),800);
  }
+ const showPadOnPage=i=>{const j=visible().findIndex(x=>x.i===i);if(j>=0){const[C,R]=dims();page=j/(C*R)|0}};
  // explicit grid placement: page p, row r, col c → column p*C+c+1 (row-major reading order inside each page)
  function layoutPads(){
   const[C,R]=dims(),per=C*R;
@@ -1488,28 +1277,27 @@ details.bulk[open]{display:grid;gap:10px}
  }
  const setEdit=on=>{
   editMode=on;const t=$("editToggle");t.classList.toggle("on",on);t.innerHTML=on?"✓<span class=\"lb\"> เสร็จ</span>":"✎<span class=\"lb\"> แก้ไข</span>";
-  renderPads();if(on)toast("ลากปุ่มไปวางที่ไหนก็ได้ · ค้างที่ขอบจอเพื่อข้ามหน้า · แตะเพื่อแก้ไข");
+  renderPads();if(on)toast("ลากเพื่อเรียงปุ่มเมโทรนอม · แตะการ์ดเพื่อแก้ไข");
  };
  $("editToggle").onclick=()=>setEdit(!editMode);
 
- /* ---------- page switch: cue pads ↔ metronome pads ---------- */
+ /* ---------- metronome / data navigation ---------- */
  function paintMode(){
-  [...$("modes").children].forEach(b=>{const on=b.dataset.m===st.mode;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
-  $("filters").hidden=isMet();$("subs").hidden=!isMet();paintSubs();
+  [...$("modes").children].forEach(b=>{const on=b.dataset.m==="met";b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+  $("subs").hidden=false;paintSubs();
  }
- function setMode(m){
-  m=m==="met"?"met":"cue";if(st.mode===m)return;
-  st.mode=m;save();page=0;
+ function setMode(){
+  st.mode="met";save();page=0;
   if(editMode){editMode=false;const t=$("editToggle");t.classList.remove("on");t.innerHTML="✎<span class=\"lb\"> แก้ไข</span>"}
   paintMode();renderPads(true);
  }
- [...$("modes").children].forEach(b=>b.onclick=()=>b.dataset.m==="data"?openData():setMode(b.dataset.m));
+ [...$("modes").children].forEach(b=>b.onclick=()=>b.dataset.m==="data"?openData():(dataOpen()&&closeData(),setMode("met")));
  SUBS.forEach(([v,sym,name])=>{const b=el("button","",sym);b.dataset.v=v;b.title=name;b.setAttribute("aria-label","แบ่งจังหวะ "+name);b.onclick=()=>setSub(v);$("subs").append(b)});
  $("subs").append(el("span","src"));
  function paintSubs(){
   const v=srcSub();[...$("subs").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",+b.dataset.v===v));
   const s=$("subs").querySelector(".src");s.innerHTML="";
-  s.append(document.createTextNode(met.src?"ปุ่ม ":"เพลง "),el("b","",met.src?(met.src.label||met.src.bpm+" BPM"):(curSong()?.title||"—")));
+  s.append(document.createTextNode(met.src?"เมโทรนอม ":"เพลง "),el("b","",met.src?(met.src.label||met.src.bpm+" BPM"):(curSong()?.title||"—")));
  }
  function setSub(v){
   if(met.src)met.src.sub=v;else st.metSub=v;save();paintSubs();
@@ -1601,57 +1389,6 @@ details.bulk[open]{display:grid;gap:10px}
   st.metPads.splice(mEdit+1,0,clone(st.metPads[mEdit]));save();showPadOnPage(mEdit+1);renderPads();closeM("mmodal");toast("ทำซ้ำปุ่มแล้ว");
  };
 
- /* ---------- pad editor ---------- */
- let editing=null,pickColor="amber";
- const sw=$("swatches");
- COLORS.forEach(c=>{const b=el("button","c-"+c);b.dataset.c=c;b.append(el("i"),el("span","",COLOR_TAG[c]));b.onclick=()=>{pickColor=c;paintSwatches()};sw.append(b)});
- const paintSwatches=()=>[...sw.children].forEach(b=>b.classList.toggle("on",b.dataset.c===pickColor));
- function openPadSheet(i){
-  editing=Number.isInteger(i)?i:null;
-  const p=editing===null?{label:"",text:"",color:st.filter!=="all"?st.filter:"amber"}:st.pads[editing];
-  $("sheetTitle").textContent=editing===null?"เพิ่มปุ่มด่วน":"แก้ไขปุ่ม "+pad2(editing+1);
-  $("padLabel").value=p.label;$("padText").value=p.text===p.label?"":p.text;pickColor=p.color||"amber";paintSwatches();
-  $("padLabel").style.borderColor="";
-  $("padDelete").hidden=$("padDup").hidden=editing===null;
-  openM("modal");setTimeout(()=>$("padLabel").focus(),80);
- }
- const showPadOnPage=i=>{const j=visible().findIndex(x=>x.i===i);if(j>=0){const[C,R]=dims();page=j/(C*R)|0}};
- $("padSave").onclick=()=>{
-  const label=$("padLabel").value.trim().slice(0,40),text=$("padText").value.trim().slice(0,300)||label;
-  if(!label){$("padLabel").focus();$("padLabel").style.borderColor="var(--c-red)";return}
-  if(editing===null&&st.pads.length>=100){toast("มีปุ่มได้สูงสุด 100 ปุ่ม");return}
-  const item={label,text,color:pickColor};
-  let idx=editing;
-  if(editing===null){st.pads.push(item);idx=st.pads.length-1}else st.pads[editing]=item;
-  if(st.filter!=="all"&&st.filter!==item.color)st.filter="all";
-  save();showPadOnPage(idx);renderPads();closeM("modal");
- };
- $("padDelete").onclick=()=>{
-  if(editing===null)return;
-  if(confirm("ลบปุ่ม “"+st.pads[editing].label+"” ใช่ไหม?")){st.pads.splice(editing,1);save();renderPads();closeM("modal")}
- };
- $("padDup").onclick=()=>{
-  if(editing===null||st.pads.length>=100)return;
-  st.pads.splice(editing+1,0,clone(st.pads[editing]));save();showPadOnPage(editing+1);renderPads();closeM("modal");toast("ทำซ้ำปุ่มแล้ว");
- };
- $("padTry").onclick=()=>speak($("padText").value||$("padLabel").value,{useTarget:false});
-
- /* ---------- typed message ---------- */
- const msg=$("message");
- const sendTyped=()=>{
-  const t=msg.value.trim();if(!t){msg.focus();return}
-  speak(t);
-  st.history=[t,...st.history.filter(h=>h!==t)].slice(0,12);save();renderHistory();
-  msg.value="";closeM("cmodal");
- };
- msg.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendTyped()}});
- $("speak").onclick=sendTyped;
- function renderHistory(){
-  const box=$("history");box.innerHTML="";
-  st.history.forEach(h=>{const b=el("button","",h);b.title=h;b.onclick=()=>{speak(h);closeM("cmodal")};box.append(b)});
- }
- $("lcd").onclick=()=>{renderHistory();openM("cmodal");setTimeout(()=>msg.focus(),80)};
-
  /* ---------- setlist card ---------- */
  const songMeta=s=>[s.sig,s.bpm+" BPM",s.key&&"คีย์ "+s.key].filter(Boolean).join(" · ");
  function renderSong(){
@@ -1662,7 +1399,6 @@ details.bulk[open]{display:grid;gap:10px}
   $("songMeta").textContent=s?songMeta(s):"แตะ แก้ไข เพื่อเพิ่มเพลง";
   const up=n&&st.song<n-1?sl.songs[st.song+1]:null;$("songUp").textContent=up?"ถัดไป › "+up.title:(n?"เพลงสุดท้าย":"");
   $("songPrev").disabled=!n||st.song<=0;$("songNext").disabled=!n||st.song>=n-1;
-  $("announce").disabled=!s;
   $("qSetlist").textContent=sl.name+" · "+n+" เพลง";
   paintBpm();
  }
@@ -1702,18 +1438,15 @@ details.bulk[open]{display:grid;gap:10px}
  function setSong(n){
   const sl=curSL();if(!sl.songs.length)return;
   st.song=clamp(n,0,sl.songs.length-1);met.src=null;save();renderSong();metRestart();
-  const s=curSong();show("SONG "+(st.song+1)+"/"+sl.songs.length,s.title+(s.note?" · "+s.note:""));
-  if(st.autoAnnounce)announce();
+  const s=curSong();toast("เลือกเพลง: "+s.title);
  }
  const changeSong=d=>{
   const n=curSL().songs.length;if(!n)return;
   const k=st.song+d;if(k<0||k>=n){toast(d>0?"เพลงสุดท้ายในเซ็ตแล้ว":"เพลงแรกในเซ็ตแล้ว");return}
   setSong(k);
  };
- const announce=()=>{const s=curSong();if(!s)return;speak("เพลงต่อไป "+s.title+(s.key?" คีย์ "+s.key:""))};
  $("songPrev").onclick=()=>changeSong(-1);
  $("songNext").onclick=()=>changeSong(1);
- $("announce").onclick=announce;
  $("metBtn").onclick=metToggle;
  $("countIn").onclick=countIn;
 
@@ -1793,37 +1526,31 @@ details.bulk[open]{display:grid;gap:10px}
  };
 
  /* ---------- settings drawer ---------- */
- $("menuBtn").onclick=()=>{renderMemEdit();paintInstall();openM("menu")};
+ $("menuBtn").onclick=()=>{paintInstall();openM("menu")};
  const pct=v=>Math.round(v*100)+"%";
- const fmt={rate:v=>(+v).toFixed(2).replace(/0$/,"")+"x",pitch:v=>(+v).toFixed(2).replace(/0$/,""),volume:pct,metVol:pct,subVol:pct};
- const OUT={rate:"rateVal",pitch:"pitchVal",volume:"volVal",metVol:"metVolVal",subVol:"subVolVal"};
+ const fmt={metVol:pct,subVol:pct};
+ const OUT={metVol:"metVolVal",subVol:"subVolVal"};
  Object.keys(OUT).forEach(k=>{
-  const e=$(k);e.addEventListener("input",()=>{st[k]=+e.value;$(OUT[k]).textContent=fmt[k](e.value);if(k==="metVol")setMetLevel();saveSoon()});
+  const e=$(k);e.addEventListener("input",()=>{st[k]=+e.value;$(OUT[k]).textContent=fmt[k](e.value);if(k==="metVol")applyMix();saveSoon()});
  });
- $("voice").addEventListener("change",e=>{st.voice=e.target.value;save()});
- [...$("repeat").children].forEach(b=>b.onclick=()=>{st.repeat=+b.dataset.v;save();paintSeg("repeat","v",st.repeat)});
  [...$("countBars").children].forEach(b=>b.onclick=()=>{st.countBars=+b.dataset.b;save();paintSeg("countBars","b",st.countBars)});
  [...$("metSound").children].forEach(b=>b.onclick=()=>{st.metSound=b.dataset.s;save();paintSeg("metSound","s",st.metSound);unlockAudio();if(!met.on&&actx)playTick(actx.currentTime+.03,0)});
  Object.entries(GRIDS).forEach(([id,[c,r,name]])=>{const b=el("button","",c+"×"+r+" "+name);b.dataset.g=id;b.onclick=()=>{st.grid=id;save();page=0;paintSeg("gridSeg","g",id);renderPads(true)};$("gridSeg").append(b)});
- const TOGS=["chime","prefix","resetTarget","metAccent","metFlash","countKeep","metDuck","metWake","autoAnnounce"];
- TOGS.forEach(k=>{$(k).onclick=()=>{st[k]=!st[k];save();$(k).classList.toggle("on",!!st[k]);if(k==="metDuck")setMetLevel()}});
+ const TOGS=["metAccent","metFlash","countKeep","metWake"];
+ TOGS.forEach(k=>{$(k).onclick=()=>{st[k]=!st[k];save();$(k).classList.toggle("on",!!st[k])}});
  function syncSettings(){
   Object.keys(OUT).forEach(k=>{$(k).value=st[k];$(OUT[k]).textContent=fmt[k](st[k])});
-  paintSeg("repeat","v",st.repeat);paintSeg("metSound","s",st.metSound);paintSeg("gridSeg","g",st.grid);paintSeg("countBars","b",st.countBars);
+  paintSeg("metSound","s",st.metSound);paintSeg("gridSeg","g",st.grid);paintSeg("countBars","b",st.countBars);
   TOGS.forEach(k=>$(k).classList.toggle("on",!!st[k]));
  }
- $("test").onclick=()=>speak("ทดสอบ ทดสอบ หนึ่ง สอง สาม",{useTarget:false});
- $("reset").onclick=()=>{if(confirm("คืนค่าปุ่มด่วนทั้งหมดเป็นค่าเริ่มต้น? ปุ่มที่สร้างเองจะหายไป")){st.pads=clone(DEFAULT_PADS);st.filter="all";page=0;save();renderPads(true);toast("คืนค่าปุ่มแล้ว")}};
 
  /* ---------- mixer: per-source volume / pan / mute ---------- */
  const CHANS=[
   {k:"met",e:"🥁",n:"เมโทรนอม",d:"คลิก · นับเข้า · จังหวะย่อย",min:.05},
-  {k:"chime",e:"🔔",n:"เสียงเตือน “ติ๊ง”",d:"ดังก่อนพูดคิว",min:0},
-  {k:"voice",e:"🗣️",n:"เสียงพูด (Siri / Google)",d:"iOS/Android ส่งเสียงพูดของระบบออกทั้งซ้ายและขวาเสมอ เว็บแอปแพนไม่ได้ ถ้าต้องการแยก ให้แพนเมโทรนอมไปข้างเดียวแทน",min:.1},
   {k:"track",e:"🎵",n:"ดาต้าเพลง (รวม)",d:"ความดังรวมของหน้าดาต้า · แยกซ้าย/ขวาของคลิกกับเพลงได้ที่ 🎚 มิกซ์ ในหน้าดาต้า",min:0}];
  const panTxt=v=>Math.abs(v)<.02?"C":(v<0?"L ":"R ")+Math.round(Math.abs(v)*100);
- const chVol=k=>k==="met"?st.metVol:k==="voice"?st.volume:st.mix[k].vol;
- const setChVol=(k,v)=>{if(k==="met")st.metVol=v;else if(k==="voice")st.volume=v;else st.mix[k].vol=v};
+ const chVol=k=>k==="met"?st.metVol:st.mix[k].vol;
+ const setChVol=(k,v)=>{if(k==="met")st.metVol=v;else st.mix[k].vol=v};
  function slider(label,min,max,step,val,fmtFn,onInput){
   const r=el("label","pr"),inp=el("input"),out=el("output","",fmtFn(val));
   inp.type="range";inp.min=min;inp.max=max;inp.step=step;inp.value=val;inp.setAttribute("aria-label",label);
@@ -1854,14 +1581,12 @@ details.bulk[open]{display:grid;gap:10px}
  }
  function testChan(k){
   unlockAudio();
-  if(k==="voice"){speak("ทดสอบเสียงพูด",{useTarget:false});return}
-  if(!actx)return;
-  if(k==="chime"){chime();return}
+   if(!actx)return;
   const t=actx.currentTime+.05,n=beatsOf(srcSig());
   for(let i=0;i<n;i++)playTick(t+i*60/srcBpm(),i===0?0:1);
  }
- const paintQMix=()=>{$("qMix").textContent="คลิก "+panTxt(st.mix.met.pan)+" · ติ๊ง "+panTxt(st.mix.chime.pan)+" · เสียงพูด C · ดาต้า แยกในหน้าดาต้า"};
- [["ทั้งหมดตรงกลาง",{met:0,chime:0,track:0}],["คลิกซ้าย · อื่นขวา",{met:-1,chime:1,track:1}],["คลิกขวา · อื่นซ้าย",{met:1,chime:-1,track:-1}]].forEach(([t,p])=>{
+ const paintQMix=()=>{$("qMix").textContent="คลิก "+panTxt(st.mix.met.pan)+" · ดาต้า แยกในหน้าดาต้า"};
+ [["คลิกและดาต้าตรงกลาง",{met:0,track:0}],["คลิกซ้าย · ดาต้าขวา",{met:-1,track:1}],["คลิกขวา · ดาต้าซ้าย",{met:1,track:-1}]].forEach(([t,p])=>{
   const b=el("button","btn sm",t);b.onclick=()=>{Object.entries(p).forEach(([k,v])=>st.mix[k].pan=v);commitMix();toast(t)};$("mixPresets").append(b);
  });
  $("mixBtn").onclick=()=>{closeM("menu");unlockAudio();renderMixer();openM("xmodal")};
@@ -1910,29 +1635,22 @@ details.bulk[open]{display:grid;gap:10px}
  $("showReset").onclick=()=>{if(confirm("เริ่มจับเวลาโชว์ใหม่จาก 0?")){st.showStart=Date.now();st.clockMode="show";save();tickClock();toast("เริ่มจับเวลาโชว์ใหม่แล้ว")}};
 
  /* ---------- presets: send / load ---------- */
- const SETTING_KEYS=["rate","pitch","volume","repeat","chime","prefix"];
- const snapshot=name=>({v:1,name:(name||st.presetName||"พรีเซ็ทของฉัน").slice(0,60),pads:clone(st.pads),targets:clone(st.targets),
-  settings:Object.fromEntries(SETTING_KEYS.map(k=>[k,st[k]])),setlist:clone(curSL()),metPads:clone(st.metPads)});
+ const snapshot=name=>({v:1,name:(name||st.presetName||"พรีเซ็ทของฉัน").slice(0,60),pads:[],targets:[],settings:{},setlist:clone(curSL()),metPads:clone(st.metPads)});
  const clean=raw=>{
-  if(!raw||typeof raw!=="object"||!Array.isArray(raw.pads))throw new Error("ไฟล์/รหัสนี้ไม่ใช่พรีเซ็ทของ Banana Cue");
+  if(!raw||typeof raw!=="object")throw new Error("ไฟล์/รหัสนี้ไม่ใช่พรีเซ็ทของ Banana Cue");
   const str=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
   const num=(v,lo,hi)=>typeof v==="number"&&isFinite(v)?Math.min(hi,Math.max(lo,v)):undefined;
-  const pads=raw.pads.slice(0,100).map(p=>({label:str(p?.label,40),text:str(p?.text,300)||str(p?.label,40),color:COLORS.includes(p?.color)?p.color:"amber"})).filter(p=>p.label);
-  const targets=(Array.isArray(raw.targets)?raw.targets:[]).map(t=>str(t,30)).filter(Boolean).slice(0,12);
-  const se=raw.settings&&typeof raw.settings==="object"?raw.settings:{};
-  const settings={rate:num(se.rate,.6,1.6),pitch:num(se.pitch,.6,1.5),volume:num(se.volume,.1,1),repeat:[1,2,3].includes(se.repeat)?se.repeat:undefined,
-   chime:typeof se.chime==="boolean"?se.chime:undefined,prefix:typeof se.prefix==="boolean"?se.prefix:undefined};
   const rs=raw.setlist;
   const setlist=rs&&typeof rs==="object"&&Array.isArray(rs.songs)?{name:str(rs.name,60)||"เซ็ตลิสต์",songs:rs.songs.slice(0,100).map(s=>({
    title:str(s?.title,60),bpm:Math.round(num(s?.bpm,30,300)??120),sig:SIGS.includes(s?.sig)?s.sig:"4/4",key:str(s?.key,8),note:str(s?.note,120)})).filter(s=>s.title)}:null;
   const metPads=(Array.isArray(raw.metPads)?raw.metPads:[]).slice(0,60).map(cleanMetPad);
-  return {v:1,name:str(raw.name,60)||"พรีเซ็ทไม่มีชื่อ",pads,targets,settings,setlist:setlist&&setlist.songs.length?setlist:null,metPads,code:str(raw.code,12)};
+  return {v:1,name:str(raw.name,60)||"พรีเซ็ทไม่มีชื่อ",pads:[],targets:[],settings:{},setlist:setlist&&setlist.songs.length?setlist:null,metPads,code:str(raw.code,12)};
  };
  const status=(id,t,kind)=>{const e=$(id);e.textContent=t||"";e.className="status"+(kind?" "+kind:"")};
  const linkFor=code=>location.origin+"/?preset="+code;
  const openPresets=tab=>{
   closeM("menu");
-  $("pName").value=st.presetName;$("pCount").textContent=st.pads.length;$("pMetCount").textContent=st.metPads.length;$("pSlInfo").textContent="“"+curSL().name+"” ("+curSL().songs.length+" เพลง)";
+  $("pName").value=st.presetName;$("pMetCount").textContent=st.metPads.length;$("pSlInfo").textContent="“"+curSL().name+"” ("+curSL().songs.length+" เพลง)";
   showTab(tab||"send");renderMine();openM("pmodal");
  };
  const closePresets=()=>closeM("pmodal");
@@ -1946,7 +1664,7 @@ details.bulk[open]{display:grid;gap:10px}
 
  let sentCode="";
  $("pSend").onclick=async()=>{
-  if(!st.pads.length){status("pSendStatus","ยังไม่มีปุ่มให้ส่ง","err");return}
+  if(!st.metPads.length&&!curSL().songs.length){status("pSendStatus","เพิ่มเซ็ตลิสต์หรือปุ่มเมโทรนอมก่อน","err");return}
   st.presetName=$("pName").value.trim().slice(0,60);save();
   const btn=$("pSend");btn.disabled=true;status("pSendStatus","กำลังสร้างรหัส…");
   try{
@@ -1976,7 +1694,7 @@ details.bulk[open]{display:grid;gap:10px}
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("บันทึกไฟล์แล้ว");
  };
 
- let pending=null,loadMode="replace";
+ let pending=null;
  const codeFrom=v=>{
   v=(v||"").trim();
   try{const u=new URL(v);v=u.searchParams.get("preset")||v}catch(e){}
@@ -1985,11 +1703,10 @@ details.bulk[open]{display:grid;gap:10px}
  const showPreview=p=>{
   pending=p;
   $("pvName").textContent=p.name;
-  $("pvMeta").textContent=p.pads.length+" ปุ่ม · "+(p.metPads.length?"เมโทรนอม "+p.metPads.length+" ปุ่ม · ":"")+(p.setlist?"เซ็ตลิสต์ "+p.setlist.songs.length+" เพลง · ":"")+(p.targets.length?p.targets.join(", "):"ไม่มีรายชื่อในวง")+(p.code?" · รหัส "+p.code:"");
-  const box=$("pvPads");box.innerHTML="";
-  p.pads.slice(0,12).forEach(x=>box.append(el("span","",x.label)));
-  if(p.pads.length>12)box.append(el("span","","+"+(p.pads.length-12)));
-  $("ckTargets").disabled=!p.targets.length;$("ckTargets").checked=!!p.targets.length;
+  const parts=[];
+  if(p.metPads.length)parts.push("เมโทรนอม "+p.metPads.length+" ปุ่ม");
+  if(p.setlist)parts.push("เซ็ตลิสต์ "+p.setlist.songs.length+" เพลง");
+  $("pvMeta").textContent=parts.join(" · ")||"พรีเซ็ทนี้ไม่มีเซ็ตลิสต์หรือปุ่มเมโทรนอม";
   $("ckSetlist").disabled=!p.setlist;$("ckSetlist").checked=!!p.setlist;
   $("ckMet").disabled=!p.metPads.length;$("ckMet").checked=!!p.metPads.length;
   $("pPreview").hidden=false;
@@ -2013,28 +1730,22 @@ details.bulk[open]{display:grid;gap:10px}
   try{if(f.size>200000)throw new Error("ไฟล์ใหญ่เกินไป");showPreview(clean(JSON.parse(await f.text())));status("pLoadStatus","")}
   catch(err){status("pLoadStatus",err instanceof SyntaxError?"อ่านไฟล์ไม่ได้":err.message,"err");$("pPreview").hidden=true}
  });
- [...$("pMode").children].forEach(b=>b.onclick=()=>{loadMode=b.dataset.m;[...$("pMode").children].forEach(x=>x.classList.toggle("on",x===b))});
- const applyPreset=(p,{pads=true,targets=true,settings=true,setlist=true,metPads=true,mode="replace"}={})=>{
+
+ const applyPreset=(p,{setlist=true,metPads=true}={})=>{
   if(metPads&&p.metPads?.length){if(met.src&&met.on)metStop();met.src=null;st.metPads=clone(p.metPads)}
-  if(pads)st.pads=mode==="append"?[...st.pads,...clone(p.pads)].slice(0,100):clone(p.pads);
-  if(targets&&p.targets.length)st.targets=clone(p.targets);
-  if(settings)SETTING_KEYS.forEach(k=>{if(p.settings?.[k]!==undefined)st[k]=p.settings[k]});
   if(setlist&&p.setlist?.songs?.length){
    const s=clone(p.setlist),k=st.setlists.findIndex(x=>x.name===s.name);
    if(k>=0){st.setlists[k]=s;st.sl=k}else{st.setlists.unshift(s);st.setlists=st.setlists.slice(0,20);st.sl=0}
    st.song=0;metRestart();
   }
-  if(pads&&mode==="replace")st.presetName=p.name;
-  st.filter="all";page=0;
-  save();renderPads(true);renderTargets();syncSettings();renderSong();paintMet();
+  st.presetName=p.name||st.presetName;page=0;st.mode="met";
+  save();renderPads(true);syncSettings();renderSong();paintMet();
  };
  $("pApply").onclick=()=>{
   if(!pending)return;
-  const opt={pads:$("ckPads").checked,targets:$("ckTargets").checked,settings:$("ckSettings").checked,setlist:$("ckSetlist").checked,metPads:$("ckMet").checked,mode:loadMode};
-  if(opt.pads&&opt.mode==="replace"&&!confirm("แทนที่ปุ่มด่วนทั้งหมดด้วย “"+pending.name+"”?\n(ปุ่มปัจจุบันจะถูกบันทึกไว้ในแท็บ “ในเครื่อง” อัตโนมัติ)"))return;
-  if(opt.pads&&opt.mode==="replace")keepLocal(snapshot((st.presetName||"ปุ่มเดิม")+" (ก่อนโหลด)"),true);
+  const opt={setlist:$("ckSetlist").checked,metPads:$("ckMet").checked};
+  if(!opt.setlist&&!opt.metPads){toast("เลือกข้อมูลที่จะโหลดก่อน");return}
   applyPreset(pending,opt);closePresets();toast("โหลดพรีเซ็ท “"+pending.name+"” แล้ว");
-  show("PRESET","โหลด “"+pending.name+"” แล้ว · "+st.pads.length+" ปุ่ม");
  };
  $("pKeep").onclick=()=>{if(pending){keepLocal(pending);toast("บันทึกไว้ในเครื่องแล้ว");showTab("mine");renderMine()}};
 
@@ -2048,9 +1759,9 @@ details.bulk[open]{display:grid;gap:10px}
   if(!st.presets?.length){box.append(el("p","empty","ยังไม่มีพรีเซ็ทที่บันทึกไว้"));return}
   st.presets.forEach((p,idx)=>{
    const row=el("div","pitem"),info=el("div");
-   info.append(el("b","",p.name),el("small","",p.pads.length+" ปุ่ม"+(p.setlist?.songs?.length?" · "+p.setlist.songs.length+" เพลง":"")+" · "+new Date(p.savedAt).toLocaleDateString("th-TH",{day:"numeric",month:"short"})));
+   info.append(el("b","",p.name),el("small","",(p.metPads?.length?"เมโทรนอม "+p.metPads.length+" ปุ่ม":"")+(p.setlist?.songs?.length?(p.metPads?.length?" · ":"")+p.setlist.songs.length+" เพลง":"")+" · "+new Date(p.savedAt).toLocaleDateString("th-TH",{day:"numeric",month:"short"})));
    const ld=el("button","btn go","โหลด");
-   ld.onclick=()=>{if(confirm("โหลด “"+p.name+"” แทนปุ่มปัจจุบัน?")){applyPreset(clean(p));closePresets();toast("โหลดพรีเซ็ท “"+p.name+"” แล้ว")}};
+   ld.onclick=()=>{if(confirm("โหลดเซ็ตลิสต์/เมโทรนอม “"+p.name+"”?")){applyPreset(clean(p));closePresets();toast("โหลดพรีเซ็ท “"+p.name+"” แล้ว")}};
    const del=el("button","btn danger","ลบ");del.setAttribute("aria-label","ลบ "+p.name);
    del.onclick=()=>{if(confirm("ลบพรีเซ็ท “"+p.name+"”?")){st.presets.splice(idx,1);save();renderMine()}};
    row.append(info,ld,del);box.append(row);
@@ -2066,10 +1777,7 @@ details.bulk[open]{display:grid;gap:10px}
   const c=codeFrom(linkCode);openPresets("load");$("pCodeIn").value=c;fetchPreset(c);
  }
 
- /* ---------- transport ---------- */
- $("stop").onclick=stop;
- $("replay").onclick=()=>lastText&&speak(lastText);
-
+ /* ---------- metronome transport ---------- */
  /* ---------- wake lock ---------- */
  let lock=null,wantLock=false;
  const paintWake=()=>{$("wakeTog").classList.toggle("on",wantLock);$("wakeState").textContent=wantLock?"เปิดอยู่":"ปิดอยู่"};
@@ -2354,7 +2062,7 @@ details.bulk[open]{display:grid;gap:10px}
   }else meta.textContent="แตะ ⊕ เพิ่มดาต้า";
   $("dDur").textContent="/ "+fmtMS(dDur());
   const p=$("dPlay");p.classList.toggle("on",dp.playing);p.textContent=dp.playing?"❚❚":"▶";p.setAttribute("aria-label",dp.playing?"พัก":"เล่น");
-  $("dview").classList.toggle("playing",dp.playing);
+  $("dview").classList.toggle("playing",dp.playing);$("dOnair").classList.toggle("live",dp.playing);
   const tab=$("modes").querySelector('[data-m="data"]');tab.classList.toggle("playing",dp.playing);tab.title=dp.playing&&t?"กำลังเล่น: "+t.title:"";
   $("dMsg").hidden=!!dp.pk;$("dMsg").textContent=!t?"เพิ่มไฟล์ดาต้า (สเตอริโอ: ข้างหนึ่งคลิก ข้างหนึ่งเพลง)":dp.loading?"กำลังเปิดไฟล์…":"แตะ ▶ เพื่อเล่น";
   $("dNext").disabled=D.cur>=D.tracks.length-1;
@@ -2522,7 +2230,7 @@ details.bulk[open]{display:grid;gap:10px}
  const dataOpen=()=>$("dview").classList.contains("show");
  const tickDClock=()=>{const d=new Date();$("dClock").textContent=pad2(d.getHours())+":"+pad2(d.getMinutes())};
  setInterval(()=>{if(dataOpen())tickDClock()},5000);
- [...$("dModes").children].forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="data")return;closeData();setMode(m)});
+ [...$("dModes").children].forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="data")return;closeData();setMode("met")});
  $("dFix").onclick=()=>rebuildAudio(false);
  $("dReset").onclick=()=>{rebuildAudio(false);setTimeout(paintAudioHealth,500)};
  $("xReset").onclick=()=>{rebuildAudio(false);setTimeout(paintAudioHealth,500)};
@@ -2538,13 +2246,10 @@ details.bulk[open]{display:grid;gap:10px}
   navigator.mediaSession.setActionHandler("play",dPlay);navigator.mediaSession.setActionHandler("pause",dPause);
   navigator.mediaSession.setActionHandler("nexttrack",dNext);navigator.mediaSession.setActionHandler("stop",()=>dStop());
  }catch(e){}}
- // mirror the ON AIR light so the person running data can see a cue is being spoken
- new MutationObserver(()=>$("dOnair").classList.toggle("live",$("onair").classList.contains("live"))).observe($("onair"),{attributes:true,attributeFilter:["class"]});
-
  /* ---------- keyboard & Bluetooth page-turner pedals ---------- */
  document.addEventListener("keydown",e=>{
   const open=[...document.querySelectorAll(".modal.show")];
-  if(e.key==="Escape"){if(open.length)closeM(open.pop().id);else stop();return}
+  if(e.key==="Escape"){if(open.length)closeM(open.pop().id);else if(dataOpen())dStop();else if(met.on)metStop();return}
   if(open.length||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.("input,textarea,select"))return;
   const k=e.code;
   if(k==="KeyD"){dataOpen()?closeData():openData();return}
@@ -2563,14 +2268,8 @@ details.bulk[open]{display:grid;gap:10px}
   else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();changeSong(-1)}
   else if(k==="ArrowDown"){e.preventDefault();goPage(page+1)}
   else if(k==="ArrowUp"){e.preventDefault();goPage(page-1)}
-  else if(k==="KeyA")announce();
   else if(k==="KeyC")countIn();
-  else if(k==="KeyM")setMode(isMet()?"cue":"met");
-  else if(k==="Enter"&&e.target===document.body)lastText&&speak(lastText);
-  else if(/^(Digit|Numpad)[1-9]$/.test(k)&&!editMode){
-   const[C,R]=dims(),n=+k.slice(-1),kid=[...padsBox.querySelectorAll(".pad[data-i]")][page*C*R+n-1];
-   if(kid&&n<=C*R)kid.click();
-  }
+  else if(k==="KeyM"){dataOpen()?closeData():openData()}
  });
 
  /* ---------- orientation ---------- */
@@ -2578,7 +2277,7 @@ details.bulk[open]{display:grid;gap:10px}
  $("portraitOk").onclick=()=>{document.body.classList.add("pok");sessionStorage.setItem("bc_portrait_ok","1")};
 
  document.addEventListener("pointerdown",()=>{unlockAudio();try{screen.orientation?.lock?.("landscape").catch(()=>{})}catch(e){}},{once:true});
- applyTheme();syncSettings();renderTargets();paintMode();renderSong();paintMet();tickClock();renderPads(true);
+ applyTheme();syncSettings();paintMode();renderSong();paintMet();tickClock();renderPads(true);
 
  /* ---------- install app (PWA) ---------- */
  const ua=navigator.userAgent;
