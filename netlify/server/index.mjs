@@ -24,27 +24,11 @@ const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 const num = (v, lo, hi) => (typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : undefined);
 
 function sanitize(raw) {
-  if (!raw || typeof raw !== "object" || !Array.isArray(raw.pads)) return null;
-  const pads = raw.pads
-    .slice(0, 100)
-    .map((p) => ({
-      label: str(p?.label, 40),
-      text: str(p?.text, 300) || str(p?.label, 40),
-      color: COLORS.has(p?.color) ? p.color : "amber",
-    }))
-    .filter((p) => p.label);
-  if (!pads.length) return null;
-  const targets = (Array.isArray(raw.targets) ? raw.targets : []).map((t) => str(t, 30)).filter(Boolean).slice(0, 12);
-  const s = raw.settings && typeof raw.settings === "object" ? raw.settings : {};
-  const settings = {
-    rate: num(s.rate, 0.6, 1.6),
-    pitch: num(s.pitch, 0.6, 1.5),
-    volume: num(s.volume, 0.1, 1),
-    repeat: [1, 2, 3].includes(s.repeat) ? s.repeat : undefined,
-    chime: typeof s.chime === "boolean" ? s.chime : undefined,
-    prefix: typeof s.prefix === "boolean" ? s.prefix : undefined,
-  };
-  const out = { v: 1, name: str(raw.name, 60) || "พรีเซ็ทไม่มีชื่อ", pads, targets, settings };
+  if (!raw || typeof raw !== "object") return null;
+  // `pads` remains an empty array for compatibility with older clients; this app now shares
+  // setlists and metronome presets only.
+  const pads = [];
+  const out = { v: 1, name: str(raw.name, 60) || "พรีเซ็ทไม่มีชื่อ", pads };
   const sl = raw.setlist;
   if (sl && typeof sl === "object" && Array.isArray(sl.songs)) {
     const songs = sl.songs
@@ -69,6 +53,7 @@ function sanitize(raw) {
     }));
     if (metPads.length) out.metPads = metPads;
   }
+  if (!out.setlist && !out.metPads?.length) return null;
   return out;
 }
 
@@ -84,7 +69,7 @@ export default async (req) => {
     let raw;
     try { raw = JSON.parse(body); } catch { return json({ error: "ข้อมูลไม่ถูกต้อง" }, 400); }
     const preset = sanitize(raw);
-    if (!preset) return json({ error: "พรีเซ็ทต้องมีปุ่มด่วนอย่างน้อย 1 ปุ่ม" }, 400);
+    if (!preset) return json({ error: "พรีเซ็ทต้องมีเซ็ตลิสต์หรือปุ่มเมโทรนอมอย่างน้อย 1 รายการ" }, 400);
 
     for (let attempt = 0; attempt < 5; attempt++) {
       const code = newCode();
