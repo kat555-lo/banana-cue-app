@@ -570,7 +570,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="field"><label>ขนาดการ์ดเมโทรนอม <small>คอลัมน์ × แถว ต่อหน้า</small></label><div class="seg" id="gridSeg"></div></div>
   <p class="hint">ปัดซ้าย–ขวาเพื่อเปลี่ยนหน้า · กด <b>แก้ไข</b> แล้วลากการ์ดเมโทรนอมเพื่อจัดเรียง · ลากไปค้างที่ขอบจอเพื่อย้ายข้ามหน้า</p>
   <div class="sec">เมโทรนอม</div>
-  <div class="field"><label>เสียงคลิก</label><div class="seg" id="metSound"><button data-s="click">คลิก</button><button data-s="beep">บีป</button><button data-s="wood">ไม้</button><button data-s="stick">สติ๊ก</button></div></div>
+  <div class="field"><label>เสียงคลิก</label><div class="seg" id="metSound"><button data-s="click">คลิก</button><button data-s="beep">บีป</button><button data-s="wood">ไม้</button><button data-s="soft">นุ่ม</button><button data-s="stick">สติ๊ก</button></div></div>
   <div class="field"><label for="metVol">ความดังเมโทรนอม <b id="metVolVal">80%</b></label><input id="metVol" type="range" min=".05" max="1" step=".05" value=".8"></div>
   <div class="field"><label for="subVol">ความดังจังหวะย่อย <small>ตอนแบ่ง ♪♪ / 3 / ♬</small> <b id="subVolVal">45%</b></label><input id="subVol" type="range" min="0" max="1" step=".05" value=".45"></div>
   <div>
@@ -779,6 +779,7 @@ details.bulk[open]{display:grid;gap:10px}
   <p class="hint">ไฟล์ดาต้าแยกคลิกกับเพลงไว้คนละข้าง ตั้งได้ว่าแต่ละส่วนออกซ้าย กลาง หรือขวา · ส่งเข้ามิกเซอร์ใช้ <b>คลิกซ้าย · เพลงขวา</b> แล้วส่งช่องคลิกเข้าหูวงเท่านั้น</p>
   <div class="btnrow" id="dxPresets"></div>
   <div id="dxChans" style="display:grid;gap:8px"></div>
+  <p class="hint">ปรับ “ความดังเพลงนี้” แยกเป็นรายแทร็กได้ · 100% คือระดับต้นฉบับ · เพิ่มเกิน 100% อาจทำให้เสียงแตกถ้าไฟล์ดังอยู่แล้ว</p>
   <div>
    <div class="switch"><div>จบเพลงแล้วเตรียมเพลงถัดไป<small>เลื่อนไปเพลงต่อไปรอไว้ที่ต้นเพลง</small></div><button class="tog" id="dAutoNext" aria-label="เตรียมเพลงถัดไป"></button></div>
    <div class="switch"><div>เล่นเพลงถัดไปต่อทันที<small>ไม่มีช่วงหยุดระหว่างเพลง</small></div><button class="tog" id="dAutoPlay" aria-label="เล่นต่อทันที"></button></div>
@@ -858,7 +859,7 @@ details.bulk[open]{display:grid;gap:10px}
   {title:"เพลงเปิดโชว์",bpm:126,sig:"4/4",key:"E",note:"เข้าพร้อมกลอง"},
   {title:"เพลงช้าซึ้งๆ",bpm:72,sig:"3/4",key:"G",note:""},
   {title:"เพลงมันส์ปิดท้าย",bpm:140,sig:"4/4",key:"A",note:"วนฮุก 2 รอบ"}]};
- const SND_OK=["click","beep","wood","stick"];
+ const SND_OK=["click","beep","wood","soft","stick"];
  const GRIDS={"2x2":[2,2,"ใหญ่มาก"],"3x2":[3,2,"ใหญ่"],"4x2":[4,2,"กลาง"],"4x3":[4,3,"เล็ก"]};
  const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const clone=o=>JSON.parse(JSON.stringify(o));
@@ -959,7 +960,7 @@ details.bulk[open]{display:grid;gap:10px}
  function rebuildAudio(auto){
   clk.lastFix=Date.now();clk.fixes++;
   const wasData=dp.playing;
-  if(wasData){dp.off=dPos();const s=dp.src;dp.src=null;dp.playing=false;try{s.stop()}catch(e){}}
+  if(wasData){dp.off=dPos();const s=dp.src;dp.src=null;dp.volNode=null;dp.playing=false;try{s.stop()}catch(e){}}
   cancelFade();cancelTicks();
   const old=actx;actx=null;Object.keys(bus).forEach(k=>delete bus[k]);dp.nodes=null;clickBuf=null;clk.s=null;clk.bad=0;clk.rate=1;
   try{old&&old.close&&old.close().catch(()=>{})}catch(e){}
@@ -1009,6 +1010,7 @@ details.bulk[open]{display:grid;gap:10px}
   click:{w:"sq",f:[2000,1400,1150],d:.03,tau:.008,g:.5},
   beep:{w:"sine",f:[1760,1046.5,880],d:.085,tau:.03,g:.8},
   wood:{w:"tri",f:[1400,950,820],d:.065,tau:.015,g:1,drop:.55},
+  soft:{w:"soft",f:[980,760,580],d:.055,tau:.022,g:.48,drop:.7},
   stick:{w:"noise",f:[3400,2500,2100],d:.045,tau:.009,g:.75}
  };
  let clickBuf=null,clickKey="";
@@ -1025,6 +1027,7 @@ details.bulk[open]{display:grid;gap:10px}
     ph+=2*Math.PI*f/sr;
     let x;
     if(s.w==="sine")x=Math.sin(ph);
+    else if(s.w==="soft")x=.86*Math.sin(ph)+.14*Math.sin(ph*2.15);
     else if(s.w==="tri")x=(2/Math.PI)*Math.asin(Math.sin(ph));
     else if(s.w==="sq")x=(Math.sin(ph)+Math.sin(3*ph)/3+Math.sin(5*ph)/5)*.85;
     else{seed=(Math.imul(seed,1664525)+1013904223)>>>0;const nz=seed/2147483648-1;lp+=(nz-lp)*.3;x=(nz-lp)*.85+Math.sin(ph)*.45}
@@ -1036,7 +1039,7 @@ details.bulk[open]{display:grid;gap:10px}
  }
  const met={on:false,ready:false,srcs:new Set(),raf:0,timer:0,startAt:0,lockedByMet:false,count:null,endAt:0,bar:0,
   aT:0,aK:0,k:0,dur:0,beat:0,s:0,sub:1,q:[],src:null,flashT:0};
- const LOOK=.16; // seconds scheduled ahead
+ const LOOK=.24; // seconds scheduled ahead; extra headroom for brief main-thread stalls
  const srcBpm=()=>met.src?met.src.bpm:curBpm();
  const srcSig=()=>met.src?met.src.sig:curSig();
  const srcSub=()=>clamp((met.src?met.src.sub:st.metSub)|0||1,1,4);
@@ -1085,16 +1088,21 @@ details.bulk[open]{display:grid;gap:10px}
   }
  }
  let tickW=null;
- function startTicker(){
-  clearInterval(met.timer);
-  try{
-   if(!tickW){
-    const u=URL.createObjectURL(new Blob(["let i=0;onmessage=e=>{clearInterval(i);if(e.data)i=setInterval(()=>postMessage(0),e.data)}"],{type:"text/javascript"}));
-    tickW=new Worker(u);tickW.onmessage=schedule;
-   }
-   tickW.postMessage(20);
-  }catch(e){tickW=null;met.timer=setInterval(schedule,20)}
- }
+	function startTicker(){
+	  clearInterval(met.timer);
+	  const fallback=()=>{
+	   if(tickW){try{tickW.terminate()}catch(e){}tickW=null}
+	   clearInterval(met.timer);
+	   if(met.on)met.timer=setInterval(schedule,20);
+	  };
+	  try{
+	   if(!tickW){
+	    const u=URL.createObjectURL(new Blob(["let i=0;onmessage=e=>{clearInterval(i);if(e.data)i=setInterval(()=>postMessage(0),e.data)}"],{type:"text/javascript"}));
+	    tickW=new Worker(u);tickW.onmessage=schedule;tickW.onerror=fallback;
+	   }
+	   tickW.postMessage(20);
+	  }catch(e){fallback()}
+	 }
  const stopTicker=()=>{if(tickW)tickW.postMessage(0);clearInterval(met.timer)};
  function onBeat(b){
   [...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i===b));
@@ -1806,9 +1814,10 @@ details.bulk[open]{display:grid;gap:10px}
  st.data=Object.assign(clone(DATA_DEF),st.data&&typeof st.data==="object"?st.data:{});
  st.data.ch=Object.fromEntries(["click","music"].map(k=>[k,Object.assign({},DATA_DEF.ch[k],st.data.ch?.[k]||{})]));
  if(!Array.isArray(st.data.tracks))st.data.tracks=[];
- st.data.tracks=st.data.tracks.filter(t=>t&&t.id).map(t=>Object.assign({title:"เพลง",bpm:0,key:"",dur:0,clickCh:0,marks:[]},t));
+ st.data.tracks=st.data.tracks.filter(t=>t&&t.id).map(t=>{const x=Object.assign({title:"เพลง",bpm:0,key:"",dur:0,clickCh:0,marks:[],vol:1},t);x.vol=Number.isFinite(+x.vol)?clamp(+x.vol,0,1.5):1;return x});
  const D=st.data,DT=()=>D.tracks[D.cur];
- const fixCur=()=>{D.cur=clamp(D.cur|0,0,Math.max(0,D.tracks.length-1))};fixCur();
+ const fixCur=()=>{D.cur=clamp(D.cur|0,0,Math.max(0,D.tracks.length-1))};fixCur();save();
+ const trackVol=()=>{const v=+DT()?.vol;return Number.isFinite(v)?clamp(v,0,1.5):1};
 
  const idb=(()=>{
   let p=null;
@@ -1826,7 +1835,7 @@ details.bulk[open]{display:grid;gap:10px}
  })();
 
  const PPS=100; // waveform bins per second
- const dp={buf:null,id:"",src:null,playing:false,t0:0,off:0,pk:null,loading:"",nodes:null,fading:0,fadeIv:0,locked:false,drag:null,raf:0,queued:-1,queuedT:0,loop:null,wantResume:false,sec:-2,lastDraw:0};
+ const dp={buf:null,id:"",src:null,volNode:null,playing:false,t0:0,off:0,pk:null,loading:"",nodes:null,fading:0,fadeIv:0,locked:false,drag:null,raf:0,queued:-1,queuedT:0,loop:null,wantResume:false,sec:-2,lastDraw:0};
  function dataPlaying(){return !!dp.playing}
  const dDur=()=>dp.buf?dp.buf.duration:(DT()?.dur||0);
  function dPos(){
@@ -1897,23 +1906,23 @@ details.bulk[open]{display:grid;gap:10px}
   if(!dp.buf){if(DT())loadTrack(D.cur,{play:true});return}
   if(dp.playing)return;
   if(dp.off>=dDur()-.05)dp.off=0;
-  const n=dNodes(),src=actx.createBufferSource(),t=D.tracks[D.cur];src.buffer=dp.buf;
+  const n=dNodes(),src=actx.createBufferSource(),vol=actx.createGain(),t=D.tracks[D.cur];src.buffer=dp.buf;vol.gain.value=trackVol();src.connect(vol);dp.volNode=vol;
   if(dp.buf.numberOfChannels>=2){
-   const sp=actx.createChannelSplitter(2);src.connect(sp);
+   const sp=actx.createChannelSplitter(2);vol.connect(sp);
    const c=t.clickCh===1?1:0;sp.connect(n.click.g,c);sp.connect(n.music.g,1-c);
-  }else src.connect(n.music.g);
+  }else vol.connect(n.music.g);
   n.m.gain.cancelScheduledValues(actx.currentTime);n.m.gain.setValueAtTime(masterVol(),actx.currentTime);
   if(dp.loop&&(dp.off<dp.loop.a-.01||dp.off>=dp.loop.b))dp.loop=null; // started outside the loop: drop it
   if(dp.loop){src.loopStart=dp.loop.a;src.loopEnd=dp.loop.b;src.loop=true}
   const at=actx.currentTime+.03;src.start(at,dp.off);dp.t0=at;dp.src=src;dp.playing=true;
-  src.onended=()=>{if(dp.src!==src)return;dp.playing=false;dp.src=null;dp.off=dDur();dEnded()};
+  src.onended=()=>{try{vol.disconnect()}catch(e){}if(dp.volNode===vol)dp.volNode=null;if(dp.src!==src)return;dp.playing=false;dp.src=null;dp.off=dDur();dEnded()};
   if(actx.state!=="running")keepAlive();
   if(!wantLock&&"wakeLock" in navigator&&!dp.locked){dp.locked=true;setWake(true,true)}
   paintDataT();loopData();
  }
  function dPause(){
   if(!dp.playing)return;
-  dp.off=dPos();const s=dp.src;dp.src=null;dp.playing=false;try{s.stop()}catch(e){}
+  dp.off=dPos();const s=dp.src;dp.src=null;dp.volNode=null;dp.playing=false;try{s.stop()}catch(e){}
   cancelFade();if(dp.locked){dp.locked=false;if(!met.lockedByMet)setWake(false,true)}
   paintDataT();
  }
@@ -2137,7 +2146,7 @@ details.bulk[open]{display:grid;gap:10px}
     const id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     await idb.put(id,ab);
     const title=f.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim().slice(0,60)||"เพลง";
-    D.tracks.push({id,title,bpm:a.bpm,key:"",dur:buf.duration,clickCh:a.clickCh,marks:[]});save();added++;
+    D.tracks.push({id,title,bpm:a.bpm,key:"",dur:buf.duration,clickCh:a.clickCh,marks:[],vol:1});save();added++;
     if(buf.numberOfChannels<2)toast("“"+title+"” เป็นโมโน · เล่นได้แต่แยกคลิกไม่ได้");
     if(!dp.buf&&!dp.playing){D.cur=D.tracks.length-1;dp.buf=buf;dp.pk=pk;dp.id=id;dp.off=0;dp.loop=null;dp.loading=""} // also cancel a load still running, or it would replace this file
     renderData();
@@ -2210,6 +2219,7 @@ details.bulk[open]{display:grid;gap:10px}
   const mc=el("div","chan"+(st.mix.track.mute?" off":"")),mh=el("div","ch"),mn=el("b","","รวมดาต้า (มาสเตอร์)");mn.append(el("small","","ความดังรวมของทั้งไฟล์"));
   const mmu=el("button","mute"+(st.mix.track.mute?" on":""),"MUTE");mmu.onclick=()=>{st.mix.track.mute=!st.mix.track.mute;save();dataMix();renderDMix()};
   mh.append(el("span","e","🎛️"),mn,mmu);mc.append(mh,slider("VOL",0,1,.05,st.mix.track.vol,pct,v=>{st.mix.track.vol=v;dataMix();saveSoon()}));box.append(mc);
+  const t=DT();if(t){const tc=el("div","chan"),th=el("div","ch"),tn=el("b","","ความดังเพลงนี้");tn.append(el("small","",t.title+" · บันทึกแยกเฉพาะเพลงนี้"));th.append(el("span","e","🎚️"),tn);tc.append(th,slider("VOL",0,1.5,.01,trackVol(),pct,v=>{t.vol=v;if(dp.volNode&&actx)dp.volNode.gain.setTargetAtTime(v,actx.currentTime,.03);saveSoon()}));box.append(tc)}
   $("dAutoNext").classList.toggle("on",!!D.autoNext);$("dAutoPlay").classList.toggle("on",!!D.autoPlay);
  }
  [["คลิกซ้าย · เพลงขวา",-1,1,false],["คลิกขวา · เพลงซ้าย",1,-1,false],["ฟังในหู (รวมกลาง)",0,0,false],["เพลงอย่างเดียว",0,0,true]].forEach(([t,cp,mp,cm])=>{
