@@ -108,11 +108,11 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .mem.on::after{content:"✓";font-size:14px;font-weight:700;margin-left:-2px}
 .mem.all.on::after{display:none}
 
-.sl{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr) auto auto;padding:7px;display:grid;gap:5px;border-radius:11px;border:1px solid var(--edge);background:#121211;transition:box-shadow .08s}
+.sl{flex:none;min-height:0;grid-template-rows:auto auto auto;align-content:start;padding:10px;display:grid;gap:8px;border-radius:13px;border:1px solid var(--edge2);background:linear-gradient(155deg,#191916,#111110 72%);box-shadow:0 8px 24px #0004;transition:box-shadow .08s}
 .sl.down{animation:down .18s}
 @keyframes down{0%{box-shadow:0 0 0 1px rgb(var(--acc) / .7)}100%{box-shadow:0 0 0 0 transparent}}
-.sl .h{display:flex;justify-content:space-between;align-items:center;gap:6px;font:600 9px var(--display);letter-spacing:.2em;color:var(--dim);padding:0 2px}
-.sl .h .hl{min-width:0;white-space:nowrap;overflow:hidden}.sl .h i{font-style:normal}.sl.run .h .lb{display:none}.sl.run .h em{margin-left:0}
+.sl .h{display:flex;justify-content:space-between;align-items:center;gap:6px;font:600 10px var(--display);letter-spacing:.2em;color:var(--dim);padding:0 2px}
+.sl .h .hl{min-width:0;white-space:nowrap;overflow:hidden}.sl .h i{font-style:normal}.sl.run .h em{margin-left:0}
 .sl .h em{font-style:normal;color:var(--muted);letter-spacing:.08em;margin-left:4px}
 .sl .h .r{display:flex;align-items:center;gap:4px;flex:none}
 .sl .h #slTime{color:var(--amber);letter-spacing:.06em}
@@ -130,16 +130,18 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .song .ti small{display:block;font:500 10.5px var(--display);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bpmrow{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;gap:4px}
 .song .nx{display:block;margin-top:1px;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bpm{height:40px;border-radius:9px;background:#0b0b0a;border:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:border-color .1s}
+.sl .song{display:none}
+.sl .h #slEdit{display:none}
+.bpm{height:48px;border-radius:11px;background:linear-gradient(180deg,#0b0b0a,#141411);border:1px solid var(--edge2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:border-color .1s,box-shadow .15s}
 .bpm.tap{border-color:rgb(var(--acc))}
-.bpm b{font:700 20px/1 var(--display);color:var(--amber);font-variant-numeric:tabular-nums}
+.bpm b{font:700 23px/1 var(--display);color:var(--amber);font-variant-numeric:tabular-nums}
 .bpm b small{font-size:9px;letter-spacing:.14em;color:var(--dim);margin-left:4px;text-shadow:none}
 .dots{display:flex;gap:4px;height:6px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#3a382f;transition:background .05s}
 .dots i.on{background:var(--amber)}
 .dots i.on:first-child{background:#fff}
 .slbtns{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px}
-.slbtn{height:42px;border-radius:9px;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid var(--edge);white-space:nowrap;overflow:hidden;min-width:0}
+.slbtn{height:46px;border-radius:10px;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;background:#171715;border:1px solid var(--edge2);white-space:nowrap;overflow:hidden;min-width:0}
 .slbtn:active{filter:brightness(1.2)}
 .slbtn.ann{font-size:16px}
 .slbtn.cnt{font:700 11.5px var(--display);letter-spacing:0;color:var(--muted)}
@@ -213,6 +215,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .modes button.on{background:rgb(var(--acc));color:var(--on-acc);box-shadow:0 2px 10px rgb(var(--acc) / .25)}
 .modes button .mi{font-size:15px;line-height:1}
 @media (max-width:900px) and (orientation:landscape){.toolbar .tool .lb{display:none}.toolbar .modes button{padding:0 10px}}
+@media (max-width:760px) and (orientation:landscape){.subs{gap:3px}.subs>small{display:none}.subs button{height:26px;min-width:30px;padding:0 5px;font-size:12px}.subs .src{font-size:10.5px;padding-right:0}}
 .modes button.playing::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:pulse 1s infinite}
 .subs{flex:1;min-width:0;display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:none;height:100%}
 .subs::-webkit-scrollbar{display:none}
@@ -421,7 +424,7 @@ details.bulk[open]{display:grid;gap:10px}
 .dview.show{display:flex;animation:pop .18s}
 .dtop{flex:none;display:flex;align-items:stretch;gap:6px;height:42px;min-width:0}
 .dtop .modes{height:auto}
-.dnow{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 12px 0 4px;text-align:left;transition:border-color .15s,background .15s}
+.dnow{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 12px 0 5px;text-align:left;transition:border-color .15s,background .15s;border-color:var(--edge2);background:linear-gradient(100deg,#171715,#10100f)}
 .dnow:active{background:#171715}
 .dnow .pos{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:44px;height:32px;border-radius:7px;background:#0b0b0a;border:1px solid var(--edge)}
 .dnow .pos small{font:600 8px var(--display);letter-spacing:.2em;color:var(--dim)}
@@ -439,27 +442,31 @@ details.bulk[open]{display:grid;gap:10px}
 .dview.playing .dnow .eq{display:flex}
 .dtop .clock b{font-size:15px}
 .dtop .tbtn.on{color:var(--amber);border-color:rgb(var(--acc) / .6)}
-.dtracks{flex:none;height:86px;display:flex;gap:8px;min-width:0}
-.dadd{flex:none;width:clamp(78px,10vw,104px);border-radius:11px;border:1.5px dashed var(--edge2);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text);font-weight:600;font-size:13px}
+.dtracks{flex:none;height:92px;display:flex;gap:8px;min-width:0}
+.dadd{flex:none;width:clamp(82px,10vw,108px);border-radius:12px;border:1.5px dashed rgb(var(--acc) / .42);background:rgb(var(--acc) / .035);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text);font-weight:600;font-size:13px;transition:background .15s,border-color .15s}
 .dadd b{color:var(--amber);font-size:20px;line-height:1}
 .dadd small{font:500 10.5px var(--display);color:var(--dim)}
 .dadd:active{background:var(--metal2)}
 .dlist{flex:1;min-width:0;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 .dlist::-webkit-scrollbar{display:none}
-.dcard{flex:none;width:clamp(150px,21vw,200px);position:relative;display:flex;flex-direction:column;gap:3px;padding:8px 10px 8px 14px;border-radius:11px;text-align:left;scroll-snap-align:start;overflow:hidden;
- background:#131312;border:1px solid var(--edge);transition:border-color .15s,background .15s}
+.dcard{flex:none;width:clamp(160px,22vw,220px);position:relative;display:flex;flex-direction:column;gap:4px;padding:9px 11px 8px 14px;border-radius:12px;text-align:left;scroll-snap-align:start;overflow:hidden;
+ background:linear-gradient(145deg,#181817,#111110);border:1px solid var(--edge);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
 .dcard::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--edge2)}
 .dcard:active{background:var(--metal2)}
 .dcard canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:40%;opacity:.35;pointer-events:none}
 .dcard .k{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 10px var(--display);letter-spacing:.12em;color:var(--dim);position:relative}
 .dcard .k em{font-style:normal;letter-spacing:.08em}
+.dcard .k .tset{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#24231f;border:1px solid var(--edge2);color:var(--amber);font-size:13px;line-height:1}
+.dcard .k .tset:active{background:rgb(var(--acc) / .18)}
 .dcard .ti{position:relative;font-weight:700;font-size:14.5px;line-height:1.2;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.dcard small{position:relative;margin-top:auto;font:500 11px var(--display);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dcard.cur{border-color:rgb(var(--acc) / .75);background:rgb(var(--acc) / .07)}
+.dcard small{position:relative;margin-top:auto;font:500 10.5px var(--display);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.dcard small .voltag{flex:none;color:var(--muted);font-size:10px;padding:2px 5px;border-radius:5px;background:#ffffff0a;border:1px solid #ffffff0c}
+.dcard.cur{border-color:rgb(var(--acc) / .82);background:linear-gradient(145deg,rgb(var(--acc) / .12),#111110 78%);box-shadow:0 0 0 1px rgb(var(--acc) / .18),0 6px 18px #0005}
 .dcard.cur::before{background:rgb(var(--acc))}
 .dcard.cur .ti{color:var(--text)}
 .dcard.cur .k em{color:var(--amber)}
 .dcard.cur small{color:var(--muted)}
+.dcard.cur small .voltag{color:var(--amber);background:rgb(var(--acc) / .08);border-color:rgb(var(--acc) / .2)}
 .dcard.nxt .k em{color:var(--text)}
 .dcard.queued{border:1.5px dashed rgb(var(--acc))}
 .dcard .del,.dcard .mvl,.dcard .mvr{display:none;position:absolute;top:6px;width:30px;height:30px;border-radius:50%;place-items:center;font-size:14px;z-index:2}
@@ -475,7 +482,8 @@ details.bulk[open]{display:grid;gap:10px}
 .dwave .wbtn{position:absolute;bottom:7px;height:36px;padding:0 12px;border-radius:10px;background:#1b1b19d9;border:1px solid var(--edge2);display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;color:var(--text);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .dwave .wbtn:active{background:var(--metal2)}
 .dwave .wbtn b{color:var(--amber)}
-.dwave .wset{left:7px;width:38px;padding:0;justify-content:center;font-size:16px;color:var(--muted)}
+.dwave .wset{left:7px;width:auto;min-width:38px;padding:0 10px;justify-content:center;font-size:12px;color:var(--text);border-color:rgb(var(--acc) / .25)}
+.dwave .wset b{font-size:16px;color:var(--amber)}
 .dwave .wmark{right:100px}
 .dwave .wzoom{right:53px;width:42px;padding:0;justify-content:center;font:600 12px var(--display);color:var(--muted)}
 .dwave .wlist{right:7px;width:42px;padding:0;justify-content:center;font-size:16px}
@@ -511,6 +519,13 @@ details.bulk[open]{display:grid;gap:10px}
 .dbtn.ch.off{background:#ff4b3e1a;border-color:#ff4b3e77;color:var(--red);text-decoration:line-through}
 .dbtn.ch.off small{color:var(--red)}
 .ahealth{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:#121210}
+.track-sheet{gap:14px}
+.volume-field{padding:12px 13px 10px;border:1px solid rgb(var(--acc) / .28);border-radius:13px;background:linear-gradient(145deg,rgb(var(--acc) / .09),#111110 72%);box-shadow:inset 0 1px 0 #ffffff08}
+.volume-field label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;font-size:14px;font-weight:600;color:var(--text)}
+.volume-field label span{display:grid;gap:2px}
+.volume-field label small{font-weight:400;color:var(--muted);font-size:11.5px}
+.volume-field label b{flex:none;min-width:62px;padding:5px 8px;text-align:center;border:1px solid rgb(var(--acc) / .35);border-radius:8px;background:#0b0b0a;color:var(--amber);font:700 16px var(--display);font-variant-numeric:tabular-nums}
+.volume-field input[type=range]{height:30px;margin:0;accent-color:var(--amber)}
 #audioHealth{display:grid;gap:2px;min-width:0}
 #audioHealth span{font-weight:600;font-size:14px}
 #audioHealth span.ok{color:var(--c-green)}#audioHealth span.bad{color:var(--red)}
@@ -530,8 +545,8 @@ details.bulk[open]{display:grid;gap:10px}
  </header>
 
  <aside class="side">
-  <section class="sl" id="slCard" aria-label="เซ็ตลิสต์และเมโทรนอม">
-   <div class="h"><span class="hl"><i class="lb">SETLIST</i><em id="slPos"></em></span><span class="r"><span id="slTime"></span><button class="slhealth" id="slHealth" title="สถานะนาฬิกาเสียง · แตะเพื่อดู/รีเซ็ต" aria-label="สถานะนาฬิกาเสียง"><i></i><span></span></button><button id="slEdit">แก้ไข</button></span></div>
+  <section class="sl" id="slCard" aria-label="เมโทรนอม">
+   <div class="h"><span class="hl"><i class="lb">METRONOME</i><em id="slPos" hidden></em></span><span class="r"><span id="slTime"></span><button class="slhealth" id="slHealth" title="สถานะนาฬิกาเสียง · แตะเพื่อดู/รีเซ็ต" aria-label="สถานะนาฬิกาเสียง"><i></i><span></span></button><button id="slEdit" hidden>แก้ไข</button></span></div>
    <div class="song"><button class="nav" id="songPrev" aria-label="เพลงก่อนหน้า">‹</button><div class="ti"><b id="songTitle">—</b><small id="songMeta"></small><span class="nx" id="songUp"></span></div><button class="nav" id="songNext" aria-label="เพลงถัดไป">›</button></div>
    <div class="bpmrow"><button class="nav" id="bpmDown" aria-label="ลด BPM">−</button><button class="bpm" id="bpm" title="แตะตามจังหวะเพื่อตั้ง BPM (Tap tempo)" aria-label="Tap tempo"><b><span id="bpmVal">120</span><small>BPM</small></b><span class="dots" id="dots"></span></button><button class="nav" id="bpmUp" aria-label="เพิ่ม BPM">+</button></div>
    <div class="slbtns"><button class="slbtn cnt" id="countIn" title="นับเข้า: คลิกตามจังหวะเพลงแล้วหยุดเอง" aria-label="นับเข้า">1234</button><button class="slbtn play" id="metBtn"><span class="pi">▶</span><span>เล่น</span></button></div>
@@ -560,7 +575,7 @@ details.bulk[open]{display:grid;gap:10px}
    <button class="x" id="installHide" aria-label="ซ่อน">✕</button>
   </div>
   <div class="quick">
-   <button class="qbtn" id="setlistBtn"><span class="e">🎵</span><span>เซ็ตลิสต์<small id="qSetlist">—</small></span></button>
+   <button class="qbtn" id="setlistBtn" hidden><span class="e">🎵</span><span>เซ็ตลิสต์<small id="qSetlist">—</small></span></button>
    <button class="qbtn" id="presetBtn"><span class="e">💾</span><span>พรีเซ็ท<small>ส่ง / โหลด / บันทึก</small></span></button>
    <button class="qbtn" id="wakeTog"><span class="e">☀︎</span><span>กันจอดับ<small id="wakeState">ปิดอยู่</small></span></button>
    <button class="qbtn" id="mixBtn" style="grid-column:1/-1"><span class="e">🎚️</span><span>มิกเซอร์ · แพนเสียงซ้าย/ขวา<small id="qMix">แยกเมโทรนอมและดาต้า</small></span></button>
@@ -587,7 +602,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="sec">อื่นๆ</div>
   <button class="btn wide" id="installBtn">📲 ติดตั้งแอปลงเครื่อง (iPhone / Android)</button>
-  <p class="hint"><b>คีย์บอร์ด / แป้นเหยียบบลูทูธ:</b> <span class="kbd">←</span><span class="kbd">→</span> หรือ PageUp/PageDown เปลี่ยนเพลง · <span class="kbd">Space</span> เปิด/ปิดเมโทรนอม · <span class="kbd">C</span> นับเข้า · <span class="kbd">↑</span><span class="kbd">↓</span> เปลี่ยนหน้า · <span class="kbd">M</span> เปิด/กลับจากดาต้า · <span class="kbd">Esc</span> หยุดการเล่น</p>
+  <p class="hint"><b>คีย์บอร์ด / แป้นเหยียบบลูทูธ:</b> <span class="kbd">←</span><span class="kbd">→</span> หรือ PageUp/PageDown เปลี่ยนหน้าเมโทรนอม (ในหน้าดาต้าใช้เปลี่ยนเพลง) · <span class="kbd">Space</span> เปิด/ปิดเมโทรนอม · <span class="kbd">C</span> นับเข้า · <span class="kbd">↑</span><span class="kbd">↓</span> เปลี่ยนหน้า · <span class="kbd">M</span> เปิด/กลับจากดาต้า · <span class="kbd">Esc</span> หยุดการเล่น</p>
   <p class="hint"><b>ต่อเข้ามิกเซอร์:</b> ใช้สาย 3.5mm/USB-C/Lightning เข้าช่อง Line ของมิกเซอร์ แล้วส่งเข้า Aux/มอนิเตอร์ เปิดเสียงโทรศัพท์สุดแล้วคุมระดับที่มิกเซอร์ iOS 17 ขึ้นไปเมโทรนอมดังได้แม้เปิดโหมดเงียบ · <b>แยกซ้าย/ขวา:</b> ใช้สาย TRS → 2×TS (Y-cable) แล้วตั้งแพนคลิก/ดาต้าในมิกเซอร์ของแอป</p>
  </div>
 </div>
@@ -658,7 +673,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="ppane on" data-pane="send">
    <div class="field"><label for="pName">ชื่อพรีเซ็ท</label><input type="text" id="pName" maxlength="60" placeholder="เช่น โชว์ร้านเหล้า เสาร์นี้"></div>
-   <p class="hint">แชร์ปุ่มเมโทรนอม <b id="pMetCount">0</b> ปุ่ม และเซ็ตลิสต์ <b id="pSlInfo">—</b> ให้เพื่อนในวงโหลดไปใช้ได้ทันที</p>
+   <p class="hint">แชร์ปุ่มเมโทรนอม <b id="pMetCount">0</b> ปุ่มให้เพื่อนในวงโหลดไปใช้ได้ทันที</p>
    <button class="btn go wide" id="pSend">📤 สร้างรหัส &amp; ลิงก์สำหรับส่ง</button>
    <div class="card" id="pResult" hidden>
     <div class="codebox"><div><small>รหัสพรีเซ็ท</small><b id="pCode">——————</b></div><button class="btn" id="pCopyCode">คัดลอก</button></div>
@@ -678,7 +693,6 @@ details.bulk[open]{display:grid;gap:10px}
     <b id="pvName" style="font-size:17px"></b>
     <small id="pvMeta" style="color:var(--muted)"></small>
     <div class="checks">
-     <label><input type="checkbox" id="ckSetlist" checked> เซ็ตลิสต์</label>
      <label><input type="checkbox" id="ckMet" checked> ปุ่มเมโทรนอม</label>
     </div>
     <button class="btn go wide" id="pApply">⬇︎ โหลดพรีเซ็ทนี้</button>
@@ -689,7 +703,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="ppane" data-pane="mine">
    <button class="btn go wide" id="pSaveLocal">+ บันทึกตอนนี้เป็นพรีเซ็ท</button>
    <div class="plist" id="pList"></div>
-   <p class="hint">พรีเซ็ทในเครื่องใช้ได้แม้ไม่มีอินเทอร์เน็ต · ใช้เก็บเซ็ตลิสต์และค่าปุ่มเมโทรนอม</p>
+   <p class="hint">พรีเซ็ทในเครื่องใช้ได้แม้ไม่มีอินเทอร์เน็ต · ใช้เก็บค่าปุ่มเมโทรนอม</p>
   </div>
  </div>
 </div>
@@ -750,7 +764,7 @@ details.bulk[open]{display:grid;gap:10px}
   <canvas id="dCanvas"></canvas>
   <div class="wmsg" id="dMsg">เพิ่มไฟล์ดาต้า (สเตอริโอ: ข้างหนึ่งคลิก ข้างหนึ่งเพลง)</div>
   <div class="dwarn" id="dWarn" hidden><span>⚠ นาฬิกาเสียงเพี้ยน</span><button id="dFix">รีเซ็ตเสียง</button></div>
-  <button class="wbtn wset" id="dSet" aria-label="ตั้งค่าเพลงนี้">⚙︎</button>
+  <button class="wbtn wset" id="dSet" aria-label="ตั้งค่าเพลงนี้"><b>⚙</b><span>ตั้งค่าเพลง</span></button>
   <button class="wbtn wmark" id="dMark"><b>🔖</b>มาร์ก</button>
   <button class="wbtn wzoom" id="dZoom" aria-label="ซูมเวฟ">16s</button>
   <button class="wbtn wlist" id="dMarks" aria-label="รายการมาร์ก">☰</button>
@@ -779,7 +793,7 @@ details.bulk[open]{display:grid;gap:10px}
   <p class="hint">ไฟล์ดาต้าแยกคลิกกับเพลงไว้คนละข้าง ตั้งได้ว่าแต่ละส่วนออกซ้าย กลาง หรือขวา · ส่งเข้ามิกเซอร์ใช้ <b>คลิกซ้าย · เพลงขวา</b> แล้วส่งช่องคลิกเข้าหูวงเท่านั้น</p>
   <div class="btnrow" id="dxPresets"></div>
   <div id="dxChans" style="display:grid;gap:8px"></div>
-  <p class="hint">ปรับ “ความดังเพลงนี้” แยกเป็นรายแทร็กได้ · 100% คือระดับต้นฉบับ · เพิ่มเกิน 100% อาจทำให้เสียงแตกถ้าไฟล์ดังอยู่แล้ว</p>
+  <p class="hint">ปรับความดังรวมและการแพนเสียงคลิก/เพลงได้ที่นี่ · ความดังแยกรายเพลงอยู่ใน ⚙ บนการ์ดเพลงหรือเวฟฟอร์ม</p>
   <div>
    <div class="switch"><div>จบเพลงแล้วเตรียมเพลงถัดไป<small>เลื่อนไปเพลงต่อไปรอไว้ที่ต้นเพลง</small></div><button class="tog" id="dAutoNext" aria-label="เตรียมเพลงถัดไป"></button></div>
    <div class="switch"><div>เล่นเพลงถัดไปต่อทันที<small>ไม่มีช่วงหยุดระหว่างเพลง</small></div><button class="tog" id="dAutoPlay" aria-label="เล่นต่อทันที"></button></div>
@@ -792,9 +806,10 @@ details.bulk[open]{display:grid;gap:10px}
 
 <!-- data track settings -->
 <div class="modal" id="dtmodal" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
- <div class="sheet">
-  <h3 id="dtTitle">ตั้งค่าเพลงนี้</h3>
+ <div class="sheet track-sheet">
+  <div class="head"><h3 id="dtTitle">ตั้งค่าเพลงนี้</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
   <div class="field"><label for="dtName">ชื่อเพลง</label><input type="text" id="dtName" maxlength="60"></div>
+  <div class="volume-field"><label for="dtVol"><span>ความดังเพลงนี้<small>แยกเฉพาะเพลงนี้ · บันทึกอัตโนมัติ · 100% คือระดับต้นฉบับ</small></span><b id="dtVolVal">100%</b></label><input id="dtVol" type="range" min="0" max="1.5" step=".01" value="1"></div>
   <div class="row2">
    <div class="field"><label for="dtBpm">BPM <small id="dtBpmHint"></small></label><input type="text" id="dtBpm" inputmode="numeric" maxlength="3" placeholder="120"></div>
    <div class="field"><label for="dtKey">คีย์</label><input type="text" id="dtKey" maxlength="8" placeholder="เช่น Am"></div>
@@ -864,8 +879,9 @@ details.bulk[open]{display:grid;gap:10px}
  const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const clone=o=>JSON.parse(JSON.stringify(o));
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY))||{}}catch(e){return{}}};
+ const saved=load();
  const st=Object.assign({theme:"banana",presetName:"",presets:[],grid:"3x2",
-  setlists:[clone(DEFAULT_SETLIST)],sl:0,song:0,bpm:120,
+  setlists:[clone(DEFAULT_SETLIST)],sl:0,song:0,bpm:120,metSig:"4/4",metStandaloneV1:false,
   metSound:"click",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,clockMode:"time",showStart:0},load());
  // Migrate old installations: preserve setlists, metronome settings/pads and data, discard removed cue/TTS settings.
  ["pads","targets","target","history","voice","rate","pitch","volume","repeat","chime","prefix","resetTarget","filter","metDuck","duckOff","autoAnnounce"].forEach(k=>delete st[k]);
@@ -873,13 +889,13 @@ details.bulk[open]{display:grid;gap:10px}
  if(!Array.isArray(st.setlists)||!st.setlists.length)st.setlists=[clone(DEFAULT_SETLIST)];
  st.setlists.forEach(s=>{if(!Array.isArray(s.songs))s.songs=[];if(!s.name)s.name="เซ็ตลิสต์"});
  st.sl=clamp(st.sl|0,0,st.setlists.length-1);
+ if(!st.metStandaloneV1){const s=Array.isArray(saved.setlists)?saved.setlists[saved.sl|0]?.songs?.[saved.song|0]:null;if(s){st.bpm=clamp(+s.bpm||st.bpm,30,300);st.metSig=SIGS.includes(s.sig)?s.sig:"4/4"}st.metStandaloneV1=true}
  if(!GRIDS[st.grid])st.grid="3x2";
  st.metPads=(Array.isArray(st.metPads)?st.metPads:clone(DEFAULT_METPADS)).slice(0,60).map(cleanMetPad);
  st.presets=(Array.isArray(st.presets)?st.presets:[]).map(p=>{
-  const setlist=p?.setlist&&Array.isArray(p.setlist.songs)&&p.setlist.songs.length?clone(p.setlist):null;
   const metPads=(Array.isArray(p?.metPads)?p.metPads:[]).slice(0,60).map(cleanMetPad);
-  return {v:1,name:typeof p?.name==="string"?p.name.slice(0,60):"พรีเซ็ท",savedAt:Number.isFinite(+p?.savedAt)?+p.savedAt:Date.now(),setlist,metPads};
- }).filter(p=>p.setlist||p.metPads.length).slice(0,30);
+  return {v:1,name:typeof p?.name==="string"?p.name.slice(0,60):"พรีเซ็ท",savedAt:Number.isFinite(+p?.savedAt)?+p.savedAt:Date.now(),metPads};
+ }).filter(p=>p.metPads.length).slice(0,30);
  if(!SND_OK.includes(st.metSound))st.metSound="click";
  st.mix=Object.fromEntries(Object.keys(MIX_DEF).map(k=>[k,Object.assign({},MIX_DEF[k],st.mix&&typeof st.mix[k]==="object"?st.mix[k]:{})]));
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -887,9 +903,9 @@ details.bulk[open]{display:grid;gap:10px}
  let saveT=0;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(save,300)};
  const curSL=()=>st.setlists[st.sl];
  const fixSong=()=>{st.song=clamp(st.song|0,0,Math.max(0,curSL().songs.length-1))};fixSong();
- const curSong=()=>curSL().songs[st.song];
- const curBpm=()=>curSong()?.bpm||st.bpm||120;
- const curSig=()=>curSong()?.sig||"4/4";
+ const curSong=()=>null;
+ const curBpm=()=>clamp(+st.bpm||120,30,300);
+ const curSig=()=>SIGS.includes(st.metSig)?st.metSig:"4/4";
  const beatsOf=s=>clamp(parseInt(s)||4,1,12);
  const portrait=matchMedia("(orientation: portrait)");
 
@@ -1195,7 +1211,6 @@ details.bulk[open]{display:grid;gap:10px}
   vis.forEach(({p,i},j)=>padsBox.append(metPadEl(p,i,j,per)));
   if(editMode){
    const a=el("button","pad add","+ เพิ่มปุ่มเมโทรนอม");a.onclick=()=>openMetSheet(null);padsBox.append(a);
-   const b=el("button","pad add imp","⇩ สร้างจากเซ็ตลิสต์ “"+curSL().name+"”");b.onclick=importSetlist;padsBox.append(b);
   }else if(!vis.length){const a=el("button","pad add","ยังไม่มีปุ่มเมโทรนอม · แตะเพื่อเพิ่ม");a.onclick=()=>{setEdit(true);openMetSheet(null)};padsBox.append(a)}
   padsBox.append(el("span","filler"));
   layoutPads();page=clamp(page,0,pages-1);padsBox.scrollLeft=page*pageW();paintPager();
@@ -1305,7 +1320,7 @@ details.bulk[open]{display:grid;gap:10px}
  function paintSubs(){
   const v=srcSub();[...$("subs").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",+b.dataset.v===v));
   const s=$("subs").querySelector(".src");s.innerHTML="";
-  s.append(document.createTextNode(met.src?"เมโทรนอม ":"เพลง "),el("b","",met.src?(met.src.label||met.src.bpm+" BPM"):(curSong()?.title||"—")));
+  s.append(document.createTextNode(met.src?"ปุ่ม ":"BPM "),el("b","",met.src?(met.src.label||met.src.bpm+" BPM"):String(srcBpm())));
  }
  function setSub(v){
   if(met.src)met.src.sub=v;else st.metSub=v;save();paintSubs();
@@ -1429,7 +1444,7 @@ details.bulk[open]{display:grid;gap:10px}
    const e=i>=0&&isMet()?padsBox.querySelector('.mpad[data-i="'+i+'"]'):null;
    if(e){const b=e.querySelector(".t b");if(b)b.textContent=v;if(!met.src.label){const q=e.querySelector(".q");if(q)q.textContent=v+" BPM"}}
   }
-  else{const s=curSong();if(s)s.bpm=v;else st.bpm=v}
+  else st.bpm=v;
   saveSoon();paintBpm();
  };
  // step from the tempo that is actually playing (a metronome pad's own BPM when one is selected),
@@ -1643,22 +1658,19 @@ details.bulk[open]{display:grid;gap:10px}
  $("showReset").onclick=()=>{if(confirm("เริ่มจับเวลาโชว์ใหม่จาก 0?")){st.showStart=Date.now();st.clockMode="show";save();tickClock();toast("เริ่มจับเวลาโชว์ใหม่แล้ว")}};
 
  /* ---------- presets: send / load ---------- */
- const snapshot=name=>({v:1,name:(name||st.presetName||"พรีเซ็ทของฉัน").slice(0,60),pads:[],targets:[],settings:{},setlist:clone(curSL()),metPads:clone(st.metPads)});
+ const snapshot=name=>({v:1,name:(name||st.presetName||"พรีเซ็ทของฉัน").slice(0,60),pads:[],targets:[],settings:{},metPads:clone(st.metPads)});
  const clean=raw=>{
   if(!raw||typeof raw!=="object")throw new Error("ไฟล์/รหัสนี้ไม่ใช่พรีเซ็ทของ Banana Cue");
   const str=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
   const num=(v,lo,hi)=>typeof v==="number"&&isFinite(v)?Math.min(hi,Math.max(lo,v)):undefined;
-  const rs=raw.setlist;
-  const setlist=rs&&typeof rs==="object"&&Array.isArray(rs.songs)?{name:str(rs.name,60)||"เซ็ตลิสต์",songs:rs.songs.slice(0,100).map(s=>({
-   title:str(s?.title,60),bpm:Math.round(num(s?.bpm,30,300)??120),sig:SIGS.includes(s?.sig)?s.sig:"4/4",key:str(s?.key,8),note:str(s?.note,120)})).filter(s=>s.title)}:null;
   const metPads=(Array.isArray(raw.metPads)?raw.metPads:[]).slice(0,60).map(cleanMetPad);
-  return {v:1,name:str(raw.name,60)||"พรีเซ็ทไม่มีชื่อ",pads:[],targets:[],settings:{},setlist:setlist&&setlist.songs.length?setlist:null,metPads,code:str(raw.code,12)};
+  return {v:1,name:str(raw.name,60)||"พรีเซ็ทไม่มีชื่อ",pads:[],targets:[],settings:{},metPads,code:str(raw.code,12)};
  };
  const status=(id,t,kind)=>{const e=$(id);e.textContent=t||"";e.className="status"+(kind?" "+kind:"")};
  const linkFor=code=>location.origin+"/?preset="+code;
  const openPresets=tab=>{
   closeM("menu");
-  $("pName").value=st.presetName;$("pMetCount").textContent=st.metPads.length;$("pSlInfo").textContent="“"+curSL().name+"” ("+curSL().songs.length+" เพลง)";
+  $("pName").value=st.presetName;$("pMetCount").textContent=st.metPads.length;
   showTab(tab||"send");renderMine();openM("pmodal");
  };
  const closePresets=()=>closeM("pmodal");
@@ -1672,7 +1684,7 @@ details.bulk[open]{display:grid;gap:10px}
 
  let sentCode="";
  $("pSend").onclick=async()=>{
-  if(!st.metPads.length&&!curSL().songs.length){status("pSendStatus","เพิ่มเซ็ตลิสต์หรือปุ่มเมโทรนอมก่อน","err");return}
+  if(!st.metPads.length){status("pSendStatus","เพิ่มปุ่มเมโทรนอมก่อน","err");return}
   st.presetName=$("pName").value.trim().slice(0,60);save();
   const btn=$("pSend");btn.disabled=true;status("pSendStatus","กำลังสร้างรหัส…");
   try{
@@ -1713,9 +1725,7 @@ details.bulk[open]{display:grid;gap:10px}
   $("pvName").textContent=p.name;
   const parts=[];
   if(p.metPads.length)parts.push("เมโทรนอม "+p.metPads.length+" ปุ่ม");
-  if(p.setlist)parts.push("เซ็ตลิสต์ "+p.setlist.songs.length+" เพลง");
-  $("pvMeta").textContent=parts.join(" · ")||"พรีเซ็ทนี้ไม่มีเซ็ตลิสต์หรือปุ่มเมโทรนอม";
-  $("ckSetlist").disabled=!p.setlist;$("ckSetlist").checked=!!p.setlist;
+  $("pvMeta").textContent=parts.join(" · ")||"พรีเซ็ทนี้ไม่มีปุ่มเมโทรนอม";
   $("ckMet").disabled=!p.metPads.length;$("ckMet").checked=!!p.metPads.length;
   $("pPreview").hidden=false;
  };
@@ -1739,20 +1749,15 @@ details.bulk[open]{display:grid;gap:10px}
   catch(err){status("pLoadStatus",err instanceof SyntaxError?"อ่านไฟล์ไม่ได้":err.message,"err");$("pPreview").hidden=true}
  });
 
- const applyPreset=(p,{setlist=true,metPads=true}={})=>{
+ const applyPreset=(p,{metPads=true}={})=>{
   if(metPads&&p.metPads?.length){if(met.src&&met.on)metStop();met.src=null;st.metPads=clone(p.metPads)}
-  if(setlist&&p.setlist?.songs?.length){
-   const s=clone(p.setlist),k=st.setlists.findIndex(x=>x.name===s.name);
-   if(k>=0){st.setlists[k]=s;st.sl=k}else{st.setlists.unshift(s);st.setlists=st.setlists.slice(0,20);st.sl=0}
-   st.song=0;metRestart();
-  }
   st.presetName=p.name||st.presetName;page=0;st.mode="met";
   save();renderPads(true);syncSettings();renderSong();paintMet();
  };
  $("pApply").onclick=()=>{
   if(!pending)return;
-  const opt={setlist:$("ckSetlist").checked,metPads:$("ckMet").checked};
-  if(!opt.setlist&&!opt.metPads){toast("เลือกข้อมูลที่จะโหลดก่อน");return}
+  const opt={metPads:$("ckMet").checked};
+  if(!opt.metPads){toast("เลือกปุ่มเมโทรนอมก่อน");return}
   applyPreset(pending,opt);closePresets();toast("โหลดพรีเซ็ท “"+pending.name+"” แล้ว");
  };
  $("pKeep").onclick=()=>{if(pending){keepLocal(pending);toast("บันทึกไว้ในเครื่องแล้ว");showTab("mine");renderMine()}};
@@ -1767,9 +1772,9 @@ details.bulk[open]{display:grid;gap:10px}
   if(!st.presets?.length){box.append(el("p","empty","ยังไม่มีพรีเซ็ทที่บันทึกไว้"));return}
   st.presets.forEach((p,idx)=>{
    const row=el("div","pitem"),info=el("div");
-   info.append(el("b","",p.name),el("small","",(p.metPads?.length?"เมโทรนอม "+p.metPads.length+" ปุ่ม":"")+(p.setlist?.songs?.length?(p.metPads?.length?" · ":"")+p.setlist.songs.length+" เพลง":"")+" · "+new Date(p.savedAt).toLocaleDateString("th-TH",{day:"numeric",month:"short"})));
+   info.append(el("b","",p.name),el("small","","เมโทรนอม "+(p.metPads?.length||0)+" ปุ่ม · "+new Date(p.savedAt).toLocaleDateString("th-TH",{day:"numeric",month:"short"})));
    const ld=el("button","btn go","โหลด");
-   ld.onclick=()=>{if(confirm("โหลดเซ็ตลิสต์/เมโทรนอม “"+p.name+"”?")){applyPreset(clean(p));closePresets();toast("โหลดพรีเซ็ท “"+p.name+"” แล้ว")}};
+   ld.onclick=()=>{if(confirm("โหลดปุ่มเมโทรนอม “"+p.name+"”?")){applyPreset(clean(p));closePresets();toast("โหลดพรีเซ็ท “"+p.name+"” แล้ว")}};
    const del=el("button","btn danger","ลบ");del.setAttribute("aria-label","ลบ "+p.name);
    del.onclick=()=>{if(confirm("ลบพรีเซ็ท “"+p.name+"”?")){st.presets.splice(idx,1);save();renderMine()}};
    row.append(info,ld,del);box.append(row);
@@ -2047,11 +2052,14 @@ details.bulk[open]{display:grid;gap:10px}
    const cur=i===D.cur,b=el("div","dcard"+(cur?" cur":"")+(i===D.cur+1?" nxt":"")+(i===dp.queued?" queued":""));b.setAttribute("role","button");b.tabIndex=0;
    if(cur&&dp.pk){const k=el("canvas");miniWave(k,dp.pk[t.clickCh===1?0:1]);b.append(k)}
    const st_=cur?curState(t):i===D.cur+1?"ถัดไป":i===dp.queued?"แตะอีกครั้ง":"";
-   const k=el("span","k");k.append(el("span","",pad2(i+1)),el("em","",st_));
+   const k=el("span","k"),num=el("span","",pad2(i+1)),state=el("em","",st_),settings=el("button","tset","⚙");
+   settings.type="button";settings.setAttribute("aria-label","ตั้งค่าเพลง "+t.title);settings.title="ตั้งค่าเพลง";settings.onclick=e=>{e.stopPropagation();openTrackSet(i)};k.append(num,state,settings);
    const del=el("button","del","✕");del.setAttribute("aria-label","ลบ "+t.title);del.onclick=e=>{e.stopPropagation();delTrack(i)};
    const ml=el("button","mvl","‹"),mr=el("button","mvr","›");
    ml.onclick=e=>{e.stopPropagation();moveTrack(i,-1)};mr.onclick=e=>{e.stopPropagation();moveTrack(i,1)};
-   b.append(k,el("b","ti",t.title),el("small","",[t.bpm?t.bpm+" BPM":"— BPM",t.key||"",fmtMS(t.dur)].filter(Boolean).join(" · ")),del,ml,mr);
+   const meta=el("small","",[t.bpm?t.bpm+" BPM":"— BPM",t.key||"",fmtMS(t.dur)].filter(Boolean).join(" · "));
+   meta.append(el("span","voltag","VOL "+Math.round(clamp(+t.vol||0,0,1.5)*100)+"%"));
+   b.append(k,el("b","ti",t.title),meta,del,ml,mr);
    b.onclick=()=>pickTrack(i);
    box.append(b);
   });
@@ -2163,9 +2171,17 @@ details.bulk[open]{display:grid;gap:10px}
   const t=D.tracks[i];if(!t){$("dFile").click();return}
   dtIdx=i;dtCh=t.clickCh===1?1:0;
   $("dtName").value=t.title;$("dtBpm").value=t.bpm||"";$("dtKey").value=t.key||"";$("dtBpmHint").textContent=t.dur?"ยาว "+fmtMS(t.dur):"";
+  $("dtVol").value=clamp(Number.isFinite(+t.vol)?+t.vol:1,0,1.5);$("dtVolVal").textContent=pct(+$("dtVol").value);
   paintSeg("dtCh","c",dtCh);openM("dtmodal");
  }
  [...$("dtCh").children].forEach(b=>b.onclick=()=>{dtCh=+b.dataset.c;paintSeg("dtCh","c",dtCh)});
+ $("dtVol").addEventListener("input",()=>{
+  const t=D.tracks[dtIdx];if(!t)return;const v=clamp(+$("dtVol").value,0,1.5);t.vol=v;$("dtVolVal").textContent=pct(v);
+  if(dtIdx===D.cur&&dp.volNode&&actx)dp.volNode.gain.setTargetAtTime(v,actx.currentTime,.03);
+  const tag=$("dList").querySelectorAll(".dcard")[dtIdx]?.querySelector(".voltag");if(tag)tag.textContent="VOL "+Math.round(v*100)+"%";
+  saveSoon();
+ });
+ $("dtVol").addEventListener("change",save);
  $("dtSave").onclick=()=>{
   const t=D.tracks[dtIdx];if(!t)return;
   t.title=$("dtName").value.trim().slice(0,60)||t.title;
@@ -2219,7 +2235,6 @@ details.bulk[open]{display:grid;gap:10px}
   const mc=el("div","chan"+(st.mix.track.mute?" off":"")),mh=el("div","ch"),mn=el("b","","รวมดาต้า (มาสเตอร์)");mn.append(el("small","","ความดังรวมของทั้งไฟล์"));
   const mmu=el("button","mute"+(st.mix.track.mute?" on":""),"MUTE");mmu.onclick=()=>{st.mix.track.mute=!st.mix.track.mute;save();dataMix();renderDMix()};
   mh.append(el("span","e","🎛️"),mn,mmu);mc.append(mh,slider("VOL",0,1,.05,st.mix.track.vol,pct,v=>{st.mix.track.vol=v;dataMix();saveSoon()}));box.append(mc);
-  const t=DT();if(t){const tc=el("div","chan"),th=el("div","ch"),tn=el("b","","ความดังเพลงนี้");tn.append(el("small","",t.title+" · บันทึกแยกเฉพาะเพลงนี้"));th.append(el("span","e","🎚️"),tn);tc.append(th,slider("VOL",0,1.5,.01,trackVol(),pct,v=>{t.vol=v;if(dp.volNode&&actx)dp.volNode.gain.setTargetAtTime(v,actx.currentTime,.03);saveSoon()}));box.append(tc)}
   $("dAutoNext").classList.toggle("on",!!D.autoNext);$("dAutoPlay").classList.toggle("on",!!D.autoPlay);
  }
  [["คลิกซ้าย · เพลงขวา",-1,1,false],["คลิกขวา · เพลงซ้าย",1,-1,false],["ฟังในหู (รวมกลาง)",0,0,false],["เพลงอย่างเดียว",0,0,true]].forEach(([t,cp,mp,cm])=>{
@@ -2274,8 +2289,8 @@ details.bulk[open]{display:grid;gap:10px}
    return;
   }
   if(k==="Space"){e.preventDefault();metToggle()}
-  else if(k==="ArrowRight"||k==="PageDown"){e.preventDefault();changeSong(1)}
-  else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();changeSong(-1)}
+  else if(k==="ArrowRight"||k==="PageDown"){e.preventDefault();goPage(page+1)}
+  else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();goPage(page-1)}
   else if(k==="ArrowDown"){e.preventDefault();goPage(page+1)}
   else if(k==="ArrowUp"){e.preventDefault();goPage(page-1)}
   else if(k==="KeyC")countIn();
