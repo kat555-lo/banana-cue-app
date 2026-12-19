@@ -1090,9 +1090,9 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-pattern-card.pad.add{min-height:72px;padding:4px;background:transparent;border:1.5px dashed var(--edge2);box-shadow:none;align-items:center;justify-content:center;color:var(--muted);font:500 clamp(18px,2.8vw,28px) var(--display)}
 .loop-pattern-card.pad.add::before{display:none}
 .loop-pattern-card.pad.add:active{border-color:var(--amber);color:var(--amber);transform:scale(.98)}
-.loop-pattern-card.pad.queued{border:2px solid var(--c-green);background:color-mix(in srgb,var(--c-green) 28%,#141413);box-shadow:0 0 0 1px #fff,0 0 15px color-mix(in srgb,var(--c-green) 58%,transparent)}
-.loop-pattern-card.pad.queued.beat-flash{animation:queuedBeatFlash .32s ease-out both}
-@keyframes queuedBeatFlash{0%,100%{filter:brightness(1.08);border-color:var(--c-green);box-shadow:0 0 0 1px #fff,0 0 16px color-mix(in srgb,var(--c-green) 62%,transparent)}28%{filter:brightness(1.85);border-color:#fff;background:color-mix(in srgb,var(--c-green) 60%,#fff);box-shadow:inset 0 0 0 2px #fff,0 0 0 3px #fff,0 0 26px color-mix(in srgb,var(--c-green) 95%,transparent),0 0 44px color-mix(in srgb,var(--c-green) 65%,transparent)}}
+.loop-pattern-card.pad.queued{border:2px solid #d8d7d1;background:color-mix(in srgb,#fff 6%,#141413);box-shadow:0 0 8px #ffffff22}
+.loop-pattern-card.pad.queued.beat-flash{animation:queuedBeatFlash .4s cubic-bezier(.2,.6,.35,1) both}
+@keyframes queuedBeatFlash{0%,100%{filter:brightness(1);border-color:#d8d7d1;box-shadow:0 0 7px #ffffff22}35%{filter:brightness(1.14);border-color:#fff;background:color-mix(in srgb,#fff 15%,#141413);box-shadow:0 0 12px #ffffff38}}
 @media(prefers-reduced-motion:reduce){.loop-pattern-card.pad.queued.beat-flash{animation:none}}
 @media(max-width:680px){.key-row{grid-template-columns:1fr}.key-row-actions{justify-content:flex-end}.key-row-rights{grid-column:1}}
 @media(max-height:450px) and (orientation:landscape){.key-gate-card{width:min(100%,390px);gap:10px;padding:17px}.key-gate-card input{height:56px}.key-gate-card button{height:50px}.loop-editor-head #loopEditorPlay{min-width:48px;padding:5px 6px;font-size:11px}}
@@ -1111,7 +1111,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.7</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.8</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
