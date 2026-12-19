@@ -30,6 +30,29 @@ const hashText = async value => {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 };
+const keyVaultCryptoKey = async () => {
+  const secret = str(process.env.BANANA_CUE_OWNER_KEY, 160);
+  if (!secret) return null;
+  const material = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("banana-cue-key-vault:v1:" + secret));
+  return crypto.subtle.importKey("raw", material, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+};
+const base64url = bytes => btoa(Array.from(bytes, b => String.fromCharCode(b)).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+const fromBase64url = value => Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - value.length % 4) % 4)), c => c.charCodeAt(0));
+async function encryptKey(value) {
+  const key = await keyVaultCryptoKey(); if (!key) throw new Error("ไม่พบกุญแจสำหรับเข้ารหัสคีย์");
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(value));
+  return `${base64url(iv)}.${base64url(new Uint8Array(cipher))}`;
+}
+async function decryptKey(value) {
+  if (!value || typeof value !== "string") return null;
+  try {
+    const [iv, cipher] = value.split("."); if (!iv || !cipher) return null;
+    const key = await keyVaultCryptoKey(); if (!key) return null;
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64url(iv) }, key, fromBase64url(cipher));
+    return new TextDecoder().decode(plain);
+  } catch { return null; }
+}
 const cleanPermissions = raw => Object.fromEntries(PERMISSIONS.map(k => [k, raw?.[k] === true]));
 const STATE_FIELDS = {
   metronome: ["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metPads"],
@@ -178,7 +201,8 @@ async function handleAuth(req, parts) {
     if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
     const listing = await keyStore.list({ prefix: "key:" });
     const rows = await Promise.all(listing.blobs.map(x => keyStore.get(x.key, { type: "json" })));
-    return json({ keys: rows.filter(x => x && !x.revokedAt).map(publicKeyInfo).sort((a, b) => Number(b.owner) - Number(a.owner) || a.name.localeCompare(b.name, "th")) });
+    const keys = await Promise.all(rows.filter(x => x && !x.revokedAt).map(async record => ({ ...publicKeyInfo(record), key: await decryptKey(record.keyCipher) })));
+    return json({ keys: keys.sort((a, b) => Number(b.owner) - Number(a.owner) || a.name.localeCompare(b.name, "th")) });
   }
   if (route[0] === "keys" && route.length === 1 && method === "POST") {
     if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
@@ -198,11 +222,27 @@ async function handleAuth(req, parts) {
       }
       if (!plaintext) return json({ error: "สร้างคีย์ไม่สำเร็จ ลองอีกครั้ง" }, 503);
     }
+    let keyCipher; try { keyCipher = await encryptKey(plaintext); } catch { return json({ error: "เข้ารหัสคีย์ไม่สำเร็จ · ตรวจค่ากุญแจเซิร์ฟเวอร์" }, 503); }
     const id = randomToken(12), record = { id, accountId: randomToken(16), keyHash: hash, name,
       owner: false, permissions: cleanPermissions(parsed.value?.permissions), createdAt: new Date().toISOString(),
-      activeSessionHash: null, activeDeviceId: "", activeDeviceLabel: "" };
+      activeSessionHash: null, activeDeviceId: "", activeDeviceLabel: "", keyCipher };
     await keyStore.setJSON(keyBlob(hash), record); await keyStore.setJSON(`id:${id}`, { keyHash: hash });
     return json({ key: plaintext, keyInfo: publicKeyInfo(record) }, 201);
+  }
+  if (route[0] === "keys" && route.length === 3 && route[2] === "rotate" && method === "POST") {
+    if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
+    const record = await findKeyById(route[1]); if (!record || record.owner) return json({ error: "ไม่พบคีย์" }, 404);
+    const plaintext = "BC-" + randomToken(24), newHash = await hashText(plaintext);
+    if (await keyStore.get(keyBlob(newHash), { type: "json" })) return json({ error: "สร้างคีย์ไม่สำเร็จ · ลองอีกครั้ง" }, 503);
+    let keyCipher; try { keyCipher = await encryptKey(plaintext); } catch { return json({ error: "เข้ารหัสคีย์ไม่สำเร็จ · ตรวจค่ากุญแจเซิร์ฟเวอร์" }, 503); }
+    const oldHash = record.keyHash, oldSessionHash = record.activeSessionHash;
+    record.keyHash = newHash; record.keyCipher = keyCipher;
+    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = "";
+    await keyStore.setJSON(keyBlob(newHash), record);
+    await keyStore.setJSON(`id:${record.id}`, { keyHash: newHash });
+    await keyStore.delete(keyBlob(oldHash));
+    if (oldSessionHash) await sessionStore.delete(`session:${oldSessionHash}`);
+    return json({ key: plaintext, keyInfo: publicKeyInfo(record) });
   }
   if (route[0] === "keys" && route.length === 2 && method === "PATCH") {
     if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);

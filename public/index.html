@@ -1078,6 +1078,7 @@ details.bulk[open]{display:grid;gap:10px}
 .key-row-head{display:flex;align-items:center;gap:7px;min-width:0}.key-row-head input{min-width:0;height:36px}.key-row-head small{flex:none;color:var(--muted);font-size:10px}
 .key-row-rights{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 10px}.key-row-rights label{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:10px}.key-row-rights input{width:15px;height:15px;margin:0;accent-color:var(--amber)}
 .key-row-actions{display:flex;gap:5px}.key-row-actions button{padding:6px 8px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:10px}.key-row-actions .danger{color:var(--red)}
+.key-secret-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:8px;border:1px solid var(--edge);border-radius:8px;background:#0c0c0b}.key-secret-row code{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--amber);font:700 13px var(--display);letter-spacing:.05em}.key-secret-row small{flex:1;min-width:180px;color:var(--muted);font-size:11px}.key-secret-row button{min-height:34px;padding:5px 10px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:11px}
 .loop-color-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .loop-color-choice{min-height:58px;display:grid;place-items:center;gap:3px;border:1px solid var(--edge2);border-radius:11px;background:#111110;color:var(--muted);font-size:10px}
 .loop-color-choice i{width:22px;height:22px;border:2px solid #ffffff66;border-radius:50%;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
@@ -1109,7 +1110,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.4</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.5</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -1229,7 +1230,7 @@ details.bulk[open]{display:grid;gap:10px}
    <div class="key-rights" id="keyCreateRights"></div>
    <button class="btn go wide" type="submit">＋ สร้างคีย์</button>
   </form>
-  <div class="key-created" id="keyCreated" hidden><b>คีย์ใหม่ · คัดลอกและส่งให้ผู้ใช้</b><code id="keyCreatedValue"></code><button class="btn" id="keyCopyCreated" type="button">คัดลอกคีย์</button></div>
+  <div class="key-created" id="keyCreated" hidden><b>คีย์ใหม่ · แสดงและคัดลอกได้จากรายการด้านล่าง</b><code id="keyCreatedValue"></code><button class="btn" id="keyCopyCreated" type="button">คัดลอกคีย์</button></div>
   <div class="key-list" id="keyList"></div>
  </div>
 </div>
@@ -3695,9 +3696,37 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
 	 }
  $("keyGateForm").addEventListener("submit",async e=>{e.preventDefault();const key=$("keyGateInput").value.trim();if(!key){$("keyGate").classList.add("has-error");return}authSetBusy(true);try{const {body}=await authFetch("login",{method:"POST",body:JSON.stringify({key,deviceId,deviceLabel:navigator.userAgent.includes("iPhone")?"iPhone":"อุปกรณ์ที่ลงชื่อเข้าใช้"})});cloudRevision=0;lastPushed="";unlockApp(body.profile);await authSyncCycle(true);renderLoopUI();toast("เข้าสู่ระบบแล้ว · ข้อมูล Data ยังคงอยู่ในเครื่องนี้")}catch(err){if(err.status===401)showKeyGate("คีย์ไม่ถูกต้องหรือถูกยกเลิก");else toast(err.message||"เข้าสู่ระบบไม่ได้ · ตรวจอินเทอร์เน็ต")}finally{authSetBusy(false)}});
  $("keyLogout").onclick=async()=>{try{await authFetch("logout",{method:"POST",body:"{}"})}catch(_){}showKeyGate()};
- async function renderKeyManager(){if(!authProfile?.owner)return;const box=$("keyList");box.innerHTML="กำลังโหลด…";$("keyCreated").hidden=true;try{const {body}=await authFetch("keys");box.innerHTML="";for(const info of body.keys){const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input");name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");head.append(name,el("small","",info.owner?"OWNER":info.active?"ใช้อยู่: "+(info.device||"อุปกรณ์"):"ว่าง"));const rights=el("div","key-row-rights");for(const [perm,label] of Object.entries(PERM_LABELS)){const l=el("label"),cb=el("input");cb.type="checkbox";cb.checked=info.owner||info.permissions?.[perm]===true;cb.disabled=info.owner;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));rights.append(l)}const actions=el("div","key-row-actions"),saveBtn=el("button","","บันทึก"),delBtn=el("button","danger","ลบ");saveBtn.type=delBtn.type="button";saveBtn.disabled=info.owner;saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions})});toast("บันทึกสิทธิ์คีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};delBtn.disabled=info.owner;delBtn.onclick=async()=>{if(!confirm("ลบคีย์ “"+info.name+"” และข้อมูล cloud ของคีย์นี้ใช่ไหม?"))return;try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"DELETE"});toast("ลบคีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};actions.append(saveBtn,delBtn);row.append(head,rights,actions);box.append(row)}if(!body.keys.length)box.append(el("p","hint","ยังไม่มีคีย์ผู้ใช้"))}catch(err){box.textContent=err.message}}
+ async function renderKeyManager({keepCreated=false}={}){
+  if(!authProfile?.owner)return;
+  const box=$("keyList");box.innerHTML="กำลังโหลด…";if(!keepCreated)$("keyCreated").hidden=true;
+  try{
+   const {body}=await authFetch("keys");box.innerHTML="";
+   for(const info of body.keys){
+    const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input");name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");
+    head.append(name,el("small","",info.owner?"OWNER":info.active?"ใช้อยู่: "+(info.device||"อุปกรณ์"):"ว่าง"));
+    const rights=el("div","key-row-rights");
+    for(const [perm,label] of Object.entries(PERM_LABELS)){const l=el("label"),cb=el("input");cb.type="checkbox";cb.checked=info.owner||info.permissions?.[perm]===true;cb.disabled=info.owner;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));rights.append(l)}
+    if(!info.owner){
+     const secretRow=el("div","key-secret-row");
+     if(info.key){
+      const secret=el("code","", "••••••••"),reveal=el("button","","แสดง"),copyBtn=el("button","","คัดลอก");let shown=false;
+      reveal.type=copyBtn.type="button";reveal.onclick=()=>{shown=!shown;secret.textContent=shown?info.key:"••••••••";reveal.textContent=shown?"ซ่อน":"แสดง"};copyBtn.onclick=()=>copy(info.key);secretRow.append(secret,reveal,copyBtn);
+     }else{
+      secretRow.append(el("small","key-legacy-note","คีย์เดิมกู้คืนไม่ได้จากข้อมูลที่มี"));
+      const rotate=el("button","","ออกคีย์ใหม่");rotate.type="button";rotate.onclick=async()=>{if(!confirm("คีย์เดิมนี้กู้คืนไม่ได้ การออกคีย์ใหม่จะทำให้คีย์เดิมใช้เข้าสู่ระบบไม่ได้ และอุปกรณ์ที่ใช้อยู่ต้องกรอกคีย์ใหม่ ยืนยันหรือไม่?"))return;try{const {body:rotated}=await authFetch("keys/"+encodeURIComponent(info.id)+"/rotate",{method:"POST"});$("keyCreatedValue").textContent=rotated.key;$("keyCreated").hidden=false;await renderKeyManager({keepCreated:true});toast("ออกคีย์ใหม่แล้ว · คัดลอกคีย์ใหม่ให้ผู้ใช้") }catch(err){toast(err.message)}};secretRow.append(rotate);
+     }
+     row.append(secretRow);
+    }
+    const actions=el("div","key-row-actions"),saveBtn=el("button","","บันทึก"),delBtn=el("button","danger","ลบ");saveBtn.type=delBtn.type="button";saveBtn.disabled=info.owner;
+    saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions})});toast("บันทึกสิทธิ์คีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};
+    delBtn.disabled=info.owner;delBtn.onclick=async()=>{if(!confirm("ลบคีย์ “"+info.name+"” และข้อมูล cloud ของคีย์นี้ใช่ไหม?"))return;try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"DELETE"});toast("ลบคีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};
+    actions.append(saveBtn,delBtn);row.append(head,rights,actions);box.append(row);
+   }
+   if(!body.keys.length)box.append(el("p","hint","ยังไม่มีคีย์ผู้ใช้"));
+  }catch(err){box.textContent=err.message}
+ }
  const keyCreateRights=$("keyCreateRights");Object.entries(PERM_LABELS).forEach(([perm,label])=>{const l=el("label","key-right"),cb=el("input");cb.type="checkbox";cb.checked=true;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));keyCreateRights.append(l)});
- $("keyCreateForm").addEventListener("submit",async e=>{e.preventDefault();if(!authProfile?.owner)return;const name=$("keyCreateName").value.trim(),custom=$("keyCreateValue").value.trim(),permissions={};keyCreateRights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const {body}=await authFetch("keys",{method:"POST",body:JSON.stringify({name,key:custom||undefined,permissions})});$("keyCreatedValue").textContent=body.key;$("keyCreated").hidden=false;$("keyCreateName").value="";$("keyCreateValue").value="";toast("สร้างคีย์แล้ว · คัดลอกเก็บไว้ครั้งนี้") ;renderKeyManager()}catch(err){toast(err.message)}});
+ $("keyCreateForm").addEventListener("submit",async e=>{e.preventDefault();if(!authProfile?.owner)return;const name=$("keyCreateName").value.trim(),custom=$("keyCreateValue").value.trim(),permissions={};keyCreateRights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const {body}=await authFetch("keys",{method:"POST",body:JSON.stringify({name,key:custom||undefined,permissions})});$("keyCreatedValue").textContent=body.key;$("keyCreated").hidden=false;$("keyCreateName").value="";$("keyCreateValue").value="";toast("สร้างคีย์แล้ว · ดูหรือคัดลอกได้จากรายการ") ;renderKeyManager({keepCreated:true})}catch(err){toast(err.message)}});
  $("keyCopyCreated").onclick=()=>copy($("keyCreatedValue").textContent);$("keyManageBtn").onclick=()=>{closeM("menu");renderKeyManager();openM("keyManagerModal")};
  document.addEventListener("click",e=>{const target=e.target.closest("#presetBtn,#menuBtn,[data-m='met'],[data-m='loop'],[data-m='data']");if(!target)return;const p=target.id==="presetBtn"?"presets":target.id==="menuBtn"?"settings":target.dataset.m==="met"?"metronome":target.dataset.m;if(!hasPerm(p)){e.preventDefault();e.stopImmediatePropagation();toast("คีย์นี้ยังไม่ได้รับสิทธิ์ "+(PERM_LABELS[p]||p));return}},{capture:true});
  $("keyGate").hidden=false;authSyncCycle(true);syncTimer=setInterval(()=>authSyncCycle(false),SYNC_INTERVAL);window.addEventListener("online",()=>authSyncCycle(false));
