@@ -1110,7 +1110,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.5</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.6</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -2564,16 +2564,20 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 
  /* ---------- metronome transport ---------- */
  /* ---------- wake lock ---------- */
- let lock=null,wantLock=false;
+ let lock=null,wantLock=false,lockRequest=null;
  const paintWake=()=>{$("wakeTog").classList.toggle("on",wantLock);$("wakeState").textContent=wantLock?"เปิดอยู่":"ปิดอยู่"};
- const reqLock=async()=>{try{lock=await navigator.wakeLock.request("screen");lock.addEventListener("release",()=>{lock=null})}catch(e){wantLock=false;paintWake()}};
+ const reqLock=async()=>{
+  if(lock)return lock;if(lockRequest)return lockRequest;
+  lockRequest=(async()=>{try{const requested=await navigator.wakeLock.request("screen");if(!wantLock){await requested.release();return null}lock=requested;requested.addEventListener("release",()=>{if(lock===requested)lock=null});return requested}catch(e){wantLock=false;paintWake();return null}finally{lockRequest=null}})();
+  return lockRequest;
+ };
  async function setWake(on,quiet){
   if(!("wakeLock" in navigator)){if(!quiet)toast("เครื่องนี้ไม่รองรับ · ตั้งล็อกหน้าจออัตโนมัติเป็น “ไม่ใช้” แทน");return}
   wantLock=on;paintWake();
-  if(on){await reqLock();if(wantLock&&!quiet)toast("หน้าจอจะไม่ดับระหว่างเล่น")}
-  else{try{await lock?.release()}catch(e){}lock=null;if(!quiet)toast("ปิดกันจอดับแล้ว")}
+ if(on){await reqLock();if(wantLock&&!quiet)toast("หน้าจอจะไม่ดับระหว่างเล่น")}
+ else{try{await lock?.release()}catch(e){}lock=null;if(!quiet)toast("ปิดกันจอดับแล้ว")}
  }
- $("wakeTog").onclick=()=>{met.lockedByMet=false;setWake(!wantLock)};
+ $("wakeTog").onclick=()=>{met.lockedByMet=false;loop.locked=false;setWake(!wantLock)};
  document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState!=="visible")return;
   if(wantLock&&!lock)reqLock();
@@ -2612,7 +2616,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 })();
 
 	 /* ---------- independent rhythm-box loop engine ---------- */
-	 const loop={playing:false,starting:false,wantResume:false,token:0,timer:0,raf:0,current:"A",queued:null,stopAtStep:null,restartAtStep:null,stopTimer:0,step:0,nextAt:0,q:[],visualStep:-1,
+	 const loop={playing:false,starting:false,locked:false,wantResume:false,token:0,timer:0,raf:0,current:"A",queued:null,stopAtStep:null,restartAtStep:null,stopTimer:0,step:0,nextAt:0,q:[],visualStep:-1,
 	  graph:null,sources:new Set(),sampleBuffers:{},sampleCtx:null,noise:null,noiseCtx:null,taps:[],auditionSource:null,auditionLane:null,auditionTimer:0};
 	 const loopSampleKey=id=>"loop-sample:"+id;
 	 function createLoopLaneNode(l,master){
@@ -2882,12 +2886,14 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
 	  if(ctx.state!=="running"){loop.starting=false;loopTransportPaint();toast("เสียงยังไม่พร้อม · แตะเล่นลูปอีกครั้ง");return}
 	  loop.starting=false;loop.playing=true;loop.step=0;loop.nextAt=ctx.currentTime+.025;loop.q=[];loop.visualStep=-1;loop.restartAtStep=null;loopApplyMix();
 	  clearInterval(loop.timer);loop.timer=setInterval(loopSchedule,20);loopSchedule();cancelAnimationFrame(loop.raf);loop.raf=requestAnimationFrame(loopVisual);loopTransportPaint();renderLoopPatternButtons();
+	  if(!wantLock&&"wakeLock" in navigator&&!loop.locked){loop.locked=true;setWake(true,true)}
 	 }
 	  function stopLoop(preserveResume=false,preserveSources=false){
 	  const resume=loop.wantResume;loop.token++;loop.starting=false;loop.playing=false;clearInterval(loop.timer);clearTimeout(loop.stopTimer);loop.stopTimer=0;loop.stopAtStep=null;loop.restartAtStep=null;cancelAnimationFrame(loop.raf);loop.q=[];loop.queued=null;loop.step=0;loop.visualStep=-1;
-  if(!preserveSources){loop.sources.forEach(s=>{try{s.stop()}catch(e){}});loop.sources.clear()}loop.wantResume=preserveResume&&resume;
-  if(loopViewOpen){renderLoopGrid();renderLoopPatternButtons()}loopTransportPaint();
- }
+	  if(!preserveSources){loop.sources.forEach(s=>{try{s.stop()}catch(e){}});loop.sources.clear()}loop.wantResume=preserveResume&&resume;
+	  if(loopViewOpen){renderLoopGrid();renderLoopPatternButtons()}loopTransportPaint();
+	  if(loop.locked){loop.locked=false;if(!met.lockedByMet&&!dp.locked)setWake(false,true)}
+	 }
 	 function toggleLoop(){if(!hasPerm("loop")){if(loop.playing||loop.starting)stopLoop();return}if(loop.playing||loop.starting)stopLoop();else startLoop()}
 	 function restartLoop(){
 	  if(!hasPerm("loop"))return;
