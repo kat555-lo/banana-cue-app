@@ -1065,6 +1065,9 @@ details.bulk[open]{display:grid;gap:10px}
 .key-account-row{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--edge);border-radius:9px;color:var(--muted);font-size:12px}.key-account-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.key-account-row button{padding:6px 9px;border:1px solid var(--edge2);border-radius:7px;color:var(--amber);font-size:11px}
 .key-create-form{display:grid;gap:8px;padding:10px;border:1px solid var(--edge);border-radius:12px;background:#111110}
 .key-create-form .field{padding:0;border:0}.key-create-form .field label,.key-create-form label>span{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
+.key-create-form .field>input{box-sizing:border-box;width:100%;height:56px;padding:0 14px;border:1px solid var(--edge2);border-radius:9px;background:#090908;color:var(--text);font:600 16px var(--display)}
+.key-create-form .field>input::placeholder{color:var(--muted);font:500 13px var(--body);letter-spacing:0}
+#keyCreateValue{height:60px;font-size:18px;letter-spacing:.04em}
 .key-rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .key-right{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 9px;border:1px solid var(--edge);border-radius:8px;background:#0d0d0c;color:var(--text);font-size:12px}
 .key-right input{width:18px;height:18px;margin:0;accent-color:var(--amber)}
@@ -1091,6 +1094,10 @@ details.bulk[open]{display:grid;gap:10px}
 @media(prefers-reduced-motion:reduce){.loop-pattern-card.pad.queued{animation:none}}
 @media(max-width:680px){.key-row{grid-template-columns:1fr}.key-row-actions{justify-content:flex-end}.key-row-rights{grid-column:1}}
 @media(max-height:450px) and (orientation:landscape){.key-gate-card{width:min(100%,390px);gap:10px;padding:17px}.key-gate-card input{height:56px}.key-gate-card button{height:50px}.loop-editor-head #loopEditorPlay{min-width:48px;padding:5px 6px;font-size:11px}}
+
+.app.auth-data-only .side,.app.auth-data-only .stage{display:none!important}
+.app.auth-no-met #slCard,.app.auth-no-met #stageCheck,.app.auth-no-met #padwrap,.app.auth-no-met #subs,.app.auth-no-met .pager,.app.auth-no-met #editToggle{display:none!important}
+.app.auth-no-loop #loopView,.app.auth-no-loop #loopToolbarTools,.app.auth-no-loop #loopSidePanel{display:none!important}
 </style>
 </head>
 <body>
@@ -1102,7 +1109,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.3</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.4</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -1218,7 +1225,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="head"><h3 id="keyManagerTitle">จัดการคีย์</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
   <form id="keyCreateForm" class="key-create-form">
    <label class="field"><span>ชื่อคีย์</span><input id="keyCreateName" maxlength="60" placeholder="เช่น มือกลอง / ห้องซ้อม"></label>
-   <label class="field"><span>กำหนดคีย์เอง (ไม่ใส่ = สุ่มให้)</span><input id="keyCreateValue" maxlength="80" placeholder="ตัวอักษร/ตัวเลขอย่างน้อย 12 ตัว" autocapitalize="characters" spellcheck="false"></label>
+   <label class="field"><span>กำหนดคีย์เอง (ตั้งแต่ 1 ตัว · เว้นว่างให้สุ่ม)</span><input id="keyCreateValue" maxlength="80" placeholder="เช่น BC1 หรือ my-key · สูงสุด 80 ตัว" autocapitalize="characters" spellcheck="false"></label>
    <div class="key-rights" id="keyCreateRights"></div>
    <button class="btn go wide" type="submit">＋ สร้างคีย์</button>
   </form>
@@ -1880,7 +1887,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   met.raf=requestAnimationFrame(drawBeats);
  }
  function metStart(count){
-  unlockAudio();
+	  if(!hasPerm("metronome"))return;
+	  unlockAudio();
   if(!actx){toast("เครื่องนี้เล่นเสียงเมโทรนอมไม่ได้");return}
   met.on=true;met.ready=false;met.count=count||null;met.endAt=0;met.bar=0;met.q=[];
   met.beat=0;met.s=0;met.k=0;met.aK=0;met.sub=srcSub();met.dur=60/srcBpm()/met.sub;met.startAt=Date.now();
@@ -1897,10 +1905,10 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   paintMet();tickClock();
  }
  const counting=()=>met.on&&(met.count!=null||!!met.endAt);
- const metToggle=()=>{if(met.on&&!counting())metStop();else{if(met.on)metStop();metStart()}};
- const countIn=()=>{if(met.on){const was=counting();metStop();if(was)return}metStart(beatsOf(srcSig())*(st.countBars||1))};
+ const metToggle=()=>{if(!hasPerm("metronome"))return;if(met.on&&!counting())metStop();else{if(met.on)metStop();metStart()}};
+ const countIn=()=>{if(!hasPerm("metronome"))return;if(met.on){const was=counting();metStop();if(was)return}metStart(beatsOf(srcSig())*(st.countBars||1))};
  const metRestart=()=>{
-  if(!met.on||!actx)return;
+	  if(!hasPerm("metronome")||!met.on||!actx)return;
   if(counting()){metStop();return}
   cancelTicks();met.beat=0;met.s=0;met.q=[];met.bar=0;met.startAt=Date.now();
   met.sub=srcSub();met.dur=60/srcBpm()/met.sub;met.aK=met.k;met.aT=actx.currentTime+.06;paintMet();
@@ -2063,6 +2071,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   $("editToggle").hidden=loopViewOpen;paintSubs();
 	 }
 	 function setMode(){
+	  if(!hasPerm("metronome"))return;
 	  loopViewOpen=false;loopEditorOpen=false;st.mode="met";save();page=0;
   if(editMode){editMode=false;const t=$("editToggle");t.classList.remove("on");t.innerHTML="✎<span class=\"lb\"> แก้ไข</span>"}
   paintMode();renderPads(true);
@@ -2104,6 +2113,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   old.replaceWith(n);
  }
 	 function playMetPad(p){
+	  if(!hasPerm("metronome"))return;
 	  if(met.on&&met.src===p&&!counting()){metStop();return}
 	  if(met.src!==p)met.liveBpm=null;met.src=p;if(met.on)metStop();metStart();paintBpm();
  }
@@ -2844,7 +2854,8 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
 	 function openLoopTempoEditor(i){loopTempoEditIndex=i;const old=st.loop.tempoSlots[i];$("loopTempoValue").value=old?.bpm||st.loop.bpm;openM("loopTempoModal");setTimeout(()=>$("loopTempoValue").focus(),60)}
 	 $("loopTempoSave").onclick=()=>{const old=st.loop.tempoSlots[loopTempoEditIndex],bpm=clamp(Math.round(+$("loopTempoValue").value||120),30,300);if(loopTempoEditIndex<0)st.loop.tempoSlots.push({name:"",bpm});else st.loop.tempoSlots[loopTempoEditIndex]={name:old?.name||"",bpm};save();closeM("loopTempoModal");renderLoopUI();toast("บันทึก BPM แล้ว")};
 	  function chooseLoopPattern(k){
-  if(loop.playing){
+	  if(!hasPerm("loop"))return;
+	  if(loop.playing){
    if(k===loop.current){
     if(loop.stopAtStep!==null){loop.stopAtStep=null;clearTimeout(loop.stopTimer);loop.stopTimer=0;toast("ยกเลิกการหยุดลูปแล้ว")}
 	    else{const bar=LOOP_TICKS_PER_BAR;let boundary=Math.max(bar,Math.ceil(loop.step/bar)*bar);if(boundary<loop.step)boundary+=bar;loop.stopAtStep=boundary;loop.queued=null;toast("ลูปจะหยุดเมื่อจบห้องนี้")}
@@ -2856,10 +2867,10 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
  }
 	 function openLoopEditor(k){loopEditorPattern=k;loopEditorOpen=true;$("loopEditorTitle").textContent="แก้ MIDI · "+(st.loop.patternNames[k]||k);paintMode();renderLoopGrid()}
 	 function closeLoopEditor(){loopEditorOpen=false;paintMode();renderLoopPatternButtons()}
-	 function openLoopView(){loopViewOpen=true;loopEditorOpen=false;paintMode();renderLoopUI()}
+	 function openLoopView(){if(!hasPerm("loop"))return;loopViewOpen=true;loopEditorOpen=false;paintMode();renderLoopUI()}
 	 function closeLoopView(){if(!loopViewOpen)return;loopEditorOpen=false;loopViewOpen=false;paintMode()}
 	 async function startLoop(){
-	  if(loop.playing||loop.starting)return;unlockAudio();if(!actx){toast("อุปกรณ์นี้เปิดเสียง Loop ไม่ได้");return}
+	  if(!hasPerm("loop")||loop.playing||loop.starting)return;unlockAudio();if(!actx){toast("อุปกรณ์นี้เปิดเสียง Loop ไม่ได้");return}
 	  const ctx=actx,token=++loop.token;loop.starting=true;loop.current=st.loop.selected;loop.queued=null;loop.stopAtStep=null;clearTimeout(loop.stopTimer);loop.stopTimer=0;loopTransportPaint();renderLoopPatternButtons();
 	  loopEnsureGraph();loop.sampleCtx=ctx;const total=st.loop.bars*LOOP_TICKS_PER_BAR;
 	  const ids=loopLanes().filter(l=>st.loop.lanes[l.id].sampleName&&st.loop.patternOrder.some(k=>st.loop.patterns[k].steps[l.id].slice(0,total).some(Boolean))).map(l=>l.id);
@@ -2876,8 +2887,9 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
   if(!preserveSources){loop.sources.forEach(s=>{try{s.stop()}catch(e){}});loop.sources.clear()}loop.wantResume=preserveResume&&resume;
   if(loopViewOpen){renderLoopGrid();renderLoopPatternButtons()}loopTransportPaint();
  }
-	 function toggleLoop(){if(loop.playing||loop.starting)stopLoop();else startLoop()}
+	 function toggleLoop(){if(!hasPerm("loop")){if(loop.playing||loop.starting)stopLoop();return}if(loop.playing||loop.starting)stopLoop();else startLoop()}
 	 function restartLoop(){
+	  if(!hasPerm("loop"))return;
 	  if(loop.starting){stopLoop();return}
 	  if(loop.playing){
 	   st.loop.selected=loop.current;loop.stopAtStep=null;clearTimeout(loop.stopTimer);loop.stopTimer=0;
@@ -2933,12 +2945,13 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
 	  if($("loopLaneFxModal").classList.contains("show")&&loopFxLane)paintLoopLaneFx();
 	 }
 	 async function loopAudition(id){
+	  if(!hasPerm("loop"))return;
 	  unlockAudio();if(!actx){toast("อุปกรณ์นี้เปิดเสียงไม่ได้");return}const ctx=actx,g=loopEnsureGraph();try{if(ctx.state!=="running")await ctx.resume()}catch(e){}
 	  if(ctx!==actx)return;if(ctx.state!=="running"){toast("เสียงยังไม่พร้อม · แตะปุ่มฟังอีกครั้ง");return}
 	  const cfg=st.loop.lanes[id];let buf=null;
 	  try{if(cfg.sampleName){buf=await loopLoadSample(id,ctx);if(!buf)throw new Error("sample missing")}}
 	  catch(e){toast("โหลด sample ไม่สำเร็จ · ลองนำเข้าไฟล์นี้อีกครั้ง");return}
-	  if(ctx!==actx)return;const lane=g?.lanes[id];if(!lane)return;
+	  if(ctx!==actx||!hasPerm("loop"))return;const lane=g?.lanes[id];if(!lane)return;
 	  stopLoopAudition();loop.auditionLane=id;const at=ctx.currentTime+.035;
 	  lane.gain.gain.cancelScheduledValues(ctx.currentTime);lane.gain.gain.setTargetAtTime(0,ctx.currentTime,.006);lane.audition.gain.cancelScheduledValues(ctx.currentTime);lane.audition.gain.setTargetAtTime(.85,ctx.currentTime,.008);
 	  const finish=()=>{if(loop.auditionLane!==id||ctx!==actx)return;clearTimeout(loop.auditionTimer);loop.auditionTimer=0;loop.auditionSource=null;loop.auditionLane=null;lane.audition.gain.setTargetAtTime(0,ctx.currentTime,.012);loopApplyMix();if($("loopLaneFxModal").classList.contains("show")&&loopFxLane===id)paintLoopLaneFx()};
@@ -3014,22 +3027,23 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
 	 $("loopSampleCancel").onclick=discardPendingLoopSample;
 	 $("loopSamplePreviewModal").addEventListener("click",e=>{if(e.target===e.currentTarget||e.target.closest("[data-close]")){stopLoopSamplePreview();pendingLoopSample=null}});
 	 $("loopSamplePreviewPlay").onclick=async()=>{
-	  if(!pendingLoopSample)return;if(loopSamplePreviewSource){stopLoopSamplePreview();return}unlockAudio();if(!actx){toast("เปิดเสียงไม่สำเร็จ · ลองอีกครั้ง");return}
-	  try{const p=pendingLoopSample,ctx=actx;if(ctx.state!=="running")await ctx.resume();if(ctx!==actx||ctx.state!=="running")throw new Error("audio not ready");const buf=p.ctx===ctx?p.buffer:await decode(p.bytes.slice(0));if(ctx!==actx)throw new Error("audio changed");p.ctx=ctx;p.buffer=buf;const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buf;gain.gain.value=.75;src.connect(gain);gain.connect(ctx.destination);loopSamplePreviewSource=src;$("loopSamplePreviewPlay").textContent="■ หยุดพรีวิว";src.onended=()=>{if(loopSamplePreviewSource===src){loopSamplePreviewSource=null;try{src.disconnect();gain.disconnect()}catch(e){}$("loopSamplePreviewPlay").textContent="▶ ฟังตัวอย่าง"}};src.start()}
+	  if(!hasPerm("loop")||!pendingLoopSample)return;if(loopSamplePreviewSource){stopLoopSamplePreview();return}unlockAudio();if(!actx){toast("เปิดเสียงไม่สำเร็จ · ลองอีกครั้ง");return}
+	  try{const p=pendingLoopSample,ctx=actx;if(ctx.state!=="running")await ctx.resume();if(ctx!==actx||ctx.state!=="running")throw new Error("audio not ready");const buf=p.ctx===ctx?p.buffer:await decode(p.bytes.slice(0));if(ctx!==actx)throw new Error("audio changed");if(!hasPerm("loop"))return;p.ctx=ctx;p.buffer=buf;const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buf;gain.gain.value=.75;src.connect(gain);gain.connect(ctx.destination);loopSamplePreviewSource=src;$("loopSamplePreviewPlay").textContent="■ หยุดพรีวิว";src.onended=()=>{if(loopSamplePreviewSource===src){loopSamplePreviewSource=null;try{src.disconnect();gain.disconnect()}catch(e){}$("loopSamplePreviewPlay").textContent="▶ ฟังตัวอย่าง"}};src.start()}
 	  catch(err){stopLoopSamplePreview();toast("พรีวิวเสียงไม่สำเร็จ · ลองไฟล์ WAV/MP3 ที่เล่นได้")}
 	 };
 	 $("loopSampleConfirm").onclick=async()=>{
+	  if(!hasPerm("loop"))return;
 	  const p=pendingLoopSample;if(!p)return;const btn=$("loopSampleConfirm");btn.disabled=true;
-	  try{let buf=p.buffer;if(p.ctx!==actx){if(!actx)throw new Error("audio context unavailable");buf=await decode(p.bytes.slice(0));p.ctx=actx;p.buffer=buf}await idb.put(loopSampleKey(p.id),p.bytes);const cfg=st.loop.lanes[p.id];cfg.sampleName=p.name;loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=buf;save();renderLoopGrid();if($("loopMixModal").classList.contains("show"))renderLoopMixer();stopLoopSamplePreview();pendingLoopSample=null;closeM("loopSamplePreviewModal");toast("แทรก "+p.name+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
+	  try{let buf=p.buffer;if(p.ctx!==actx){if(!actx)throw new Error("audio context unavailable");buf=await decode(p.bytes.slice(0));p.ctx=actx;p.buffer=buf}if(!hasPerm("loop"))return;await idb.put(loopSampleKey(p.id),p.bytes);const cfg=st.loop.lanes[p.id];cfg.sampleName=p.name;loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=buf;save();renderLoopGrid();if($("loopMixModal").classList.contains("show"))renderLoopMixer();stopLoopSamplePreview();pendingLoopSample=null;closeM("loopSamplePreviewModal");toast("แทรก "+p.name+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
 	  catch(err){toast(err?.name==="QuotaExceededError"?"พื้นที่เก็บไฟล์ในเครื่องไม่พอ":"บันทึก sample ไม่สำเร็จ · sample เดิมยังอยู่")}
 	  finally{btn.disabled=false}
 	 };
 	 $("loopSampleFile").addEventListener("change",async e=>{
-	  const input=e.target,f=input.files?.[0],id=input.dataset.lane;input.value="";if(!f||!id)return;
+	  const input=e.target,f=input.files?.[0],id=input.dataset.lane;input.value="";if(!hasPerm("loop")||!f||!id)return;
 	  if(f.size>25*1024*1024){toast("ไฟล์ sample ใหญ่เกิน 25 MB");return}
 	  unlockAudio();if(!actx){toast("เปิดเสียงไม่สำเร็จ · ลองอีกครั้ง");return}
 	  try{
-	   const ctx=actx,bytes=await f.arrayBuffer(),buf=await decode(bytes.slice(0));if(ctx!==actx)throw new Error("ระบบเสียงเปลี่ยนระหว่างนำเข้า");
+	   const ctx=actx,bytes=await f.arrayBuffer(),buf=await decode(bytes.slice(0));if(ctx!==actx)throw new Error("ระบบเสียงเปลี่ยนระหว่างนำเข้า");if(!hasPerm("loop"))return;
 	   pendingLoopSample={id,name:f.name.slice(0,100),bytes,buffer:buf,ctx};$("loopSamplePreviewName").textContent=pendingLoopSample.name;$("loopSamplePreviewMeta").textContent=buf.duration.toFixed(2)+" วินาที · "+buf.numberOfChannels+" ch · sample เดิมยังไม่ถูกเปลี่ยน";$("loopSamplePreviewPlay").textContent="▶ ฟังตัวอย่าง";openM("loopSamplePreviewModal");
 	  }catch(err){toast(err?.name==="QuotaExceededError"?"พื้นที่เก็บไฟล์ในเครื่องไม่พอ":"อ่าน sample ไม่สำเร็จ · ลองไฟล์ WAV/MP3 ที่เล่นได้")}
 	 });
@@ -3088,21 +3102,23 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
   return{clickCh,bpm};
  }
  async function loadTrack(i,{play=false}={}){
-  const t=D.tracks[i];if(!t)return;
+	  if(!hasPerm("data"))return;
+	  const t=D.tracks[i];if(!t)return;
   if(dp.id===t.id&&dp.buf){if(play)dPlay();return}
   dStop(true);D.cur=i;save();dp.loop=null;dp.sec=-2;dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
   unlockAudio();
   try{
    const ab=await idb.get(t.id);if(!ab)throw new Error("missing");
    const buf=await decode(ab.slice?ab.slice(0):ab);
-   if(dp.loading!==t.id)return;
-   dp.buf=buf;dp.pk=peaksOf(buf);t.dur=buf.duration;save();
+   if(dp.loading!==t.id||!hasPerm("data")){if(dp.loading===t.id)dp.loading="";return}
+	   dp.buf=buf;dp.pk=peaksOf(buf);t.dur=buf.duration;save();
   }catch(e){if(dp.loading===t.id){dp.id="";toast("เปิดไฟล์นี้ไม่ได้ · ลองลบแล้วเพิ่มใหม่")}}
   if(dp.loading===t.id)dp.loading="";
   renderData();if(play&&dp.buf)dPlay();
  }
  function dPlay(){
-  unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
+	  if(!hasPerm("data"))return;
+	  unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
   if(!dp.buf){if(DT())loadTrack(D.cur,{play:true});return}
   if(dp.playing)return;
   if(dp.off>=dDur()-.05)dp.off=0;
@@ -3128,7 +3144,8 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
  }
  function dStop(keep){dPause();if(!keep)dp.off=0;dp.drag=null;paintDataT();drawWave()}
  function dSeek(t){
-  t=clamp(t,0,Math.max(0,dDur()-.01));
+	  if(!hasPerm("data"))return;
+	  t=clamp(t,0,Math.max(0,dDur()-.01));
   if(dp.playing){const s=dp.src;dp.src=null;dp.playing=false;try{s.stop()}catch(e){}dp.off=t;dPlay()}else{dp.off=t;paintDataT();drawWave()}
  }
  function cancelFade(){
@@ -3137,7 +3154,7 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
   $("dFade").classList.remove("on");$("dFadeT").textContent="FADE 4s";
  }
  function dFade(){
-  if(!dp.playing)return;if(dp.fading){cancelFade();return}
+	  if(!hasPerm("data")||!dp.playing)return;if(dp.fading){cancelFade();return}
   const g=dp.nodes.m.gain,now=actx.currentTime;dp.fading=now+4;
   g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+4);
   $("dFade").classList.add("on");
@@ -3152,7 +3169,7 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
   cancelFade();paintDataT();
   if(D.autoNext&&D.cur<D.tracks.length-1)loadTrack(D.cur+1,{play:D.autoPlay});
  }
- const dNext=()=>{if(D.cur<D.tracks.length-1)loadTrack(D.cur+1,{play:false});else toast("เพลงสุดท้ายแล้ว")};
+ const dNext=()=>{if(!hasPerm("data"))return;if(D.cur<D.tracks.length-1)loadTrack(D.cur+1,{play:false});else toast("เพลงสุดท้ายแล้ว")};
 
  /* waveform */
  const cv=$("dCanvas"),wave=$("dWave");
@@ -3391,7 +3408,8 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
  /* markers */
  const MQUICK=["อินโทร","เวิร์ส","พรีฮุก","ฮุก","โซโล่","บริดจ์","เอาท์โทร"];
  function addMark(name){
-  const t=DT();if(!t||!dp.buf)return;const p=dPos();
+	  if(!hasPerm("data"))return;
+	  const t=DT();if(!t||!dp.buf)return;const p=dPos();
   t.marks.push({t:Math.round(p*100)/100,n:(name||"มาร์ก "+(t.marks.length+1)).slice(0,24)});
   t.marks.sort((a,b)=>a.t-b.t);save();dp.sec=-2;paintDataT();drawWave();toast("🔖 "+(name||"มาร์ก")+" · "+fmtMS(p));
  }
@@ -3433,7 +3451,8 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
   $("dAutoNext").classList.toggle("on",!!D.autoNext);$("dAutoPlay").classList.toggle("on",!!D.autoPlay);
   paintStageCheck();
  }
- let stageTestBusy=false,stageTestTimer=0;
+ let stageTestBusy=false,stageTestTimer=0,stageTestKind="";const stageTestSources=new Set();
+ function stopStageTestAudio(){clearTimeout(stageTestTimer);stageTestTimer=0;stageTestBusy=false;stageTestKind="";for(const src of [...stageTestSources])try{src.stop()}catch(e){}stageTestSources.clear();if($("stageTestNote")){$("stageTestNote").textContent="เสียงใช้ระดับ/แพนที่ตั้งไว้";$("stageTestNote").classList.remove("live")}if($("stageCheck"))paintStageCheck()}
  const stageSide=k=>Math.abs(D.ch[k].pan)<.02?"C":D.ch[k].pan<0?"L":"R";
  function stageRoute(k){
   const c=D.ch[k];
@@ -3451,24 +3470,25 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
  function stageTone(out,hz,start,duration,wave="sine"){
   const osc=actx.createOscillator(),env=actx.createGain();osc.type=wave;osc.frequency.setValueAtTime(hz,start);
   env.gain.setValueAtTime(.0001,start);env.gain.exponentialRampToValueAtTime(.14,start+.008);env.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  osc.connect(env);env.connect(out);osc.onended=()=>{try{osc.disconnect();env.disconnect()}catch(e){}};osc.start(start);osc.stop(start+duration+.02);
+  osc.connect(env);env.connect(out);stageTestSources.add(osc);osc.onended=()=>{stageTestSources.delete(osc);try{osc.disconnect();env.disconnect()}catch(e){}};osc.start(start);osc.stop(start+duration+.02);
  }
  async function runStageTest(kind){
-  const note=$("stageTestNote");
-  if(stageTestBusy)return;
+	  const note=$("stageTestNote"),allowed=()=>kind==="click"?hasPerm("metronome"):kind==="music"?hasPerm("data"):hasPerm("metronome")&&hasPerm("data");
+	  if(!allowed()||stageTestBusy)return;
 	  if(met.on||dp.playing||loop.playing||loop.starting){note.textContent="หยุดเมโทรนอม/ดาต้า/Loop ก่อน เพื่อฟังเสียงทดสอบให้ชัด";note.classList.add("live");return}
   if(kind==="center"?st.mix.track.mute||st.mix.track.vol<=.001:D.ch[kind].mute||D.ch[kind].vol<=.001||st.mix.track.mute||st.mix.track.vol<=.001){note.textContent="ช่องนี้ถูกปิดเสียงหรือ VOL เป็น 0 ในมิกเซอร์";note.classList.add("live");return}
   unlockAudio();if(!actx){note.textContent="อุปกรณ์นี้เปิดเสียงทดสอบไม่ได้";note.classList.add("live");return}
   const ctx=actx;
   try{if(ctx.state!=="running")await ctx.resume()}catch(e){}
-  if(ctx!==actx||ctx.state!=="running"){note.textContent="เสียงยังไม่พร้อม · แตะทดสอบอีกครั้ง";note.classList.add("live");return}
-  const nodes=dNodes();dataMix();const out=kind==="center"?nodes.m:nodes[kind].g,at=ctx.currentTime+.05;
+  if(ctx!==actx||ctx.state!=="running"||!allowed())return;
+	  stageTestKind=kind;
+	  const nodes=dNodes();dataMix();const out=kind==="center"?nodes.m:nodes[kind].g,at=ctx.currentTime+.05;
   if(kind==="click"){stageTone(out,1760,at,.065,"triangle");stageTone(out,1320,at+.24,.065,"triangle")}
   else if(kind==="music"){stageTone(out,440,at,.16);stageTone(out,554.37,at+.23,.18)}
   else stageTone(out,660,at,.34);
   const name=kind==="click"?"เสียงคลิก · "+stageRoute("click"):kind==="music"?"เสียงเพลง · "+stageRoute("music"):"เสียงอ้างอิงกลาง · ออกซ้ายและขวา";
   note.textContent="กำลังทดสอบ: "+name;note.classList.add("live");stageTestBusy=true;paintStageCheck();
-  clearTimeout(stageTestTimer);stageTestTimer=setTimeout(()=>{stageTestBusy=false;note.textContent="เสียงใช้ระดับ/แพนที่ตั้งไว้";note.classList.remove("live");paintStageCheck()},1100);
+  clearTimeout(stageTestTimer);stageTestTimer=setTimeout(()=>{stageTestBusy=false;stageTestKind="";note.textContent="เสียงใช้ระดับ/แพนที่ตั้งไว้";note.classList.remove("live");paintStageCheck()},1100);
  }
  $("stageTestClick").onclick=()=>runStageTest("click");$("stageTestMusic").onclick=()=>runStageTest("music");$("stageTestCenter").onclick=()=>runStageTest("center");
  paintStageCheck();
@@ -3482,6 +3502,7 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
 
  /* open / close + transport */
  function openData(){
+  if(!hasPerm("data"))return;
   const v=$("dview");v.classList.add("show");v.setAttribute("aria-hidden","false");
   paintZoom();renderData();loopData();tickDClock();
   if(DT()&&!dp.buf&&!dp.loading)loadTrack(D.cur);
@@ -3502,19 +3523,17 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
  $("dStop").onclick=()=>dStop();
  $("dFade").onclick=dFade;
  $("dNext").onclick=dNext;
- if("mediaSession" in navigator){try{
-  navigator.mediaSession.setActionHandler("play",dPlay);navigator.mediaSession.setActionHandler("pause",dPause);
-  navigator.mediaSession.setActionHandler("nexttrack",dNext);navigator.mediaSession.setActionHandler("stop",()=>dStop());
- }catch(e){}}
- /* ---------- keyboard & Bluetooth page-turner pedals ---------- */
- document.addEventListener("keydown",e=>{
-  const open=[...document.querySelectorAll(".modal.show")];
-	  if(e.key==="Escape"){if(open.length)closeM(open.pop().id);else if(dataOpen())dStop();else if(loop.playing||loop.starting)stopLoop();else if(loopViewOpen)closeLoopView();else if(met.on)metStop();return}
-  if(open.length||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.("input,textarea,select"))return;
-  const k=e.code;
-	  if(k==="KeyD"){if(dataOpen())closeData();else{closeLoopView();openData()}return}
+	 /* ---------- keyboard & Bluetooth page-turner pedals ---------- */
+	 document.addEventListener("keydown",e=>{
+	  const open=[...document.querySelectorAll(".modal.show")];
+		  if(e.key==="Escape"){if(open.length)closeM(open.pop().id);else if(dataOpen())dStop();else if(loop.playing||loop.starting)stopLoop();else if(loopViewOpen)closeLoopView();else if(met.on)metStop();return}
+	  if(open.length||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.("input,textarea,select"))return;
+	  const k=e.code;
+	  if(k==="KeyM"&&loopViewOpen){if(hasPerm("loop"))closeLoopView();return}
+	  if(k==="KeyD"||k==="KeyM"){if(!hasPerm("data"))return;if(dataOpen())closeData();else{closeLoopView();openData()}return}
 	  if(dataOpen()){
-	   if(k==="Space"){e.preventDefault();if(loop.playing)stopLoop();else dp.playing?dPause():dPlay()}
+	   if(!hasPerm("data")){closeData();if(dp?.playing)dStop();return}
+		   if(k==="Space"){e.preventDefault();if(loop.playing)stopLoop();else dp.playing?dPause():dPlay()}
    else if(k==="ArrowRight"||k==="PageDown"){e.preventDefault();dNext()}
    else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();if(D.cur>0)loadTrack(D.cur-1)}
    else if(k==="KeyB")addMark();
@@ -3523,14 +3542,13 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
    else if(k==="KeyS")dStop();
    return;
   }
-	  if(k==="Space"){e.preventDefault();if(loopViewOpen||loop.playing||loop.starting)toggleLoop();else metToggle()}
-  else if(k==="ArrowRight"||k==="PageDown"){e.preventDefault();goPage(page+1)}
-  else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();goPage(page-1)}
-  else if(k==="ArrowDown"){e.preventDefault();goPage(page+1)}
-  else if(k==="ArrowUp"){e.preventDefault();goPage(page-1)}
-  else if(k==="KeyC")countIn();
-	  else if(k==="KeyM"){if(loopViewOpen)closeLoopView();dataOpen()?closeData():openData()}
- });
+	  if(k==="Space"){e.preventDefault();if(loopViewOpen||loop.playing||loop.starting){if(hasPerm("loop"))toggleLoop();else if(loop.playing||loop.starting)stopLoop()}else if(hasPerm("metronome"))metToggle()}
+	  else if((k==="ArrowRight"||k==="PageDown")&&hasPerm("metronome")){e.preventDefault();goPage(page+1)}
+	  else if((k==="ArrowLeft"||k==="PageUp")&&hasPerm("metronome")){e.preventDefault();goPage(page-1)}
+	  else if(k==="ArrowDown"&&hasPerm("metronome")){e.preventDefault();goPage(page+1)}
+	  else if(k==="ArrowUp"&&hasPerm("metronome")){e.preventDefault();goPage(page-1)}
+	  else if(k==="KeyC"&&hasPerm("metronome"))countIn();
+	 });
 
  /* ---------- orientation ---------- */
  if(sessionStorage.getItem("bc_portrait_ok"))document.body.classList.add("pok");
@@ -3580,28 +3598,70 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
  paintInstall();
 
  /* ---------- key authentication, permissions and cloud sync ---------- */
- const AUTH_PROFILE_KEY="bc_last_profile_v1",DEVICE_KEY="bc_device_id_v1",SYNC_INTERVAL=20000;
- const PERM_LABELS={metronome:"เมโทรนอม",loop:"Loop",data:"Data",presets:"พรีเซ็ท",settings:"ตั้งค่า"};
- let authProfile=null,cloudRevision=0,lastPushed="",syncBusy=false,authOffline=false,syncTimer=0;
- const deviceId=(()=>{let id=localStorage.getItem(DEVICE_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(DEVICE_KEY,id)}return id})();
- const hasPerm=name=>!!authProfile&&(authProfile.owner||authProfile.permissions?.[name]===true);
- const hasStatePerm=()=>["metronome","loop","presets","settings"].some(hasPerm);
- const authFetch=async(path,options={})=>{const res=await fetch("/api/auth/"+path,{...options,credentials:"include",headers:{...(options.body&&!(options.body instanceof ArrayBuffer)?{"content-type":"application/json"}:{}),...(options.headers||{})}});let body={};try{body=await res.json()}catch(e){}if(res.status===401)throw Object.assign(new Error(body.error||"ต้องกรอกคีย์ใหม่"),{status:401});if(!res.ok)throw Object.assign(new Error(body.error||"คำขอไม่สำเร็จ ("+res.status+")"),{status:res.status,body});return{res,body}};
- const authSetBusy=busy=>{const b=$("keyGateForm").querySelector("button");b.disabled=busy;b.textContent=busy?"กำลังตรวจคีย์…":"ยืนยัน"};
- function showKeyGate(message=""){authProfile=null;localStorage.removeItem(AUTH_PROFILE_KEY);$("keyGate").hidden=false;$("keyGate").classList.toggle("has-error",!!message);if(message)toast(message);if(loop.playing||loop.starting)stopLoop();if(met.on)metStop();if(dp?.playing)dStop();$("keyGateInput").value="";setTimeout(()=>$ ("keyGateInput").focus(),50)}
- function paintPermissions(){
-  const owner=!!authProfile?.owner;
-  document.querySelectorAll('#modes button[data-m]').forEach(b=>{const p=b.dataset.m==="met"?"metronome":b.dataset.m;b.hidden=!hasPerm(p);b.disabled=!hasPerm(p)});
-  $("presetBtn").hidden=!hasPerm("presets");$("keyManageBtn").hidden=!owner;$("menuBtn").hidden=!hasPerm("settings")&&!owner;
-  $("keyAccountRow").hidden=!authProfile;$("keyAccountName").textContent=authProfile?(owner?"เจ้าของ":"คีย์: "+(authProfile.name||"ผู้ใช้"))+(authOffline?" · ออฟไลน์":""):"";
-  if(!hasPerm("loop")&&loopViewOpen)closeLoopView();
-  if(!hasPerm("data")&&dataOpen())closeData();
-  const stage=document.querySelector(".stage");if(stage)stage.hidden=!hasPerm("metronome")&&!hasPerm("loop")&&!hasPerm("data");
-  if(authProfile&&!hasPerm("metronome")){if(hasPerm("loop"))openLoopView();else if(hasPerm("data"))openData()}
+	 const AUTH_PROFILE_KEY="bc_last_profile_v1",DEVICE_KEY="bc_device_id_v1",SYNC_INTERVAL=20000;
+	 const PERM_LABELS={metronome:"เมโทรนอม",loop:"Loop",data:"Data",presets:"พรีเซ็ท",settings:"ตั้งค่า"};
+	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};
+	 let authProfile=null,cloudRevision=0,lastPushed="",syncBusy=false,authOffline=false,syncTimer=0;
+	 const deviceId=(()=>{let id=localStorage.getItem(DEVICE_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(DEVICE_KEY,id)}return id})();
+	 const hasPerm=name=>!!authProfile&&(authProfile.owner||authProfile.permissions?.[name]===true);
+	 const hasStatePerm=()=>["metronome","loop","presets","settings"].some(hasPerm);
+	 function updateMediaSessionHandlers(){if(!navigator.mediaSession?.setActionHandler)return;const actions={play:()=>dPlay(),pause:()=>dPause(),nexttrack:()=>dNext(),stop:()=>dStop()};for(const [name,handler] of Object.entries(actions)){try{navigator.mediaSession.setActionHandler(name,hasPerm("data")?handler:null)}catch(e){}}}
+	 const authFetch=async(path,options={})=>{const res=await fetch("/api/auth/"+path,{...options,credentials:"include",headers:{...(options.body&&!(options.body instanceof ArrayBuffer)?{"content-type":"application/json"}:{}),...(options.headers||{})}});let body={};try{body=await res.json()}catch(e){}if(res.status===401)throw Object.assign(new Error(body.error||"ต้องกรอกคีย์ใหม่"),{status:401});if(!res.ok)throw Object.assign(new Error(body.error||"คำขอไม่สำเร็จ ("+res.status+")"),{status:res.status,body});return{res,body}};
+	 const authSetBusy=busy=>{const b=$("keyGateForm").querySelector("button");b.disabled=busy;b.textContent=busy?"กำลังตรวจคีย์…":"ยืนยัน"};
+	 function showKeyGate(message=""){authProfile=null;localStorage.removeItem(AUTH_PROFILE_KEY);$("keyGate").hidden=false;$("keyGate").classList.toggle("has-error",!!message);if(message)toast(message);if(loop.playing||loop.starting)stopLoop();if(loop.auditionLane)stopLoopAudition();if(loopSamplePreviewSource)stopLoopSamplePreview();if(met.on)metStop();if(dp?.playing)dStop();stopStageTestAudio();updateMediaSessionHandlers();$("keyGateInput").value="";setTimeout(()=>$ ("keyGateInput").focus(),50)}
+	 function paintPermissions(){
+	  const owner=!!authProfile?.owner,canMet=hasPerm("metronome"),canLoop=hasPerm("loop"),canData=hasPerm("data"),app=document.querySelector(".app");
+	  if(app){app.classList.toggle("auth-data-only",!canMet&&!canLoop&&canData);app.classList.toggle("auth-no-met",!canMet);app.classList.toggle("auth-no-loop",!canLoop)}
+	  document.querySelectorAll('#modes button[data-m]').forEach(b=>{const p=b.dataset.m==="met"?"metronome":b.dataset.m;b.hidden=!hasPerm(p);b.disabled=!hasPerm(p)});
+	  $("presetBtn").hidden=!hasPerm("presets");$("keyManageBtn").hidden=!owner;$("menuBtn").hidden=!hasPerm("settings")&&!owner;
+	  $("keyAccountRow").hidden=!authProfile;$("keyAccountName").textContent=authProfile?(owner?"เจ้าของ":"คีย์: "+(authProfile.name||"ผู้ใช้"))+(authOffline?" · ออฟไลน์":""):"";
+	  if(!canLoop){if(loop.playing||loop.starting)stopLoop();if(loop.auditionLane)stopLoopAudition();if(loopSamplePreviewSource)stopLoopSamplePreview();if(loopViewOpen)closeLoopView()}
+	  if(!canMet&&met.on)metStop();
+	  if((stageTestKind==="click"&&!canMet)||(stageTestKind==="music"&&!canData)||(stageTestKind==="center"&&(!canMet||!canData)))stopStageTestAudio();
+	  if(!hasPerm("data")){if(dataOpen())closeData();if(dp?.playing)dStop()}
+	  updateMediaSessionHandlers();
+	  $("stageTestClick").hidden=!canMet;$("stageTestClick").style.display=canMet?"":"none";$("stageTestMusic").hidden=!canData;$("stageTestMusic").style.display=canData?"":"none";$("stageTestCenter").hidden=!(canMet&&canData);$("stageTestCenter").style.display=canMet&&canData?"":"none";
+	  $("stageClickRoute").closest(".sc-route").style.display=canMet?"":"none";$("stageMusicRoute").closest(".sc-route").style.display=canData?"":"none";
+	  const stage=document.querySelector(".stage");if(stage)stage.hidden=!canMet&&!canLoop;
+	  if(authProfile&&!canMet){if(canLoop)openLoopView();else if(canData)openData()}
+	 }
+	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions()}
+	 function localSyncSnapshot(){
+  const x=clone(st);delete x.data;
+  if(x.mix&&typeof x.mix==="object"){
+   delete x.mix.track;
+   if(!authProfile?.owner){if(hasPerm("metronome")&&Object.hasOwn(x.mix,"met"))x.mix={met:x.mix.met};else delete x.mix}
+   else if(!Object.keys(x.mix).length)delete x.mix;
+  }
+  if(!authProfile?.owner){const allowed=new Set();for(const [perm,fields] of Object.entries(SYNC_FIELD_PERMISSIONS))if(hasPerm(perm))for(const key of fields)allowed.add(key);for(const key of Object.keys(x))if(key!=="mix"&&!allowed.has(key))delete x[key]}
+  return x
  }
- function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions()}
- function localSyncSnapshot(){const x=clone(st);delete x.data;if(x.mix&&typeof x.mix==="object")delete x.mix.track;return x}
- function mergeCloudState(raw){if(!raw||typeof raw!=="object")return;const localData=st.data,localTrack=st.mix?.track,remote=clone(raw);delete remote.data;if(remote.mix&&typeof remote.mix==="object")delete remote.mix.track;Object.assign(st,remote);st.data=localData;if(!st.mix)st.mix={};if(localTrack)st.mix.track=localTrack;save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();renderMine();paintDataT()}
+ const sameSyncValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+	 function readSyncBase(){try{return JSON.parse(lastPushed||"{}")||{}}catch(e){return{}}}
+	 function cloudBaseline(remote,local=localSyncSnapshot()){
+	  const baseline=clone(local);
+	  for(const [perm,fields] of Object.entries(SYNC_FIELD_PERMISSIONS))if(hasPerm(perm))for(const key of fields){if(Object.hasOwn(remote||{},key))baseline[key]=clone(remote[key]);else delete baseline[key]}
+	  if(hasPerm("metronome")){const mix={...(baseline.mix||{})};if(Object.hasOwn(remote?.mix||{},"met"))mix.met=clone(remote.mix.met);else delete mix.met;if(Object.keys(mix).length)baseline.mix=mix;else delete baseline.mix}
+	  delete baseline.data;if(baseline.mix&&typeof baseline.mix==="object")delete baseline.mix.track;return baseline
+	 }
+	 function mergeConcurrentState(base,local,remote){
+  const merged=clone(local),conflicts=[],deleted=[];
+  for(const [perm,fields] of Object.entries(SYNC_FIELD_PERMISSIONS))if(hasPerm(perm))for(const key of fields){
+   const bOwn=Object.hasOwn(base||{},key),lOwn=Object.hasOwn(local||{},key),rOwn=Object.hasOwn(remote||{},key),localChanged=bOwn!==lOwn||!sameSyncValue(base?.[key],local?.[key]),remoteChanged=bOwn!==rOwn||!sameSyncValue(base?.[key],remote?.[key]);
+   if(!localChanged){if(rOwn)merged[key]=clone(remote[key]);else if(lOwn){delete merged[key];deleted.push(key)}}
+   else if(remoteChanged&&(lOwn!==rOwn||!sameSyncValue(local?.[key],remote?.[key])))conflicts.push(key)
+  }
+  if(hasPerm("metronome")){const b=base?.mix||{},l=local?.mix||{},r=remote?.mix||{},bOwn=Object.hasOwn(b,"met"),lOwn=Object.hasOwn(l,"met"),rOwn=Object.hasOwn(r,"met"),localChanged=bOwn!==lOwn||!sameSyncValue(b.met,l.met),remoteChanged=bOwn!==rOwn||!sameSyncValue(b.met,r.met),mix={...(merged.mix||{})};if(!localChanged){if(rOwn)mix.met=clone(r.met);else if(lOwn){delete mix.met;deleted.push("mix.met")}}else if(remoteChanged&&(lOwn!==rOwn||!sameSyncValue(l.met,r.met)))conflicts.push("mix.met");if(Object.keys(mix).length)merged.mix=mix;else delete merged.mix}
+  return{state:merged,conflicts,deleted}
+ }
+ function notifySyncConflicts(fields){
+	  if(!fields.length)return;
+	  const labels=fields.map(key=>{const perm=key==="mix.met"?null:Object.entries(SYNC_FIELD_PERMISSIONS).find(([,items])=>items.includes(key))?.[0];return key==="mix.met"?"มิกซ์เมโทรนอม":(PERM_LABELS[perm]||key)});
+	  const names=[...new Set(labels)];toast("มีการแก้ไขพร้อมกัน · คงค่าจากเครื่องนี้ไว้ใน: "+names.join(", "))
+	 }
+	 function cachedAuthProfile(){try{const p=JSON.parse(localStorage.getItem(AUTH_PROFILE_KEY)||"null");return p&&typeof p.id==="string"&&p.id&&(p.owner===true||p.permissions&&typeof p.permissions==="object")?p:null}catch(e){return null}}
+	 function restoreOfflineProfile(){const old=cachedAuthProfile();if(!authProfile&&old)unlockApp(old,{offline:true});else if(authProfile){authOffline=true;paintPermissions()}}
+	 function mergeCloudState(raw,{deleted=[]}={}){if(!raw||typeof raw!=="object")return;const localData=st.data,localTrack=st.mix?.track,remote=clone(raw);delete remote.data;if(remote.mix&&typeof remote.mix==="object")delete remote.mix.track;Object.assign(st,remote);for(const key of deleted){if(key==="mix.met"){if(st.mix)delete st.mix.met}else delete st[key]}st.data=localData;if(!st.mix)st.mix={};if(localTrack)st.mix.track=localTrack;save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();renderMine();paintDataT()}
  async function sha256Hex(bytes){const buf=bytes instanceof ArrayBuffer?bytes:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);const hash=await crypto.subtle.digest("SHA-256",buf);return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("")}
  const activeLoopSamples=()=>loopLanes().filter(l=>st.loop.lanes[l.id]?.sampleName).map(l=>({id:l.id,name:st.loop.lanes[l.id].sampleName,key:loopSampleKey(l.id)}));
  async function uploadLoopAsset(sample,bytes,remote){const size=bytes.byteLength,sha256=await sha256Hex(bytes),chunkBytes=256*1024,chunks=Math.ceil(size/chunkBytes);if(size<1||size>25*1024*1024)throw new Error("sample ต้องมีขนาดไม่เกิน 25 MB");if(remote&&remote.size===size&&remote.sha256===sha256&&remote.name===sample.name)return;
@@ -3614,15 +3674,31 @@ const color=el("button","pattern-color","●");color.type="button";color.title="
   for(const sample of samples){const remote=byId.get(sample.id),local=await idb.get(sample.key).catch(()=>null);if(remote&&remote.complete!==false){if(!local||await sha256Hex(local)!==remote.sha256||st.loop.lanes[sample.id].sampleName!==remote.name)await downloadLoopAsset(remote,sample);byId.delete(sample.id)}else if(local){await uploadLoopAsset(sample,local,remote);byId.delete(sample.id)}}
   const active=new Set(samples.map(x=>x.id));for(const asset of byId.values())if(!active.has(asset.id))await authFetch("assets/"+encodeURIComponent(asset.id),{method:"DELETE"});
  }
- async function pushCloudState(){if(!hasStatePerm()||authOffline)return;const snapshot=localSyncSnapshot(),serialized=JSON.stringify(snapshot);if(serialized===lastPushed)return;const {body}=await authFetch("state",{method:"PUT",body:JSON.stringify({baseRevision:cloudRevision,state:snapshot})});cloudRevision=body.revision;lastPushed=serialized}
- async function fetchCloudState({initial=false}={}){if(!hasStatePerm()){lastPushed=JSON.stringify(localSyncSnapshot());return{assets:[]}}const {body}=await authFetch("state?since="+(initial?-1:cloudRevision));const changed=body.revision!==cloudRevision;cloudRevision=body.revision||0;if(initial){if(body.revision===0&&!body.state){await pushCloudState()}else if(body.state)mergeCloudState(body.state)}else if(changed&&body.state){const local=JSON.stringify(localSyncSnapshot());if(local===lastPushed)mergeCloudState(body.state);else await pushCloudState()}lastPushed=JSON.stringify(localSyncSnapshot());return{assets:body.assets||[]}}
- async function authSyncCycle(initial=false){if(syncBusy||!navigator.onLine)return;syncBusy=true;try{const {body}=await authFetch("profile");if(!authProfile||body.profile.id!==authProfile.id){unlockApp(body.profile)}else{authProfile=body.profile;authOffline=false;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(authProfile));paintPermissions()}let assets=[];if(hasStatePerm())assets=(await fetchCloudState({initial})).assets;else if(hasPerm("loop")){const r=await authFetch("assets");assets=r.body.assets||[]}if(hasPerm("loop"))await syncLoopAssets(assets);if(hasStatePerm())await pushCloudState();authOffline=false;$("keyAccountName").textContent=authProfile?(authProfile.owner?"เจ้าของ":"คีย์: "+(authProfile.name||"ผู้ใช้")):""}catch(e){if(e.status===401){showKeyGate("เซสชันนี้ถูกย้ายหรือยกเลิก · กรุณากรอกคีย์ใหม่")}else if(!navigator.onLine||e instanceof TypeError){if(!authProfile){let old=null;try{old=JSON.parse(localStorage.getItem(AUTH_PROFILE_KEY)||"null")}catch(_){}if(old)unlockApp(old,{offline:true})}else{authOffline=true;paintPermissions()}}else toast(e.message||"ซิงก์ไม่สำเร็จ")}finally{syncBusy=false}}
+	 async function pushCloudState(retries=1){
+	  if(!hasStatePerm()||authOffline)return;
+	  const snapshot=localSyncSnapshot(),serialized=JSON.stringify(snapshot);if(serialized===lastPushed)return;
+	  try{const {body}=await authFetch("state",{method:"PUT",body:JSON.stringify({baseRevision:cloudRevision,state:snapshot})});cloudRevision=body.revision;lastPushed=serialized}
+	  catch(e){if(e.status!==409||!e.body||retries<=0)throw e;const remote=e.body.state||{},merged=mergeConcurrentState(readSyncBase(),snapshot,remote);cloudRevision=Number(e.body.revision)||0;mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(remote,snapshot));notifySyncConflicts(merged.conflicts);return pushCloudState(retries-1)}
+	 }
+	 async function fetchCloudState({initial=false}={}){
+	  if(!hasStatePerm()){lastPushed=JSON.stringify(localSyncSnapshot());return{assets:[]}}
+	  const {body}=await authFetch("state?since="+(initial?-1:cloudRevision)),changed=body.revision!==cloudRevision;cloudRevision=body.revision||0;
+	  if(initial){if(body.state){mergeCloudState(body.state);lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()))}else{lastPushed="";await pushCloudState()}}
+	  else if(changed&&body.state){const local=localSyncSnapshot();if(JSON.stringify(local)===lastPushed){const merged=mergeConcurrentState(readSyncBase(),local,body.state);mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()))}else{const merged=mergeConcurrentState(readSyncBase(),local,body.state);mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(body.state,local));notifySyncConflicts(merged.conflicts)}}
+	  return{assets:body.assets||[]}
+	 }
+	 async function authSyncCycle(initial=false){
+	  if(syncBusy)return;if(!navigator.onLine){restoreOfflineProfile();return}syncBusy=true;
+	  try{const {body}=await authFetch("profile");if(!authProfile||body.profile.id!==authProfile.id){unlockApp(body.profile)}else{authProfile=body.profile;authOffline=false;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(authProfile));paintPermissions()}let assets=[];if(hasStatePerm())assets=(await fetchCloudState({initial})).assets;else if(hasPerm("loop")){const r=await authFetch("assets");assets=r.body.assets||[]}if(hasPerm("loop"))await syncLoopAssets(assets);if(hasStatePerm())await pushCloudState();authOffline=false;$("keyAccountName").textContent=authProfile?(authProfile.owner?"เจ้าของ":"คีย์: "+(authProfile.name||"ผู้ใช้")):""}
+	  catch(e){if(e.status===401)showKeyGate("เซสชันนี้ถูกย้ายหรือยกเลิก · กรุณากรอกคีย์ใหม่");else if(!navigator.onLine||e instanceof TypeError)restoreOfflineProfile();else toast(e.message||"ซิงก์ไม่สำเร็จ")}
+	  finally{syncBusy=false}
+	 }
  $("keyGateForm").addEventListener("submit",async e=>{e.preventDefault();const key=$("keyGateInput").value.trim();if(!key){$("keyGate").classList.add("has-error");return}authSetBusy(true);try{const {body}=await authFetch("login",{method:"POST",body:JSON.stringify({key,deviceId,deviceLabel:navigator.userAgent.includes("iPhone")?"iPhone":"อุปกรณ์ที่ลงชื่อเข้าใช้"})});cloudRevision=0;lastPushed="";unlockApp(body.profile);await authSyncCycle(true);renderLoopUI();toast("เข้าสู่ระบบแล้ว · ข้อมูล Data ยังคงอยู่ในเครื่องนี้")}catch(err){if(err.status===401)showKeyGate("คีย์ไม่ถูกต้องหรือถูกยกเลิก");else toast(err.message||"เข้าสู่ระบบไม่ได้ · ตรวจอินเทอร์เน็ต")}finally{authSetBusy(false)}});
  $("keyLogout").onclick=async()=>{try{await authFetch("logout",{method:"POST",body:"{}"})}catch(_){}showKeyGate()};
  async function renderKeyManager(){if(!authProfile?.owner)return;const box=$("keyList");box.innerHTML="กำลังโหลด…";$("keyCreated").hidden=true;try{const {body}=await authFetch("keys");box.innerHTML="";for(const info of body.keys){const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input");name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");head.append(name,el("small","",info.owner?"OWNER":info.active?"ใช้อยู่: "+(info.device||"อุปกรณ์"):"ว่าง"));const rights=el("div","key-row-rights");for(const [perm,label] of Object.entries(PERM_LABELS)){const l=el("label"),cb=el("input");cb.type="checkbox";cb.checked=info.owner||info.permissions?.[perm]===true;cb.disabled=info.owner;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));rights.append(l)}const actions=el("div","key-row-actions"),saveBtn=el("button","","บันทึก"),delBtn=el("button","danger","ลบ");saveBtn.type=delBtn.type="button";saveBtn.disabled=info.owner;saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions})});toast("บันทึกสิทธิ์คีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};delBtn.disabled=info.owner;delBtn.onclick=async()=>{if(!confirm("ลบคีย์ “"+info.name+"” และข้อมูล cloud ของคีย์นี้ใช่ไหม?"))return;try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"DELETE"});toast("ลบคีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};actions.append(saveBtn,delBtn);row.append(head,rights,actions);box.append(row)}if(!body.keys.length)box.append(el("p","hint","ยังไม่มีคีย์ผู้ใช้"))}catch(err){box.textContent=err.message}}
  const keyCreateRights=$("keyCreateRights");Object.entries(PERM_LABELS).forEach(([perm,label])=>{const l=el("label","key-right"),cb=el("input");cb.type="checkbox";cb.checked=true;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));keyCreateRights.append(l)});
  $("keyCreateForm").addEventListener("submit",async e=>{e.preventDefault();if(!authProfile?.owner)return;const name=$("keyCreateName").value.trim(),custom=$("keyCreateValue").value.trim(),permissions={};keyCreateRights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const {body}=await authFetch("keys",{method:"POST",body:JSON.stringify({name,key:custom||undefined,permissions})});$("keyCreatedValue").textContent=body.key;$("keyCreated").hidden=false;$("keyCreateName").value="";$("keyCreateValue").value="";toast("สร้างคีย์แล้ว · คัดลอกเก็บไว้ครั้งนี้") ;renderKeyManager()}catch(err){toast(err.message)}});
- $("keyCopyCreated").onclick=()=>copy($("keyCreatedValue").textContent);$("keyManageBtn").onclick=()=>{renderKeyManager();openM("keyManagerModal")};
+ $("keyCopyCreated").onclick=()=>copy($("keyCreatedValue").textContent);$("keyManageBtn").onclick=()=>{closeM("menu");renderKeyManager();openM("keyManagerModal")};
  document.addEventListener("click",e=>{const target=e.target.closest("#presetBtn,#menuBtn,[data-m='met'],[data-m='loop'],[data-m='data']");if(!target)return;const p=target.id==="presetBtn"?"presets":target.id==="menuBtn"?"settings":target.dataset.m==="met"?"metronome":target.dataset.m;if(!hasPerm(p)){e.preventDefault();e.stopImmediatePropagation();toast("คีย์นี้ยังไม่ได้รับสิทธิ์ "+(PERM_LABELS[p]||p));return}},{capture:true});
  $("keyGate").hidden=false;authSyncCycle(true);syncTimer=setInterval(()=>authSyncCycle(false),SYNC_INTERVAL);window.addEventListener("online",()=>authSyncCycle(false));
  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{});

@@ -76,6 +76,22 @@ async function listAccountAssets(accountId) {
   const rows = await Promise.all(listing.blobs.map(x => accountStore.get(x.key, { type: "json" })));
   return rows.filter(x => x?.id && x.complete === true);
 }
+async function listAccountAssetMetadata(accountId) {
+  const listing = await accountStore.list({ prefix: assetPrefix(accountId) });
+  const rows = await Promise.all(listing.blobs.map(x => accountStore.get(x.key, { type: "json" })));
+  return rows.filter(x => x?.id && Number.isFinite(x.size) && Number.isFinite(x.chunks));
+}
+async function purgeExpiredIncompleteAssets(accountId) {
+  const rows = await listAccountAssetMetadata(accountId), cutoff = Date.now() - 24 * 60 * 60 * 1000, active = [];
+  for (const asset of rows) {
+    const touched = Date.parse(asset.createdAt || asset.updatedAt || "");
+    if (asset.complete !== true && (!Number.isFinite(touched) || touched < cutoff)) {
+      for (let i = 0; i < Math.min(100, Math.max(0, Math.floor(asset.chunks))); i++) await accountAssetStore.delete(accountAssetKey(accountId, asset.id, i));
+      await accountStore.delete(assetMetaBlob(accountId, asset.id));
+    } else active.push(asset);
+  }
+  return active;
+}
 async function sessionContext(req) {
   const token = cookieValue(req, "bc_session");
   if (!token || token.length > 160) return null;
@@ -170,7 +186,7 @@ async function handleAuth(req, parts) {
     const name = str(parsed.value?.name, 60);
     if (!name) return json({ error: "กรุณาตั้งชื่อคีย์" }, 400);
     let plaintext = str(parsed.value?.key, 80), hash = "";
-    if (plaintext && (!/^[a-z0-9_-]{12,80}$/i.test(plaintext))) return json({ error: "คีย์กำหนดเองต้องมี 12–80 ตัว ใช้ได้เฉพาะตัวอักษร ตัวเลข _ และ -" }, 400);
+    if (plaintext && (!/^[a-z0-9_-]{1,80}$/i.test(plaintext))) return json({ error: "คีย์กำหนดเองต้องมี 1–80 ตัว ใช้ได้เฉพาะตัวอักษร ตัวเลข _ และ -" }, 400);
     if (plaintext) {
       hash = await hashText(plaintext);
       if (await keyStore.get(keyBlob(hash), { type: "json" })) return json({ error: "คีย์นี้ถูกใช้แล้ว กรุณากำหนดคีย์ใหม่" }, 409);
@@ -242,9 +258,10 @@ async function handleAuth(req, parts) {
     const parsed = await readJson(req, 4096); if (parsed.error) return parsed.error;
     const size = Math.floor(num(parsed.value?.size, 1, MAX_ASSET_BYTES) || 0), chunks = Math.ceil(size / CHUNK_BYTES), name = str(parsed.value?.name, 100), sha256 = str(parsed.value?.sha256, 64).toLowerCase();
     if (!size || !name || !/^[0-9a-f]{64}$/.test(sha256) || chunks < 1 || chunks > 100) return json({ error: "ข้อมูล sample ไม่ถูกต้อง" }, 400);
-    const existing = await listAccountAssets(accountId), total = existing.filter(x => x.id !== id).reduce((n, x) => n + x.size, 0) + size;
+    const existing = await purgeExpiredIncompleteAssets(accountId), total = existing.filter(x => x.id !== id).reduce((n, x) => n + x.size, 0) + size;
     if (total > MAX_ASSET_BYTES) return json({ error: "sample รวมกันเกิน 25 MB" }, 413);
-    await accountStore.setJSON(assetMetaBlob(accountId, id), { id, name, size, chunks, sha256, complete: false, updatedAt: new Date().toISOString() });
+    const now = new Date().toISOString();
+    await accountStore.setJSON(assetMetaBlob(accountId, id), { id, name, size, chunks, sha256, complete: false, createdAt: now, updatedAt: now });
     return json({ ok: true, chunks });
   }
   if (route[0] === "assets" && route.length === 2 && method === "DELETE") {
@@ -257,6 +274,10 @@ async function handleAuth(req, parts) {
     if (ctx.record.permissions?.loop !== true && !ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
     const id = route[1], meta = await accountStore.get(assetMetaBlob(accountId, id), { type: "json" });
     if (!meta) return json({ error: "ไม่พบ sample" }, 404);
+    const reservations = await purgeExpiredIncompleteAssets(accountId);
+    if (!reservations.some(x => x.id === id)) return json({ error: "การอัปโหลด sample หมดอายุ กรุณาเริ่มใหม่" }, 409);
+    const total = reservations.filter(x => x.id !== id).reduce((n, x) => n + x.size, 0) + meta.size;
+    if (total > MAX_ASSET_BYTES) return json({ error: "sample รวมกันเกิน 25 MB" }, 413);
     const parts = [];
     for (let i = 0; i < meta.chunks; i++) { const part = await accountAssetStore.get(accountAssetKey(accountId, id, i), { type: "arrayBuffer" }); if (!part) return json({ error: "อัปโหลด sample ไม่ครบ" }, 409); parts.push(new Uint8Array(part)); }
     const joined = new Uint8Array(meta.size); let offset = 0; for (const part of parts) { joined.set(part, offset); offset += part.byteLength; }

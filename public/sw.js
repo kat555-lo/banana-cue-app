@@ -1,5 +1,5 @@
 // Offline cache so the app keeps working at venues with no signal.
-const CACHE = "bananacue-v33";
+const CACHE = "bananacue-v34";
 const CORE = [
   "/", "/index.html", "/manifest.webmanifest", "/favicon.png", "/apple-touch-icon.png", "/icon-192.png",
   "/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp",
@@ -28,12 +28,15 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put("/", copy));
+        .then(async (res) => {
+          if (res && res.ok) {
+            try { await (await caches.open(CACHE)).put("/", res.clone()); } catch (_) {}
+          }
           return res;
         })
-        .catch(() => caches.match("/"))
+        .catch(async () => (await caches.match("/")) || new Response("Offline and no cached Banana Cue shell is available.", {
+          status: 503, headers: { "content-type": "text/plain; charset=utf-8" }
+        }))
     );
     return;
   }
