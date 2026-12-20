@@ -1237,6 +1237,33 @@ details.bulk[open]{display:grid;gap:10px}
  .lsl .loop-transport-row .slbtn{height:40px}
  .lsl .loop-restart{font-size:13px}.lsl .loop-restart .ri{font-size:15px}
 }
+/* v4.2: Loop follows the metronome scale — same sidebar width, same pad gap/padding and type sizes, plus a 4×4 grid */
+.app.loopmode{--side:clamp(150px,20.5vw,210px)}
+#loopPatterns{gap:8px;padding:2px 0}
+#loopPatterns .loop-pattern-card.pad{padding:9px 12px 9px 16px;gap:2px;border-radius:12px;justify-content:flex-start}
+#loopPatterns .loop-pattern-card.pad .k,#loopPatterns .loop-pattern-card.pad .k>span:first-child{font:600 clamp(9px,min(8cqh,6cqw),11px) var(--display);letter-spacing:.12em;color:color-mix(in srgb,var(--c) 65%,#8d877a);opacity:1}
+#loopPatterns .loop-pattern-card.pad .t{margin:auto 0 0;justify-content:flex-start;align-items:baseline;gap:6px;text-align:left}
+#loopPatterns .loop-pattern-card.pad .t b,#loopPatterns .loop-pattern-card.pad.on .t b{flex:0 1 auto;min-width:0;color:var(--c);font:700 clamp(20px,min(40cqh,22cqw),72px)/1.1 var(--display);text-align:left;letter-spacing:0;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#loopPatterns .loop-pattern-card.pad .t small{display:inline;flex:none;font:600 clamp(9px,min(8cqh,6cqw),13px) var(--display);letter-spacing:.14em;color:var(--dim)}
+#loopPatterns .loop-pattern-card.pad .q{display:block;margin:0 0 auto;text-align:left;color:var(--text);font-size:clamp(12px,min(10cqh,8cqw),17px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#loopPatterns .loop-pattern-card.pad .md{justify-content:flex-start;height:5px;margin:2px 0 0;gap:4px}
+#loopPatterns .loop-pattern-card.pad .md i{height:5px;max-width:22px}
+#loopPatterns .loop-pattern-card.pad.add{align-items:center;justify-content:center;font:600 clamp(12px,min(12cqh,8cqw),16px) var(--body);color:var(--muted)}
+@container (max-height:78px){#loopPatterns .loop-pattern-card.pad .q{display:none}#loopPatterns .loop-pattern-card.pad .t{margin:auto 0}}
+@container (max-height:46px){#loopPatterns .loop-pattern-card.pad .k,#loopPatterns .loop-pattern-card.pad .t small,#loopPatterns .loop-pattern-card.pad .md{display:none}}
+@container (max-width:110px){#loopPatterns .loop-pattern-card.pad .t small{display:none}}
+.app.loopmode .ltempo .loop-tempo-card b{font-size:18px}
+#loopPatterns[data-grid="4x4"]{gap:6px}
+#loopPatterns[data-grid="4x4"] .loop-pattern-card.pad{padding:6px 9px 6px 13px;border-radius:10px}
+#loopPatterns[data-grid="4x4"] .loop-pattern-card.pad::before{top:9px;bottom:9px}
+#loopPatterns[data-grid="4x4"] .loop-pattern-card.pad .t b{font-size:clamp(17px,min(44cqh,20cqw),52px)}
+#loopPatterns[data-grid="4x4"] .loop-pattern-card.pad .pattern-color{width:22px;height:22px;right:5px;top:5px}
+@media(max-height:450px) and (orientation:landscape){
+ #loopPatterns{gap:6px}
+ #loopPatterns .loop-pattern-card.pad{padding:7px 10px 7px 14px}
+ #loopPatterns[data-grid="4x4"]{gap:4px}
+ #loopPatterns[data-grid="4x4"] .loop-pattern-card.pad{padding:4px 7px 4px 11px}
+}
 </style>
 </head>
 <body>
@@ -1424,7 +1451,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="sec">ตั้งค่า Loop</div>
   <div class="row2">
-   <div class="field"><label for="loopSettingsGrid">รูปแบบการ์ด</label><select id="loopSettingsGrid"><option value="2x2">2 × 2 ใหญ่มาก</option><option value="3x2">3 × 2 ใหญ่</option><option value="4x2">4 × 2 กลาง</option><option value="4x3">4 × 3 เล็ก</option></select></div>
+   <div class="field"><label for="loopSettingsGrid">รูปแบบการ์ด</label><select id="loopSettingsGrid"><option value="2x2">2 × 2 ใหญ่มาก</option><option value="3x2">3 × 2 ใหญ่</option><option value="4x2">4 × 2 กลาง</option><option value="4x3">4 × 3 เล็ก</option><option value="4x4">4 × 4 เล็กมาก</option></select></div>
    <div class="field"><label for="loopSettingsBars">ความยาวลูป</label><select id="loopSettingsBars"><option value="1">1 ห้อง</option><option value="2">2 ห้อง</option><option value="4">4 ห้อง</option></select></div>
   </div>
   <p class="hint">ขนาดการ์ด Loop ตั้งที่นี่เหมือนการ์ดเมโทรนอม · ความยาวลูปเปลี่ยนได้ในหน้าแก้ step ด้วย</p>
@@ -1704,7 +1731,7 @@ details.bulk[open]{display:grid;gap:10px}
   {title:"เพลงช้าซึ้งๆ",bpm:72,sig:"3/4",key:"G",note:""},
   {title:"เพลงมันส์ปิดท้าย",bpm:140,sig:"4/4",key:"A",note:"วนฮุก 2 รอบ"}]};
 	 const SND_OK=["click","beep","wood","soft","stick"];
-	 const LOOP_GRIDS=["2x2","3x2","4x2","4x3"];
+	 const LOOP_GRIDS=["2x2","3x2","4x2","4x3","4x4"];
 	 const GRIDS={"2x2":[2,2,"ใหญ่มาก"],"3x2":[3,2,"ใหญ่"],"4x2":[4,2,"กลาง"],"4x3":[4,3,"เล็ก"]};
 	 const LOOP_KEYS=["A","B","C","D","E","F","G","H"];
 	 const LOOP_LANES=[
@@ -1746,7 +1773,7 @@ details.bulk[open]{display:grid;gap:10px}
 		  d.extraLanes=(Array.isArray(raw.extraLanes)?raw.extraLanes:[]).filter(x=>x&&typeof x.id==="string"&&/^x[a-z0-9-]{1,70}$/i.test(x.id)&&!used.has(x.id)).map((x,i)=>{used.add(x.id);return{id:x.id,name:typeof x.name==="string"&&x.name.trim()?x.name.trim().slice(0,40):"แทร็ก "+(i+1),hint:typeof x.hint==="string"&&x.hint.trim()?x.hint.trim().slice(0,50):"แทร็กกำหนดเอง",icon:typeof x.icon==="string"&&x.icon.trim()?Array.from(x.icon.trim()).slice(0,3).join(""):"♫",color:cleanHex(x.color,LOOP_COLORS[(i+6)%LOOP_COLORS.length])}});
 	  d.bpm=clamp(Math.round(Number.isFinite(+raw.bpm)?+raw.bpm:120),30,300);
  d.bars=[1,2,4].includes(+raw.bars)?+raw.bars:1;
- d.grid=LOOP_GRIDS.includes(raw.grid)?raw.grid:({"3x3":"3x2","4x4":"4x3","8x8":"4x3"}[raw.grid]||"4x3");
+ d.grid=LOOP_GRIDS.includes(raw.grid)?raw.grid:({"3x3":"3x2","8x8":"4x4"}[raw.grid]||"4x3");
  d.masterVol=clamp(Number.isFinite(+raw.masterVol)?+raw.masterVol:.85,0,1.2);
  d.masterPan=clamp(Number.isFinite(+raw.masterPan)?+raw.masterPan:0,-1,1);d.masterMute=!!raw.masterMute;
  d.tempoSlots=(Array.isArray(raw.tempoSlots)?raw.tempoSlots:clone(DEFAULT_LOOP_TEMPOS)).map((x,i)=>({name:typeof x?.name==="string"&&x.name.trim()?x.name.trim().slice(0,24):"ความเร็ว "+(i+1),bpm:clamp(Math.round(Number.isFinite(+x?.bpm)?+x.bpm:120),30,300)}));
