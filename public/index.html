@@ -1202,6 +1202,41 @@ details.bulk[open]{display:grid;gap:10px}
  .lsl .loop-restart .ri{font-size:20px}
 }
 @media (max-height:370px){.lsl .loop-transport-row .slbtn{height:42px}}
+/* v4.1: calmer Loop page — slimmer sidebar, compact tempo buttons, metronome-sized cards */
+.app.loopmode{--side:clamp(132px,17vw,178px)}
+.ltempo{padding:5px}
+.ltempo .loop-tempo-slots{grid-auto-rows:38px;gap:5px}
+.ltempo .loop-tempo-card,.ltempo .loop-tempo-card.add{height:38px;border-radius:9px}
+.ltempo .loop-tempo-card b{font:600 16px/1 var(--display);letter-spacing:0}
+.ltempo .loop-tempo-card.on{box-shadow:none;background:linear-gradient(145deg,rgb(var(--acc) / .14),#141411 85%)}
+.ltempo .loop-tempo-card.add{font-size:16px}
+.lsl .slbtn.cnt{font:700 15px var(--display)}
+.lsl .bpmrow{grid-template-columns:26px minmax(0,1fr) 26px;gap:3px}
+.lsl .bpm b{font-size:20px}
+.lsl .bpm b small{font-size:8px;margin-left:2px;letter-spacing:.1em}
+.lsl .loop-transport-row{gap:5px}
+.lsl .loop-transport-row .slbtn{height:46px}
+.lsl .loop-transport-row .slbtn.play{font-size:13px}
+.lsl .loop-restart{border-width:1.5px;font-size:14px;gap:5px;box-shadow:none}
+.lsl .loop-restart .ri{font-size:17px}
+#loopPatterns{gap:6px}
+#loopPatterns .loop-pattern-card.pad{padding:7px 10px 7px 13px;gap:2px;justify-content:space-between}
+#loopPatterns .loop-pattern-card.pad .k,#loopPatterns .loop-pattern-card.pad .k>span:first-child{font:600 9px var(--display);letter-spacing:.1em;color:color-mix(in srgb,var(--c) 55%,#8d877a);opacity:1}
+#loopPatterns .loop-pattern-card.pad .t{margin:auto 0;justify-content:center;align-items:center;text-align:center}
+#loopPatterns .loop-pattern-card.pad .t b,#loopPatterns .loop-pattern-card.pad.on .t b{flex:0 1 auto;color:var(--text);font:600 clamp(14px,min(24cqh,11cqw),24px)/1.2 var(--body);text-align:center;text-shadow:none;letter-spacing:0}
+#loopPatterns .loop-pattern-card.pad .q{display:none}
+#loopPatterns .loop-pattern-card.pad .md{justify-content:center;height:5px;margin:0;gap:4px}
+#loopPatterns .loop-pattern-card.pad .md i{height:5px;max-width:30px}
+#loopPatterns .loop-pattern-card.pad .md i.current{box-shadow:none}
+#loopPatterns .loop-pattern-card.pad.on{background:color-mix(in srgb,var(--c) 9%,#141413)}
+#loopPatterns .loop-pattern-card.pad.live{background:color-mix(in srgb,var(--c) 11%,#141413);animation:none}
+@media(max-height:450px) and (orientation:landscape){
+ .ltempo .loop-tempo-slots{grid-auto-rows:34px;gap:4px}
+ .ltempo .loop-tempo-card,.ltempo .loop-tempo-card.add{height:34px}
+ .ltempo .loop-tempo-card b{font-size:15px}
+ .lsl .loop-transport-row .slbtn{height:40px}
+ .lsl .loop-restart{font-size:13px}.lsl .loop-restart .ri{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -1389,7 +1424,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="sec">ตั้งค่า Loop</div>
   <div class="row2">
-   <div class="field"><label for="loopSettingsGrid">รูปแบบการ์ด</label><select id="loopSettingsGrid"><option value="3x3">3 × 3</option><option value="4x4">4 × 4</option><option value="8x8">8 × 8</option></select></div>
+   <div class="field"><label for="loopSettingsGrid">รูปแบบการ์ด</label><select id="loopSettingsGrid"><option value="2x2">2 × 2 ใหญ่มาก</option><option value="3x2">3 × 2 ใหญ่</option><option value="4x2">4 × 2 กลาง</option><option value="4x3">4 × 3 เล็ก</option></select></div>
    <div class="field"><label for="loopSettingsBars">ความยาวลูป</label><select id="loopSettingsBars"><option value="1">1 ห้อง</option><option value="2">2 ห้อง</option><option value="4">4 ห้อง</option></select></div>
   </div>
   <p class="hint">ขนาดการ์ด Loop ตั้งที่นี่เหมือนการ์ดเมโทรนอม · ความยาวลูปเปลี่ยนได้ในหน้าแก้ step ด้วย</p>
@@ -1669,6 +1704,7 @@ details.bulk[open]{display:grid;gap:10px}
   {title:"เพลงช้าซึ้งๆ",bpm:72,sig:"3/4",key:"G",note:""},
   {title:"เพลงมันส์ปิดท้าย",bpm:140,sig:"4/4",key:"A",note:"วนฮุก 2 รอบ"}]};
 	 const SND_OK=["click","beep","wood","soft","stick"];
+	 const LOOP_GRIDS=["2x2","3x2","4x2","4x3"];
 	 const GRIDS={"2x2":[2,2,"ใหญ่มาก"],"3x2":[3,2,"ใหญ่"],"4x2":[4,2,"กลาง"],"4x3":[4,3,"เล็ก"]};
 	 const LOOP_KEYS=["A","B","C","D","E","F","G","H"];
 	 const LOOP_LANES=[
@@ -1696,7 +1732,7 @@ details.bulk[open]{display:grid;gap:10px}
   const lc=src.lowCut&&typeof src.lowCut==="object"?src.lowCut:{};
   out.lowCut={enabled:!!lc.enabled,freq:clamp(num(lc.freq,35),20,1000),q:clamp(num(lc.q,.71),.5,1.4)};return out;
  };
-		 const makeLoopState=()=>({bpm:120,bars:1,grid:"4x4",resolution:32,stepDomain:32,masterVol:.85,masterPan:0,masterMute:false,selected:"A",tempoSlots:clone(DEFAULT_LOOP_TEMPOS),extraLanes:[],hiddenLanes:[],patternOrder:LOOP_KEYS.slice(),patternNames:Object.fromEntries(LOOP_KEYS.map(k=>[k,k])),patterns:{
+		 const makeLoopState=()=>({bpm:120,bars:1,grid:"4x3",resolution:32,stepDomain:32,masterVol:.85,masterPan:0,masterMute:false,selected:"A",tempoSlots:clone(DEFAULT_LOOP_TEMPOS),extraLanes:[],hiddenLanes:[],patternOrder:LOOP_KEYS.slice(),patternNames:Object.fromEntries(LOOP_KEYS.map(k=>[k,k])),patterns:{
  A:loopPattern({kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]}),
  B:loopPattern({kick:[0,3,8,10],snare:[4,12],hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}),
  C:loopPattern({kick:[0,5,8,11],snare:[4,12],hat:[0,4,8,12],open:[14]}),
@@ -1710,7 +1746,7 @@ details.bulk[open]{display:grid;gap:10px}
 		  d.extraLanes=(Array.isArray(raw.extraLanes)?raw.extraLanes:[]).filter(x=>x&&typeof x.id==="string"&&/^x[a-z0-9-]{1,70}$/i.test(x.id)&&!used.has(x.id)).map((x,i)=>{used.add(x.id);return{id:x.id,name:typeof x.name==="string"&&x.name.trim()?x.name.trim().slice(0,40):"แทร็ก "+(i+1),hint:typeof x.hint==="string"&&x.hint.trim()?x.hint.trim().slice(0,50):"แทร็กกำหนดเอง",icon:typeof x.icon==="string"&&x.icon.trim()?Array.from(x.icon.trim()).slice(0,3).join(""):"♫",color:cleanHex(x.color,LOOP_COLORS[(i+6)%LOOP_COLORS.length])}});
 	  d.bpm=clamp(Math.round(Number.isFinite(+raw.bpm)?+raw.bpm:120),30,300);
  d.bars=[1,2,4].includes(+raw.bars)?+raw.bars:1;
- d.grid=["3x3","4x4","8x8"].includes(raw.grid)?raw.grid:"4x4";
+ d.grid=LOOP_GRIDS.includes(raw.grid)?raw.grid:({"3x3":"3x2","4x4":"4x3","8x8":"4x3"}[raw.grid]||"4x3");
  d.masterVol=clamp(Number.isFinite(+raw.masterVol)?+raw.masterVol:.85,0,1.2);
  d.masterPan=clamp(Number.isFinite(+raw.masterPan)?+raw.masterPan:0,-1,1);d.masterMute=!!raw.masterMute;
  d.tempoSlots=(Array.isArray(raw.tempoSlots)?raw.tempoSlots:clone(DEFAULT_LOOP_TEMPOS)).map((x,i)=>({name:typeof x?.name==="string"&&x.name.trim()?x.name.trim().slice(0,24):"ความเร็ว "+(i+1),bpm:clamp(Math.round(Number.isFinite(+x?.bpm)?+x.bpm:120),30,300)}));
@@ -2073,8 +2109,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 
  /* ---------- pads: filters, paging, swipe ---------- */
 	 let editMode=false,page=0,pages=1,dragMoved=false,loopViewOpen=false,loopEditorOpen=false,loopEditorPattern="A",loopEditMode=false,loopTempoEditMode=false,loopPage=0;
- const loopGridDims=()=>String(st.loop.grid||"4x4").split("x").map(Number);
- const loopPageSize=()=>{const [c,r]=loopGridDims();return(c||4)*(r||4)};
+ const loopGridDims=()=>{let[C,R]=String(LOOP_GRIDS.includes(st.loop.grid)?st.loop.grid:"4x3").split("x").map(Number);if(portrait.matches&&C>R)[C,R]=[R,C];return[C,R]};
+ const loopPageSize=()=>{const [c,r]=loopGridDims();return(c||4)*(r||3)};
  const nextLoopKey=()=>{for(let i=0;i<256;i++){let n=i,s="";do{s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)-1}while(n>=0);if(!st.loop.patternOrder.includes(s))return s}return null};
  const dims=()=>{let[C,R]=GRIDS[st.grid];if(portrait.matches&&C>R)[C,R]=[R,C];return[C,R]};
  const isMet=()=>true;
@@ -2114,7 +2150,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  $("pgPrev").onclick=()=>goPage(page-1);
  $("pgNext").onclick=()=>goPage(page+1);
  let rzT=0;addEventListener("resize",()=>{cancelAnimationFrame(rzT);rzT=requestAnimationFrame(()=>{padsBox.scrollLeft=page*pageW()})});
- portrait.addEventListener?.("change",()=>{page=0;renderPads()});
+ portrait.addEventListener?.("change",()=>{page=0;renderPads();if(st.mode==="loop"||document.querySelector(".app.loopmode")){loopPage=0;renderLoopUI()}});
 
  const nudge=(i,d)=>{
   const vis=visible().map(x=>x.i),j=vis.indexOf(i),k=j+d;
@@ -2911,7 +2947,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 function renderLoopPatternButtons(){
 	  const box=$("loopPatterns");if(!box)return;box.innerHTML="";box.classList.toggle("editing",loopEditMode);
 	  const [cols,rows]=loopGridDims(),size=loopPageSize(),order=st.loop.patternOrder,pages=Math.max(1,Math.ceil((order.length+(loopEditMode?1:0))/size));
-	  box.style.setProperty("--loop-cols",cols||4);box.style.setProperty("--loop-rows",rows||4);box.dataset.grid=st.loop.grid||"4x4";loopPage=clamp(loopPage,0,pages-1);
+	  box.style.setProperty("--loop-cols",cols||4);box.style.setProperty("--loop-rows",rows||4);box.dataset.grid=st.loop.grid||"4x3";loopPage=clamp(loopPage,0,pages-1);
 	  $("loopPageLabel").textContent=(loopPage+1)+"/"+pages;$("loopPagePrev").disabled=loopPage<=0;$("loopPageNext").disabled=loopPage>=pages-1;
 	  const start=loopPage*size,items=order.slice(start,start+size),active=loop.playing?loop.current:st.loop.selected,beatSteps=LOOP_TICKS_PER_BAR/4;
 	  items.forEach((k,i)=>{
@@ -3060,7 +3096,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 }
  function renderLoopUI(){
 	  $("loopTempoReadout").textContent=String(st.loop.bpm);$("loopBars").value=String(st.loop.bars);$("loopResolution").value=String(st.loop.resolution);
-  if($("loopSettingsGrid"))$("loopSettingsGrid").value=st.loop.grid||"4x4";if($("loopSettingsBars"))$("loopSettingsBars").value=String(st.loop.bars);
+  if($("loopSettingsGrid"))$("loopSettingsGrid").value=st.loop.grid||"4x3";if($("loopSettingsBars"))$("loopSettingsBars").value=String(st.loop.bars);
   renderLoopTempoSlots();renderLoopPatternButtons();renderLoopGrid();loopTransportPaint();
  }
 		 function loopPatternHits(k){const p=st.loop.patterns[k];return loopLanes().reduce((n,l)=>n+(p.steps[l.id]?.slice(0,st.loop.bars*LOOP_TICKS_PER_BAR).filter(Boolean).length||0),0)}
@@ -3244,7 +3280,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 		 $("loopPlay").onclick=toggleLoop;$("loopEditorPlay").onclick=toggleLoop;$("loopRestart").onclick=restartLoop;$("loopMixer").onclick=openLoopMixer;$("loopEditorMixer").onclick=openLoopMixer;$("loopBack").onclick=closeLoopEditor;
 	 $("loopAddPattern").onclick=addLoopPattern;
 	 $("loopEditToggle").onclick=()=>{if(loopEditorOpen)closeLoopEditor();loopEditMode=!loopEditMode;const b=$("loopEditToggle");b.classList.toggle("on",loopEditMode);b.setAttribute("aria-pressed",String(loopEditMode));b.innerHTML=loopEditMode?'✓<span class="lb"> เสร็จ</span>':'✎<span class="lb"> แก้ไข</span>';b.title=loopEditMode?"เสร็จสิ้นการแก้ไข Loop":"แก้ไข Loop";loopTempoEditMode=loopEditMode;renderLoopPatternButtons();renderLoopTempoSlots();if(loopEditMode)toast("แตะการ์ดเพื่อแก้ step ชื่อ สี · แตะ BPM เพื่อแก้ · ลากเพื่อเรียง")};
- const setLoopGrid=v=>{st.loop.grid=["3x3","4x4","8x8"].includes(v)?v:"4x4";loopPage=0;save();renderLoopUI()};
+ const setLoopGrid=v=>{st.loop.grid=LOOP_GRIDS.includes(v)?v:"4x3";loopPage=0;save();renderLoopUI()};
  $("loopSettingsGrid").onchange=()=>setLoopGrid($("loopSettingsGrid").value);
 	 const setLoopBars=v=>{st.loop.bars=[1,2,4].includes(+v)?+v:1;save();renderLoopUI()};
 	 const setLoopResolution=v=>{const next=+v===16?16:32,key=loopEditorPattern||st.loop.selected,p=st.loop.patterns[key];if(!p||p.resolution===next)return;p.resolution=next;save();renderLoopGrid();renderLoopPatternButtons();toast("Loop "+(st.loop.patternNames[key]||key)+" ใช้ความละเอียด "+(next===32?"1/32":"1/16")+" · โน้ตเดิมยังเก็บไว้")};
