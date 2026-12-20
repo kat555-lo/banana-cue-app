@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=JSON.parse(localStorage.getItem("bananacue_v1")||"{}").theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
@@ -1264,6 +1264,32 @@ details.bulk[open]{display:grid;gap:10px}
  #loopPatterns[data-grid="4x4"]{gap:4px}
  #loopPatterns[data-grid="4x4"] .loop-pattern-card.pad{padding:4px 7px 4px 11px}
 }
+/* v4.3: thin metronome numbers, white two-line Loop names with a size setting, smaller index row, larger tempo buttons */
+.mpad .t b{font-weight:300;letter-spacing:-.01em}
+.mpad .t .bn{font-weight:400}
+.mpad .k{font-size:clamp(8px,min(7cqh,5cqw),9.5px);letter-spacing:.1em}
+#loopPatterns{--lts:1}
+#loopPatterns[data-text="s"]{--lts:.8}
+#loopPatterns[data-text="l"]{--lts:1.2}
+#loopPatterns[data-text="xl"]{--lts:1.4}
+#loopPatterns .loop-pattern-card.pad .k,#loopPatterns .loop-pattern-card.pad .k>span:first-child{font-size:clamp(7.5px,min(6.5cqh,5cqw),9px);letter-spacing:.08em}
+#loopPatterns .loop-pattern-card.pad .t{margin:auto 0;min-height:0;width:100%;align-items:center;overflow:hidden}
+#loopPatterns .loop-pattern-card.pad .t small{display:none}
+#loopPatterns[data-text] .loop-pattern-card.pad .t b,#loopPatterns[data-text] .loop-pattern-card.pad.on .t b{flex:1 1 auto;width:100%;min-width:0;color:#fff;
+ font:500 min(calc(clamp(15px,min(26cqh,15cqw),46px) * var(--lts)),calc((100cqh - 20px) / 2.3),calc(100cqw / 3.2))/1.12 var(--display);
+ white-space:normal;overflow-wrap:anywhere;word-break:normal;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;max-height:2.3em}
+#loopPatterns .loop-pattern-card.pad.on .t b{text-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}
+#loopPatterns .loop-pattern-card.pad .q{display:none}
+@container (max-height:46px){#loopPatterns[data-text] .loop-pattern-card.pad .t b,#loopPatterns[data-text] .loop-pattern-card.pad.on .t b{font-size:min(calc(clamp(10px,min(30cqh,12cqw),20px) * var(--lts)),calc((100cqh - 8px) / 2.3))}}
+#loopPatterns.editing .loop-pattern-card.pad .t b{padding-right:28px}
+.app.loopmode .ltempo .loop-tempo-slots{grid-auto-rows:48px;gap:6px}
+.app.loopmode .ltempo .loop-tempo-card,.app.loopmode .ltempo .loop-tempo-card.add{height:48px}
+.app.loopmode .ltempo .loop-tempo-card b{font-size:21px}
+@media(max-height:450px) and (orientation:landscape){
+ .app.loopmode .ltempo .loop-tempo-slots{grid-auto-rows:42px;gap:5px}
+ .app.loopmode .ltempo .loop-tempo-card,.app.loopmode .ltempo .loop-tempo-card.add{height:42px}
+ .app.loopmode .ltempo .loop-tempo-card b{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -1452,6 +1478,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="sec">ตั้งค่า Loop</div>
   <div class="row2">
    <div class="field"><label for="loopSettingsGrid">รูปแบบการ์ด</label><select id="loopSettingsGrid"><option value="2x2">2 × 2 ใหญ่มาก</option><option value="3x2">3 × 2 ใหญ่</option><option value="4x2">4 × 2 กลาง</option><option value="4x3">4 × 3 เล็ก</option><option value="4x4">4 × 4 เล็กมาก</option></select></div>
+   <div class="field"><label for="loopSettingsText">ขนาดชื่อการ์ด</label><select id="loopSettingsText"><option value="s">เล็ก</option><option value="m">กลาง</option><option value="l">ใหญ่</option><option value="xl">ใหญ่มาก</option></select></div>
    <div class="field"><label for="loopSettingsBars">ความยาวลูป</label><select id="loopSettingsBars"><option value="1">1 ห้อง</option><option value="2">2 ห้อง</option><option value="4">4 ห้อง</option></select></div>
   </div>
   <p class="hint">ขนาดการ์ด Loop ตั้งที่นี่เหมือนการ์ดเมโทรนอม · ความยาวลูปเปลี่ยนได้ในหน้าแก้ step ด้วย</p>
@@ -1732,6 +1759,7 @@ details.bulk[open]{display:grid;gap:10px}
   {title:"เพลงมันส์ปิดท้าย",bpm:140,sig:"4/4",key:"A",note:"วนฮุก 2 รอบ"}]};
 	 const SND_OK=["click","beep","wood","soft","stick"];
 	 const LOOP_GRIDS=["2x2","3x2","4x2","4x3","4x4"];
+	 const LOOP_TEXT_SIZES=["s","m","l","xl"];
 	 const GRIDS={"2x2":[2,2,"ใหญ่มาก"],"3x2":[3,2,"ใหญ่"],"4x2":[4,2,"กลาง"],"4x3":[4,3,"เล็ก"]};
 	 const LOOP_KEYS=["A","B","C","D","E","F","G","H"];
 	 const LOOP_LANES=[
@@ -1759,7 +1787,7 @@ details.bulk[open]{display:grid;gap:10px}
   const lc=src.lowCut&&typeof src.lowCut==="object"?src.lowCut:{};
   out.lowCut={enabled:!!lc.enabled,freq:clamp(num(lc.freq,35),20,1000),q:clamp(num(lc.q,.71),.5,1.4)};return out;
  };
-		 const makeLoopState=()=>({bpm:120,bars:1,grid:"4x3",resolution:32,stepDomain:32,masterVol:.85,masterPan:0,masterMute:false,selected:"A",tempoSlots:clone(DEFAULT_LOOP_TEMPOS),extraLanes:[],hiddenLanes:[],patternOrder:LOOP_KEYS.slice(),patternNames:Object.fromEntries(LOOP_KEYS.map(k=>[k,k])),patterns:{
+		 const makeLoopState=()=>({bpm:120,bars:1,grid:"4x3",textSize:"m",resolution:32,stepDomain:32,masterVol:.85,masterPan:0,masterMute:false,selected:"A",tempoSlots:clone(DEFAULT_LOOP_TEMPOS),extraLanes:[],hiddenLanes:[],patternOrder:LOOP_KEYS.slice(),patternNames:Object.fromEntries(LOOP_KEYS.map(k=>[k,k])),patterns:{
  A:loopPattern({kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]}),
  B:loopPattern({kick:[0,3,8,10],snare:[4,12],hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}),
  C:loopPattern({kick:[0,5,8,11],snare:[4,12],hat:[0,4,8,12],open:[14]}),
@@ -1774,6 +1802,7 @@ details.bulk[open]{display:grid;gap:10px}
 	  d.bpm=clamp(Math.round(Number.isFinite(+raw.bpm)?+raw.bpm:120),30,300);
  d.bars=[1,2,4].includes(+raw.bars)?+raw.bars:1;
  d.grid=LOOP_GRIDS.includes(raw.grid)?raw.grid:({"3x3":"3x2","8x8":"4x4"}[raw.grid]||"4x3");
+ d.textSize=LOOP_TEXT_SIZES.includes(raw.textSize)?raw.textSize:"m";
  d.masterVol=clamp(Number.isFinite(+raw.masterVol)?+raw.masterVol:.85,0,1.2);
  d.masterPan=clamp(Number.isFinite(+raw.masterPan)?+raw.masterPan:0,-1,1);d.masterMute=!!raw.masterMute;
  d.tempoSlots=(Array.isArray(raw.tempoSlots)?raw.tempoSlots:clone(DEFAULT_LOOP_TEMPOS)).map((x,i)=>({name:typeof x?.name==="string"&&x.name.trim()?x.name.trim().slice(0,24):"ความเร็ว "+(i+1),bpm:clamp(Math.round(Number.isFinite(+x?.bpm)?+x.bpm:120),30,300)}));
@@ -2974,7 +3003,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 function renderLoopPatternButtons(){
 	  const box=$("loopPatterns");if(!box)return;box.innerHTML="";box.classList.toggle("editing",loopEditMode);
 	  const [cols,rows]=loopGridDims(),size=loopPageSize(),order=st.loop.patternOrder,pages=Math.max(1,Math.ceil((order.length+(loopEditMode?1:0))/size));
-	  box.style.setProperty("--loop-cols",cols||4);box.style.setProperty("--loop-rows",rows||4);box.dataset.grid=st.loop.grid||"4x3";loopPage=clamp(loopPage,0,pages-1);
+	  box.style.setProperty("--loop-cols",cols||4);box.style.setProperty("--loop-rows",rows||4);box.dataset.grid=st.loop.grid||"4x3";box.dataset.text=st.loop.textSize||"m";loopPage=clamp(loopPage,0,pages-1);
 	  $("loopPageLabel").textContent=(loopPage+1)+"/"+pages;$("loopPagePrev").disabled=loopPage<=0;$("loopPageNext").disabled=loopPage>=pages-1;
 	  const start=loopPage*size,items=order.slice(start,start+size),active=loop.playing?loop.current:st.loop.selected,beatSteps=LOOP_TICKS_PER_BAR/4;
 	  items.forEach((k,i)=>{
@@ -3123,7 +3152,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 }
  function renderLoopUI(){
 	  $("loopTempoReadout").textContent=String(st.loop.bpm);$("loopBars").value=String(st.loop.bars);$("loopResolution").value=String(st.loop.resolution);
-  if($("loopSettingsGrid"))$("loopSettingsGrid").value=st.loop.grid||"4x3";if($("loopSettingsBars"))$("loopSettingsBars").value=String(st.loop.bars);
+  if($("loopSettingsGrid"))$("loopSettingsGrid").value=st.loop.grid||"4x3";if($("loopSettingsText"))$("loopSettingsText").value=st.loop.textSize||"m";if($("loopSettingsBars"))$("loopSettingsBars").value=String(st.loop.bars);
   renderLoopTempoSlots();renderLoopPatternButtons();renderLoopGrid();loopTransportPaint();
  }
 		 function loopPatternHits(k){const p=st.loop.patterns[k];return loopLanes().reduce((n,l)=>n+(p.steps[l.id]?.slice(0,st.loop.bars*LOOP_TICKS_PER_BAR).filter(Boolean).length||0),0)}
@@ -3309,6 +3338,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 $("loopEditToggle").onclick=()=>{if(loopEditorOpen)closeLoopEditor();loopEditMode=!loopEditMode;const b=$("loopEditToggle");b.classList.toggle("on",loopEditMode);b.setAttribute("aria-pressed",String(loopEditMode));b.innerHTML=loopEditMode?'✓<span class="lb"> เสร็จ</span>':'✎<span class="lb"> แก้ไข</span>';b.title=loopEditMode?"เสร็จสิ้นการแก้ไข Loop":"แก้ไข Loop";loopTempoEditMode=loopEditMode;renderLoopPatternButtons();renderLoopTempoSlots();if(loopEditMode)toast("แตะการ์ดเพื่อแก้ step ชื่อ สี · แตะ BPM เพื่อแก้ · ลากเพื่อเรียง")};
  const setLoopGrid=v=>{st.loop.grid=LOOP_GRIDS.includes(v)?v:"4x3";loopPage=0;save();renderLoopUI()};
  $("loopSettingsGrid").onchange=()=>setLoopGrid($("loopSettingsGrid").value);
+ $("loopSettingsText").onchange=()=>{const v=$("loopSettingsText").value;st.loop.textSize=LOOP_TEXT_SIZES.includes(v)?v:"m";save();renderLoopPatternButtons()};
 	 const setLoopBars=v=>{st.loop.bars=[1,2,4].includes(+v)?+v:1;save();renderLoopUI()};
 	 const setLoopResolution=v=>{const next=+v===16?16:32,key=loopEditorPattern||st.loop.selected,p=st.loop.patterns[key];if(!p||p.resolution===next)return;p.resolution=next;save();renderLoopGrid();renderLoopPatternButtons();toast("Loop "+(st.loop.patternNames[key]||key)+" ใช้ความละเอียด "+(next===32?"1/32":"1/16")+" · โน้ตเดิมยังเก็บไว้")};
 	 $("loopResolution").onchange=e=>setLoopResolution(e.target.value);
