@@ -1165,6 +1165,43 @@ details.bulk[open]{display:grid;gap:10px}
 .mrow .tm{height:38px;border-radius:8px;border:1px solid rgb(var(--acc) / .5);color:var(--amber);font:600 13px var(--display);font-variant-numeric:tabular-nums}
 .mrow input{padding:8px 10px}.mrow .x{width:34px;height:34px}
 @media (max-width:760px) and (orientation:landscape){.loop-chip{display:none}}
+/* v4.0: Loop sidebar — saved tempos on top, big play/restart at the bottom; white card text; one clock style everywhere */
+.app.loopmode .loop-side{gap:6px}
+.ltempo{padding:6px}
+.lsl .loop-transport-row{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:6px}
+.lsl .loop-transport-row .slbtn{height:58px}
+.lsl .loop-transport-row .slbtn.play{gap:4px;padding:0 4px;font-size:14px}
+.lsl .loop-restart{gap:8px;border:2px solid #f2f1ec;background:linear-gradient(180deg,#2a2a26,#181816);color:#fff;font:700 18px var(--display);letter-spacing:.02em;box-shadow:0 0 12px #ffffff1c;touch-action:manipulation}
+.lsl .loop-restart .ri{font-size:24px;line-height:1}
+.lsl .loop-restart .rl{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.lsl .loop-restart .rl small{font:600 9.5px var(--body);letter-spacing:0;opacity:.85}
+.lsl .loop-restart:active{transform:scale(.97)}
+.lsl .loop-restart:disabled{opacity:.5}
+.lsl .loop-restart.queued{background:rgb(var(--acc));border-color:rgb(var(--acc));color:var(--on-acc);box-shadow:0 0 0 2px rgb(var(--acc) / .35),0 0 18px rgb(var(--acc) / .45)}
+.lsl .loop-restart.queued.beat{animation:restartBeat .35s ease-out}
+@keyframes restartBeat{0%{filter:brightness(1.35);transform:scale(1.03)}100%{filter:brightness(1);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.lsl .loop-restart.queued.beat{animation:none}}
+#loopPatterns .loop-pattern-card.pad .k,#loopPatterns .loop-pattern-card.pad .k>span:first-child{font-size:8px;letter-spacing:.06em;color:#8d8b84;opacity:.8}
+#loopPatterns .loop-pattern-card.pad .t b{color:#fff;font-size:clamp(22px,min(52cqh,24cqw),60px);text-shadow:0 1px 6px #0009}
+#loopPatterns .loop-pattern-card.pad.on .t b{color:#fff;text-shadow:0 0 12px color-mix(in srgb,var(--c) 60%,transparent)}
+#loopPatterns .loop-pattern-card.pad .t small{display:none}
+#loopPatterns .loop-pattern-card.pad .q{color:#e8e7e2}
+#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .t b{font-size:clamp(11px,1.5vw,16px)}
+.lc-steps{display:block;width:100%;min-height:52px;margin:2px 0 4px;font-size:16px;font-weight:700}
+.top>.clock,.dtop .clock{min-width:112px;height:42px;padding:2px 14px;background:linear-gradient(180deg,#20201d,#111110);border-color:#6b695f;box-shadow:inset 0 1px 0 #ffffff0c}
+.clock small{color:#c9c7c0}
+.clock b,.clock.show b{color:#fff;font-size:23px;text-shadow:0 0 10px #ffffff44}
+.clock.show small{color:#fff}
+.dtop .clock{height:auto}.dtop .clock b{font-size:20px}
+@media (max-width:700px) and (orientation:landscape){.top>.clock,.dtop .clock{min-width:96px;padding:2px 8px}.clock b,.clock.show b{font-size:20px}}
+@media(max-height:450px) and (orientation:landscape){
+ .top>.clock{min-width:92px;height:38px;padding:2px 7px}
+ .clock b,.clock.show b{font-size:19px}
+ .lsl .loop-transport-row .slbtn{height:48px}
+ .lsl .loop-restart{font-size:16px}
+ .lsl .loop-restart .ri{font-size:20px}
+}
+@media (max-height:370px){.lsl .loop-transport-row .slbtn{height:42px}}
 </style>
 </head>
 <body>
@@ -1176,7 +1213,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v3.9</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v4.0</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -1204,14 +1241,13 @@ details.bulk[open]{display:grid;gap:10px}
    <p class="sc-note" id="stageTestNote" aria-live="polite">เสียงใช้ระดับ/แพนที่ตั้งไว้</p>
   </section>
   <section class="loop-side" id="loopSidePanel" aria-label="ความเร็วและควบคุม Loop">
+   <section class="box ltempo" aria-label="ความเร็วที่บันทึกไว้">
+    <div class="loop-tempo-slots" id="loopTempoSlots" role="group" aria-label="เลือกความเร็วที่บันทึกไว้"></div>
+   </section>
    <section class="sl lsl" id="loopCard" aria-label="Loop">
     <div class="h"><span class="hl"><i class="lb">LOOP</i><em id="loopNow"></em></span><span class="r"><span id="loopTime"></span></span></div>
     <div class="bpmrow"><button class="nav" id="loopBpmDown" type="button" aria-label="ลด BPM">−</button><button class="bpm" id="loopTapTempo" type="button" title="แตะตามจังหวะเพื่อตั้ง BPM ของ Loop (Tap tempo)" aria-label="Tap tempo ของ Loop"><b><span id="loopTempoReadout">120</span><small>BPM</small></b><span class="dots" id="loopDots"><i></i><i></i><i></i><i></i></span></button><button class="nav" id="loopBpmUp" type="button" aria-label="เพิ่ม BPM">+</button></div>
-    <div class="slbtns"><button class="slbtn cnt" id="loopRestart" type="button" title="เริ่มรอบใหม่ (รอถึงจังหวะ 3 แล้วเข้าจังหวะ 1)" aria-label="เริ่มรอบใหม่">↻</button><button class="slbtn play" id="loopPlay" type="button"><span class="pi">▶</span><span>เล่น</span></button></div>
-   </section>
-   <section class="box ltempo" aria-label="ความเร็วที่บันทึกไว้">
-    <div class="ltempo-h"><span>TEMPO ที่บันทึกไว้</span><button class="ltbtn" id="loopTempoEditToggle" type="button" aria-pressed="false" title="แก้ช่อง Tempo">✎</button></div>
-    <div class="loop-tempo-slots" id="loopTempoSlots" role="group" aria-label="เลือกความเร็วที่บันทึกไว้"></div>
+    <div class="slbtns loop-transport-row"><button class="slbtn play" id="loopPlay" type="button"><span class="pi">▶</span><span>เล่น</span></button><button class="slbtn loop-restart" id="loopRestart" type="button" title="เริ่มรอบใหม่ (รอถึงจังหวะ 3 แล้วเข้าจังหวะ 1)" aria-label="เริ่มรอบใหม่" aria-pressed="false"><span class="ri" aria-hidden="true">↻</span><span class="rl">เริ่มใหม่</span></button></div>
    </section>
   </section>
  </aside>
@@ -1258,10 +1294,11 @@ details.bulk[open]{display:grid;gap:10px}
 <div class="modal" id="lcmodal" role="dialog" aria-modal="true" aria-labelledby="lcTitle">
  <div class="sheet">
   <h3 id="lcTitle">แก้ไขการ์ด Loop</h3>
+  <button class="btn go lc-steps" id="lcSteps" type="button">▦ แก้ step / แก้ไข Loop</button>
   <div class="field"><label for="lcName">ชื่อการ์ด <small>เช่น เวิร์ส · ฮุก · โซโล่</small></label><input type="text" id="lcName" maxlength="24" placeholder="เช่น ฮุก"></div>
   <div class="field"><label>ความละเอียด step <small>โน้ตเดิมเก็บไว้ทั้งหมด</small></label><div class="seg" id="lcRes"><button data-r="16" type="button">1/16</button><button data-r="32" type="button">1/32</button></div></div>
   <div class="field"><label>สี</label><div class="swatches" id="lcSwatches"></div></div>
-  <div class="btnrow"><button class="btn danger" id="lcDelete" type="button">ลบ</button><button class="btn" id="lcDup" type="button">ทำซ้ำ</button><button class="btn" id="lcSteps" type="button">▦ แก้ step</button><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="lcSave" type="button">บันทึก</button></div>
+  <div class="btnrow"><button class="btn danger" id="lcDelete" type="button">ลบ</button><button class="btn" id="lcDup" type="button">ทำซ้ำ</button><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="lcSave" type="button">บันทึก</button></div>
  </div>
 </div>
 
@@ -2840,7 +2877,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  if(!loop.playing)return;
   if(actx){const lat=Math.min(.5,actx.outputLatency||actx.baseLatency||0),now=actx.currentTime-lat;let n=-1;
    while(loop.q.length&&loop.q[0].t<=now)n=loop.q.shift().step;
-   if(n>=0){loop.visualStep=n;{const bs=LOOP_TICKS_PER_BAR/4;if(n%bs===0){const bi=Math.floor(n/bs)%4;[...$("loopDots").children].forEach((d,i)=>d.classList.toggle("on",i===bi));if(bi===0){const c=$("loopCard");c.classList.remove("down");void c.offsetWidth;c.classList.add("down")}}}if(loopViewOpen){document.querySelectorAll(".loop-step.playhead").forEach(x=>x.classList.remove("playhead"));document.querySelectorAll('.loop-step[data-step="'+n+'"]').forEach(x=>x.classList.add("playhead"))}const beatSteps=LOOP_TICKS_PER_BAR/4,beat=Math.floor(n/beatSteps)%4;if(loop.queued&&n%beatSteps===0){const queuedCard=document.querySelector("#loopPatterns .loop-pattern-card.queued");if(queuedCard){queuedCard.classList.remove("beat-flash");void queuedCard.offsetWidth;queuedCard.classList.add("beat-flash")}}document.querySelectorAll("#loopPatterns .loop-pattern-card").forEach(card=>card.querySelectorAll(".md i").forEach((cell,i)=>cell.classList.toggle("current",card.dataset.patternKey===loop.current&&i===beat)))}
+   if(n>=0){loop.visualStep=n;{const bs=LOOP_TICKS_PER_BAR/4;if(n%bs===0){const bi=Math.floor(n/bs)%4;[...$("loopDots").children].forEach((d,i)=>d.classList.toggle("on",i===bi));if(bi===0){const c=$("loopCard");c.classList.remove("down");void c.offsetWidth;c.classList.add("down")}}}if(loopViewOpen){document.querySelectorAll(".loop-step.playhead").forEach(x=>x.classList.remove("playhead"));document.querySelectorAll('.loop-step[data-step="'+n+'"]').forEach(x=>x.classList.add("playhead"))}const beatSteps=LOOP_TICKS_PER_BAR/4,beat=Math.floor(n/beatSteps)%4;if(loop.restartAtStep!==null&&n%beatSteps===0){const rb=$("loopRestart");rb.classList.remove("beat");void rb.offsetWidth;rb.classList.add("beat")}if(loop.queued&&n%beatSteps===0){const queuedCard=document.querySelector("#loopPatterns .loop-pattern-card.queued");if(queuedCard){queuedCard.classList.remove("beat-flash");void queuedCard.offsetWidth;queuedCard.classList.add("beat-flash")}}document.querySelectorAll("#loopPatterns .loop-pattern-card").forEach(card=>card.querySelectorAll(".md i").forEach((cell,i)=>cell.classList.toggle("current",card.dataset.patternKey===loop.current&&i===beat)))}
 	  }
 	  loop.raf=requestAnimationFrame(loopVisual);
 	 }
@@ -2850,7 +2887,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  b.innerHTML=loop.starting?'<span class="pi">…</span><span>เริ่ม…</span>':loop.playing?'<span class="pi">■</span><span>หยุด</span>':'<span class="pi">▶</span><span>เล่น</span>';
 	  b.setAttribute("aria-label",loop.starting?"กำลังเริ่มเสียง · แตะเพื่อยกเลิก":loop.playing?"หยุด Loop":"เล่น Loop");
 	  const restart=$("loopRestart");restart.disabled=loop.starting;restart.classList.toggle("on",rq);restart.setAttribute("aria-pressed",String(rq));
-	  restart.title=rq?"รอถึงจังหวะ 3 แล้วเริ่มใหม่ที่จังหวะ 1":loop.playing?"เริ่มรอบใหม่ (รอถึงจังหวะ 3 แล้วเข้าจังหวะ 1)":"เล่นจากจังหวะ 1";
+	  restart.classList.toggle("queued",rq);restart.innerHTML=rq?'<span class="ri" aria-hidden="true">✕</span><span class="rl">ยกเลิก<small>รอเข้าจังหวะ 1</small></span>':'<span class="ri" aria-hidden="true">↻</span><span class="rl">เริ่มใหม่</span>';restart.setAttribute("aria-label",rq?"ยกเลิกการเริ่มใหม่":"เริ่มรอบใหม่");
+	  restart.title=rq?"แตะเพื่อยกเลิกการเริ่มใหม่":loop.playing?"เริ่มรอบใหม่ (รอถึงจังหวะ 3 แล้วเข้าจังหวะ 1)":"เล่นจากจังหวะ 1";
 	  $("loopBars").disabled=run;$("loopTempoReadout").textContent=String(st.loop.bpm);
 	  $("loopCard").classList.toggle("run",loop.playing);$("loopNow").textContent=loop.playing?" · "+nm(loop.current):"";
 	  const tab=document.querySelector('#modes button[data-m="loop"]');if(tab){tab.classList.toggle("live",run);tab.classList.toggle("playing",loop.playing)}
@@ -3088,11 +3126,12 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 function restartLoop(){
 	  if(!hasPerm("loop"))return;
 	  if(loop.starting){stopLoop();return}
+	  if(loop.playing&&loop.restartAtStep!==null){loop.restartAtStep=null;navigator.vibrate?.(12);loopTransportPaint();renderLoopPatternButtons();toast("ยกเลิกการเริ่มใหม่แล้ว");return}
 	  if(loop.playing){
-	   st.loop.selected=loop.current;loop.stopAtStep=null;clearTimeout(loop.stopTimer);loop.stopTimer=0;
+	   navigator.vibrate?.([10,40,10]);st.loop.selected=loop.current;loop.stopAtStep=null;clearTimeout(loop.stopTimer);loop.stopTimer=0;
 	   const res=LOOP_TICKS_PER_BAR,total=st.loop.bars*res,beat3=res/2;let target=Math.floor(loop.step/res)*res+beat3;
 	   if(target<loop.step)target+=res;if(target>=total)target=beat3;
-	   loop.restartAtStep=target;save();loopTransportPaint();renderLoopPatternButtons();toast("รอถึงจังหวะ 3 แล้วเริ่มรอบใหม่ที่จังหวะ 1");return
+	   loop.restartAtStep=target;save();loopTransportPaint();renderLoopPatternButtons();toast("รอจังหวะ 3 แล้วเริ่มใหม่ที่จังหวะ 1 · แตะอีกครั้งเพื่อยกเลิก");return
 	  }
 	  loop.restartAtStep=null;stopLoop();save();startLoop()
 	 }
@@ -3204,8 +3243,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  
 		 $("loopPlay").onclick=toggleLoop;$("loopEditorPlay").onclick=toggleLoop;$("loopRestart").onclick=restartLoop;$("loopMixer").onclick=openLoopMixer;$("loopEditorMixer").onclick=openLoopMixer;$("loopBack").onclick=closeLoopEditor;
 	 $("loopAddPattern").onclick=addLoopPattern;
-	 $("loopEditToggle").onclick=()=>{if(loopEditorOpen)closeLoopEditor();loopEditMode=!loopEditMode;const b=$("loopEditToggle");b.classList.toggle("on",loopEditMode);b.setAttribute("aria-pressed",String(loopEditMode));b.innerHTML=loopEditMode?'✓<span class="lb"> เสร็จ</span>':'✎<span class="lb"> แก้ไข</span>';b.title=loopEditMode?"เสร็จสิ้นการแก้ไข Loop":"แก้ไข Loop";renderLoopPatternButtons();if(loopEditMode)toast("ลากการ์ดเพื่อเรียง · แตะการ์ดเพื่อแก้ชื่อ สี และ step")};
-		 $("loopTempoEditToggle").onclick=()=>{loopTempoEditMode=!loopTempoEditMode;const b=$("loopTempoEditToggle");b.classList.toggle("on",loopTempoEditMode);b.setAttribute("aria-pressed",String(loopTempoEditMode));b.textContent=loopTempoEditMode?"✓":"✎";b.title=loopTempoEditMode?"เสร็จสิ้นการแก้ BPM":"แก้ช่อง BPM";renderLoopTempoSlots();toast(loopTempoEditMode?"แตะ BPM เพื่อแก้ · ลาก ⋮ เพื่อเรียงลำดับ":"ออกจากการแก้ BPM")};
+	 $("loopEditToggle").onclick=()=>{if(loopEditorOpen)closeLoopEditor();loopEditMode=!loopEditMode;const b=$("loopEditToggle");b.classList.toggle("on",loopEditMode);b.setAttribute("aria-pressed",String(loopEditMode));b.innerHTML=loopEditMode?'✓<span class="lb"> เสร็จ</span>':'✎<span class="lb"> แก้ไข</span>';b.title=loopEditMode?"เสร็จสิ้นการแก้ไข Loop":"แก้ไข Loop";loopTempoEditMode=loopEditMode;renderLoopPatternButtons();renderLoopTempoSlots();if(loopEditMode)toast("แตะการ์ดเพื่อแก้ step ชื่อ สี · แตะ BPM เพื่อแก้ · ลากเพื่อเรียง")};
  const setLoopGrid=v=>{st.loop.grid=["3x3","4x4","8x8"].includes(v)?v:"4x4";loopPage=0;save();renderLoopUI()};
  $("loopSettingsGrid").onchange=()=>setLoopGrid($("loopSettingsGrid").value);
 	 const setLoopBars=v=>{st.loop.bars=[1,2,4].includes(+v)?+v:1;save();renderLoopUI()};
@@ -3708,6 +3746,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 		  if(e.key==="Escape"){if(open.length)closeM(open.pop().id);else if(dataOpen())dStop();else if(loop.playing||loop.starting)stopLoop();else if(loopViewOpen)closeLoopView();else if(met.on)metStop();return}
 	  if(open.length||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.("input,textarea,select"))return;
 	  const k=e.code;
+	  if(k==="KeyR"&&loopViewOpen&&!loopEditorOpen&&hasPerm("loop")){e.preventDefault();restartLoop();return}
 	  if(k==="KeyM"&&loopViewOpen){if(hasPerm("loop"))closeLoopView();return}
 	  if(k==="KeyD"||k==="KeyM"){if(!hasPerm("data"))return;if(dataOpen())closeData();else{closeLoopView();openData()}return}
 	  if(dataOpen()){
