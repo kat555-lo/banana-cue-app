@@ -557,13 +557,8 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-pattern-card::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 3px 3px 0;background:var(--pattern-color,var(--edge2))}
 .loop-pattern-card.on{border-color:var(--pattern-color);background:linear-gradient(145deg,color-mix(in srgb,var(--pattern-color) 22%,#111110),#111110 78%);box-shadow:0 0 0 1px color-mix(in srgb,var(--pattern-color) 30%,transparent)}
 .loop-pattern-card.queued{border-style:dashed;border-color:var(--c-green)}
-.loop-pattern-card .pattern-key{max-width:100%;font:700 19px/1.15 var(--display);color:var(--text);overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
-.loop-pattern-card.on .pattern-key{color:var(--pattern-color)}
 .loop-pattern-card .pattern-color{position:absolute;right:8px;top:8px;width:23px;height:23px;padding:2px;border:1px solid var(--edge2);border-radius:50%;background:#171715;cursor:pointer}
 .loop-pattern-card .pattern-color::-webkit-color-swatch-wrapper{padding:0}.loop-pattern-card .pattern-color::-webkit-color-swatch{border:0;border-radius:50%}
-.loop-pattern-card .pattern-actions{display:none;position:absolute;right:8px;bottom:7px;gap:4px}
-.loop-pattern-card .pattern-actions button{padding:3px 6px;border:1px solid var(--edge2);border-radius:6px;background:#ffffff08;color:var(--text);font-size:9px}
-.loop-patterns.editing .pattern-actions{display:flex}
 .loop-pattern-card:active{transform:scale(.99)}
 .loop-editor{grid-template-rows:auto minmax(0,1fr) auto}
 .loop-editor-head .loop-editor-tools{display:flex;align-items:center;gap:5px}
@@ -572,7 +567,7 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-editor .loop-lane-name,.loop-editor .loop-step{height:clamp(32px,5vh,44px)}
 .loop-editor-foot{display:flex;align-items:center;gap:8px;min-width:0;color:var(--dim);font-size:10px}
 .loop-editor-foot .btn{padding:5px 8px;font-size:10px}
-@media (max-height:370px){.loop-tempo-card{min-height:53px;padding:6px}.loop-tempo-card b{font-size:20px}.loop-side{gap:5px}.loop-transport{padding-top:5px}.loop-transport button{height:34px;font-size:10px}.loop-pattern-card{padding:6px;gap:3px}.loop-pattern-card .pattern-key{font-size:15px}.loop-pattern-card .pattern-preview i{height:3px}.loop-home,.loop-editor{gap:5px}.loop-home-actions .btn,.loop-pagebar button{height:26px}}
+@media (max-height:370px){.loop-tempo-card{min-height:53px;padding:6px}.loop-tempo-card b{font-size:20px}.loop-side{gap:5px}.loop-transport{padding-top:5px}.loop-transport button{height:34px;font-size:10px}.loop-pattern-card{padding:6px;gap:3px}.loop-home,.loop-editor{gap:5px}.loop-home-actions .btn,.loop-pagebar button{height:26px}}
 @media (max-width:900px){.loop-patterns{grid-template-columns:repeat(3,minmax(0,1fr))}.loop-pattern-card{height:100%;align-self:stretch}.loop-home-tools{gap:5px}.loop-home-actions{gap:3px}.loop-home-actions .btn{padding:0 7px}}
 @media (max-width:700px) and (orientation:landscape){.app.loopmode .clock{min-width:96px;padding:2px 8px}.app.loopmode .clock b,.app.loopmode .clock.show b{font-size:20px}.loop-side-head{font-size:9px}.loop-tempo-card{min-height:56px}.loop-transport{grid-template-columns:1fr 1fr 1.15fr;gap:3px}.loop-transport button{height:30px;padding:0 2px;font-size:9px}.loop-pattern-card{padding:6px 7px}.loop-home-head h2{font-size:13px}.loop-home-head .loop-status{display:none}.loop-home-actions .btn{font-size:9px;padding:0 5px}.loop-pagebar span{min-width:75px;font-size:9px}}
 @media (max-height:450px) and (orientation:landscape){.loop-side{gap:4px}.loop-side-head{padding:0 2px}.loop-tempo-adjust button{height:27px}.loop-tempo-slots{gap:4px}.loop-tempo-card{min-height:42px;padding:5px}.loop-tempo-card b{font-size:19px}.loop-tempo-card small{margin-top:2px;font-size:9px}.loop-side-hint{display:none}.loop-transport{margin-top:auto;padding-top:4px;gap:4px}.loop-transport button{height:31px;font-size:10px}}
@@ -710,25 +705,9 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-patterns{grid-template-columns:repeat(var(--loop-cols,4),minmax(0,1fr));grid-template-rows:repeat(var(--loop-rows,4),minmax(0,1fr));align-items:stretch;gap:6px}
 .loop-pattern-card{align-self:stretch;height:auto;padding:8px 9px 7px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;justify-content:stretch;gap:2px;text-align:left}
 .loop-pattern-card::before{top:9px;bottom:9px}
-.loop-pattern-card .pattern-meta{position:relative;min-width:0;padding-right:22px;color:var(--dim);font:600 9px/1.1 var(--display);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.loop-pattern-card .pattern-bpm{position:relative;align-self:center;color:var(--text);font:700 clamp(15px,2.2vw,25px)/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
-.loop-pattern-card .pattern-bpm small{margin-left:3px;color:var(--dim);font:600 8px var(--display);letter-spacing:.08em}
-.loop-pattern-card .pattern-key{position:relative;max-width:100%;font:600 12px/1.15 var(--body);color:var(--muted);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.loop-pattern-card.on .pattern-key{color:var(--text)}
-.loop-pattern-card .pattern-hits{position:absolute;right:8px;bottom:8px;max-width:45%;color:var(--dim);font:500 8px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loop-pattern-card .pattern-color{right:6px;top:6px;width:19px;height:19px}
 .loop-pattern-card.empty{border-style:dashed;background:transparent;color:var(--dim);place-items:center;text-align:center;box-shadow:none}
 .loop-pattern-card.empty::before{display:none}
-.loop-pattern-card.empty .empty-plus{font:500 clamp(14px,2vw,24px)/1 var(--display);opacity:.62}
-.loop-patterns[data-grid="8x8"]{gap:3px}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card{padding:3px 4px;gap:0}
-.loop-patterns[data-grid="8x8"] .pattern-meta,.loop-patterns[data-grid="8x8"] .pattern-hits{display:none}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card .pattern-bpm{font-size:clamp(10px,1.2vw,14px)}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card .pattern-bpm small{font-size:6px}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card .pattern-key{font-size:clamp(8px,1vw,11px)}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card .pattern-color{width:12px;height:12px;right:2px;top:2px}
-.loop-patterns[data-grid="8x8"] .pattern-actions{right:2px;bottom:2px;gap:2px}
-.loop-patterns[data-grid="8x8"] .pattern-actions button{padding:1px 3px;font-size:7px}
 .loop-toolbar-tools{display:none;align-items:center;justify-content:flex-end;gap:4px;min-width:0;flex:1}
 .app.loopmode .toolbar{height:34px;gap:4px}
 .app.loopmode .toolbar .loop-toolbar-tools{display:flex}
@@ -772,10 +751,6 @@ details.bulk[open]{display:grid;gap:10px}
  .stagecheck .sc-note{min-height:0;padding:3px 4px;font-size:8px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .loop-patterns{gap:4px}
  .loop-pattern-card{padding:5px 6px}
- .loop-pattern-card .pattern-meta{font-size:8px}
- .loop-pattern-card .pattern-bpm{font-size:clamp(13px,2.3vh,19px)}
- .loop-pattern-card .pattern-key{font-size:10px}
- .loop-pattern-card .pattern-hits{right:5px;bottom:5px;font-size:7px}
  .loop-toolbar-tools{gap:3px}
  .loop-toolbar-tools .tool{height:26px;min-width:25px;padding:0 5px}
  .loop-toolbar-tools select{height:26px;min-width:53px}
@@ -838,16 +813,10 @@ details.bulk[open]{display:grid;gap:10px}
 	  background:color-mix(in srgb,var(--pattern-color,var(--edge2)) 27%,#141413);
 }
 .loop-pattern-card::before{top:12px;bottom:12px;width:4px;background:var(--pattern-color,var(--edge2))}
-.loop-pattern-card .pattern-key{align-self:center;justify-self:center;width:100%;max-width:100%;padding:0 18px;font:700 clamp(18px,min(2.7vw,30px),30px)/1.08 var(--display);color:#fff;text-align:center;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 10px #0008}
 .loop-pattern-card.on{border-color:color-mix(in srgb,var(--pattern-color) 88%,#fff);background:color-mix(in srgb,var(--pattern-color) 42%,#111110);box-shadow:0 0 0 1px color-mix(in srgb,var(--pattern-color) 58%,transparent),0 7px 20px #0005}
-.loop-pattern-card.on .pattern-key{color:#fff}
 .loop-pattern-card.queued{border-style:dashed;box-shadow:0 0 0 1px color-mix(in srgb,var(--c-green) 50%,transparent)}
 .loop-pattern-card .pattern-color{z-index:2;right:7px;top:7px;width:28px;height:28px;padding:3px;opacity:.92}
 .loop-patterns:not(.editing) .pattern-color{display:none}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card{padding:3px 4px;place-items:center;text-align:center}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card .pattern-key{justify-self:center;align-self:center;padding:0 10px;font-size:clamp(8px,1.05vw,12px);line-height:1.05}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card .pattern-color{width:16px;height:16px;right:1px;top:1px;padding:2px}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card.on .pattern-key{color:#fff}
 .loop-toolbar-tools{gap:3px}
 .loop-toolbar-tools .tool{height:30px;min-width:30px}
 .loop-toolbar-tools select{height:30px;min-width:56px}
@@ -864,8 +833,7 @@ details.bulk[open]{display:grid;gap:10px}
 	 .stagecheck #stageTestClick small,.stagecheck #stageTestMusic small{display:none}
 	 .stagecheck #stageTestCenter{grid-column:1/-1}
  .stagecheck .sc-test small{display:block;font-size:8px}.stagecheck .sc-note{min-height:24px;padding:5px 7px;font-size:9px}
- .loop-pattern-card{padding:5px 7px 5px 10px}.loop-pattern-card .pattern-key{font-size:clamp(12px,2.4vh,19px)}
-	 .loop-patterns[data-grid="8x8"] .loop-pattern-card .pattern-key{font-size:clamp(7px,1.05vw,11px)}
+ .loop-pattern-card{padding:5px 7px 5px 10px}
 }
 .loop-fx-sheet{width:min(100%,820px);max-height:100%;overflow-y:auto;gap:10px;padding:14px}
 .loop-patterns.editing .loop-pattern-card:not(.empty){cursor:grab;touch-action:none;user-select:none}
@@ -948,15 +916,7 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-pattern-card.pad.queued{border-style:dashed;box-shadow:0 0 0 1px color-mix(in srgb,var(--c-green) 50%,transparent)}
 .loop-pattern-card.pad.empty{padding:4px;background:transparent;border:1px dashed var(--edge2);box-shadow:none;display:grid;place-items:center}
 .loop-pattern-card.pad.empty::before{display:none}
-.loop-pattern-card.pad.empty .empty-plus{font:500 clamp(14px,2vw,24px)/1 var(--display);opacity:.62}
 .loop-pattern-card.pad .pattern-color{z-index:2;right:7px;top:7px;width:28px;height:28px;padding:3px;opacity:.92}
-.loop-pattern-card.pad .pattern-actions{z-index:2;right:7px;bottom:7px;display:flex;gap:4px}
-.loop-pattern-card.pad .pattern-actions button{min-width:0;height:auto;padding:4px 7px;border:1px solid var(--edge2);border-radius:7px;background:#111d;color:var(--text);font-size:10px}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card.pad{padding:3px 4px;gap:0}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card.pad .k,.loop-patterns[data-grid="8x8"] .loop-pattern-card.pad .q,.loop-patterns[data-grid="8x8"] .loop-pattern-card.pad .md{display:none}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card.pad .t b{font-size:clamp(8px,1.05vw,12px);padding:0 8px}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card.pad .t small{display:none}
-.loop-patterns[data-grid="8x8"] .loop-pattern-card.pad .pattern-color{width:16px;height:16px;right:1px;top:1px;padding:2px}
 .loop-editor .loop-lane{grid-template-columns:124px repeat(var(--loop-steps),minmax(22px,1fr));gap:4px}
 .loop-editor .loop-lane-name,.loop-editor .loop-step{height:clamp(36px,8vh,48px)}
 .loop-editor .loop-lane-name{padding:0 7px;gap:5px;border-radius:9px;font-size:11px}
@@ -1148,10 +1108,6 @@ details.bulk[open]{display:grid;gap:10px}
 #loopPatterns .loop-pattern-card.pad.empty{border:1px dashed #ffffff0d;background:transparent}
 @container (max-height:64px){#loopPatterns .loop-pattern-card.pad .q{display:none}}
 @container (max-height:34px){#loopPatterns .loop-pattern-card.pad .k,#loopPatterns .loop-pattern-card.pad .t small{display:none}}
-#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad{padding:3px 5px 3px 8px}
-#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .k,#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .q,#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .md,#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .t small{display:none}
-#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .t{margin:auto 0}
-#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .t b{font-size:clamp(9px,1.2vw,13px)}
 #loopPatterns .loop-pattern-card.pad .k{display:flex;width:100%;min-width:0;align-items:center;justify-content:space-between;gap:6px}
 #loopPatterns .loop-pattern-card.pad .k>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #loopPatterns .loop-pattern-card.pad .k .mv{flex:none}
@@ -1186,7 +1142,6 @@ details.bulk[open]{display:grid;gap:10px}
 #loopPatterns .loop-pattern-card.pad.on .t b{color:#fff;text-shadow:0 0 12px color-mix(in srgb,var(--c) 60%,transparent)}
 #loopPatterns .loop-pattern-card.pad .t small{display:none}
 #loopPatterns .loop-pattern-card.pad .q{color:#e8e7e2}
-#loopPatterns[data-grid="8x8"] .loop-pattern-card.pad .t b{font-size:clamp(11px,1.5vw,16px)}
 .lc-steps{display:block;width:100%;min-height:52px;margin:2px 0 4px;font-size:16px;font-weight:700}
 .top>.clock,.dtop .clock{min-width:112px;height:42px;padding:2px 14px;background:linear-gradient(180deg,#20201d,#111110);border-color:#6b695f;box-shadow:inset 0 1px 0 #ffffff0c}
 .clock small{color:#c9c7c0}
@@ -1290,6 +1245,15 @@ details.bulk[open]{display:grid;gap:10px}
  .app.loopmode .ltempo .loop-tempo-card,.app.loopmode .ltempo .loop-tempo-card.add{height:42px}
  .app.loopmode .ltempo .loop-tempo-card b{font-size:19px}
 }
+/* v4.4: bold rounded Thai names on Loop cards (IBM Plex Sans Thai) and a separate text size for Metronome cards */
+#pads{--mts:1}
+#pads[data-text="s"]{--mts:.8}
+#pads[data-text="l"]{--mts:1.18}
+#pads[data-text="xl"]{--mts:1.36}
+#pads .mpad .t b{font-size:min(calc(clamp(18px,min(34cqh,22cqw),64px) * var(--mts)),calc(100cqh - 30px),calc(100cqw / 2.7))}
+#pads .mpad .t .bn{font-size:min(calc(clamp(22px,min(32cqh,20cqw),60px) * var(--mts)),calc(100cqh - 30px))}
+#loopPatterns .loop-pattern-card.pad .t{justify-content:center;text-align:center}
+#loopPatterns[data-text] .loop-pattern-card.pad .t b,#loopPatterns[data-text] .loop-pattern-card.pad.on .t b{font-family:var(--body);font-weight:700;line-height:1.2;max-height:2.45em;text-align:center;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -1463,6 +1427,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="sec">การ์ดเมโทรนอม</div>
   <div class="field"><label>ขนาดการ์ดเมโทรนอม <small>คอลัมน์ × แถว ต่อหน้า</small></label><div class="seg" id="gridSeg"></div></div>
+  <div class="field"><label>ขนาดตัวเลขการ์ดเมโทรนอม <small>แยกจากการ์ดลูป</small></label><div class="seg" id="metTextSeg"><button data-t="s">เล็ก</button><button data-t="m">กลาง</button><button data-t="l">ใหญ่</button><button data-t="xl">ใหญ่มาก</button></div></div>
   <p class="hint">ปัดซ้าย–ขวาเพื่อเปลี่ยนหน้า · กด <b>แก้ไข</b> แล้วลากการ์ดเมโทรนอมเพื่อจัดเรียง · ลากไปค้างที่ขอบจอเพื่อย้ายข้ามหน้า</p>
   <div class="sec">เมโทรนอม</div>
   <div class="field"><label>เสียงคลิก</label><div class="seg" id="metSound"><button data-s="click">คลิก</button><button data-s="beep">บีป</button><button data-s="wood">ไม้</button><button data-s="soft">นุ่ม</button><button data-s="stick">สติ๊ก</button></div></div>
@@ -1478,7 +1443,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="sec">ตั้งค่า Loop</div>
   <div class="row2">
    <div class="field"><label for="loopSettingsGrid">รูปแบบการ์ด</label><select id="loopSettingsGrid"><option value="2x2">2 × 2 ใหญ่มาก</option><option value="3x2">3 × 2 ใหญ่</option><option value="4x2">4 × 2 กลาง</option><option value="4x3">4 × 3 เล็ก</option><option value="4x4">4 × 4 เล็กมาก</option></select></div>
-   <div class="field"><label for="loopSettingsText">ขนาดชื่อการ์ด</label><select id="loopSettingsText"><option value="s">เล็ก</option><option value="m">กลาง</option><option value="l">ใหญ่</option><option value="xl">ใหญ่มาก</option></select></div>
+   <div class="field"><label for="loopSettingsText">ขนาดชื่อการ์ดลูป <small>แยกจากเมโทรนอม</small></label><select id="loopSettingsText"><option value="s">เล็ก</option><option value="m">กลาง</option><option value="l">ใหญ่</option><option value="xl">ใหญ่มาก</option></select></div>
    <div class="field"><label for="loopSettingsBars">ความยาวลูป</label><select id="loopSettingsBars"><option value="1">1 ห้อง</option><option value="2">2 ห้อง</option><option value="4">4 ห้อง</option></select></div>
   </div>
   <p class="hint">ขนาดการ์ด Loop ตั้งที่นี่เหมือนการ์ดเมโทรนอม · ความยาวลูปเปลี่ยนได้ในหน้าแก้ step ด้วย</p>
@@ -1831,7 +1796,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const saved=load();
  const st=Object.assign({theme:"banana",presetName:"",presets:[],grid:"3x2",
   setlists:[clone(DEFAULT_SETLIST)],sl:0,song:0,bpm:120,metSig:"4/4",metStandaloneV1:false,
-	  metSound:"click",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,clockMode:"time",showStart:0,loop:makeLoopState()},load());
+	  metSound:"click",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,metText:"m",clockMode:"time",showStart:0,loop:makeLoopState()},load());
  // Migrate old installations: preserve setlists, metronome settings/pads and data, discard removed cue/TTS settings.
  ["pads","targets","target","history","voice","rate","pitch","volume","repeat","chime","prefix","resetTarget","filter","metDuck","duckOff","autoAnnounce"].forEach(k=>delete st[k]);
  st.mode="met";
@@ -1840,6 +1805,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  st.sl=clamp(st.sl|0,0,st.setlists.length-1);
  if(!st.metStandaloneV1){const s=Array.isArray(saved.setlists)?saved.setlists[saved.sl|0]?.songs?.[saved.song|0]:null;if(s){st.bpm=clamp(+s.bpm||st.bpm,30,300);st.metSig=SIGS.includes(s.sig)?s.sig:"4/4"}st.metStandaloneV1=true}
  if(!GRIDS[st.grid])st.grid="3x2";
+ if(!["s","m","l","xl"].includes(st.metText))st.metText="m";
 	 st.metPads=(Array.isArray(st.metPads)?st.metPads:clone(DEFAULT_METPADS)).slice(0,60).map(cleanMetPad);
 	 st.loop=cleanLoop(st.loop);
 	 const loopLanes=()=>LOOP_LANES.filter(l=>!st.loop.hiddenLanes?.includes(l.id)).concat(st.loop.extraLanes||[]).map(l=>({...l,icon:st.loop.lanes?.[l.id]?.displayIcon||l.icon}));
@@ -1854,6 +1820,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  st.mix=Object.fromEntries(Object.keys(MIX_DEF).map(k=>[k,Object.assign({},MIX_DEF[k],st.mix&&typeof st.mix[k]==="object"?st.mix[k]:{})]));
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
  save();
+ // The settings now live under the new key, so drop the copy left by the old app name.
+ try{if(localStorage.getItem(KEY)&&localStorage.getItem(OLD_KEY)!==null)localStorage.removeItem(OLD_KEY)}catch(e){}
  let saveT=0;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(save,300)};
  const curSL=()=>st.setlists[st.sl];
  const fixSong=()=>{st.song=clamp(st.song|0,0,Math.max(0,curSL().songs.length-1))};fixSong();
@@ -2177,7 +2145,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const pageW=()=>padsBox.clientWidth+(parseFloat(getComputedStyle(padsBox).columnGap)||0);
  function renderPads(anim){
   const[C,R]=dims(),per=C*R;
-  padsBox.innerHTML="";padsBox.style.setProperty("--C",C);padsBox.style.setProperty("--R",R);
+  padsBox.innerHTML="";padsBox.dataset.text=st.metText||"m";padsBox.style.setProperty("--C",C);padsBox.style.setProperty("--R",R);
   padsBox.classList.toggle("editing",editMode);padsBox.classList.toggle("anim",!!anim);
   const vis=visible();
   vis.forEach(({p,i},j)=>padsBox.append(metPadEl(p,i,j,per)));
@@ -2542,11 +2510,12 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  [...$("countBars").children].forEach(b=>b.onclick=()=>{st.countBars=+b.dataset.b;save();paintSeg("countBars","b",st.countBars)});
  [...$("metSound").children].forEach(b=>b.onclick=()=>{st.metSound=b.dataset.s;save();paintSeg("metSound","s",st.metSound);unlockAudio();if(!met.on&&actx)playTick(actx.currentTime+.03,0)});
  Object.entries(GRIDS).forEach(([id,[c,r,name]])=>{const b=el("button","",c+"×"+r+" "+name);b.dataset.g=id;b.onclick=()=>{st.grid=id;save();page=0;paintSeg("gridSeg","g",id);renderPads(true)};$("gridSeg").append(b)});
+ [...$("metTextSeg").children].forEach(b=>b.onclick=()=>{st.metText=b.dataset.t;save();paintSeg("metTextSeg","t",st.metText);renderPads()});
  const TOGS=["metAccent","metFlash","countKeep","metWake"];
  TOGS.forEach(k=>{$(k).onclick=()=>{st[k]=!st[k];save();$(k).classList.toggle("on",!!st[k])}});
  function syncSettings(){
   Object.keys(OUT).forEach(k=>{$(k).value=st[k];$(OUT[k]).textContent=fmt[k](st[k])});
-  paintSeg("metSound","s",st.metSound);paintSeg("gridSeg","g",st.grid);paintSeg("countBars","b",st.countBars);
+  paintSeg("metSound","s",st.metSound);paintSeg("gridSeg","g",st.grid);paintSeg("metTextSeg","t",st.metText);paintSeg("countBars","b",st.countBars);
   TOGS.forEach(k=>$(k).classList.toggle("on",!!st[k]));
  }
 
@@ -2866,6 +2835,21 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   }));
   return{get:k=>run("readonly",s=>s.get(k)),put:(k,v)=>run("readwrite",s=>s.put(v,k)),del:k=>run("readwrite",s=>s.delete(k))};
 	 })();
+	 // Remove audio left behind by deleted songs, deleted loop tracks or retired versions so it stops using device storage.
+	 function pruneLocalFiles(){
+	  if(!window.indexedDB)return;
+	  const req=indexedDB.open("bananacue_data",1);
+	  req.onupgradeneeded=()=>req.result.createObjectStore("files");
+	  req.onsuccess=()=>{const db=req.result;let t;try{t=db.transaction("files","readwrite")}catch(_){db.close();return}const store=t.objectStore("files");const q=store.getAllKeys?store.getAllKeys():null;if(!q){db.close();return}
+	   q.onsuccess=()=>{
+	    const keep=new Set((st.data?.tracks||[]).map(x=>x&&x.id).filter(Boolean)),laneIds=new Set(LOOP_LANES.map(l=>l.id));
+	    const addLoop=l=>{if(!l||typeof l!=="object")return;Object.keys(l.lanes||{}).forEach(id=>laneIds.add(id));(l.extraLanes||[]).forEach(x=>x&&x.id&&laneIds.add(x.id))};
+	    addLoop(st.loop);(st.presets||[]).forEach(p=>addLoop(p&&p.loop));laneIds.forEach(id=>keep.add(loopSampleKey(id)));
+	    for(const k of q.result||[])if(typeof k==="string"&&!keep.has(k))store.delete(k);
+	   };
+	   t.oncomplete=t.onerror=t.onabort=()=>db.close();
+	  };
+	 }
 
 	 /* ---------- independent rhythm-box loop engine ---------- */
 	 const loop={playing:false,starting:false,locked:false,wantResume:false,token:0,timer:0,raf:0,current:"A",queued:null,stopAtStep:null,restartAtStep:null,stopTimer:0,step:0,nextAt:0,q:[],visualStep:-1,
@@ -3911,7 +3895,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  /* ---------- key authentication, permissions and cloud sync ---------- */
 	 const AUTH_PROFILE_KEY="bc_last_profile_v1",DEVICE_KEY="bc_device_id_v1",SYNC_INTERVAL=20000;
 	 const PERM_LABELS={metronome:"เมโทรนอม",loop:"Loop",data:"Data",presets:"พรีเซ็ท",settings:"ตั้งค่า"};
-	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};
+	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metText","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};
 	 let authProfile=null,cloudRevision=0,lastPushed="",syncBusy=false,authOffline=false,syncTimer=0;
 	 const deviceId=(()=>{let id=localStorage.getItem(DEVICE_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(DEVICE_KEY,id)}return id})();
 	 const hasPerm=name=>!!authProfile&&(authProfile.owner||authProfile.permissions?.[name]===true);
@@ -4041,6 +4025,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  document.addEventListener("click",e=>{const target=e.target.closest("#presetBtn,#menuBtn,[data-m='met'],[data-m='loop'],[data-m='data']");if(!target)return;const p=target.id==="presetBtn"?"presets":target.id==="menuBtn"?"settings":target.dataset.m==="met"?"metronome":target.dataset.m;if(!hasPerm(p)){e.preventDefault();e.stopImmediatePropagation();toast("คีย์นี้ยังไม่ได้รับสิทธิ์ "+(PERM_LABELS[p]||p));return}},{capture:true});
  $("keyGate").hidden=false;authSyncCycle(true);syncTimer=setInterval(()=>authSyncCycle(false),SYNC_INTERVAL);window.addEventListener("online",()=>authSyncCycle(false));
  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{});
+ setTimeout(pruneLocalFiles,20000);
 })();
 </script>
 </body>
