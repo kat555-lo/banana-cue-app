@@ -5,6 +5,7 @@ Banana Cue is a stage metronome and stereo backing-track player for bands. The m
 ## Features
 
 - **Metronome pads:** Each pad stores BPM, time signature, subdivision and colour. Tap a pad to start its tempo. Edit and reorder pads, or create them from the current setlist.
+- **Click sounds:** Five short synthesized voices (pro, pulse, woodblock, cowbell, rimshot), all matched in loudness, with accents by pitch only.
 - **Setlists:** Store song title, BPM, time signature, key and notes. Use the setlist to set the metronome tempo.
 - **Data player:** Play stereo backing tracks with click and music channels split for separate panning, volume and mute. Audio files remain on the device and can play offline.
 - **Mixer:** Pan and adjust the metronome and data output. The data page also provides per-channel mixing.

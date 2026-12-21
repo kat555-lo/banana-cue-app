@@ -20,6 +20,9 @@
 - The stage grid contains metronome pads. The toolbar switches between the metronome and the data-player overlay. Metronome pads support paging, edit, reorder and setlist import.
 - The setlist stores `{name,songs:[{title,bpm,sig,key,note}]}` and drives the metronome tempo and time signature.
 - The metronome uses a Web Audio look-ahead scheduler with pre-rendered buffers and a Blob Web Worker (with interval fallback). A clock watchdog can rebuild the audio context after device route changes.
+- Metronome voices (`SND`, `clickWave`) are `pro`, `pulse`, `block`, `bell` and `rim`. All voices and accents are matched in loudness; accents differ by pitch only. Keep every voice under 50 ms so hits never overlap. Retired sound ids are mapped by `migrateSnd` (local state, cloud state and presets).
+- Start times are rounded to whole sample frames. `MET_LOOK` seconds are queued ahead in `met.plan`; tempo and sound changes call `metRewind` to re-plan from the next tick. Loop uses the shorter `LOOK` because it cannot re-plan.
+- The `met` bus connects straight to the destination. Do not route it through the shared limiter (`outNode`), which changes click level when music is loud.
 - Web Audio has separate `met` and `track` buses. The data player splits click and music channels and routes them through its own channel mixer.
 - The top-bar clock toggles between local time and the show timer. The audio health badge opens the mixer and recovery controls.
 - Data markers can be used to jump to sections. Loop playback uses the source's native loop points.
