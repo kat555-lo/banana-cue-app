@@ -639,9 +639,11 @@ details.bulk[open]{display:grid;gap:10px}
 .dwave .wbtn b{color:var(--amber)}
 .dwave .wset{left:7px;width:auto;min-width:38px;padding:0 10px;justify-content:center;font-size:12px;color:var(--text);border-color:rgb(var(--acc) / .25)}
 .dwave .wset b{font-size:16px;color:var(--amber)}
-.dwave .wmark{right:100px}
-.dwave .wzoom{right:53px;width:42px;padding:0;justify-content:center;font:600 12px var(--display);color:var(--muted)}
-.dwave .wlist{right:7px;width:42px;padding:0;justify-content:center;font-size:16px}
+.dsecs .dtool{flex:none;height:100%;padding:0 11px;border-radius:9px;border:1px solid var(--edge);background:#121211;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--text)}
+.dsecs .dtool:active{background:var(--metal2)}
+.dsecs .dtool b{color:var(--amber)}
+.dsecs .wzoom{min-width:44px;padding:0 8px;font:600 12px var(--display);color:var(--muted)}
+.dsecs .wlist{min-width:42px;padding:0;font-size:16px}
 .dwave .wmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px;pointer-events:none;text-align:center;padding:0 60px}
 .dwarn{position:absolute;top:22px;right:7px;z-index:2;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 10px;border-radius:9px;background:#3a1310ee;border:1px solid #ff4b3e88;color:#ffd0cb;font-size:12.5px;font-weight:600}
 .dwarn button{padding:5px 10px;border-radius:7px;background:var(--red);color:#fff;font-weight:700;font-size:12.5px}
@@ -1637,13 +1639,13 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="wmsg" id="dMsg">เพิ่มไฟล์ดาต้า (สเตอริโอ: ข้างหนึ่งคลิก ข้างหนึ่งเพลง)</div>
   <div class="dwarn" id="dWarn" hidden><span>⚠ นาฬิกาเสียงเพี้ยน</span><button id="dFix">รีเซ็ตเสียง</button></div>
   <button class="wbtn wset" id="dSet" aria-label="ตั้งค่าเพลงนี้"><b>⚙</b><span>ตั้งค่าเพลง</span></button>
-  <button class="wbtn wmark" id="dMark"><b>🔖</b>มาร์ก</button>
-  <button class="wbtn wzoom" id="dZoom" aria-label="ซูมเวฟ">16s</button>
-  <button class="wbtn wlist" id="dMarks" aria-label="รายการมาร์ก">☰</button>
  </div>
  <div class="dsecs">
   <button class="dloop" id="dLoop" aria-label="วนท่อนนี้">🔁<span>วนท่อน</span></button>
   <div class="dsec" id="dSecs"></div>
+  <button class="dtool wmark" id="dMark"><b>🔖</b>มาร์ก</button>
+  <button class="dtool wzoom" id="dZoom" aria-label="ซูมเวฟ">16s</button>
+  <button class="dtool wlist" id="dMarks" aria-label="รายการมาร์ก">☰</button>
  </div>
  <div class="dbar">
   <div class="dtime" id="dtime"><b id="dNow">00:00</b><span><em id="dLeft">-00:00</em><i id="dDur">/ 00:00</i></span></div>
