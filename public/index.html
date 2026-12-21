@@ -689,19 +689,22 @@ details.bulk[open]{display:grid;gap:10px}
 #audioHealth span.ok{color:var(--c-green)}#audioHealth span.bad{color:var(--red)}
 #audioHealth small{font:500 11.5px var(--display);color:var(--muted)}
 /* key / speed control (bottom-right of the waveform) */
-.dpt{position:absolute;right:7px;bottom:7px;z-index:2;display:flex;gap:6px;pointer-events:none}
-.ptg{pointer-events:auto;position:relative;display:flex;align-items:stretch;height:44px;border-radius:12px;overflow:hidden;
- background:#161614e6;border:1px solid var(--edge2);box-shadow:0 6px 18px #0007,inset 0 1px 0 #ffffff0a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s}
-.ptg.mod{border-color:rgb(var(--acc) / .7);box-shadow:0 0 0 1px rgb(var(--acc) / .18),0 6px 18px #0007}
-.ptb{width:42px;display:flex;align-items:center;justify-content:center;gap:1px;color:var(--text);font-size:17px;font-weight:600;line-height:1;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background .12s}
+.dpt{flex:none;display:flex;gap:6px;height:100%}
+.dchs{flex:none;width:clamp(52px,6.4vw,64px);display:flex;flex-direction:column;gap:3px;min-width:0}
+.dchs .dbtn{flex:1;flex-direction:row;gap:4px;border-radius:7px;font-size:12px}
+.dchs .dbtn small{font-size:9px;letter-spacing:.02em}
+.ptg{position:relative;display:flex;align-items:stretch;height:100%;border-radius:10px;overflow:hidden;
+ background:#141413;border:1px solid var(--edge);transition:border-color .2s,box-shadow .2s}
+.ptg.mod{border-color:rgb(var(--acc) / .7);box-shadow:0 0 0 1px rgb(var(--acc) / .18)}
+.ptb{width:34px;display:flex;align-items:center;justify-content:center;gap:1px;color:var(--text);font-size:17px;font-weight:600;line-height:1;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background .12s}
 .ptb i{font-style:normal;font:700 19px var(--display)}
 #dKeyG .ptb{font-size:14px;color:var(--muted)}#dKeyG .ptb i{color:var(--text)}
 .ptb:active{background:rgb(var(--acc) / .22)}
 .ptb:disabled{opacity:.3}
-.ptv{min-width:68px;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-left:1px solid #ffffff10;border-right:1px solid #ffffff10;background:#0b0b0a;line-height:1;touch-action:manipulation}
+.ptv{min-width:58px;padding:0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-left:1px solid #ffffff10;border-right:1px solid #ffffff10;background:#0b0b0a;line-height:1;touch-action:manipulation}
 .ptv small{font:700 8px var(--display);letter-spacing:.22em;color:var(--dim)}
 .ptv b{font:700 17px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--text)}
-.ptv em{font:500 9.5px var(--display);font-style:normal;color:var(--dim);white-space:nowrap;max-width:82px;overflow:hidden;text-overflow:ellipsis}
+.ptv em{font:500 9px var(--display);font-style:normal;color:var(--dim);white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
 .ptg.mod .ptv{background:rgb(var(--acc) / .1)}
 .ptg.mod .ptv b{color:var(--amber)}
 .ptg.mod .ptv em{color:var(--muted)}
@@ -712,11 +715,11 @@ details.bulk[open]{display:grid;gap:10px}
 .dpt.busy .ptbar{background:#ffffff14}
 @keyframes ptpulse{50%{opacity:.45}}
 .dpt.off .ptg{opacity:.45}
-@media (max-width:760px),(max-height:380px){.ptg{height:40px}.ptb{width:36px}.ptv{min-width:58px;padding:0 4px}.ptv b{font-size:15px}.ptv em{max-width:66px;font-size:9px}}
+@media (max-width:900px){.ptb{width:28px}.ptv{min-width:50px;padding:0 3px}.ptv b{font-size:15px}.ptv em{max-width:56px;font-size:8.5px}.dbtn{font-size:18px}.dbtn small{font-size:8.5px;letter-spacing:0}.dtime{width:clamp(100px,13vw,148px);padding:0 7px}.dtime span{font-size:10.5px;white-space:nowrap;gap:3px}}
 @media (max-width:900px) and (orientation:landscape){.dtop .modes .lb{display:none}.dtop .modes button{padding:0 11px}.dloop span{display:none}}
 @media (max-height:370px){.dtracks{height:74px}.dbar{height:54px}.dtop{height:38px}.dsecs{height:30px}.dcard{padding:6px 9px 6px 13px}}
 @media (orientation:portrait){.dtop .modes .lb{display:inline}.dtop{flex-wrap:wrap;height:auto}.dtop .modes{flex-basis:100%;height:38px}.dtop .modes button{flex:1;justify-content:center}.dtop>*{min-height:42px}.dtop .clock,.dtop .onair{display:none}
- .dtracks{height:96px}.dbar{flex-wrap:wrap;height:auto}.dbar>*{height:54px}.dtime{width:100%;height:auto;padding:8px 10px}}
+ .dtracks{height:96px}.dbar{flex-wrap:wrap;height:auto}.dbar>*{height:54px}.dtime{width:100%;height:auto;padding:8px 10px}.dpt{flex-basis:100%}.dpt .ptg{flex:1}.dpt .ptv{flex:1}}
 
 /* ---------- v19: centered clock, compact stage check, single-row loop controls ---------- */
 .top{position:relative}
@@ -1665,6 +1668,22 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="wmsg" id="dMsg">เพิ่มไฟล์ดาต้า (สเตอริโอ: ข้างหนึ่งคลิก ข้างหนึ่งเพลง)</div>
   <div class="dwarn" id="dWarn" hidden><span>⚠ นาฬิกาเสียงเพี้ยน</span><button id="dFix">รีเซ็ตเสียง</button></div>
   <button class="wbtn wset" id="dSet" aria-label="ตั้งค่าเพลงนี้"><b>⚙</b><span>ตั้งค่าเพลง</span></button>
+ </div>
+ <div class="dsecs">
+  <button class="dloop" id="dLoop" aria-label="วนท่อนนี้">🔁<span>วนท่อน</span></button>
+  <div class="dsec" id="dSecs"></div>
+  <button class="dtool wmark" id="dMark"><b>🔖</b>มาร์ก</button>
+  <button class="dtool wzoom" id="dZoom" aria-label="ซูมเวฟ">16s</button>
+  <button class="dtool wlist" id="dMarks" aria-label="รายการมาร์ก">☰</button>
+ </div>
+ <div class="dbar">
+  <div class="dtime" id="dtime"><b id="dNow">00:00</b><span><em id="dLeft">-00:00</em><i id="dDur">/ 00:00</i></span></div>
+  <div class="dchs"><button class="dbtn ch" id="dMuteClick" aria-label="ปิด/เปิดเสียงคลิก">🥁<small>คลิก</small></button><button class="dbtn ch" id="dMuteMusic" aria-label="ปิด/เปิดเสียงเพลง">🎵<small>เพลง</small></button></div>
+  <button class="dbtn" id="dStop" aria-label="หยุดและกลับไปต้นเพลง">■<small>หยุด</small></button>
+  <button class="dbtn play" id="dPlay" aria-label="เล่น">▶</button>
+  <button class="dbtn fade" id="dFade" aria-label="เฟดออก 4 วินาที">◺<small id="dFadeT">FADE 4s</small></button>
+  <button class="dbtn" id="dNext" aria-label="เพลงถัดไป">⏭<small>ถัดไป</small></button>
+  <button class="dbtn" id="dMix" aria-label="มิกเซอร์ดาต้า">🎚<small>มิกซ์</small></button>
   <div class="dpt" id="dPT" role="group" aria-label="ปรับคีย์และความเร็ว">
    <div class="ptg" id="dKeyG">
     <button class="ptb" id="dKeyDn" aria-label="ลดคีย์ครึ่งเสียง">♭<i>−</i></button>
@@ -1678,23 +1697,6 @@ details.bulk[open]{display:grid;gap:10px}
     <button class="ptb" id="dTmpUp" aria-label="เพิ่มความเร็ว 1%"><i>+</i></button>
    </div>
   </div>
- </div>
- <div class="dsecs">
-  <button class="dloop" id="dLoop" aria-label="วนท่อนนี้">🔁<span>วนท่อน</span></button>
-  <div class="dsec" id="dSecs"></div>
-  <button class="dtool wmark" id="dMark"><b>🔖</b>มาร์ก</button>
-  <button class="dtool wzoom" id="dZoom" aria-label="ซูมเวฟ">16s</button>
-  <button class="dtool wlist" id="dMarks" aria-label="รายการมาร์ก">☰</button>
- </div>
- <div class="dbar">
-  <div class="dtime" id="dtime"><b id="dNow">00:00</b><span><em id="dLeft">-00:00</em><i id="dDur">/ 00:00</i></span></div>
-  <button class="dbtn ch" id="dMuteClick" aria-label="ปิด/เปิดเสียงคลิก">🥁<small>คลิก</small></button>
-  <button class="dbtn ch" id="dMuteMusic" aria-label="ปิด/เปิดเสียงเพลง">🎵<small>เพลง</small></button>
-  <button class="dbtn" id="dStop" aria-label="หยุดและกลับไปต้นเพลง">■<small>หยุด</small></button>
-  <button class="dbtn play" id="dPlay" aria-label="เล่น">▶</button>
-  <button class="dbtn fade" id="dFade" aria-label="เฟดออก 4 วินาที">◺<small id="dFadeT">FADE 4s</small></button>
-  <button class="dbtn" id="dNext" aria-label="เพลงถัดไป">⏭<small>ถัดไป</small></button>
-  <button class="dbtn" id="dMix" aria-label="มิกเซอร์ดาต้า">🎚<small>มิกซ์</small></button>
  </div>
  <input type="file" id="dFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.aif,.aiff,.flac,.caf" multiple hidden>
 </section>
@@ -3724,7 +3726,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
     c.globalAlpha=1;
    });
    c.font="600 10px "+C.disp;c.fillStyle="#ffffff66";c.textAlign="right"; // right side: marker tags use the left
-   c.fillText("คลิก "+(ci?"R":"L")+(D.ch.click.mute?" · ปิดอยู่":""),W-10,top+12);const pt=$("dPT"),ptH=pt?pt.offsetHeight+10:0,ptW=pt&&mid+14>H-ptH?pt.offsetWidth+8:0;c.fillText("เพลง "+(ci?"L":"R")+(D.ch.music.mute?" · ปิดอยู่":""),W-10-ptW,mid+12);c.textAlign="left";
+   c.fillText("คลิก "+(ci?"R":"L")+(D.ch.click.mute?" · ปิดอยู่":""),W-10,top+12);c.fillText("เพลง "+(ci?"L":"R")+(D.ch.music.mute?" · ปิดอยู่":""),W-10,mid+12);c.textAlign="left";
   }
   // markers
   marks.forEach(m=>{
