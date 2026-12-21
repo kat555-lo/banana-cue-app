@@ -1723,7 +1723,7 @@ details.bulk[open]{display:grid;gap:10px}
  ];
  const SUBS=[[1,"♩","ไม่แบ่ง"],[2,"♪♪","เขบ็ต 1 ชั้น"],[3,"3","สามพยางค์"],[4,"♬","เขบ็ต 2 ชั้น"]];
  const COLOR_NAME={amber:"สีธีม",red:"แดง",green:"เขียว",blue:"ฟ้า",violet:"ม่วง"};
- const MIX_DEF={met:{pan:0,mute:false},track:{pan:0,vol:.8,mute:false}};
+ const MIX_DEF={met:{pan:1,mute:false},track:{pan:0,vol:.8,mute:false}};
  const cleanMetPad=p=>({label:typeof p?.label==="string"?p.label.trim().slice(0,40):"",bpm:clamp(Math.round(+p?.bpm||120),30,300),
   sig:SIGS.includes(p?.sig)?p.sig:"4/4",sub:[1,2,3,4].includes(p?.sub)?p.sub:1,color:COLORS.includes(p?.color)?p.color:"amber"});
  const SIGS=["2/4","3/4","4/4","5/4","6/8","7/8","12/8"];
@@ -1761,7 +1761,7 @@ details.bulk[open]{display:grid;gap:10px}
   const lc=src.lowCut&&typeof src.lowCut==="object"?src.lowCut:{};
   out.lowCut={enabled:!!lc.enabled,freq:clamp(num(lc.freq,35),20,1000),q:clamp(num(lc.q,.71),.5,1.4)};return out;
  };
-		 const makeLoopState=()=>({bpm:120,bars:1,grid:"4x3",textSize:"m",textWeight:500,resolution:32,stepDomain:32,masterVol:.85,masterPan:0,masterMute:false,selected:"A",tempoSlots:clone(DEFAULT_LOOP_TEMPOS),extraLanes:[],hiddenLanes:[],patternOrder:LOOP_KEYS.slice(),patternNames:Object.fromEntries(LOOP_KEYS.map(k=>[k,k])),patterns:{
+		 const makeLoopState=()=>({bpm:120,bars:1,grid:"4x3",textSize:"m",textWeight:500,resolution:32,stepDomain:32,masterVol:.85,masterPan:-1,masterMute:false,selected:"A",tempoSlots:clone(DEFAULT_LOOP_TEMPOS),extraLanes:[],hiddenLanes:[],patternOrder:LOOP_KEYS.slice(),patternNames:Object.fromEntries(LOOP_KEYS.map(k=>[k,k])),patterns:{
  A:loopPattern({kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]}),
  B:loopPattern({kick:[0,3,8,10],snare:[4,12],hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}),
  C:loopPattern({kick:[0,5,8,11],snare:[4,12],hat:[0,4,8,12],open:[14]}),
@@ -2822,7 +2822,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   * Playback decodes the current file to an AudioBuffer, splits the two channels and gives each its
   * own gain + pan, then feeds a master that follows the main mixer's "track" volume / mute. */
  const DATA_DEF={tracks:[],cur:0,zoom:16,autoNext:true,autoPlay:false,
-  ch:{click:{vol:1,pan:-1,mute:false},music:{vol:1,pan:1,mute:false}}};
+  ch:{click:{vol:1,pan:1,mute:false},music:{vol:1,pan:-1,mute:false}}};
  st.data=Object.assign(clone(DATA_DEF),st.data&&typeof st.data==="object"?st.data:{});
  st.data.ch=Object.fromEntries(["click","music"].map(k=>[k,Object.assign({},DATA_DEF.ch[k],st.data.ch?.[k]||{})]));
  if(!Array.isArray(st.data.tracks))st.data.tracks=[];
