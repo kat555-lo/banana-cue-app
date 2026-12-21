@@ -1467,12 +1467,12 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="field"><label>ขนาดตัวเลขการ์ดเมโทรนอม <small>แยกจากการ์ดลูป</small></label><div class="seg" id="metTextSeg"><button data-t="s">เล็ก</button><button data-t="m">กลาง</button><button data-t="l">ใหญ่</button><button data-t="xl">ใหญ่มาก</button></div></div>
   <p class="hint">ปัดซ้าย–ขวาเพื่อเปลี่ยนหน้า · กด <b>แก้ไข</b> แล้วลากการ์ดเมโทรนอมเพื่อจัดเรียง · ลากไปค้างที่ขอบจอเพื่อย้ายข้ามหน้า</p>
   <div class="sec">เมโทรนอม</div>
-  <div class="field"><label>เสียงคลิก</label><div class="seg" id="metSound"><button data-s="click">คลิก</button><button data-s="beep">บีป</button><button data-s="wood">ไม้</button><button data-s="soft">นุ่ม</button><button data-s="stick">สติ๊ก</button></div></div>
+  <div class="field"><label>เสียงคลิก <small>แตะเพื่อฟังตัวอย่าง 1 ห้อง · ดังเท่ากันทุกเม็ด</small></label><div class="seg" id="metSound"><button data-s="pro">โปร</button><button data-s="pulse">พัลส์</button><button data-s="block">วูดบล็อก</button><button data-s="bell">คาวเบลล์</button><button data-s="rim">ริมช็อต</button></div></div>
   <div class="field"><label for="subVol">ความดังจังหวะย่อย <small>ตอนแบ่ง ♪♪ / 3 / ♬</small> <b id="subVolVal">45%</b></label><input id="subVol" type="range" min="0" max="1" step=".05" value=".45"></div>
   <div>
    <div class="field" style="padding:10px 0 4px;border-top:1px solid var(--edge)"><label>นับเข้า (ปุ่ม 1234) <small>คลิกตามจังหวะเพลงแล้วหยุดเอง</small></label><div class="seg" id="countBars"><button data-b="1">1 ห้อง</button><button data-b="2">2 ห้อง</button></div></div>
    <div class="switch"><div>นับเข้าแล้วเล่นคลิกต่อ<small>ปิดไว้ = คลิกแค่ช่วงนับ แล้วเงียบให้วงเล่นเอง</small></div><button class="tog" id="countKeep" aria-label="นับเข้าแล้วเล่นคลิกต่อ"></button></div>
-   <div class="switch"><div>เน้นจังหวะแรกของห้อง<small>คลิกแรกเสียงสูงกว่า ไฟขาว · 6/8 12/8 เน้นทุก 3 จังหวะเพิ่ม</small></div><button class="tog" id="metAccent" aria-label="เน้นจังหวะแรก"></button></div>
+   <div class="switch"><div>เน้นจังหวะแรกของห้อง<small>คลิกแรกเสียงสูงกว่าแต่ดังเท่ากัน ปิด = เหมือนกันทุกเม็ด · ไฟขาว · 6/8 12/8 เน้นทุก 3 จังหวะเพิ่ม</small></div><button class="tog" id="metAccent" aria-label="เน้นจังหวะแรก"></button></div>
    <div class="switch"><div>ไฟกะพริบตามจังหวะ<small>ปุ่มเมโทรนอมที่เล่นอยู่กะพริบทุกจังหวะ ดูได้แม้เสียงดัง</small></div><button class="tog" id="metFlash" aria-label="ไฟกะพริบตามจังหวะ"></button></div>
    <div class="switch"><div>กันจอดับเมื่อเปิดเมโทรนอม<small>จอดับแล้วเสียงคลิกจะหยุด</small></div><button class="tog" id="metWake" aria-label="กันจอดับเมื่อเปิดเมโทรนอม"></button></div>
   </div>
@@ -1772,7 +1772,11 @@ details.bulk[open]{display:grid;gap:10px}
   {title:"เพลงเปิดโชว์",bpm:126,sig:"4/4",key:"E",note:"เข้าพร้อมกลอง"},
   {title:"เพลงช้าซึ้งๆ",bpm:72,sig:"3/4",key:"G",note:""},
   {title:"เพลงมันส์ปิดท้าย",bpm:140,sig:"4/4",key:"A",note:"วนฮุก 2 รอบ"}]};
-	 const SND_OK=["click","beep","wood","soft","stick"];
+	 const SND_OK=["pro","pulse","block","bell","rim"];
+	 // Retired sounds: [closest new sound, volume factor]. The new voices are louder at the same setting, so
+	 // the saved volume is scaled once to keep the level the band already set in their monitors.
+	 const SND_OLD={click:["pro",.42],beep:["pro",1.5],soft:["pro",.53],wood:["block",.95],stick:["rim",.41]};
+	 const migrateSnd=o=>{const m=Object.hasOwn(SND_OLD,o.metSound)&&SND_OLD[o.metSound];if(m){o.metSound=m[0];if(Number.isFinite(+o.metVol))o.metVol=Math.round(Math.min(1,Math.max(.05,o.metVol*m[1]))*100)/100}return o};
 	 const LOOP_GRIDS=["2x2","3x2","4x2","4x3","4x4"];
 	 const LOOP_TEXT_SIZES=["s","m","l","xl"],LOOP_TEXT_WEIGHTS=[300,400,500,600,700];
 	 const GRIDS={"2x2":[2,2,"ใหญ่มาก"],"3x2":[3,2,"ใหญ่"],"4x2":[4,2,"กลาง"],"4x3":[4,3,"เล็ก"]};
@@ -1847,7 +1851,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const saved=load();
  const st=Object.assign({theme:"banana",presetName:"",presets:[],grid:"3x2",
   setlists:[clone(DEFAULT_SETLIST)],sl:0,song:0,bpm:120,metSig:"4/4",metStandaloneV1:false,
-	  metSound:"click",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,metText:"m",clockMode:"time",showStart:0,loop:makeLoopState()},load());
+	  metSound:"pro",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,metText:"m",clockMode:"time",showStart:0,loop:makeLoopState()},load());
  // Migrate old installations: preserve setlists, metronome settings/pads and data, discard removed cue/TTS settings.
  ["pads","targets","target","history","voice","rate","pitch","volume","repeat","chime","prefix","resetTarget","filter","metDuck","duckOff","autoAnnounce"].forEach(k=>delete st[k]);
  st.mode="met";
@@ -1867,7 +1871,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  const metPads=(Array.isArray(p?.metPads)?p.metPads:[]).slice(0,60).map(cleanMetPad),loop=p?.loop&&typeof p.loop==="object"?cleanLoop(p.loop):null;
 	  return {v:2,name:typeof p?.name==="string"?p.name.slice(0,60):"พรีเซ็ท",savedAt:Number.isFinite(+p?.savedAt)?+p.savedAt:Date.now(),metPads,loop};
 	 }).filter(p=>p.metPads.length||p.loop).slice(0,30);
- if(!SND_OK.includes(st.metSound))st.metSound="click";
+ migrateSnd(st);if(!SND_OK.includes(st.metSound))st.metSound="pro";
  st.mix=Object.fromEntries(Object.keys(MIX_DEF).map(k=>[k,Object.assign({},MIX_DEF[k],st.mix&&typeof st.mix[k]==="object"?st.mix[k]:{})]));
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
  save();
@@ -1953,7 +1957,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  const wasLoop=loop.playing||loop.starting;
 	  if(wasLoop){loop.wantResume=true;stopLoop(true)}
 	  if(wasData){dp.off=dPos();const s=dp.src;dp.src=null;dp.volNode=null;dp.playing=false;try{s.stop()}catch(e){}}
-	  cancelFade();cancelTicks();
+	  cancelFade();if(actx)metRewind(actx.currentTime);cancelTicks();
 	  const old=actx;actx=null;Object.keys(bus).forEach(k=>delete bus[k]);dp.nodes=null;outBus=null;loop.graph=null;loop.sampleBuffers={};loop.sampleCtx=null;loop.noise=null;clickBuf=null;clk.s=null;clk.bad=0;clk.rate=1;
   try{old&&old.close&&old.close().catch(()=>{})}catch(e){}
   unlockAudio();
@@ -1974,8 +1978,9 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   if(hb){const live=!!actx&&actx.state==="running";hb.className="slhealth"+(off||clk.tap?" bad":live?" ok":"");hb.lastChild.textContent=off?"เพี้ยน "+pct+"%":clk.tap?"แตะเพื่อเล่นต่อ":"";}
   const w=$("dWarn");if(w)w.hidden=!off&&!clk.tap;
  }
- // One shared output: every source (metronome, Loop, data, tests) goes through a safety limiter, so
- // stacked EQ boosts or 150% track volumes can no longer clip the phone's output.
+ // Shared output: Loop, data and tests go through a safety limiter, so stacked EQ boosts or 150% track
+ // volumes can no longer clip the phone's output. The metronome bypasses it (see getBus): a limiter
+ // reacts to the music, so it would turn some clicks down more than others.
  let outBus=null;
  function outNode(){
   if(outBus&&outBus.ctx===actx)return outBus.in;
@@ -1986,9 +1991,9 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const busVol=k=>{const m=st.mix[k];return m.mute?0:k==="met"?st.metVol:m.vol};
  function getBus(k){
   if(!bus[k]){
-   const g=actx.createGain();let p=null;try{p=actx.createStereoPanner()}catch(e){}
+   const g=actx.createGain(),dest=k==="met"?actx.destination:outNode();let p=null;try{p=actx.createStereoPanner()}catch(e){}
    g.gain.value=busVol(k);
-   if(p){p.pan.value=clamp(st.mix[k].pan,-1,1);g.connect(p);p.connect(outNode())}else g.connect(outNode());
+   if(p){p.pan.value=clamp(st.mix[k].pan,-1,1);g.connect(p);p.connect(dest)}else g.connect(dest);
    bus[k]={g,p};
   }
   return bus[k].g;
@@ -2005,62 +2010,84 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   * Sample-accurate: every click is a pre-rendered AudioBuffer started at an exact AudioContext time.
   * Drift-free: tick k plays at anchor + (k − anchorK) × tickLength. Times are never accumulated, so
   * there is no floating-point creep however long it runs. A tempo change re-anchors at the next tick.
-  * Jitter-proof: a Web Worker drives the look-ahead scheduler, so busy UI or a throttled main thread
-  * cannot delay clicks. */
+  * Jitter-proof: a Web Worker drives the look-ahead scheduler and MET_LOOK seconds are always queued on
+  * the audio thread, so a busy UI cannot delay clicks. Start times are rounded to whole sample frames, so
+  * the browser never has to interpolate a hit and every one is the same waveform.
+  * Queued ticks are kept in met.plan; a tempo/sound change takes them back and re-plans from the next tick. */
+ // Click voices. p = partials [frequency ratio, level, decay seconds]; n = short noise burst [level, decay seconds];
+ // f = pitch for bar accent / beat / group accent (6/8, 12/8) / subdivision. Accents differ by pitch only, never by level.
  const SND={
-  click:{w:"sq",f:[2000,1400,1150],d:.03,tau:.008,g:.5},
-  beep:{w:"sine",f:[1760,1046.5,880],d:.085,tau:.03,g:.8},
-  wood:{w:"tri",f:[1400,950,820],d:.065,tau:.015,g:1,drop:.55},
-  soft:{w:"soft",f:[980,760,580],d:.055,tau:.022,g:.48,drop:.7},
-  stick:{w:"noise",f:[3400,2500,2100],d:.045,tau:.009,g:.75}
+  pro:{f:[1500,1000,1220,800],a:.0008,d:.034,p:[[1,1,.0085],[2,.16,.004]]},
+  pulse:{f:[3000,2250,2600,1800],a:.0002,d:.03,p:[[1,1,.0055],[.5,.5,.0055]],n:[.2,.0008]},
+  block:{f:[1240,930,1075,760],a:.0003,d:.046,p:[[1,1,.0095],[2.42,.42,.0045],[4.1,.14,.002]],n:[.3,.0012]},
+  bell:{f:[1010,800,900,680],a:.0004,d:.047,p:[[1,.7,.013],[1.48,.7,.012],[3,.4,.008],[4.44,.34,.007],[5,.12,.005]],n:[.12,.001]},
+  rim:{f:[2050,1640,1835,1350],a:.0002,d:.042,p:[[1,1,.0075],[.32,.45,.009],[1.71,.35,.004]],n:[.35,.002]}
  };
+ const CLICK_LOUD=.0021; // shared loudness target
+ // Loudness (not peak) is what the ear compares, so each voice is scaled to the same K-weighted
+ // energy (the BS.1770 high shelf). All voices end within 48 ms, so hits never overlap, even ♬ at 300 BPM.
+ function clickWave(id,v,sr){
+  const s=SND[id]||SND.pro,n=Math.ceil(sr*s.d),d=new Float32Array(n),f0=s.f[v],rel=.004;
+  let seed=0x9e3779b1,nz0=0;
+  for(let i=0;i<n;i++){
+   const t=i/sr;let x=0;
+   for(const [r,g,tau] of s.p)x+=g*Math.sin(2*Math.PI*f0*r*t)*Math.exp(-t/tau);
+   if(s.n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const w=seed/2147483648-1;x+=(w-nz0)*s.n[0]*Math.exp(-t/s.n[1]);nz0=w}
+   const up=t<s.a?.5-.5*Math.cos(Math.PI*t/s.a):1,left=(n-1-i)/sr,dn=left<rel?.5-.5*Math.cos(Math.PI*left/rel):1;
+   d[i]=x*up*dn;
+  }
+  const A=Math.pow(10,.1),w=2*Math.PI*1682/sr,c=Math.cos(w),al=Math.sin(w)/1.4142,q=2*Math.sqrt(A)*al,a0=A+1-(A-1)*c+q,
+   b0=A*(A+1+(A-1)*c+q)/a0,b1=-2*A*(A-1+(A+1)*c)/a0,b2=A*(A+1+(A-1)*c-q)/a0,a1=2*(A-1-(A+1)*c)/a0,a2=(A+1-(A-1)*c-q)/a0;
+  // match loudness, rounding off peaks above .7 (never past .95), and repeat until it settles
+  for(let pass=0;pass<12;pass++){
+   let z1=0,z2=0,e=0;for(let i=0;i<n;i++){const x=d[i],y=b0*x+z1;z1=b1*x-a1*y+z2;z2=b2*x-a2*y;e+=y*y}
+   const k=Math.sqrt(CLICK_LOUD*sr/(e||1));
+   for(let i=0;i<n;i++){const x=d[i]*k,m=Math.abs(x);d[i]=m<=.7?x:Math.sign(x)*(.7+.25*Math.tanh((m-.7)/.25))}
+  }
+  return d;
+ }
  let clickBuf=null,clickKey="";
  function clickBufs(){
-  const s=SND[st.metSound]||SND.click,sr=actx.sampleRate,key=st.metSound+"|"+sr;
+  const sr=actx.sampleRate,key=st.metSound+"|"+sr;
   if(clickBuf&&clickKey===key)return clickBuf;
-  clickBuf=s.f.map((f0,v)=>{
-   const n=Math.ceil(sr*(s.d+.006)),b=actx.createBuffer(1,n,sr),d=b.getChannelData(0);
-   let ph=0,lp=0,seed=0x9e3779b1+v;
-   for(let i=0;i<n;i++){
-    const t=i/sr,fade=t>s.d?Math.max(0,1-(t-s.d)/.006):1;
-    const env=Math.min(1,t/.0012)*Math.exp(-t/s.tau)*fade;
-    const f=s.drop?f0*(1-(1-s.drop)*Math.min(1,t/s.d)):f0;
-    ph+=2*Math.PI*f/sr;
-    let x;
-    if(s.w==="sine")x=Math.sin(ph);
-    else if(s.w==="soft")x=.86*Math.sin(ph)+.14*Math.sin(ph*2.15);
-    else if(s.w==="tri")x=(2/Math.PI)*Math.asin(Math.sin(ph));
-    else if(s.w==="sq")x=(Math.sin(ph)+Math.sin(3*ph)/3+Math.sin(5*ph)/5)*.85;
-    else{seed=(Math.imul(seed,1664525)+1013904223)>>>0;const nz=seed/2147483648-1;lp+=(nz-lp)*.3;x=(nz-lp)*.85+Math.sin(ph)*.45}
-    d[i]=x*env;
-   }
-   return b;
-  });
+  clickBuf=[0,1,2,3].map(v=>{const d=clickWave(st.metSound,v,sr),b=actx.createBuffer(1,d.length,sr);b.getChannelData(0).set(d);return b});
   clickKey=key;return clickBuf;
  }
 	 const met={on:false,ready:false,srcs:new Set(),raf:0,timer:0,startAt:0,lockedByMet:false,count:null,endAt:0,bar:0,
-	  aT:0,aK:0,k:0,dur:0,beat:0,s:0,sub:1,q:[],src:null,liveBpm:null,flashT:0};
-	 const LOOK=.24; // seconds scheduled ahead; extra headroom for brief main-thread stalls
+	  aT:0,aK:0,k:0,dur:0,beat:0,s:0,sub:1,q:[],plan:[],key:"",src:null,liveBpm:null,flashT:0};
+	 const LOOK=.24; // Loop: seconds scheduled ahead; extra headroom for brief main-thread stalls
+	 const MET_LOOK=.8; // metronome: survives longer stalls, because queued ticks can be taken back (metRewind)
 	 const srcBpm=()=>met.liveBpm|| (met.src?met.src.bpm:curBpm());
  const srcSig=()=>met.src?met.src.sig:curSig();
  const srcSub=()=>clamp((met.src?met.src.sub:st.metSub)|0||1,1,4);
  const metOut=()=>getBus("met");
  // v: 0 = bar accent, 1 = beat, 2 = group accent (6/8, 12/8), 3 = subdivision
  function playTick(t,v){
-  const b=clickBufs(),src=actx.createBufferSource(),g=actx.createGain();
-  src.buffer=b[v===0?0:v===3?2:1];
-  g.gain.value=(SND[st.metSound]||SND.click).g*(v===0?1:v===2?.86:v===1?.66:.62*st.subVol);
-  src.connect(g);g.connect(metOut());src.start(t);
-  met.srcs.add(src);src.onended=()=>{met.srcs.delete(src);try{g.disconnect()}catch(e){}};
+  const src=actx.createBufferSource(),sr=actx.sampleRate;src.buffer=clickBufs()[v];
+  let g=null;if(v===3){g=actx.createGain();g.gain.value=st.subVol;src.connect(g);g.connect(metOut())}else src.connect(metOut());
+  src.start(Math.round(t*sr)/sr);
+  met.srcs.add(src);src.onended=()=>{met.srcs.delete(src);try{src.disconnect();g&&g.disconnect()}catch(e){}};
+  return src;
  }
- const cancelTicks=()=>{met.srcs.forEach(s=>{try{s.stop()}catch(e){}});met.srcs.clear()};
+ const cancelTicks=()=>{met.srcs.forEach(s=>{try{s.stop()}catch(e){}});met.srcs.clear();met.plan=[]};
+ // take back every queued tick at or after `from` and continue from the first of them, still on the grid
+ function metRewind(from){
+  const i=met.plan.findIndex(p=>p.T>=from);if(i<0)return;
+  const cut=met.plan.splice(i),p=cut[0];
+  cut.forEach(x=>{if(x.src)try{x.src.stop()}catch(e){}});
+  met.q=met.q.filter(x=>x[0]<p.T);
+  met.k=p.k;met.beat=p.beat;met.s=p.s;met.count=p.count;met.endAt=0;met.aT=p.T;met.aK=p.k;
+ }
  const tickAt=k=>met.aT+(k-met.aK)*met.dur;
  function schedule(){
   if(!met.on||!met.ready||!actx)return;
   if(actx.state!=="running")keepAlive();
-  const now=actx.currentTime;
+  const now=actx.currentTime,n=beatsOf(srcSig()),sub=srcSub(),dur=60/srcBpm()/sub;
+  while(met.plan.length&&met.plan[0].T<now-.1)met.plan.shift();
+  const key=[dur,sub,n,st.metSound,st.metAccent,st.subVol].join();
+  // leave ticks the audio hardware may already be rendering; re-plan the rest
+  if(key!==met.key){met.key=key;metRewind(now+clamp((actx.baseLatency||0)*1.5,.05,.2))}
   if(met.endAt){if(now>=met.endAt)metStop();return}
-  const n=beatsOf(srcSig()),sub=srcSub(),dur=60/srcBpm()/sub;
   if(met.beat>=n)met.beat=0;
   if(sub!==met.sub){ // subdivision changed: continue from the next beat on the old grid
    const T=tickAt(met.k+(met.s?met.sub-met.s:0));
@@ -2072,7 +2099,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
    const skip=Math.ceil((now+.02-T)/met.dur),pos=met.beat*met.sub+met.s+skip;
    met.k+=skip;met.s=pos%met.sub;met.beat=Math.floor(pos/met.sub)%n;T=tickAt(met.k);
   }
-  while(T<now+LOOK){
+  while(T<now+MET_LOOK){
+   const tick={T,k:met.k,beat:met.beat,s:met.s,count:met.count,src:null};
    if(met.s===0){
     if(met.count!=null){
      if(met.count<=0){
@@ -2081,9 +2109,10 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
      }else met.count--;
     }
     const counting=met.count!=null;
-    playTick(T,met.beat===0&&(st.metAccent||counting)?0:st.metAccent&&n>=6&&n%3===0&&met.beat%3===0?2:1);
+    tick.src=playTick(T,met.beat===0&&(st.metAccent||counting)?0:st.metAccent&&n>=6&&n%3===0&&met.beat%3===0?2:1);
     met.q.push([T,met.beat]);if(met.q.length>400)met.q.splice(0,met.q.length-400);
-   }else if(met.count==null&&st.subVol>0)playTick(T,3);
+   }else if(met.count==null&&st.subVol>0)tick.src=playTick(T,3);
+   met.plan.push(tick);
    met.k++;if(++met.s>=met.sub){met.s=0;met.beat=(met.beat+1)%n}
    T=tickAt(met.k);
   }
@@ -2129,6 +2158,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  if(!hasPerm("metronome"))return;
 	  unlockAudio();
   if(!actx){toast("เครื่องนี้เล่นเสียงเมโทรนอมไม่ได้");return}
+  cancelTicks(); // a sound preview may still be queued
   met.on=true;met.ready=false;met.count=count||null;met.endAt=0;met.bar=0;met.q=[];
   met.beat=0;met.s=0;met.k=0;met.aK=0;met.sub=srcSub();met.dur=60/srcBpm()/met.sub;met.startAt=Date.now();
   const go=()=>{if(!met.on||met.ready)return;met.ready=true;met.aT=actx.currentTime+.06;schedule()};
@@ -2559,7 +2589,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   const e=$(k);e.addEventListener("input",()=>{st[k]=+e.value;$(OUT[k]).textContent=fmt[k](e.value);if(k==="metVol")applyMix();saveSoon()});
  });
  [...$("countBars").children].forEach(b=>b.onclick=()=>{st.countBars=+b.dataset.b;save();paintSeg("countBars","b",st.countBars)});
- [...$("metSound").children].forEach(b=>b.onclick=()=>{st.metSound=b.dataset.s;save();paintSeg("metSound","s",st.metSound);unlockAudio();if(!met.on&&actx)playTick(actx.currentTime+.03,0)});
+ [...$("metSound").children].forEach(b=>b.onclick=()=>{st.metSound=b.dataset.s;save();paintSeg("metSound","s",st.metSound);unlockAudio();if(!met.on&&actx){cancelTicks();testChan()}});
  Object.entries(GRIDS).forEach(([id,[c,r,name]])=>{const b=el("button","",c+"×"+r+" "+name);b.dataset.g=id;b.onclick=()=>{st.grid=id;save();page=0;paintSeg("gridSeg","g",id);renderPads(true)};$("gridSeg").append(b)});
  [...$("metTextSeg").children].forEach(b=>b.onclick=()=>{st.metText=b.dataset.t;save();paintSeg("metTextSeg","t",st.metText);renderPads()});
  const TOGS=["metAccent","metFlash","countKeep","metWake"];
@@ -2572,7 +2602,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 
  /* ---------- one mixer for every source: metronome · Loop · data ----------
   * Every channel uses the same strip (MUTE · L/C/R · PAN · VOL), so the metronome, the Loop and the
-  * data player are adjusted the same way. All of them end in the shared limiter (outNode). */
+  * data player are adjusted the same way. Loop and data end in the shared limiter (outNode); the metronome goes straight out. */
  const panTxt=v=>Math.abs(v)<.02?"C":(v<0?"L ":"R ")+Math.round(Math.abs(v)*100);
  function slider(label,min,max,step,val,fmtFn,onInput){
   const r=el("label","pr"),inp=el("input"),out=el("output","",fmtFn(val));
@@ -2706,7 +2736,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   const str=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
   const num=(v,lo,hi)=>typeof v==="number"&&isFinite(v)?Math.min(hi,Math.max(lo,v)):undefined;
   const metPads=(Array.isArray(raw.metPads)?raw.metPads:[]).slice(0,60).map(cleanMetPad);
-	  const s=raw.settings&&typeof raw.settings==="object"?raw.settings:null,settings=s?{bpm:clamp(Math.round(num(s.bpm,30,300)??120),30,300),metSig:SIGS.includes(s.metSig)?s.metSig:"4/4",metSound:SND_OK.includes(s.metSound)?s.metSound:"click",metVol:clamp(num(s.metVol,0,1)??.8,0,1),subVol:clamp(num(s.subVol,0,1)??.45,0,1),metSub:[1,2,3,4].includes(s.metSub)?s.metSub:1,metAccent:s.metAccent!==false,metFlash:s.metFlash!==false,countBars:[0,1,2,4].includes(s.countBars)?s.countBars:1,countKeep:!!s.countKeep}:null;
+	  const s=raw.settings&&typeof raw.settings==="object"?migrateSnd({...raw.settings}):null,settings=s?{bpm:clamp(Math.round(num(s.bpm,30,300)??120),30,300),metSig:SIGS.includes(s.metSig)?s.metSig:"4/4",metSound:SND_OK.includes(s.metSound)?s.metSound:"pro",metVol:clamp(num(s.metVol,0,1)??.8,0,1),subVol:clamp(num(s.subVol,0,1)??.45,0,1),metSub:[1,2,3,4].includes(s.metSub)?s.metSub:1,metAccent:s.metAccent!==false,metFlash:s.metFlash!==false,countBars:[0,1,2,4].includes(s.countBars)?s.countBars:1,countKeep:!!s.countKeep}:null;
 	  return {v:2,name:str(raw.name,60)||"พรีเซ็ทไม่มีชื่อ",pads:[],targets:[],settings,metPads,loop:raw.loop&&typeof raw.loop==="object"?cleanLoop(raw.loop):null,assets:Array.isArray(raw.assets)?raw.assets.slice(0,64):[],assetBytes:raw.assetBytes&&typeof raw.assetBytes==="object"?raw.assetBytes:{},code:str(raw.code,12)};
  };
  const status=(id,t,kind)=>{const e=$(id);e.textContent=t||"";e.className="status"+(kind?" "+kind:"")};
@@ -4167,7 +4197,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 }
 	 function cachedAuthProfile(){try{const p=JSON.parse(localStorage.getItem(AUTH_PROFILE_KEY)||"null");return p&&typeof p.id==="string"&&p.id&&(p.owner===true||p.permissions&&typeof p.permissions==="object")?p:null}catch(e){return null}}
 	 function restoreOfflineProfile(){const old=cachedAuthProfile();if(!authProfile&&old)unlockApp(old,{offline:true});else if(authProfile){authOffline=true;paintPermissions()}}
-	 function mergeCloudState(raw,{deleted=[]}={}){if(!raw||typeof raw!=="object")return;const localData=st.data,localTrack=st.mix?.track,remote=clone(raw);delete remote.data;if(remote.mix&&typeof remote.mix==="object")delete remote.mix.track;Object.assign(st,remote);for(const key of deleted){if(key==="mix.met"){if(st.mix)delete st.mix.met}else delete st[key]}st.data=localData;if(!st.mix)st.mix={};if(localTrack)st.mix.track=localTrack;save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();renderMine();paintDataT()}
+	 function mergeCloudState(raw,{deleted=[]}={}){if(!raw||typeof raw!=="object")return;const localData=st.data,localTrack=st.mix?.track,remote=migrateSnd(clone(raw));delete remote.data;if(remote.mix&&typeof remote.mix==="object")delete remote.mix.track;Object.assign(st,remote);if(!SND_OK.includes(st.metSound))st.metSound="pro";for(const key of deleted){if(key==="mix.met"){if(st.mix)delete st.mix.met}else delete st[key]}st.data=localData;if(!st.mix)st.mix={};if(localTrack)st.mix.track=localTrack;save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();renderMine();paintDataT()}
  async function sha256Hex(bytes){const buf=bytes instanceof ArrayBuffer?bytes:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);const hash=await crypto.subtle.digest("SHA-256",buf);return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("")}
  const activeLoopSamples=()=>loopLanes().filter(l=>st.loop.lanes[l.id]?.sampleName).map(l=>({id:l.id,name:st.loop.lanes[l.id].sampleName,key:loopSampleKey(l.id)}));
  async function uploadLoopAsset(sample,bytes,remote){const size=bytes.byteLength,sha256=await sha256Hex(bytes),chunkBytes=256*1024,chunks=Math.ceil(size/chunkBytes);if(size<1||size>25*1024*1024)throw new Error("sample ต้องมีขนาดไม่เกิน 25 MB");if(remote&&remote.size===size&&remote.sha256===sha256&&remote.name===sample.name)return;
