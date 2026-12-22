@@ -1316,7 +1316,6 @@ details.bulk[open]{display:grid;gap:10px}
 .glist i{height:36px;border-radius:9px;display:grid;place-items:center;font:700 14px var(--display);background:rgb(var(--acc) / .12);color:var(--amber)}
 .glist span{font-size:12.5px;line-height:1.45;color:var(--muted)}
 .glist b{display:block;font-size:14px;color:var(--text)}
-.sheet.guide{width:min(100%,680px)}
 @media (max-width:900px) and (orientation:landscape){
  #editToggle,#metMixer,#loopEditToggle,#loopMixer{font-size:0;gap:0;padding:0 9px}
  .toolbar #editToggle .lb,.toolbar #metMixer .lb,.toolbar #loopEditToggle .lb,.toolbar #loopMixer .lb{display:inline;font-size:12px}
@@ -1325,7 +1324,54 @@ details.bulk[open]{display:grid;gap:10px}
 @media (min-width:701px) and (max-width:780px) and (orientation:landscape){.stage .toolbar .modes .mi{display:none}}
 @media (max-width:780px) and (orientation:landscape){#slCard.run .h .lb{display:none}}
 @media (max-height:380px) and (orientation:landscape){.stagecheck{padding:7px 9px;gap:5px}.stagecheck .sc-icon{display:none}.stagecheck .sc-test{height:32px;min-height:32px}}
-@media (max-height:450px) and (orientation:landscape){.stagecheck .sc-title small,.stagecheck .sc-note:not(.live){display:none}.sheet.guide{padding:11px;gap:8px}}
+@media (max-height:450px) and (orientation:landscape){.stagecheck .sc-title small,.stagecheck .sc-note:not(.live){display:none}}
+/* user guide: topic list → detail, with small diagrams drawn in CSS/SVG */
+.sheet.guide{width:min(100%,780px);display:flex;flex-direction:column;overflow:hidden;gap:10px}
+.sheet.guide .head{flex:none}.sheet.guide .head h3{flex:1;min-width:0;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gback{flex:none;height:36px;padding:0 12px;border-radius:10px;background:var(--metal2);border:1px solid var(--edge2);font-size:13.5px;font-weight:600}
+.gbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#guideHome,.gbody article{display:grid;gap:12px;align-content:start}
+.gtabs button{padding:10px 4px;font-size:13.5px;white-space:nowrap}
+.gtopics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+.gtopic{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:11px;align-items:center;padding:9px 12px 9px 9px;border-radius:11px;background:var(--metal);border:1px solid var(--edge);text-align:left}
+.gtopic:active{background:var(--metal2)}
+.gtopic i{height:38px;border-radius:9px;display:grid;place-items:center;font:700 14px var(--display);background:rgb(var(--acc) / .12);color:var(--amber)}
+.gtopic b{display:block;font-size:14.5px;line-height:1.35}
+.gtopic small{display:block;font-size:12.5px;line-height:1.4;color:#aaa396}
+.gtopic em{font-style:normal;color:var(--muted);font-size:18px}
+.gbody article{font-size:14.5px;line-height:1.65;color:#d3cdc0}
+.gbody article>p{margin:0}.gbody article>.btn{justify-self:start}.loop-editor-foot [data-guide]{color:var(--text)}.gbody article b{color:var(--text);font-weight:600}
+.gbody article h4{margin:8px 0 -4px;font-size:15.5px;line-height:1.45;color:var(--text)}
+.gbody kbd{display:inline-block;padding:0 7px;border-radius:6px;border:1px solid var(--edge2);background:var(--metal2);font:600 13px/1.65 var(--body);color:var(--text)}
+.gsteps{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:8px}
+.gsteps li{counter-increment:g;position:relative;padding-left:36px;min-height:26px}
+.gsteps li::before{content:counter(g);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--display);background:rgb(var(--acc));color:var(--on-acc)}
+.gdl{margin:0;display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);border-top:1px solid var(--edge)}
+.gdl dt,.gdl dd{margin:0;padding:8px 0;border-bottom:1px solid var(--edge)}
+.gdl dt{padding-right:12px;color:var(--text);font-weight:600;line-height:1.55}
+.gtip{padding:10px 12px;border-radius:11px;background:var(--metal2);font-size:13.5px}
+.gtip b,.glive b{display:block}
+.glive{padding:10px 12px;border-radius:11px;border:1px solid rgb(var(--acc) / .35);background:rgb(var(--acc) / .07);font-size:14px;color:var(--text)}
+.gfig{margin:0;padding:10px 12px 12px;border-radius:11px;background:#0e0e0d;border:1px solid var(--edge);display:grid;gap:7px}
+.gfig figcaption{font-size:13px;color:#aaa396}
+.gwave{position:relative;height:44px;border-radius:7px;background:#161614;overflow:hidden}
+.gwave svg{position:absolute;inset:3px 78px 3px 8px;width:calc(100% - 86px);height:calc(100% - 6px)}
+.gwave b{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 13px var(--display)}
+.gwave path{fill:none;stroke:#a49d8e}
+.gwave .gc{stroke:rgb(var(--acc));stroke-width:36;stroke-dasharray:4 46}
+.gwave .gm1{stroke-width:14}.gwave .gm2{stroke-width:25;stroke-dasharray:9 5 16 7 5 4}.gwave .gm3{stroke-width:36;stroke-dasharray:5 23 9 31 3 17}
+.gfig.bad{border-color:#ff4b3e77}
+.groute{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 10px;align-items:center;font-size:14px;color:var(--text)}
+.groute b{padding:3px 12px;border-radius:99px;text-align:center;font:700 13px/1.6 var(--display);background:rgb(var(--acc) / .14);color:var(--amber)!important}
+.groute span:nth-child(3n+3)::before{content:"→ ";color:var(--muted)}
+.gbeat{display:grid;grid-template-columns:52px repeat(16,minmax(0,1fr));gap:3px;align-items:center;font:600 11.5px var(--display);color:#aaa396}
+.gbeat i{height:22px;border-radius:4px;background:#1b1b19;border:1px solid var(--edge)}
+.gbeat i.b{border-left-color:#8a8060}
+.gbeat i.on{background:var(--k);border-color:var(--k)}
+.gnext{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;margin-top:4px;padding:12px 14px;border-radius:11px;border:1px solid var(--edge2);text-align:left;font-size:14px;font-weight:600;color:var(--text)}
+.glink{justify-self:start;padding:6px 0;font-size:13px;font-weight:600;color:var(--amber);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){.gdl{grid-template-columns:minmax(0,1fr)}.gdl dt{border-bottom:0;padding-bottom:0}.gdl dd{padding-top:2px}.gtabs button{font-size:12.5px;padding:10px 1px}.gbeat{gap:2px;grid-template-columns:44px repeat(16,minmax(0,1fr))}}
+@media (max-height:450px) and (orientation:landscape){.sheet.guide{padding:11px;gap:8px}}
 </style>
 </head>
 <body>
@@ -1401,7 +1447,7 @@ details.bulk[open]{display:grid;gap:10px}
    <div class="loop-editor" id="loopEditor" hidden>
 	    <div class="loop-editor-head"><button class="btn" id="loopBack" type="button">‹ กลับ</button><button class="btn go" id="loopEditorPlay" type="button" aria-label="เล่น Loop">▶ เล่น</button><h2 id="loopEditorTitle">แก้ MIDI · A</h2><div class="loop-editor-tools"><select id="loopResolution" aria-label="ความละเอียด MIDI"><option value="16">1/16</option><option value="32">1/32</option></select><select id="loopBars" aria-label="ความยาวลูป"><option value="1">1 ห้อง</option><option value="2">2 ห้อง</option><option value="4">4 ห้อง</option></select><button class="btn" id="loopEditorMixer" type="button">🎚 มิกซ์</button><button class="btn" id="loopEditorCard" type="button">⚙ การ์ด</button></div></div>
     <div class="loop-grid-wrap"><div class="loop-grid" id="loopGrid"></div></div>
-    <div class="loop-editor-foot"><button class="btn" id="loopClear" type="button">ล้างแพตเทิร์น</button><button class="btn go" id="loopAddLane" type="button">＋ เพิ่มแทร็ก</button><span>แตะชื่อแทร็กเพื่อฟัง · ⚙ ตั้งค่าแทร็ก (ชื่อ · sample · ตัดเสียง) · แตะช่องเพื่อเปิด/ปิดโน้ต</span></div>
+    <div class="loop-editor-foot"><button class="btn" id="loopClear" type="button">ล้างแพตเทิร์น</button><button class="btn go" id="loopAddLane" type="button">＋ เพิ่มแทร็ก</button><span>แตะชื่อแทร็กเพื่อฟัง · ⚙ ตั้งค่าแทร็ก (ชื่อ · sample · ตัดเสียง) · แตะช่องเพื่อเปิด/ปิดโน้ต</span><button class="btn" data-guide="loop-edit" type="button">วิธีใช้</button></div>
    </div>
    <input class="loop-sample-file" type="file" id="loopSampleFile" accept="audio/*,.wav,.mp3,.m4a,.aac,.aif,.aiff,.flac,.ogg">
   </section>
@@ -1490,7 +1536,7 @@ details.bulk[open]{display:grid;gap:10px}
    <button class="x" id="installHide" aria-label="ซ่อน">✕</button>
   </div>
   <div class="quick">
-   <button class="qbtn" id="guideBtn"><span class="e">💡</span><span>วิธีใช้<small>อ่านจบใน 1 นาที</small></span></button>
+   <button class="qbtn" id="guideBtn"><span class="e">💡</span><span>วิธีใช้<small>Loop · ดาต้า · แพน</small></span></button>
    <button class="qbtn" id="setlistBtn" hidden><span class="e">🎵</span><span>เซ็ตลิสต์<small id="qSetlist">—</small></span></button>
    <button class="qbtn" id="presetBtn"><span class="e">💾</span><span>พรีเซ็ท<small>ส่ง / โหลด / บันทึก</small></span></button>
    <button class="qbtn" id="mixBtn" style="grid-column:1/-1"><span class="e">🎚️</span><span>มิกเซอร์ · ความดังและแพนทุกเสียง<small id="qMix">เมโทรนอม · Loop · ดาต้า</small></span></button>
@@ -1587,22 +1633,6 @@ details.bulk[open]{display:grid;gap:10px}
  </div>
 </div>
 
-<!-- quick guide: opens once per device after sign-in, then from the menu -->
-<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
- <div class="sheet guide">
-  <div class="head"><h3 id="guideTitle">วิธีใช้ Banana Cue</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
-  <ul class="glist">
-   <li><i>▶</i><span><b>แตะการ์ด = เล่น</b>แตะซ้ำ = หยุด · การ์ดจำความเร็วของตัวเองเสมอ</span></li>
-   <li><i>120</i><span><b>แตะตัวเลข BPM ตามเพลง = ตั้งความเร็ว</b>ปุ่ม − + ปรับทีละ 1 · ใช้ชั่วคราว การ์ดไม่เปลี่ยน</span></li>
-   <li><i>↺</i><span><b>กลับความเร็วเดิม</b>แตะการ์ดเดิม หรือปุ่ม ↺ · อยากให้การ์ดจำค่าใหม่ กด “บันทึก”</span></li>
-   <li><i>×2</i><span><b>ซอยจังหวะ 2 เท่า</b>กดเปิด กดอีกครั้งปิด · เลือกเสียงเม็ดซอยได้ที่เมนู ☰</span></li>
-   <li><i>✎</i><span><b>แก้ไขการ์ด</b>เปลี่ยนชื่อ ความเร็ว จังหวะ สี · ลากเพื่อเรียง</span></li>
-   <li><i>▦</i><span><b>Loop และดาต้า</b>Loop = กลองวนตามการ์ด · ดาต้า = เปิดไฟล์เพลงที่มีคลิก</span></li>
-  </ul>
-  <button class="btn go wide" data-close>เข้าใจแล้ว เริ่มเลย</button>
- </div>
-</div>
-
 <!-- mixer -->
 <div class="modal" id="xmodal" role="dialog" aria-modal="true" aria-labelledby="xTitle">
  <div class="sheet mixer-sheet">
@@ -1610,6 +1640,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="seg ptabs" id="mixTabs" style="grid-template-columns:1fr 1fr"><button data-x="main" class="on" type="button">เสียงหลัก</button><button data-x="loop" type="button">Loop แทร็ก</button></div>
   <div class="xpane on" data-xpane="main">
    <p class="hint">ทุกเสียงอยู่ที่นี่ที่เดียว · ตั้ง L / C / R แล้วใช้สาย Y-cable (TRS → 2×TS) แยกเข้ามิกเซอร์ 2 ช่อง เช่น คลิกออกซ้ายไปหูวง เพลงออกขวาไปลำโพงหน้าเวที</p>
+   <button class="glink" data-guide="pan-basic" type="button">แพนยังไง ต่อข้างไหน</button>
    <div class="btnrow" id="mixPresets"></div>
    <div class="chans" id="chans"></div>
    <p class="hint" id="panNote" hidden><b>เครื่องนี้แพนเสียงไม่ได้</b> · เบราว์เซอร์รุ่นเก่าไม่รองรับ ลองอัปเดต iOS / Chrome</p>
@@ -1767,7 +1798,7 @@ details.bulk[open]{display:grid;gap:10px}
    <div class="field"><label for="dtBpm">BPM <small id="dtBpmHint"></small></label><input type="text" id="dtBpm" inputmode="numeric" maxlength="3" placeholder="120"></div>
    <div class="field"><label for="dtKey">คีย์</label><input type="text" id="dtKey" maxlength="8" placeholder="เช่น Am"></div>
   </div>
-  <div class="field"><label>ข้างที่เป็นคลิก <small>แอปเดาให้จากไฟล์ เปลี่ยนได้ถ้าผิด</small></label><div class="seg" id="dtCh"><button data-c="0">ซ้าย (L)</button><button data-c="1">ขวา (R)</button></div></div>
+  <div class="field"><label>ข้างที่เป็นคลิก <small>แอปเดาให้จากไฟล์ เปลี่ยนได้ถ้าผิด</small></label><div class="seg" id="dtCh"><button data-c="0">ซ้าย (L)</button><button data-c="1">ขวา (R)</button></div><button class="glink" data-guide="data-swap" type="button">คลิกกับเพลงสลับกัน แก้ยังไง</button></div>
   <div class="btnrow"><button class="btn danger" id="dtDel">ลบเพลง</button><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="dtSave">บันทึก</button></div>
  </div>
 </div>
@@ -1779,6 +1810,310 @@ details.bulk[open]{display:grid;gap:10px}
   <p class="hint">แตะเวลาเพื่อกระโดดไปจุดนั้น · กด <b>🔖 มาร์ก</b> ระหว่างเล่นเพื่อเพิ่มจุดตรงตำแหน่งปัจจุบัน</p>
   <div class="mquick" id="dmQuick"></div>
   <div class="plist" id="dmList"></div>
+ </div>
+</div>
+
+<!-- user guide: topic list → detail. Each <article> is one topic; the list, tabs and "next" button are built from its data-* attributes.
+     Placed after every other sheet so it can open on top of them. -->
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <div class="sheet guide">
+  <div class="head"><button class="gback" id="guideBack" type="button" hidden>‹ หัวข้อ</button><h3 id="guideTitle">วิธีใช้ Banana Cue</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
+  <div class="gbody" id="guideBody">
+   <div id="guideHome">
+    <div class="seg gtabs" id="guideTabs" aria-label="หมวดวิธีใช้"><button data-g="loop" type="button">Loop</button><button data-g="data" type="button">ดาต้า</button><button data-g="pan" type="button">แพน · ต่อสาย</button><button data-g="met" type="button">เมโทรนอม</button></div>
+    <div class="gtopics" id="guideTopics"></div>
+   </div>
+
+   <!-- Loop -->
+   <article hidden data-t="loop-start" data-g="loop" data-ic="▶" data-title="เริ่มใช้ Loop" data-sub="เปิดกลองวนครั้งแรก">
+    <p>Loop คือกลองที่เล่นวนเอง 1 การ์ด = 1 จังหวะ มีจังหวะตัวอย่างให้แล้ว กดเล่นได้เลย</p>
+    <ol class="gsteps">
+     <li>แตะแท็บ <kbd>▦ Loop</kbd> ด้านบน</li>
+     <li>แตะตัวเลข BPM ตามจังหวะเพลง หรือเลือกความเร็วที่บันทึกไว้ทางซ้าย</li>
+     <li>แตะการ์ดที่ต้องการ เสียงเริ่มทันที</li>
+     <li>แตะการ์ดอื่นเพื่อเปลี่ยนจังหวะ แตะการ์ดเดิมเพื่อหยุดเมื่อจบห้อง</li>
+    </ol>
+    <p class="gtip"><b>Loop กับเมโทรนอมใช้ความเร็วแยกกัน</b>ตั้ง BPM ในหน้า Loop อีกครั้ง ไม่ได้ดึงจากการ์ดเมโทรนอม</p>
+    <button class="btn go" data-gact="loop" type="button">เปิดหน้า Loop</button>
+   </article>
+
+   <article hidden data-t="loop-live" data-g="loop" data-ic="⏭" data-title="เล่นสด" data-sub="สลับท่อน หยุด เริ่มใหม่ให้ตรงจังหวะ">
+    <dl class="gdl">
+     <dt>แตะการ์ดอื่น</dt><dd>เข้าคิวไว้ แล้วเปลี่ยนเมื่อลูปปัจจุบันเล่นจบรอบ แตะการ์ดนั้นอีกครั้ง = ยกเลิกคิว</dd>
+     <dt>แตะการ์ดที่เล่นอยู่</dt><dd>หยุดเมื่อจบห้องนี้ แตะอีกครั้ง = เล่นต่อ ไม่หยุด</dd>
+     <dt><kbd>■ หยุด</kbd></dt><dd>หยุดทันที</dd>
+     <dt><kbd>↻ เริ่มใหม่</kbd></dt><dd>รอถึงจังหวะ 3 แล้วกลับไปจังหวะ 1 ใช้ตอนวงกับลูปเหลื่อมกัน แตะอีกครั้ง = ยกเลิก</dd>
+    </dl>
+    <p class="gtip"><b>ลูปยาว 4 ห้อง จะรอนานกว่า</b>การ์ดที่เข้าคิวเปลี่ยนเมื่อจบทั้งลูป ถ้าอยากเปลี่ยนท่อนเร็ว ใช้ลูป 1 ห้อง</p>
+   </article>
+
+   <article hidden data-t="loop-tempo" data-g="loop" data-ic="120" data-title="ตั้งความเร็ว" data-sub="TAP · − + · บันทึกความเร็วที่ใช้บ่อย">
+    <dl class="gdl">
+     <dt>แตะตัวเลข BPM</dt><dd>แตะตามเพลงหลายครั้ง แอปคิดความเร็วให้</dd>
+     <dt><kbd>−</kbd> <kbd>+</kbd></dt><dd>ปรับทีละ 1 กดค้างเพื่อเลื่อนเร็ว (30–300)</dd>
+     <dt>ช่องความเร็วทางซ้าย</dt><dd>แตะเพื่อใช้ความเร็วนั้นทันที เปลี่ยนระหว่างเล่นได้</dd>
+     <dt><kbd>＋</kbd> ท้ายช่องความเร็ว</dt><dd>เพิ่มความเร็วใหม่</dd>
+     <dt><kbd>✎ แก้ไข</kbd></dt><dd>แตะช่องความเร็วเพื่อแก้ตัวเลข หรือลาก ⋮ เพื่อเรียงใหม่</dd>
+    </dl>
+    <p class="gtip"><b>ความเร็วใช้ร่วมกันทุกการ์ด Loop</b>เปลี่ยน BPM แล้วทุกการ์ดเปลี่ยนตาม</p>
+   </article>
+
+   <article hidden data-t="loop-edit" data-g="loop" data-ic="▦" data-title="สร้างและแก้จังหวะ" data-sub="ใส่กระเดื่อง สแนร์ ไฮแฮต ทีละช่อง">
+    <ol class="gsteps">
+     <li>กด <kbd>✎ แก้ไข</kbd> แล้วแตะการ์ดที่จะแก้ ถ้าต้องการการ์ดใหม่ แตะ <kbd>+ เพิ่มการ์ด Loop</kbd> ที่หน้าสุดท้าย</li>
+     <li>กด <kbd>▦ แก้ step / แก้ไข Loop</kbd></li>
+     <li>เลือก <kbd>1/16</kbd> ถ้าเพิ่งเริ่ม ช่องน้อยกว่า ดูง่ายกว่า</li>
+     <li>แตะช่องเพื่อใส่เสียง แตะซ้ำเพื่อเอาออก แอปบันทึกให้เอง</li>
+     <li>กด <kbd>‹ กลับ</kbd> เมื่อเสร็จ</li>
+    </ol>
+    <figure class="gfig"><figcaption>จังหวะร็อกพื้นฐาน 1 ห้อง แบบ 1/16</figcaption><div class="gbeat" id="guideBeat" role="img" aria-label="กระเดื่องช่อง 1 และ 9 สแนร์ช่อง 5 และ 13 ไฮแฮตทุกช่องคี่"></div></figure>
+    <dl class="gdl">
+     <dt>แตะชื่อแทร็ก</dt><dd>ฟังเสียงของแทร็กนั้น</dd>
+     <dt><kbd>⚙</kbd> ข้างชื่อแทร็ก</dt><dd>เปลี่ยนชื่อ นำเสียงเข้า ตัดความยาวเสียง หรือลบแทร็ก</dd>
+     <dt><kbd>1 / 2 / 4 ห้อง</kbd></dt><dd>ความยาวลูป ใช้ร่วมกันทุกการ์ด ต้องหยุดเล่นก่อนจึงเปลี่ยนได้</dd>
+     <dt><kbd>1/32</kbd></dt><dd>ช่องละเอียดขึ้น 2 เท่า สำหรับรัวเร็วๆ</dd>
+     <dt><kbd>ล้างแพตเทิร์น</kbd></dt><dd>ลบทุกช่องของการ์ดนี้</dd>
+    </dl>
+    <p class="gtip"><b>อยากฟังไปแก้ไป</b>แตะเล่นการ์ดนั้นก่อน แล้วค่อยเข้าไปแก้ ปุ่ม ▶ ในหน้าแก้จะเล่นการ์ดที่เลือกเล่นล่าสุด ซึ่งอาจไม่ใช่การ์ดที่กำลังแก้</p>
+   </article>
+
+   <article hidden data-t="loop-sample" data-g="loop" data-ic="📂" data-title="เอาเสียงของเราเข้า Loop" data-sub="ใส่ไฟล์กลองหรือเอฟเฟกต์แทนเสียงในตัว">
+    <ol class="gsteps">
+     <li>เข้าหน้าแก้จังหวะ: <kbd>✎ แก้ไข</kbd> › แตะการ์ด › <kbd>▦ แก้ step / แก้ไข Loop</kbd></li>
+     <li>กด <kbd>⚙</kbd> ข้างชื่อแทร็กที่จะเปลี่ยนเสียง เช่น KICK</li>
+     <li>กด <kbd>📂 นำเข้า sample</kbd> แล้วเลือกไฟล์</li>
+     <li>กด <kbd>▶ ฟังตัวอย่าง</kbd> ถ้าใช่ กด <kbd>แทรก sample นี้</kbd></li>
+     <li>แตะช่องในแทร็กนั้น เพื่อกำหนดว่าเสียงดังตรงไหน</li>
+    </ol>
+    <dl class="gdl">
+     <dt>ไฟล์ที่ใช้ได้</dt><dd>WAV, MP3, M4A และไฟล์เสียงอื่นที่เครื่องเปิดได้ ไม่เกิน 25 MB</dd>
+     <dt>เพิ่มแทร็กใหม่</dt><dd>กด <kbd>＋ เพิ่มแทร็ก</kbd> ตั้งชื่อ กดเพิ่ม แล้วกด ⚙ ของแทร็กนั้นเพื่อนำเสียงเข้า</dd>
+     <dt>เสียงยาวจนทับกัน</dt><dd>เปิด <b>ตัดความยาวเสียง</b> ใน ⚙ ตั้งได้ 20–2000 ms แล้วกดบันทึก</dd>
+     <dt>กลับไปเสียงเดิม</dt><dd>กด <kbd>ใช้เสียงในตัว</kbd> ใน ⚙</dd>
+    </dl>
+    <p class="gtip"><b>ใช้เสียงสั้นๆ ทีละเม็ดจะดีที่สุด</b>แอปไม่ยืดหรือหดไฟล์ตาม BPM ถ้าใส่กลองที่อัดมาทั้งห้อง ความเร็วต้องตรงกับ BPM ของ Loop เอง และเสียงที่ใส่จะเปลี่ยนในทุกการ์ดที่ใช้แทร็กนั้น</p>
+   </article>
+
+   <article hidden data-t="loop-mix" data-g="loop" data-ic="🎚" data-title="มิกซ์และ EQ รายแทร็ก" data-sub="ดัง เบา ปิด ฟังเดี่ยว แต่งโทน">
+    <p>กด <kbd>🎚 มิกซ์</kbd> ในหน้า Loop แล้วดูแท็บ <b>Loop แทร็ก</b></p>
+    <dl class="gdl">
+     <dt><kbd>VOL</kbd></dt><dd>ความดังของแทร็ก 0–150%</dd>
+     <dt><kbd>PAN</kbd> / L C R</dt><dd>วางแทร็กซ้าย กลาง ขวา ใช้เมื่อ Loop รวมอยู่ตรงกลาง</dd>
+     <dt><kbd>MUTE</kbd></dt><dd>ปิดเสียงแทร็กนั้น</dd>
+     <dt><kbd>SOLO</kbd></dt><dd>ฟังเฉพาะแทร็กนั้น อย่าลืมปิดก่อนเล่นจริง</dd>
+     <dt><kbd>EQ</kbd></dt><dd>ลากจุดบนกราฟเพื่อเพิ่มหรือลดย่านเสียง 5 จุด · <b>LOW CUT</b> ตัดเสียงต่ำที่ไม่ต้องการ</dd>
+    </dl>
+    <p class="gtip"><b>ความดังรวมของ Loop</b>อยู่แท็บ “เสียงหลัก” แถว “Loop · รวม”</p>
+    <button class="btn go" data-gact="mixloop" type="button">เปิดมิกซ์ Loop</button>
+   </article>
+
+   <article hidden data-t="loop-pan" data-g="loop" data-ic="LR" data-title="แพน Loop" data-sub="ส่งกลองออกข้างไหนดี">
+    <p>ให้ Loop ออก<b>ข้างเดียวกับเพลง</b> ถ้าอยากให้คนดูได้ยิน และให้คลิกอยู่อีกข้าง</p>
+    <figure class="gfig"><figcaption>ค่าเริ่มต้นของแอป</figcaption><div class="groute"><span>▦ Loop</span><b>L ซ้าย</b><span>ลำโพงหน้าเวที</span><span>🥁 คลิก</span><b>R ขวา</b><span>หูฟังของวง</span></div></figure>
+    <p class="glive" data-glive></p>
+    <ol class="gsteps">
+     <li>กด <kbd>🎚 มิกซ์</kbd> แล้วเลือกแท็บ <b>เสียงหลัก</b></li>
+     <li>หาแถว <b>Loop · รวม</b></li>
+     <li>กด <kbd>L ซ้าย</kbd> <kbd>C กลาง</kbd> หรือ <kbd>R ขวา</kbd></li>
+    </ol>
+    <dl class="gdl">
+     <dt>คนดูต้องได้ยินกลอง</dt><dd>Loop ข้างเดียวกับเพลง</dd>
+     <dt>ใช้ Loop เป็นคลิกให้วงเท่านั้น</dt><dd>Loop ข้างเดียวกับคลิก</dd>
+     <dt>ซ้อมด้วยหูฟังหรือลำโพงตัวเดียว</dt><dd>C กลาง ได้ยินทั้งสองข้าง</dd>
+    </dl>
+    <p class="gtip"><b>แพนรายแทร็กแล้วไม่ได้ยินความต่าง</b>เพราะ Loop รวมอยู่ L หรือ R สุด เสียงทุกแทร็กจึงไปข้างเดียวกันหมด ตั้ง Loop รวมเป็น C ก่อน</p>
+    <button class="btn go" data-gact="mixer" type="button">เปิดมิกเซอร์</button>
+   </article>
+
+   <article hidden data-t="loop-cards" data-g="loop" data-ic="✎" data-title="จัดการการ์ด Loop" data-sub="ชื่อ สี เรียง ทำซ้ำ ขนาดการ์ด">
+    <p>กด <kbd>✎ แก้ไข</kbd> ก่อนทุกครั้ง เสร็จแล้วกด <kbd>✓ เสร็จ</kbd></p>
+    <dl class="gdl">
+     <dt>แตะการ์ด</dt><dd>เปลี่ยนชื่อและสี เช่น เวิร์ส ฮุก โซโล่ แล้วกดบันทึก</dd>
+     <dt><kbd>ทำซ้ำ</kbd></dt><dd>คัดลอกการ์ด เหมาะกับทำฟิลหรือท่อนที่ต่างกันนิดเดียว</dd>
+     <dt>ลากการ์ด หรือ <kbd>‹</kbd> <kbd>›</kbd></dt><dd>เรียงลำดับใหม่</dd>
+     <dt><kbd>ลบ</kbd></dt><dd>ลบการ์ด ต้องเหลืออย่างน้อย 1 ใบ และลบใบที่กำลังเล่นไม่ได้</dd>
+     <dt>ขนาดการ์ดและตัวหนังสือ</dt><dd>เมนู ☰ › ตั้งค่า Loop</dd>
+    </dl>
+   </article>
+
+   <!-- data -->
+   <article hidden data-t="data-file" data-g="data" data-ic="🥁" data-title="คลิกอยู่ฝั่งไหน เพลงอยู่ฝั่งไหน" data-sub="ไฟล์ดาต้าที่ถูกต้องหน้าตาเป็นแบบนี้">
+    <p>ใช้ไฟล์<b>สเตอริโอ</b> ข้างหนึ่งเป็นคลิกล้วน อีกข้างเป็นเพลงล้วน <b>คลิกจะอยู่ L หรือ R ก็ได้</b> แอปดูให้เองว่าข้างไหนเป็นคลิก</p>
+    <figure class="gfig"><figcaption>ที่ถูกต้อง: แถวบนเป็นคลิก แถวล่างเป็นเพลง</figcaption>
+     <div class="gwave"><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path class="gc" d="M8 20H600"/></svg><b>คลิก L</b></div>
+     <div class="gwave"><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path class="gm1" d="M0 20H600"/><path class="gm2" d="M0 20H600"/><path class="gm3" d="M0 20H600"/></svg><b>เพลง R</b></div>
+    </figure>
+    <dl class="gdl">
+     <dt>แถวบน = คลิก</dt><dd>ขีดสั้นๆ ห่างเท่ากัน มีช่องว่างเงียบคั่น</dd>
+     <dt>แถวล่าง = เพลง</dt><dd>คลื่นหนาต่อเนื่อง</dd>
+     <dt>ตัวอักษร L / R บนเวฟ</dt><dd>บอกว่าเสียงนั้นอยู่<b>ข้างไหนในไฟล์</b> ไม่ใช่ข้างที่ออกลำโพง</dd>
+    </dl>
+    <p class="gtip"><b>แถวบนดูเป็นเพลง แถวล่างดูเป็นคลิก?</b>แอปเดาผิดข้าง อ่านวิธีแก้ที่หัวข้อ “คลิกกับเพลงสลับกัน”</p>
+    <p class="gtip"><b>ไฟล์โมโนใช้แยกคลิกไม่ได้</b>เปิดเล่นได้ แต่คลิกกับเพลงรวมอยู่ด้วยกันแล้ว ต้องส่งออกจากโปรแกรมทำเพลงใหม่เป็นสเตอริโอ แพนคลิกสุดข้างหนึ่ง เพลงสุดอีกข้าง</p>
+    <button class="btn" data-guide="data-swap" type="button">ดูวิธีแก้เมื่อสลับกัน</button>
+   </article>
+
+   <article hidden data-t="data-swap" data-g="data" data-ic="⇄" data-title="คลิกกับเพลงสลับกัน" data-sub="เช็กสาเหตุและสลับคืน">
+    <p>สลับกันได้ 2 แบบ ดูที่เวฟก่อน แล้วแก้ให้ตรงจุด</p>
+    <h4>แบบที่ 1 · เวฟสลับ (แอปเดาข้างในไฟล์ผิด)</h4>
+    <figure class="gfig bad"><figcaption>แถวบนที่ควรเป็นคลิก กลับเป็นเพลง</figcaption>
+     <div class="gwave"><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path class="gm1" d="M0 20H600"/><path class="gm2" d="M0 20H600"/><path class="gm3" d="M0 20H600"/></svg><b>คลิก L</b></div>
+     <div class="gwave"><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path class="gc" d="M8 20H600"/></svg><b>เพลง R</b></div>
+    </figure>
+    <ol class="gsteps">
+     <li>เลือกเพลงนั้น แล้วกด <kbd>⚙ ตั้งค่าเพลง</kbd></li>
+     <li>ที่ <b>ข้างที่เป็นคลิก</b> เปลี่ยนเป็นอีกข้าง</li>
+     <li>กด <kbd>บันทึก</kbd> ทำทีละเพลง และทำระหว่างเล่นได้</li>
+    </ol>
+    <button class="btn go" data-gact="track" type="button">ตั้งค่าเพลงนี้</button>
+    <h4>แบบที่ 2 · เวฟถูก แต่เสียงออกผิดลำโพง</h4>
+    <p class="glive" data-glive></p>
+    <ol class="gsteps">
+     <li>กด <kbd>🎚 มิกซ์</kbd></li>
+     <li>กด <kbd>คลิกซ้าย · เพลงขวา</kbd> หรือ <kbd>คลิกขวา · เพลงซ้าย</kbd> ให้ตรงกับสายที่ต่อไว้</li>
+     <li>กด <kbd>▶ ทดสอบ</kbd> ที่แถวคลิกและแถวเพลง ฟังว่าออกถูกที่</li>
+    </ol>
+    <p class="gtip"><b>แบบที่ 2 มีผลกับทุกเพลง</b>ปุ่มนี้ย้ายเมโทรนอมไปข้างคลิก และย้าย Loop ไปข้างเพลงให้ด้วย ถ้าผิดแค่เพลงเดียว ปัญหาคือแบบที่ 1</p>
+    <button class="btn go" data-gact="mixer" type="button">เปิดมิกเซอร์</button>
+   </article>
+
+   <article hidden data-t="data-import" data-g="data" data-ic="⊕" data-title="เอาเพลงเข้า" data-sub="เพิ่มไฟล์จากเครื่อง">
+    <ol class="gsteps">
+     <li>เก็บไฟล์ไว้ในเครื่องก่อน เช่น แอป “ไฟล์” บน iPhone หรือโฟลเดอร์ดาวน์โหลดบน Android ถ้าได้มาทาง LINE ให้กดบันทึกลงเครื่องก่อน</li>
+     <li>เปิดแท็บ <kbd>🎵 ดาต้า</kbd> แล้วกด <kbd>⊕ เพิ่มดาต้า</kbd></li>
+     <li>เลือกไฟล์ เลือกพร้อมกันหลายเพลงได้</li>
+     <li>รอจนขึ้น “เพิ่มแล้ว” แอปหาข้างที่เป็นคลิกและ BPM ให้</li>
+     <li>ดูเวฟว่าแถวบนเป็นคลิก แล้วกด <kbd>▶</kbd></li>
+    </ol>
+    <dl class="gdl">
+     <dt>ไฟล์ที่ใช้ได้</dt><dd>MP3, WAV, M4A และไฟล์เสียงอื่นที่เครื่องเปิดได้</dd>
+     <dt>จำนวน</dt><dd>สูงสุด 60 เพลง ขึ้นกับพื้นที่ว่างในเครื่อง</dd>
+    </dl>
+    <p class="gtip"><b>เพลงอยู่ในเครื่องนี้เท่านั้น</b>เปิดได้แม้ไม่มีเน็ต แต่ไม่ไปเครื่องอื่นและไม่อยู่ในพรีเซ็ท ถ้าล้างข้อมูลเบราว์เซอร์หรือลบแอป เพลงจะหาย เก็บไฟล์ต้นฉบับไว้เสมอ</p>
+    <button class="btn go" data-gact="data" type="button">เปิดหน้าดาต้า</button>
+   </article>
+
+   <article hidden data-t="data-set" data-g="data" data-ic="⚙" data-title="ตั้งค่าเพลง" data-sub="ชื่อ ความดัง BPM คีย์ ข้างคลิก">
+    <p>กด <kbd>⚙</kbd> บนการ์ดเพลง หรือ <kbd>⚙ ตั้งค่าเพลง</kbd> มุมซ้ายล่างของเวฟ</p>
+    <dl class="gdl">
+     <dt>ชื่อเพลง</dt><dd>ชื่อที่แสดงบนการ์ด</dd>
+     <dt>ความดังเพลงนี้</dt><dd>0–150% ใช้ปรับให้ทุกเพลงดังใกล้กัน เพลงไหนเบาก็เพิ่มเฉพาะเพลงนั้น</dd>
+     <dt>BPM</dt><dd>ตัวเลขไว้ดูเท่านั้น แก้แล้วเพลงไม่เร็วขึ้น ถ้าจะเปลี่ยนความเร็วใช้ปุ่ม SPEED</dd>
+     <dt>คีย์</dt><dd>ไว้ดูเช่นกัน ใส่แล้วแอปบอกคีย์ใหม่ให้เมื่อกดปุ่ม KEY</dd>
+     <dt>ข้างที่เป็นคลิก</dt><dd>เปลี่ยนเมื่อคลิกกับเพลงสลับกันในเวฟ</dd>
+    </dl>
+    <p class="gtip"><b>อย่าลืมกดบันทึก</b>มีแค่ความดังที่บันทึกให้เอง</p>
+    <button class="btn go" data-gact="track" type="button">ตั้งค่าเพลงนี้</button>
+   </article>
+
+   <article hidden data-t="data-play" data-g="data" data-ic="▶" data-title="ปุ่มในหน้าดาต้า" data-sub="แต่ละปุ่มทำอะไรได้บ้าง">
+    <dl class="gdl">
+     <dt><kbd>▶</kbd></dt><dd>เล่น กดอีกครั้ง = พักไว้ตรงนั้น</dd>
+     <dt><kbd>■ หยุด</kbd></dt><dd>หยุดและกลับไปต้นเพลง</dd>
+     <dt><kbd>◺ FADE 4s</kbd></dt><dd>ค่อยๆ เบาลงจนหยุดใน 4 วินาที กดอีกครั้ง = ยกเลิก</dd>
+     <dt><kbd>⏭ ถัดไป</kbd></dt><dd>เตรียมเพลงถัดไป แล้วรอให้กด ▶</dd>
+     <dt><kbd>🥁 คลิก</kbd> <kbd>🎵 เพลง</kbd></dt><dd>ปิดหรือเปิดเสียงแต่ละฝั่ง ตัวแดง = ปิดอยู่ มีผลกับทุกเพลง</dd>
+     <dt><kbd>🎚 มิกซ์</kbd></dt><dd>ความดังและข้างที่ออกของคลิกกับเพลง</dd>
+     <dt>ลากเวฟซ้ายขวา</dt><dd>เลื่อนไปจุดที่ต้องการ</dd>
+     <dt>แตะแถบบางบนสุดของเวฟ</dt><dd>กระโดดไปตำแหน่งนั้นของทั้งเพลง</dd>
+     <dt><kbd>16s</kbd></dt><dd>ซูมเวฟ สลับ 8 / 16 / 32 วินาที</dd>
+    </dl>
+    <p class="gtip"><b>แตะเพลงอื่นระหว่างเล่น ต้องแตะ 2 ครั้ง</b>กันมือไปโดนกลางโชว์ แตะซ้ำที่เพลงเดิมภายใน 2 วินาทีเพื่อเปลี่ยน</p>
+   </article>
+
+   <article hidden data-t="data-marks" data-g="data" data-ic="🔖" data-title="มาร์กและวนท่อน" data-sub="กระโดดไปฮุก วนซ้อมท่อนเดิม">
+    <ol class="gsteps">
+     <li>เล่นเพลง แล้วกด <kbd>🔖 มาร์ก</kbd> ตรงต้นท่อน ทำไปเรื่อยๆ ทุกท่อน</li>
+     <li>กด <kbd>☰</kbd> ข้างปุ่มซูม เพื่อตั้งชื่อท่อน เช่น เวิร์ส ฮุก หรือลบมาร์ก</li>
+     <li>แตะชื่อท่อนใต้เวฟ เพื่อกระโดดไปทันที</li>
+     <li>กด <kbd>🔁 วนท่อน</kbd> เพื่อวนท่อนที่เล่นอยู่ กดอีกครั้ง = เล่นต่อตามปกติ</li>
+    </ol>
+    <p class="gtip"><b>ยังไม่ได้มาร์ก</b>ปุ่มวนท่อนจะวนทั้งเพลง</p>
+   </article>
+
+   <article hidden data-t="data-key" data-g="data" data-ic="♯♭" data-title="เปลี่ยนคีย์และความเร็ว" data-sub="KEY และ SPEED มุมขวาล่าง">
+    <dl class="gdl">
+     <dt><kbd>♭−</kbd> <kbd>♯+</kbd> KEY</dt><dd>ลดหรือเพิ่มทีละครึ่งเสียง สูงสุด 12 ความเร็วเท่าเดิม และเสียงคลิกไม่เพี้ยนตาม</dd>
+     <dt><kbd>−</kbd> <kbd>+</kbd> SPEED</dt><dd>ช้าลงหรือเร็วขึ้นทีละ 1% ตั้งแต่ 50–150% คีย์เท่าเดิม</dd>
+     <dt>แตะตัวเลขตรงกลาง</dt><dd>กลับคีย์เดิม หรือกลับ 100%</dd>
+    </dl>
+    <p class="gtip"><b>ขึ้น “กำลังปรับ…” ให้รอสักครู่</b>แอปทำเสียงใหม่ทั้งเพลง ตั้งให้เสร็จก่อนขึ้นเวที ค่าจะจำแยกแต่ละเพลง</p>
+   </article>
+
+   <article hidden data-t="data-list" data-g="data" data-ic="≡" data-title="เรียงเพลงและเล่นต่อเนื่อง" data-sub="ลำดับโชว์ ลบเพลง เพลงถัดไป">
+    <dl class="gdl">
+     <dt><kbd>✎ แก้ไข</kbd> มุมขวาบน</dt><dd>เปิดโหมดจัดรายการ กดอีกครั้งเมื่อเสร็จ</dd>
+     <dt><kbd>‹</kbd> <kbd>›</kbd> บนการ์ดเพลง</dt><dd>เลื่อนลำดับ</dd>
+     <dt><kbd>✕</kbd> บนการ์ดเพลง</dt><dd>ลบเพลงออกจากเครื่อง</dd>
+     <dt>จบเพลงแล้วเตรียมเพลงถัดไป</dt><dd>เมนู ☰ › ดาต้า ขึ้นเพลงต่อไปรอไว้ แต่ยังไม่เล่น</dd>
+     <dt>เล่นเพลงถัดไปต่อทันที</dt><dd>เมนู ☰ › ดาต้า เล่นต่อเองโดยไม่ต้องกด</dd>
+    </dl>
+   </article>
+
+   <!-- pan and cables -->
+   <article hidden data-t="pan-basic" data-g="pan" data-ic="LR" data-title="แพนคืออะไร ตั้งยังไง" data-sub="แยกคลิกให้วง เพลงให้คนดู">
+    <p>แพนคือการเลือกว่าเสียงออก<b>ซ้าย (L)</b> หรือ<b>ขวา (R)</b> เราใช้ส่งคลิกไปหูฟังของวง และส่งเพลงไปลำโพง คนดูจึงไม่ได้ยินคลิก</p>
+    <figure class="gfig"><figcaption>ค่าเริ่มต้นของแอป</figcaption><div class="groute"><span>🥁 คลิก</span><b>R ขวา</b><span>หูฟังของวง</span><span>🎵 เพลง · Loop</span><b>L ซ้าย</b><span>ลำโพงหน้าเวที</span></div></figure>
+    <p class="glive" data-glive></p>
+    <p>กลับข้างกันก็ใช้ได้ ขอแค่<b>คลิกกับเพลงอยู่คนละข้าง</b> และตรงกับสายที่ต่อ กด <kbd>🎚 มิกซ์</kbd> แล้วเลือก</p>
+    <dl class="gdl">
+     <dt><kbd>คลิกขวา · เพลงซ้าย</kbd></dt><dd>แบบเดียวกับค่าเริ่มต้น</dd>
+     <dt><kbd>คลิกซ้าย · เพลงขวา</kbd></dt><dd>กลับข้าง</dd>
+     <dt><kbd>ทุกเสียงตรงกลาง</kbd></dt><dd>ซ้อมด้วยลำโพงตัวเดียวหรือหูฟัง ได้ยินคลิกกับเพลงพร้อมกัน ไม่เหมาะกับออกงาน</dd>
+     <dt>ปุ่ม L / C / R ของแต่ละแถว</dt><dd>ตั้งแยกทีละเสียง: เมโทรนอม, Loop, ดาต้าคลิก, ดาต้าเพลง</dd>
+    </dl>
+    <button class="btn go" data-gact="mixer" type="button">เปิดมิกเซอร์</button>
+   </article>
+
+   <article hidden data-t="pan-cable" data-g="pan" data-ic="🔌" data-title="ต่อสายและเช็กก่อนขึ้นเวที" data-sub="สาย Y และปุ่มทดสอบเสียง">
+    <figure class="gfig"><figcaption>สาย TRS → 2×TS (Y-cable)</figcaption><div class="groute"><span>📱 โทรศัพท์</span><b>หัว L</b><span>มิกเซอร์ช่อง 1</span><span></span><b>หัว R</b><span>มิกเซอร์ช่อง 2</span></div></figure>
+    <ol class="gsteps">
+     <li>เสียบสายเข้าโทรศัพท์ หรือผ่านหัวแปลง USB-C / Lightning ต้องเป็นแบบ<b>สเตอริโอ</b></li>
+     <li>เสียบหัว L และ R เข้ามิกเซอร์คนละช่อง</li>
+     <li>ช่องคลิกส่งเข้า Aux หรือหูฟังของวงเท่านั้น ปิดไม่ให้ออกลำโพงหน้า</li>
+     <li>ช่องเพลงส่งออกลำโพงหน้า และเข้าหูฟังตามต้องการ</li>
+     <li>เปิดหน้าเมโทรนอม ดูกล่อง <b>เช็กเสียงก่อนขึ้นเวที</b> กด <kbd>🥁 คลิก</kbd> แล้ว <kbd>🎵 เพลง</kbd> ฟังว่าออกถูกที่</li>
+    </ol>
+    <p class="gtip"><b>ถ้าสลับกัน</b>สลับหัวสาย หรือกดปุ่มกลับข้างในมิกเซอร์อย่างใดอย่างหนึ่ง อย่าทำทั้งสอง ไม่งั้นจะกลับมาผิดเหมือนเดิม</p>
+   </article>
+
+   <article hidden data-t="pan-trouble" data-g="pan" data-ic="?" data-title="ไม่มีเสียง หรือเสียงปนกัน" data-sub="ไล่เช็กทีละข้อ">
+    <dl class="gdl">
+     <dt>คลิกกับเพลงดังปนกันทั้งสองข้าง</dt><dd>ดูว่าไม่ได้ตั้ง “ทุกเสียงตรงกลาง” ไว้ สายหรือหัวแปลงไม่ใช่แบบโมโน และปิด “เสียงโมโน” ในการช่วยการเข้าถึงของโทรศัพท์</dd>
+     <dt>ลำโพงบลูทูธตัวเดียว</dt><dd>มักรวมซ้ายขวาเป็นเสียงเดียว แยกคลิกไม่ได้ ใช้สายแทน</dd>
+     <dt>ดาต้าเงียบ</dt><dd>ดูปุ่ม 🥁 🎵 ว่าเป็นตัวแดงไหม แล้วดู MUTE และ VOL ของ “ดาต้า · มาสเตอร์” ในมิกซ์</dd>
+     <dt>Loop เงียบบางแทร็ก</dt><dd>มีแทร็กอื่นเปิด SOLO ค้าง หรือแทร็กนั้นเปิด MUTE</dd>
+     <dt>เสียงเร็ว ช้า หรือแตก</dt><dd>กด <kbd>🔄 รีเซ็ตระบบเสียง</kbd> ในมิกซ์</dd>
+     <dt>ไม่มีเสียงเลย</dt><dd>เพิ่มเสียงโทรศัพท์ ปิดโหมดเงียบ แล้วกดทดสอบในมิกซ์</dd>
+    </dl>
+    <button class="btn go" data-gact="mixer" type="button">เปิดมิกเซอร์</button>
+   </article>
+
+   <!-- metronome -->
+   <article hidden data-t="quick" data-g="met" data-ic="♩" data-title="เริ่มต้นเร็ว" data-sub="6 อย่างที่ใช้บ่อยที่สุด">
+    <ul class="glist">
+     <li><i>▶</i><span><b>แตะการ์ด = เล่น</b>แตะซ้ำ = หยุด · การ์ดจำความเร็วของตัวเองเสมอ</span></li>
+     <li><i>120</i><span><b>แตะตัวเลข BPM ตามเพลง = ตั้งความเร็ว</b>ปุ่ม − + ปรับทีละ 1 · ใช้ชั่วคราว การ์ดไม่เปลี่ยน</span></li>
+     <li><i>↺</i><span><b>กลับความเร็วเดิม</b>แตะการ์ดเดิม หรือปุ่ม ↺ · อยากให้การ์ดจำค่าใหม่ กด “บันทึก”</span></li>
+     <li><i>×2</i><span><b>ซอยจังหวะ 2 เท่า</b>กดเปิด กดอีกครั้งปิด · เลือกเสียงเม็ดซอยได้ที่เมนู ☰</span></li>
+     <li><i>✎</i><span><b>แก้ไขการ์ด</b>เปลี่ยนชื่อ ความเร็ว จังหวะ สี · ลากเพื่อเรียง</span></li>
+     <li><i>▦</i><span><b>Loop และดาต้า</b>Loop = กลองวนตามการ์ด · ดาต้า = เปิดไฟล์เพลงที่มีคลิก</span></li>
+    </ul>
+    <div class="btnrow"><button class="btn" id="guideAll" type="button">ดูวิธีใช้ทั้งหมด</button><button class="btn go" data-close type="button" style="flex:1">เข้าใจแล้ว เริ่มเลย</button></div>
+   </article>
+
+   <article hidden data-t="met-more" data-g="met" data-ic="☰" data-title="ตั้งค่าเมโทรนอม" data-sub="เสียงคลิก นับเข้า ไฟกะพริบ ขนาดการ์ด">
+    <p>ทุกอย่างอยู่ในเมนู <kbd>☰</kbd> มุมขวาบน</p>
+    <dl class="gdl">
+     <dt>เสียงคลิก</dt><dd>มี 5 เสียง แตะเพื่อฟังตัวอย่าง</dd>
+     <dt>เสียงตอนซอยจังหวะ</dt><dd>เท่ากันทุกเม็ด เบาลง หรือเสียงต่ำ</dd>
+     <dt>นับเข้าเพลง</dt><dd>คลิก 1 หรือ 2 ห้องแล้วหยุดเอง หรือตั้งให้คลิกต่อ</dd>
+     <dt>เน้นจังหวะแรก</dt><dd>คลิกแรกของห้องเสียงสูงกว่า</dd>
+     <dt>ไฟกะพริบ</dt><dd>การ์ดกะพริบตามจังหวะ ดูได้แม้เวทีเสียงดัง</dd>
+     <dt>ขนาดการ์ดและตัวเลข</dt><dd>เลือกจำนวนการ์ดต่อหน้า</dd>
+    </dl>
+   </article>
+  </div>
  </div>
 </div>
 
@@ -3833,8 +4168,9 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
     }
     c.globalAlpha=1;
    });
-   c.font="600 10px "+C.disp;c.fillStyle="#ffffff66";c.textAlign="right"; // right side: marker tags use the left
-   c.fillText("คลิก "+(ci?"R":"L")+(D.ch.click.mute?" · ปิดอยู่":""),W-10,top+12);c.fillText("เพลง "+(ci?"L":"R")+(D.ch.music.mute?" · ปิดอยู่":""),W-10,mid+12);c.textAlign="left";
+   // file side of each lane: plain white text, with a thin dark outline so it stays readable over loud waveforms
+   c.font="700 14px "+C.disp;c.textAlign="right";c.lineJoin="round";c.lineWidth=3;c.strokeStyle="#0e0e0d";c.fillStyle="#fff"; // right side: marker tags use the left
+   [["คลิก "+(ci?"R":"L")+(D.ch.click.mute?" · ปิดอยู่":""),top+16],["เพลง "+(ci?"L":"R")+(D.ch.music.mute?" · ปิดอยู่":""),mid+16]].forEach(([s,y])=>{c.strokeText(s,W-10,y);c.fillText(s,W-10,y)});c.textAlign="left";
   }
   // markers
   marks.forEach(m=>{
@@ -4213,10 +4549,48 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  paintInstall();
 
  /* ---------- key authentication, permissions and cloud sync ---------- */
-	 const GUIDE_KEY="bananacue_guide_v5";
-	 const openGuide=()=>{try{localStorage.setItem(GUIDE_KEY,"1")}catch(e){}closeM("menu");openM("guideModal")};
-	 function firstGuide(){try{if(localStorage.getItem(GUIDE_KEY))return}catch(e){return}if(authProfile&&hasPerm("metronome")&&!audioBusy()&&!dataOpen()&&!document.querySelector(".modal.show"))openGuide()}
-	 $("guideBtn").onclick=openGuide;
+	 /* ---------- user guide: topic list → detail ---------- */
+	 const GUIDE_KEY="bananacue_guide_v5",GUIDE_PERM={loop:"loop",data:"data",met:"metronome"};
+	 const gArts=[...$("guideBody").querySelectorAll("article")],guideAllowed=g=>!GUIDE_PERM[g]||hasPerm(GUIDE_PERM[g]);
+	 let guideTab="loop";
+	 [["KICK","#ffd60a",[0,8]],["SNARE","#ff6b6b",[4,12]],["C-HAT","#5bd6a0",[0,2,4,6,8,10,12,14]]].forEach(([n,k,on])=>{
+	  $("guideBeat").append(el("span","",n));for(let i=0;i<16;i++){const c=el("i",(on.includes(i)?"on":"")+(i%4?"":" b"));c.style.setProperty("--k",k);$("guideBeat").append(c)}});
+	 $("guideBeat").append(el("span","","จังหวะ"));for(let i=0;i<16;i++)$("guideBeat").append(el("span","",i%4?"":String(i/4+1)));
+	 // the guide shows this device's real routing, so the reader can compare it with the diagram
+	 function paintGuideLive(){
+	  const side=v=>Math.abs(v)<.02?"กลาง (สองข้าง)":Math.abs(v)>.98?(v<0?"L ซ้าย":"R ขวา"):panTxt(v),parts=[];
+	  if(hasPerm("metronome"))parts.push("เมโทรนอม → "+side(st.mix.met.pan));
+	  if(hasPerm("data"))parts.push("ดาต้าคลิก → "+side(D.ch.click.pan),"ดาต้าเพลง → "+side(D.ch.music.pan));
+	  if(hasPerm("loop"))parts.push("Loop → "+side(st.loop.masterPan||0));
+	  document.querySelectorAll("[data-glive]").forEach(p=>{p.innerHTML="";p.append(el("b","","ตอนนี้เครื่องนี้ตั้งไว้"),document.createTextNode(parts.join(" · ")))});
+	 }
+	 function guideHome(tab){
+	  if(tab)guideTab=tab;const tabs=[...$("guideTabs").children];tabs.forEach(b=>b.hidden=!guideAllowed(b.dataset.g));
+	  if(!guideAllowed(guideTab))guideTab=tabs.find(b=>!b.hidden).dataset.g;
+	  gArts.forEach(a=>a.hidden=true);$("guideHome").hidden=false;$("guideBack").hidden=true;$("guideTitle").textContent="วิธีใช้ Banana Cue";paintSeg("guideTabs","g",guideTab);
+	  const box=$("guideTopics");box.innerHTML="";
+	  gArts.filter(a=>a.dataset.g===guideTab).forEach(a=>{const b=el("button","gtopic"),t=el("span");b.type="button";b.dataset.guide=a.dataset.t;t.append(el("b","",a.dataset.title),el("small","",a.dataset.sub));b.append(el("i","",a.dataset.ic),t,el("em","","›"));box.append(b)});
+	  $("guideBody").scrollTop=0;
+	 }
+	 function guideTopic(id){
+	  const a=gArts.find(x=>x.dataset.t===id);if(!a||!guideAllowed(a.dataset.g)){guideHome();return}
+	  guideTab=a.dataset.g;gArts.forEach(x=>x.hidden=x!==a);$("guideHome").hidden=true;$("guideBack").hidden=false;$("guideTitle").textContent=a.dataset.title;paintGuideLive();
+	  const nx=gArts[gArts.indexOf(a)+1];
+	  if(id!=="quick"&&nx&&nx.dataset.g===guideTab&&!a.querySelector(".gnext")){const b=el("button","gnext");b.type="button";b.dataset.guide=nx.dataset.t;b.append(el("span","","ถัดไป: "+nx.dataset.title),el("span","","›"));a.append(b)}
+	  $("guideBody").scrollTop=0;
+	 }
+	 const openGuide=id=>{closeM("menu");openM("guideModal");if(id)guideTopic(id);else guideHome(dataOpen()?"data":"loop")} // shown first: scrollTop is ignored while hidden;
+	 function firstGuide(){try{if(localStorage.getItem(GUIDE_KEY))return}catch(e){return}if(authProfile&&hasPerm("metronome")&&!audioBusy()&&!dataOpen()&&!document.querySelector(".modal.show")){try{localStorage.setItem(GUIDE_KEY,"1")}catch(e){}openGuide("quick")}}
+	 $("guideBtn").onclick=()=>openGuide();$("guideBack").onclick=$("guideAll").onclick=()=>guideHome();
+	 [...$("guideTabs").children].forEach(b=>b.onclick=()=>guideHome(b.dataset.g));
+	 const GUIDE_ACTS={mixer:()=>openMixer("main"),mixloop:()=>openMixer("loop"),
+	  loop:()=>{if(dataOpen())closeData();openLoopView()},data:()=>{closeLoopView();openData()},
+	  track:()=>{if(!dataOpen()){closeLoopView();openData()}if(DT())openTrackSet(D.cur);else toast("เพิ่มเพลงก่อน")}};
+	 document.addEventListener("click",e=>{
+	  const go=e.target.closest("[data-guide]"),act=e.target.closest("[data-gact]");
+	  if(go)openGuide(go.dataset.guide);
+	  else if(act){document.querySelectorAll(".modal.show").forEach(m=>closeM(m.id));GUIDE_ACTS[act.dataset.gact]()}
+	 });
 	 const AUTH_PROFILE_KEY="bc_last_profile_v1",DEVICE_KEY="bc_device_id_v1",SYNC_INTERVAL=20000;
 	 const PERM_LABELS={metronome:"เมโทรนอม",loop:"Loop",data:"Data",presets:"พรีเซ็ท",settings:"ตั้งค่า"};
 	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","subSound","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metText","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};

@@ -25,7 +25,9 @@
 - `met.x2` (the ×2 button, not persisted) doubles the card's own subdivision through `effSub()`, capped at 20 hits per second. Subdivision changes always switch on a full beat; `met.plan` entries keep their own `sub`/`dur` for this.
 - `st.subSound` sets how subdivided hits sound: `same` (default, identical to the beat), `soft` or `low` (both use `subVol`). Bar and 6/8, 12/8 group accents are kept in every mode.
 - Synced metronome fields must be listed in both `SYNC_FIELD_PERMISSIONS` (client) and `STATE_FIELDS` (server). After a sync, `relinkCard` points `met.src` at the new card object.
-- User-facing text calls metronome pads "การ์ด". The quick guide (`#guideModal`) opens once per device (`bananacue_guide_v5`).
+- User-facing text calls metronome pads "การ์ด". The guide (`#guideModal`) opens its `quick` topic once per device (`bananacue_guide_v5`).
+- Guide topics are `<article data-t data-g data-ic data-title data-sub>` in `#guideBody`; the tabs, topic list and "next" button are generated from them. `data-guide="<topic>"` on any button opens a topic, `data-gact` runs a `GUIDE_ACTS` shortcut. Keep the texts in step with button labels, limits and defaults when those change. `#guideModal` must stay after the other sheets so it opens on top.
+- "คลิก L / เพลง R" on the data waveform is the side inside the file (`clickCh`, per song). Output side is the mixer pan (`D.ch.*.pan`, all songs; default click R, music and Loop L).
 - Start times are rounded to whole sample frames. `MET_LOOK` seconds are queued ahead in `met.plan`; tempo and sound changes call `metRewind` to re-plan from the next tick. Loop uses the shorter `LOOK` because it cannot re-plan.
 - The `met` bus connects straight to the destination. Do not route it through the shared limiter (`outNode`), which changes click level when music is loud.
 - Web Audio has separate `met` and `track` buses. The data player splits click and music channels and routes them through its own channel mixer.
