@@ -55,7 +55,7 @@ async function decryptKey(value) {
 }
 const cleanPermissions = raw => Object.fromEntries(PERMISSIONS.map(k => [k, raw?.[k] === true]));
 const STATE_FIELDS = {
-  metronome: ["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metPads"],
+  metronome: ["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","subSound","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metText","metPads"],
   loop: ["loop"], presets: ["presets","presetName"], settings: ["theme","clockMode","showStart","installHidden","wake"]
 };
 const stateAllowed = record => !!record.owner || Object.keys(STATE_FIELDS).some(k => record.permissions?.[k] === true);
