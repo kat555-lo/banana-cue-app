@@ -1379,11 +1379,11 @@ details.bulk[open]{display:grid;gap:10px}
  <form class="key-gate-card" id="keyGateForm" autocomplete="on">
   <input id="keyGateInput" type="text" placeholder="กรอกคีย์" aria-label="กรอกคีย์" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false">
   <button type="submit">ยืนยัน</button>
- </form>
+</form>
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v5.7</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v5.8</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -3872,13 +3872,14 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   let N=Math.round(sr*.046);N-=N%2;const H=N/2,tol=Math.round(sr*.012),P=N+tol;
   const win=new Float32Array(N);for(let j=0;j<N;j++)win[j]=.5-.5*Math.cos(2*Math.PI*j/N);
   const ML=n+2*P+2*N,mono=new Float32Array(ML);
-  // From +3 semitones upward, keep both channels in WSOLA but soften Click transients' influence on alignment.
-  // If the selected Music side is effectively silent, retain the original combined reference.
+  // From +3 semitones upward, use Music-only alignment when its level and 10 ms envelope variation are reliable.
+  // Otherwise retain the v5.7 mix (or the combined reference if Music is silent).
+  // All channels are still processed below, so guide vocals on the Click side keep changing key.
   let clickAlignWeight=1;
   if(ck<0&&semi>=3&&C>1&&(clickCh===0||clickCh===1)){
-   const musicCh=clickCh===0?1:0;let musicPeak=0;const mx=ch[musicCh];
-   for(let i=0;i<n;i++){const v=Math.abs(mx[i]);if(v>musicPeak)musicPeak=v}
-   if(musicPeak>1e-4)clickAlignWeight=.5;
+   const musicCh=clickCh===0?1:0,B=Math.max(1,Math.round(sr*.01)),mx=ch[musicCh];let musicPeak=0,envSum=0,envFlux=0,prevEnv=0,blocks=0;
+   for(let a=0;a<n;a+=B){let energy=0,e=Math.min(n,a+B);for(let i=a;i<e;i++){const v=mx[i],ab=v<0?-v:v;energy+=v*v;if(ab>musicPeak)musicPeak=ab}const level=Math.sqrt(energy/(e-a));envSum+=level;if(blocks)envFlux+=Math.abs(level-prevEnv);prevEnv=level;blocks++}
+   if(musicPeak>1e-4)clickAlignWeight=envSum/blocks>1e-3&&envFlux/(envSum+1e-9)>.05?0:.5;
   }
   for(let c=0;c<C;c++){const x=ch[c],w=ck<0&&semi>=3&&C>1&&c===clickCh?clickAlignWeight:1;for(let i=0;i<n;i++)mono[i+P]+=w*x[i]}
   const out=[];for(let c=0;c<C;c++)out.push(new Float32Array(L));
