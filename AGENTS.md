@@ -21,6 +21,11 @@
 - The setlist stores `{name,songs:[{title,bpm,sig,key,note}]}` and drives the metronome tempo and time signature.
 - The metronome uses a Web Audio look-ahead scheduler with pre-rendered buffers and a Blob Web Worker (with interval fallback). A clock watchdog can rebuild the audio context after device route changes.
 - Metronome voices (`SND`, `clickWave`) are `pro`, `pulse`, `block`, `bell` and `rim`. All voices and accents are matched in loudness; accents differ by pitch only. Keep every voice under 50 ms so hits never overlap. Retired sound ids are mapped by `migrateSnd` (local state, cloud state and presets).
+- A metronome card owns its BPM. TAP and − + set the temporary `met.liveBpm` only; tapping the card or ↺ clears it, and only `#tsSave` or the card editor writes the card. Without a selected card they change `st.bpm`.
+- `met.x2` (the ×2 button, not persisted) doubles the card's own subdivision through `effSub()`, capped at 20 hits per second. Subdivision changes always switch on a full beat; `met.plan` entries keep their own `sub`/`dur` for this.
+- `st.subSound` sets how subdivided hits sound: `same` (default, identical to the beat), `soft` or `low` (both use `subVol`). Bar and 6/8, 12/8 group accents are kept in every mode.
+- Synced metronome fields must be listed in both `SYNC_FIELD_PERMISSIONS` (client) and `STATE_FIELDS` (server). After a sync, `relinkCard` points `met.src` at the new card object.
+- User-facing text calls metronome pads "การ์ด". The quick guide (`#guideModal`) opens once per device (`bananacue_guide_v5`).
 - Start times are rounded to whole sample frames. `MET_LOOK` seconds are queued ahead in `met.plan`; tempo and sound changes call `metRewind` to re-plan from the next tick. Loop uses the shorter `LOOK` because it cannot re-plan.
 - The `met` bus connects straight to the destination. Do not route it through the shared limiter (`outNode`), which changes click level when music is loud.
 - Web Audio has separate `met` and `track` buses. The data player splits click and music channels and routes them through its own channel mixer.

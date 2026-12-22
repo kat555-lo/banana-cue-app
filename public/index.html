@@ -1291,6 +1291,41 @@ details.bulk[open]{display:grid;gap:10px}
 #loopPatterns[data-grid="4x4"] .loop-pattern-card.pad.on,#loopPatterns[data-grid="4x4"] .loop-pattern-card.pad.live{box-shadow:inset 0 0 0 2px var(--c)}
 .app.loopmode .ltempo .loop-tempo-card.on{background:linear-gradient(145deg,#191917,#111110);border-color:rgb(var(--acc) / .95);box-shadow:inset 0 0 0 2px rgb(var(--acc) / .95)}
 .app.loopmode .ltempo .loop-tempo-card.on b{text-shadow:none}
+#keyManageBtn[hidden]+#wakeTog{grid-column:1/-1}
+.sl .h .hl .lb,.subs>small{letter-spacing:.02em}
+/* v5.0: temporary tempo row, ×2 button, readable toolbar labels and the quick guide */
+.bpm b{display:flex;align-items:center;gap:5px}
+.bpm b small{margin:0;display:grid;gap:2px;justify-items:start;font-size:8.5px;line-height:1;letter-spacing:.08em}
+.bpm b small em{font-style:normal;color:var(--amber);opacity:.75}
+.tstat{display:flex;gap:4px;height:26px;min-width:0;align-items:center;justify-content:center}
+.tstat .ts-txt{min-width:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tstat .ts-b{flex:1 1 0;min-width:0;height:26px;padding:0 4px;border-radius:8px;border:1px solid var(--edge2);background:#171715;color:var(--text);font:600 11.5px var(--body);white-space:nowrap;overflow:hidden}
+.tstat .ts-b.go{border-color:rgb(var(--acc) / .6);color:var(--amber);background:rgb(var(--acc) / .1)}
+.tstat .ts-b:active{filter:brightness(1.3)}
+.tstat [hidden]{display:none}
+.slbtn.x2{flex-direction:column;gap:1px;color:var(--muted)}
+.slbtn.x2 b{font:700 17px/1 var(--display)}
+.slbtn.x2 small{font:500 9.5px/1 var(--body)}
+.slbtn.x2.on{background:rgb(var(--acc) / .2);color:var(--amber);border-color:rgb(var(--acc));box-shadow:inset 0 0 0 1px rgb(var(--acc))}
+.slbtn.x2.on.cap{opacity:.5;border-style:dashed;box-shadow:none}
+.pads.x2 .mpad.live .k>span:first-child::after{content:" · ซอย ×2";color:var(--amber)}
+.pads.temp .mpad.live .q::after,.pads.temp .mpad.sel .q::after{content:" ↺ แตะ = กลับความเร็วนี้";font-weight:500;font-size:.8em;color:var(--amber)}
+.countrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.glist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.glist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:11px;background:var(--metal);border:1px solid var(--edge)}
+.glist i{height:36px;border-radius:9px;display:grid;place-items:center;font:700 14px var(--display);background:rgb(var(--acc) / .12);color:var(--amber)}
+.glist span{font-size:12.5px;line-height:1.45;color:var(--muted)}
+.glist b{display:block;font-size:14px;color:var(--text)}
+.sheet.guide{width:min(100%,680px)}
+@media (max-width:900px) and (orientation:landscape){
+ #editToggle,#metMixer,#loopEditToggle,#loopMixer{font-size:0;gap:0;padding:0 9px}
+ .toolbar #editToggle .lb,.toolbar #metMixer .lb,.toolbar #loopEditToggle .lb,.toolbar #loopMixer .lb{display:inline;font-size:12px}
+}
+@media (max-width:960px) and (orientation:landscape){.subs{gap:4px}.subs button{min-width:31px;padding:0 6px}}
+@media (min-width:701px) and (max-width:780px) and (orientation:landscape){.stage .toolbar .modes .mi{display:none}}
+@media (max-width:780px) and (orientation:landscape){#slCard.run .h .lb{display:none}}
+@media (max-height:380px) and (orientation:landscape){.stagecheck{padding:7px 9px;gap:5px}.stagecheck .sc-icon{display:none}.stagecheck .sc-test{height:32px;min-height:32px}}
+@media (max-height:450px) and (orientation:landscape){.stagecheck .sc-title small,.stagecheck .sc-note:not(.live){display:none}.sheet.guide{padding:11px;gap:8px}}
 </style>
 </head>
 <body>
@@ -1302,7 +1337,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v4.0</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v5.0</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -1311,10 +1346,11 @@ details.bulk[open]{display:grid;gap:10px}
 
  <aside class="side">
   <section class="sl" id="slCard" aria-label="เมโทรนอม">
-   <div class="h"><span class="hl"><i class="lb">METRONOME</i><em id="slPos" hidden></em></span><span class="r"><span id="slTime"></span><button class="slhealth" id="slHealth" title="สถานะนาฬิกาเสียง · แตะเพื่อดู/รีเซ็ต" aria-label="สถานะนาฬิกาเสียง"><i></i><span></span></button><button id="slEdit" hidden>แก้ไข</button></span></div>
+   <div class="h"><span class="hl"><i class="lb">เมโทรนอม</i><em id="slPos" hidden></em></span><span class="r"><span id="slTime"></span><button class="slhealth" id="slHealth" title="สถานะนาฬิกาเสียง · แตะเพื่อดู/รีเซ็ต" aria-label="สถานะนาฬิกาเสียง"><i></i><span></span></button><button id="slEdit" hidden>แก้ไข</button></span></div>
   <div class="song"><button class="nav" id="songPrev" aria-label="เพลงก่อนหน้า">‹</button><div class="ti"><b id="songTitle">—</b><small id="songMeta"></small><span class="nx" id="songUp"></span></div><button class="nav" id="songNext" aria-label="เพลงถัดไป">›</button></div>
-  <div class="bpmrow"><button class="nav" id="bpmDown" aria-label="ลด BPM">−</button><button class="bpm" id="bpm" title="แตะตามจังหวะเพื่อตั้ง BPM (Tap tempo)" aria-label="Tap tempo"><b><span id="bpmVal">120</span><small>BPM</small></b><span class="dots" id="dots"></span></button><button class="nav" id="bpmUp" aria-label="เพิ่ม BPM">+</button></div>
-  <div class="slbtns"><button class="slbtn cnt" id="countIn" title="นับเข้า: คลิกตามจังหวะเพลงแล้วหยุดเอง" aria-label="นับเข้า">1234</button><button class="slbtn play" id="metBtn"><span class="pi">▶</span><span>เล่น</span></button></div>
+  <div class="bpmrow"><button class="nav" id="bpmDown" aria-label="ลด BPM">−</button><button class="bpm" id="bpm" title="แตะตามจังหวะเพื่อตั้ง BPM (Tap tempo)" aria-label="Tap tempo"><b><span id="bpmVal">120</span><small>BPM<em>TAP</em></small></b><span class="dots" id="dots"></span></button><button class="nav" id="bpmUp" aria-label="เพิ่ม BPM">+</button></div>
+  <div class="tstat" id="tStat"><span class="ts-txt" id="tsTxt"></span><button class="ts-b" id="tsBack" type="button" hidden></button><button class="ts-b go" id="tsSave" type="button" hidden></button></div>
+  <div class="slbtns"><button class="slbtn x2" id="x2Btn" type="button" aria-pressed="false" title="ซอยจังหวะเป็น 2 เท่า · กดอีกครั้งเพื่อปิด" aria-label="ซอยจังหวะ 2 เท่า"><b>×2</b><small>ซอย</small></button><button class="slbtn play" id="metBtn"><span class="pi">▶</span><span>เล่น</span></button></div>
   </section>
   <section class="stagecheck box" id="stageCheck" aria-label="เช็กเสียงก่อนขึ้นเวที">
    <div class="sc-head"><span class="sc-icon" aria-hidden="true">◉</span><span class="sc-title"><b>เช็กเสียงก่อนขึ้นเวที</b><small>ทดสอบช่องเสียงก่อนเริ่มเล่น</small></span></div>
@@ -1335,7 +1371,7 @@ details.bulk[open]{display:grid;gap:10px}
    </section>
    <section class="sl lsl" id="loopCard" aria-label="Loop">
     <div class="h"><span class="hl"><i class="lb">LOOP</i><em id="loopNow"></em></span><span class="r"><span id="loopTime"></span></span></div>
-    <div class="bpmrow"><button class="nav" id="loopBpmDown" type="button" aria-label="ลด BPM">−</button><button class="bpm" id="loopTapTempo" type="button" title="แตะตามจังหวะเพื่อตั้ง BPM ของ Loop (Tap tempo)" aria-label="Tap tempo ของ Loop"><b><span id="loopTempoReadout">120</span><small>BPM</small></b><span class="dots" id="loopDots"><i></i><i></i><i></i><i></i></span></button><button class="nav" id="loopBpmUp" type="button" aria-label="เพิ่ม BPM">+</button></div>
+    <div class="bpmrow"><button class="nav" id="loopBpmDown" type="button" aria-label="ลด BPM">−</button><button class="bpm" id="loopTapTempo" type="button" title="แตะตามจังหวะเพื่อตั้ง BPM ของ Loop (Tap tempo)" aria-label="Tap tempo ของ Loop"><b><span id="loopTempoReadout">120</span><small>BPM<em>TAP</em></small></b><span class="dots" id="loopDots"><i></i><i></i><i></i><i></i></span></button><button class="nav" id="loopBpmUp" type="button" aria-label="เพิ่ม BPM">+</button></div>
     <div class="slbtns loop-transport-row"><button class="slbtn play" id="loopPlay" type="button"><span class="pi">▶</span><span>เล่น</span></button><button class="slbtn loop-restart" id="loopRestart" type="button" title="เริ่มรอบใหม่ (รอถึงจังหวะ 3 แล้วเข้าจังหวะ 1)" aria-label="เริ่มรอบใหม่" aria-pressed="false"><span class="ri" aria-hidden="true">↻</span><span class="rl">เริ่มใหม่</span></button></div>
    </section>
   </section>
@@ -1344,7 +1380,7 @@ details.bulk[open]{display:grid;gap:10px}
  <main class="stage">
   <div class="toolbar">
    <div class="modes" id="modes" role="tablist" aria-label="สลับหน้า"><button data-m="met" role="tab" class="on" aria-selected="true"><span class="mi">♩</span><span class="lb">เมโทรนอม</span></button><button data-m="loop" role="tab"><span class="mi">▦</span><span class="lb">Loop</span></button><button data-m="data" role="tab"><span class="mi">🎵</span><span class="lb">ดาต้า</span></button></div>
-   <div class="subs" id="subs"><small>แบ่ง</small></div>
+   <div class="subs" id="subs"><small>ซอย</small></div>
    <div class="pager"><button id="pgPrev" aria-label="หน้าก่อน">‹</button><span id="pgNum">1/1</span><button id="pgNext" aria-label="หน้าถัดไป">›</button></div>
    <button class="tool acc" id="editToggle">✎<span class="lb"> แก้ไข</span></button>
    <button class="tool" id="metMixer" type="button" aria-label="มิกเซอร์">🎚<span class="lb"> มิกซ์</span></button>
@@ -1454,28 +1490,31 @@ details.bulk[open]{display:grid;gap:10px}
    <button class="x" id="installHide" aria-label="ซ่อน">✕</button>
   </div>
   <div class="quick">
+   <button class="qbtn" id="guideBtn"><span class="e">💡</span><span>วิธีใช้<small>อ่านจบใน 1 นาที</small></span></button>
    <button class="qbtn" id="setlistBtn" hidden><span class="e">🎵</span><span>เซ็ตลิสต์<small id="qSetlist">—</small></span></button>
    <button class="qbtn" id="presetBtn"><span class="e">💾</span><span>พรีเซ็ท<small>ส่ง / โหลด / บันทึก</small></span></button>
-   <button class="qbtn" id="keyManageBtn" style="grid-column:1/-1" hidden><span class="e">🔑</span><span>จัดการคีย์<small>เจ้าของ</small></span></button>
-   <button class="qbtn" id="wakeTog"><span class="e">☀︎</span><span>กันจอดับ<small id="wakeState">ปิดอยู่</small></span></button>
    <button class="qbtn" id="mixBtn" style="grid-column:1/-1"><span class="e">🎚️</span><span>มิกเซอร์ · ความดังและแพนทุกเสียง<small id="qMix">เมโทรนอม · Loop · ดาต้า</small></span></button>
+   <button class="qbtn" id="keyManageBtn" hidden><span class="e">🔑</span><span>จัดการคีย์<small>เจ้าของ</small></span></button>
+   <button class="qbtn" id="wakeTog"><span class="e">☀︎</span><span>กันจอดับ<small id="wakeState">ปิดอยู่</small></span></button>
    <div class="key-account-row" id="keyAccountRow" hidden><span id="keyAccountName">ยังไม่เข้าสู่ระบบ</span><button id="keyLogout" type="button">เปลี่ยนคีย์</button></div>
+  </div>
+
+  <div class="sec">เมโทรนอม</div>
+  <div class="field"><label>เสียงคลิก <small>แตะเพื่อฟังตัวอย่าง 1 ห้อง · ดังเท่ากันทุกเม็ด</small></label><div class="seg" id="metSound"><button data-s="pro">โปร</button><button data-s="pulse">พัลส์</button><button data-s="block">วูดบล็อก</button><button data-s="bell">คาวเบลล์</button><button data-s="rim">ริมช็อต</button></div></div>
+  <div class="field"><label>เสียงตอนซอยจังหวะ <small>ปุ่ม ×2 และ ♪♪ 3 ♬ · แตะเพื่อฟัง</small></label><div class="seg" id="subSound"><button data-v="same">เท่ากันทุกเม็ด</button><button data-v="soft">เม็ดซอยเบาลง</button><button data-v="low">เม็ดซอยเสียงต่ำ</button></div><p class="hint" id="subSoundHint"></p></div>
+  <div class="field" id="subVolField"><label for="subVol">ความดังเม็ดซอย <b id="subVolVal">45%</b></label><input id="subVol" type="range" min="0" max="1" step=".05" value=".45"></div>
+  <div>
+   <div class="field" style="padding:10px 0 4px;border-top:1px solid var(--edge)"><label>นับเข้าเพลง <small>คลิกให้ครบห้องแล้วหยุดเอง</small></label><div class="countrow"><div class="seg" id="countBars"><button data-b="1">1 ห้อง</button><button data-b="2">2 ห้อง</button></div><button class="btn go" id="countIn" type="button">▶ นับเข้า</button></div></div>
+   <div class="switch"><div>นับเข้าแล้วเล่นคลิกต่อ<small>ปิดไว้ = คลิกแค่ช่วงนับ แล้วเงียบให้วงเล่นเอง</small></div><button class="tog" id="countKeep" aria-label="นับเข้าแล้วเล่นคลิกต่อ"></button></div>
+   <div class="switch"><div>เน้นจังหวะแรกของห้อง<small>คลิกแรกเสียงสูงกว่า แต่ดังเท่ากัน · 6/8 และ 12/8 เน้นทุก 3 จังหวะด้วย · ปิด = เหมือนกันทุกเม็ด</small></div><button class="tog" id="metAccent" aria-label="เน้นจังหวะแรก"></button></div>
+   <div class="switch"><div>ไฟกะพริบตามจังหวะ<small>การ์ดที่เล่นอยู่กะพริบทุกจังหวะ ดูได้แม้เสียงดัง</small></div><button class="tog" id="metFlash" aria-label="ไฟกะพริบตามจังหวะ"></button></div>
+   <div class="switch"><div>กันจอดับเมื่อเปิดเมโทรนอม<small>จอดับแล้วเสียงคลิกจะหยุด</small></div><button class="tog" id="metWake" aria-label="กันจอดับเมื่อเปิดเมโทรนอม"></button></div>
   </div>
 
   <div class="sec">การ์ดเมโทรนอม</div>
   <div class="field"><label>ขนาดการ์ดเมโทรนอม <small>คอลัมน์ × แถว ต่อหน้า</small></label><div class="seg" id="gridSeg"></div></div>
   <div class="field"><label>ขนาดตัวเลขการ์ดเมโทรนอม <small>แยกจากการ์ดลูป</small></label><div class="seg" id="metTextSeg"><button data-t="s">เล็ก</button><button data-t="m">กลาง</button><button data-t="l">ใหญ่</button><button data-t="xl">ใหญ่มาก</button></div></div>
   <p class="hint">ปัดซ้าย–ขวาเพื่อเปลี่ยนหน้า · กด <b>แก้ไข</b> แล้วลากการ์ดเมโทรนอมเพื่อจัดเรียง · ลากไปค้างที่ขอบจอเพื่อย้ายข้ามหน้า</p>
-  <div class="sec">เมโทรนอม</div>
-  <div class="field"><label>เสียงคลิก <small>แตะเพื่อฟังตัวอย่าง 1 ห้อง · ดังเท่ากันทุกเม็ด</small></label><div class="seg" id="metSound"><button data-s="pro">โปร</button><button data-s="pulse">พัลส์</button><button data-s="block">วูดบล็อก</button><button data-s="bell">คาวเบลล์</button><button data-s="rim">ริมช็อต</button></div></div>
-  <div class="field"><label for="subVol">ความดังจังหวะย่อย <small>ตอนแบ่ง ♪♪ / 3 / ♬</small> <b id="subVolVal">45%</b></label><input id="subVol" type="range" min="0" max="1" step=".05" value=".45"></div>
-  <div>
-   <div class="field" style="padding:10px 0 4px;border-top:1px solid var(--edge)"><label>นับเข้า (ปุ่ม 1234) <small>คลิกตามจังหวะเพลงแล้วหยุดเอง</small></label><div class="seg" id="countBars"><button data-b="1">1 ห้อง</button><button data-b="2">2 ห้อง</button></div></div>
-   <div class="switch"><div>นับเข้าแล้วเล่นคลิกต่อ<small>ปิดไว้ = คลิกแค่ช่วงนับ แล้วเงียบให้วงเล่นเอง</small></div><button class="tog" id="countKeep" aria-label="นับเข้าแล้วเล่นคลิกต่อ"></button></div>
-   <div class="switch"><div>เน้นจังหวะแรกของห้อง<small>คลิกแรกเสียงสูงกว่าแต่ดังเท่ากัน ปิด = เหมือนกันทุกเม็ด · ไฟขาว · 6/8 12/8 เน้นทุก 3 จังหวะเพิ่ม</small></div><button class="tog" id="metAccent" aria-label="เน้นจังหวะแรก"></button></div>
-   <div class="switch"><div>ไฟกะพริบตามจังหวะ<small>ปุ่มเมโทรนอมที่เล่นอยู่กะพริบทุกจังหวะ ดูได้แม้เสียงดัง</small></div><button class="tog" id="metFlash" aria-label="ไฟกะพริบตามจังหวะ"></button></div>
-   <div class="switch"><div>กันจอดับเมื่อเปิดเมโทรนอม<small>จอดับแล้วเสียงคลิกจะหยุด</small></div><button class="tog" id="metWake" aria-label="กันจอดับเมื่อเปิดเมโทรนอม"></button></div>
-  </div>
 
   <div class="sec">ตั้งค่า Loop</div>
   <div class="row2">
@@ -1498,7 +1537,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="sec">อื่นๆ</div>
   <button class="btn wide" id="installBtn">📲 ติดตั้งแอปลงเครื่อง (iPhone / Android)</button>
-  <p class="hint"><b>คีย์บอร์ด / แป้นเหยียบบลูทูธ:</b> <span class="kbd">Space</span> เล่น/หยุด (เมโทรนอม · Loop · ดาต้า ตามหน้าที่เปิด) · <span class="kbd">←</span><span class="kbd">→</span> หรือ PageUp/PageDown เปลี่ยนหน้าการ์ด (หน้าดาต้า = เปลี่ยนเพลง) · <span class="kbd">C</span> นับเข้า · <span class="kbd">M</span> เปิด/ปิดหน้าดาต้า · หน้าดาต้า: <span class="kbd">B</span> มาร์ก <span class="kbd">L</span> วนท่อน <span class="kbd">F</span> เฟด <span class="kbd">S</span> หยุด · <span class="kbd">Esc</span> หยุดการเล่น</p>
+  <p class="hint"><b>คีย์บอร์ด / แป้นเหยียบบลูทูธ:</b> <span class="kbd">Space</span> เล่น/หยุด (เมโทรนอม · Loop · ดาต้า ตามหน้าที่เปิด) · <span class="kbd">←</span><span class="kbd">→</span> หรือ PageUp/PageDown เปลี่ยนหน้าการ์ด (หน้าดาต้า = เปลี่ยนเพลง) · <span class="kbd">X</span> ซอยจังหวะ ×2 · <span class="kbd">C</span> นับเข้า · <span class="kbd">M</span> เปิด/ปิดหน้าดาต้า · หน้าดาต้า: <span class="kbd">B</span> มาร์ก <span class="kbd">L</span> วนท่อน <span class="kbd">F</span> เฟด <span class="kbd">S</span> หยุด · <span class="kbd">Esc</span> หยุดการเล่น</p>
   <p class="hint"><b>ต่อเข้ามิกเซอร์:</b> ใช้สาย 3.5mm/USB-C/Lightning เข้าช่อง Line ของมิกเซอร์ แล้วส่งเข้า Aux/มอนิเตอร์ เปิดเสียงโทรศัพท์สุดแล้วคุมระดับที่มิกเซอร์ iOS 17 ขึ้นไปเมโทรนอมดังได้แม้เปิดโหมดเงียบ · <b>แยกซ้าย/ขวา:</b> ใช้สาย TRS → 2×TS (Y-cable) แล้วตั้งแพนคลิก/ดาต้าในมิกเซอร์ของแอป</p>
  </div>
 </div>
@@ -1537,14 +1576,30 @@ details.bulk[open]{display:grid;gap:10px}
 <!-- metronome pad editor -->
 <div class="modal" id="mmodal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
  <div class="sheet">
-  <h3 id="mTitle">เพิ่มปุ่มเมโทรนอม</h3>
-  <div class="field"><label for="mLabel">ชื่อปุ่ม <small>เว้นว่าง = ใช้ BPM</small></label><input type="text" id="mLabel" maxlength="40" placeholder="เช่น ป็อปกลางๆ หรือชื่อเพลง"></div>
+  <h3 id="mTitle">เพิ่มการ์ด</h3>
+  <div class="field"><label for="mLabel">ชื่อการ์ด <small>เว้นว่าง = ใช้ BPM</small></label><input type="text" id="mLabel" maxlength="40" placeholder="เช่น ป็อปกลางๆ หรือชื่อเพลง"></div>
   <div class="field"><label for="mBpm">BPM <small>30–300 · แตะ TAP ตามจังหวะได้</small></label>
    <div class="bpmrow" style="grid-template-columns:44px minmax(0,1fr) 44px 64px;gap:6px"><button class="nav" id="mDown" style="height:46px">−</button><input type="text" id="mBpm" inputmode="numeric" maxlength="3" style="text-align:center;font:700 20px var(--display)"><button class="nav" id="mUp" style="height:46px">+</button><button class="btn" id="mTap">TAP</button></div></div>
   <div class="field"><label>จังหวะ</label><div class="seg" id="mSig"></div></div>
-  <div class="field"><label>แบ่งจังหวะย่อย</label><div class="seg" id="mSub"></div></div>
+  <div class="field"><label>ซอยจังหวะ <small>จำไว้กับการ์ดนี้</small></label><div class="seg" id="mSub"></div></div>
   <div class="field"><label>สี</label><div class="swatches" id="mSwatches"></div></div>
   <div class="btnrow"><button class="btn danger" id="mDelete">ลบ</button><button class="btn" id="mDup">ทำซ้ำ</button><button class="btn" id="mTry">▶ ลอง</button><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="mSave">บันทึก</button></div>
+ </div>
+</div>
+
+<!-- quick guide: opens once per device after sign-in, then from the menu -->
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <div class="sheet guide">
+  <div class="head"><h3 id="guideTitle">วิธีใช้ Banana Cue</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
+  <ul class="glist">
+   <li><i>▶</i><span><b>แตะการ์ด = เล่น</b>แตะซ้ำ = หยุด · การ์ดจำความเร็วของตัวเองเสมอ</span></li>
+   <li><i>120</i><span><b>แตะตัวเลข BPM ตามเพลง = ตั้งความเร็ว</b>ปุ่ม − + ปรับทีละ 1 · ใช้ชั่วคราว การ์ดไม่เปลี่ยน</span></li>
+   <li><i>↺</i><span><b>กลับความเร็วเดิม</b>แตะการ์ดเดิม หรือปุ่ม ↺ · อยากให้การ์ดจำค่าใหม่ กด “บันทึก”</span></li>
+   <li><i>×2</i><span><b>ซอยจังหวะ 2 เท่า</b>กดเปิด กดอีกครั้งปิด · เลือกเสียงเม็ดซอยได้ที่เมนู ☰</span></li>
+   <li><i>✎</i><span><b>แก้ไขการ์ด</b>เปลี่ยนชื่อ ความเร็ว จังหวะ สี · ลากเพื่อเรียง</span></li>
+   <li><i>▦</i><span><b>Loop และดาต้า</b>Loop = กลองวนตามการ์ด · ดาต้า = เปิดไฟล์เพลงที่มีคลิก</span></li>
+  </ul>
+  <button class="btn go wide" data-close>เข้าใจแล้ว เริ่มเลย</button>
  </div>
 </div>
 
@@ -1576,7 +1631,7 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="ppane on" data-pane="send">
    <div class="field"><label for="pName">ชื่อพรีเซ็ท</label><input type="text" id="pName" maxlength="60" placeholder="เช่น โชว์ร้านเหล้า เสาร์นี้"></div>
-	   <p class="hint">แชร์ปุ่มเมโทรนอม <b id="pMetCount">0</b> ปุ่ม พร้อมแพตเทิร์น Loop และเสียง sample ที่ใช้อยู่ได้สูงสุดรวม 25 MB</p>
+	   <p class="hint">แชร์การ์ดเมโทรนอม <b id="pMetCount">0</b> ใบ พร้อมแพตเทิร์น Loop และเสียง sample ที่ใช้อยู่ได้สูงสุดรวม 25 MB</p>
    <button class="btn go wide" id="pSend">📤 สร้างรหัส &amp; ลิงก์สำหรับส่ง</button>
    <div class="card" id="pResult" hidden>
     <div class="codebox"><div><small>รหัสพรีเซ็ท</small><b id="pCode">——————</b></div><button class="btn" id="pCopyCode">คัดลอก</button></div>
@@ -1596,7 +1651,7 @@ details.bulk[open]{display:grid;gap:10px}
     <b id="pvName" style="font-size:17px"></b>
     <small id="pvMeta" style="color:var(--muted)"></small>
     <div class="checks">
-	     <label><input type="checkbox" id="ckMet" checked> ปุ่มเมโทรนอม</label><label><input type="checkbox" id="ckLoop" checked> แพตเทิร์น Loop และการตั้งค่าแทร็ก</label>
+	     <label><input type="checkbox" id="ckMet" checked> การ์ดเมโทรนอม</label><label><input type="checkbox" id="ckLoop" checked> แพตเทิร์น Loop และการตั้งค่าแทร็ก</label>
     </div>
     <button class="btn go wide" id="pApply">⬇︎ โหลดพรีเซ็ทนี้</button>
     <button class="btn" id="pKeep">บันทึกไว้ในเครื่องอย่างเดียว</button>
@@ -1606,7 +1661,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="ppane" data-pane="mine">
    <button class="btn go wide" id="pSaveLocal">+ บันทึกตอนนี้เป็นพรีเซ็ท</button>
    <div class="plist" id="pList"></div>
-   <p class="hint">พรีเซ็ทในเครื่องใช้ได้แม้ไม่มีอินเทอร์เน็ต · ใช้เก็บค่าปุ่มเมโทรนอม</p>
+   <p class="hint">พรีเซ็ทในเครื่องใช้ได้แม้ไม่มีอินเทอร์เน็ต · ใช้เก็บการ์ดเมโทรนอมและ Loop</p>
   </div>
  </div>
 </div>
@@ -1773,6 +1828,9 @@ details.bulk[open]{display:grid;gap:10px}
   {title:"เพลงช้าซึ้งๆ",bpm:72,sig:"3/4",key:"G",note:""},
   {title:"เพลงมันส์ปิดท้าย",bpm:140,sig:"4/4",key:"A",note:"วนฮุก 2 รอบ"}]};
 	 const SND_OK=["pro","pulse","block","bell","rim"];
+	 // how the extra hits of a subdivided beat sound: like the beat, like the beat but quieter, or lower and quieter
+	 const SUB_SOUNDS={same:"ทุกเม็ดเสียงและความดังเดียวกัน · จังหวะแรกของห้องและ 6/8 ยังเน้นตามปกติ",soft:"เสียงเดิม แต่เม็ดที่ซอยเบากว่าจังหวะหลัก",low:"เม็ดที่ซอยเสียงต่ำกว่าจังหวะหลัก"};
+	 const subMode=()=>Object.hasOwn(SUB_SOUNDS,st.subSound)?st.subSound:"same";
 	 // Retired sounds: [closest new sound, volume factor]. The new voices are louder at the same setting, so
 	 // the saved volume is scaled once to keep the level the band already set in their monitors.
 	 const SND_OLD={click:["pro",.42],beep:["pro",1.5],soft:["pro",.53],wood:["block",.95],stick:["rim",.41]};
@@ -1851,7 +1909,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const saved=load();
  const st=Object.assign({theme:"banana",presetName:"",presets:[],grid:"3x2",
   setlists:[clone(DEFAULT_SETLIST)],sl:0,song:0,bpm:120,metSig:"4/4",metStandaloneV1:false,
-	  metSound:"pro",metVol:.8,subVol:.45,metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,metText:"m",clockMode:"time",showStart:0,loop:makeLoopState()},load());
+	  metSound:"pro",metVol:.8,subVol:.45,subSound:"same",metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,metText:"m",clockMode:"time",showStart:0,loop:makeLoopState()},load());
  // Migrate old installations: preserve setlists, metronome settings/pads and data, discard removed cue/TTS settings.
  ["pads","targets","target","history","voice","rate","pitch","volume","repeat","chime","prefix","resetTarget","filter","metDuck","duckOff","autoAnnounce"].forEach(k=>delete st[k]);
  st.mode="met";
@@ -2054,17 +2112,21 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   clickKey=key;return clickBuf;
  }
 	 const met={on:false,ready:false,srcs:new Set(),raf:0,timer:0,startAt:0,lockedByMet:false,count:null,endAt:0,bar:0,
-	  aT:0,aK:0,k:0,dur:0,beat:0,s:0,sub:1,q:[],plan:[],key:"",src:null,liveBpm:null,flashT:0};
+	  aT:0,aK:0,k:0,dur:0,beat:0,s:0,sub:1,q:[],plan:[],key:"",src:null,liveBpm:null,x2:false,flashT:0};
 	 const LOOK=.24; // Loop: seconds scheduled ahead; extra headroom for brief main-thread stalls
 	 const MET_LOOK=.8; // metronome: survives longer stalls, because queued ticks can be taken back (metRewind)
+	 // liveBpm: temporary tempo (TAP or − +) on top of the selected card. The card keeps its own bpm.
 	 const srcBpm=()=>met.liveBpm|| (met.src?met.src.bpm:curBpm());
  const srcSig=()=>met.src?met.src.sig:curSig();
- const srcSub=()=>clamp((met.src?met.src.sub:st.metSub)|0||1,1,4);
+ const srcSub=()=>clamp((met.src?met.src.sub:st.metSub)|0||1,1,4); // saved with the card
+ // The ×2 button doubles whatever the card already plays. Past 20 hits a second the voices would overlap.
+ const canX2=()=>srcSub()*2*srcBpm()<=1200;
+ const effSub=()=>met.x2&&canX2()?srcSub()*2:srcSub();
  const metOut=()=>getBus("met");
  // v: 0 = bar accent, 1 = beat, 2 = group accent (6/8, 12/8), 3 = subdivision
  function playTick(t,v){
-  const src=actx.createBufferSource(),sr=actx.sampleRate;src.buffer=clickBufs()[v];
-  let g=null;if(v===3){g=actx.createGain();g.gain.value=st.subVol;src.connect(g);g.connect(metOut())}else src.connect(metOut());
+  const src=actx.createBufferSource(),sr=actx.sampleRate;const mode=subMode();src.buffer=clickBufs()[v===3&&mode!=="low"?1:v];
+  let g=null;if(v===3&&mode!=="same"){g=actx.createGain();g.gain.value=st.subVol;src.connect(g);g.connect(metOut())}else src.connect(metOut());
   src.start(Math.round(t*sr)/sr);
   met.srcs.add(src);src.onended=()=>{met.srcs.delete(src);try{src.disconnect();g&&g.disconnect()}catch(e){}};
   return src;
@@ -2072,35 +2134,34 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const cancelTicks=()=>{met.srcs.forEach(s=>{try{s.stop()}catch(e){}});met.srcs.clear();met.plan=[]};
  // take back every queued tick at or after `from` and continue from the first of them, still on the grid
  function metRewind(from){
-  const i=met.plan.findIndex(p=>p.T>=from);if(i<0)return;
+  // ticks on another subdivision grid can only be taken back from a full beat, so no beat is cut short
+  const sub=effSub(),i=met.plan.findIndex(p=>p.T>=from&&(p.s===0||p.sub===sub));if(i<0)return;
   const cut=met.plan.splice(i),p=cut[0];
   cut.forEach(x=>{if(x.src)try{x.src.stop()}catch(e){}});
   met.q=met.q.filter(x=>x[0]<p.T);
-  met.k=p.k;met.beat=p.beat;met.s=p.s;met.count=p.count;met.endAt=0;met.aT=p.T;met.aK=p.k;
+  met.k=p.k;met.beat=p.beat;met.s=p.s;met.count=p.count;met.endAt=0;met.aT=p.T;met.aK=p.k;met.sub=p.sub;met.dur=p.dur;
  }
  const tickAt=k=>met.aT+(k-met.aK)*met.dur;
  function schedule(){
   if(!met.on||!met.ready||!actx)return;
   if(actx.state!=="running")keepAlive();
-  const now=actx.currentTime,n=beatsOf(srcSig()),sub=srcSub(),dur=60/srcBpm()/sub;
+  const now=actx.currentTime,n=beatsOf(srcSig()),sub=effSub(),dur=60/srcBpm()/sub;
   while(met.plan.length&&met.plan[0].T<now-.1)met.plan.shift();
-  const key=[dur,sub,n,st.metSound,st.metAccent,st.subVol].join();
+  const key=[dur,sub,n,st.metSound,st.metAccent,st.subVol,subMode()].join();
   // leave ticks the audio hardware may already be rendering; re-plan the rest
   if(key!==met.key){met.key=key;metRewind(now+clamp((actx.baseLatency||0)*1.5,.05,.2))}
   if(met.endAt){if(now>=met.endAt)metStop();return}
   if(met.beat>=n)met.beat=0;
-  if(sub!==met.sub){ // subdivision changed: continue from the next beat on the old grid
-   const T=tickAt(met.k+(met.s?met.sub-met.s:0));
-   if(met.s)met.beat=(met.beat+1)%n;
-   met.s=0;met.aT=T;met.aK=met.k;met.sub=sub;met.dur=dur;
-  }else if(dur!==met.dur){met.aT=tickAt(met.k);met.aK=met.k;met.dur=dur}
+  if(sub===met.sub&&dur!==met.dur){met.aT=tickAt(met.k);met.aK=met.k;met.dur=dur}
   let T=tickAt(met.k);
   if(T<now){ // audio was interrupted (call, lock screen): skip ahead but stay on the grid
    const skip=Math.ceil((now+.02-T)/met.dur),pos=met.beat*met.sub+met.s+skip;
    met.k+=skip;met.s=pos%met.sub;met.beat=Math.floor(pos/met.sub)%n;T=tickAt(met.k);
   }
   while(T<now+MET_LOOK){
-   const tick={T,k:met.k,beat:met.beat,s:met.s,count:met.count,src:null};
+   // subdivision changed: finish the beat on the old grid, then switch exactly on the next beat
+   if(met.s===0&&sub!==met.sub){met.aT=T;met.aK=met.k;met.sub=sub;met.dur=dur}
+   const tick={T,k:met.k,beat:met.beat,s:met.s,count:met.count,sub:met.sub,dur:met.dur,src:null};
    if(met.s===0){
     if(met.count!=null){
      if(met.count<=0){
@@ -2111,7 +2172,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
     const counting=met.count!=null;
     tick.src=playTick(T,met.beat===0&&(st.metAccent||counting)?0:st.metAccent&&n>=6&&n%3===0&&met.beat%3===0?2:1);
     met.q.push([T,met.beat]);if(met.q.length>400)met.q.splice(0,met.q.length-400);
-   }else if(met.count==null&&st.subVol>0)tick.src=playTick(T,3);
+   }else if(met.count==null&&(st.subVol>0||subMode()==="same"))tick.src=playTick(T,3);
    met.plan.push(tick);
    met.k++;if(++met.s>=met.sub){met.s=0;met.beat=(met.beat+1)%n}
    T=tickAt(met.k);
@@ -2160,7 +2221,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   if(!actx){toast("เครื่องนี้เล่นเสียงเมโทรนอมไม่ได้");return}
   cancelTicks(); // a sound preview may still be queued
   met.on=true;met.ready=false;met.count=count||null;met.endAt=0;met.bar=0;met.q=[];
-  met.beat=0;met.s=0;met.k=0;met.aK=0;met.sub=srcSub();met.dur=60/srcBpm()/met.sub;met.startAt=Date.now();
+  met.beat=0;met.s=0;met.k=0;met.aK=0;met.sub=effSub();met.dur=60/srcBpm()/met.sub;met.startAt=Date.now();
   const go=()=>{if(!met.on||met.ready)return;met.ready=true;met.aT=actx.currentTime+.06;schedule()};
   if(actx.state==="running")go();else{const r=actx.resume();if(r&&r.then)r.then(go,go);else go();setTimeout(go,350)}
   startTicker();cancelAnimationFrame(met.raf);met.raf=requestAnimationFrame(drawBeats);
@@ -2174,17 +2235,17 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   paintMet();tickClock();
  }
  const counting=()=>met.on&&(met.count!=null||!!met.endAt);
- const metToggle=()=>{if(!hasPerm("metronome"))return;if(met.on&&!counting())metStop();else{if(met.on)metStop();metStart()}};
+ const metToggle=()=>{if(!hasPerm("metronome"))return;met.on?metStop():metStart()};
  const countIn=()=>{if(!hasPerm("metronome"))return;if(met.on){const was=counting();metStop();if(was)return}metStart(beatsOf(srcSig())*(st.countBars||1))};
  const metRestart=()=>{
 	  if(!hasPerm("metronome")||!met.on||!actx)return;
   if(counting()){metStop();return}
   cancelTicks();met.beat=0;met.s=0;met.q=[];met.bar=0;met.startAt=Date.now();
-  met.sub=srcSub();met.dur=60/srcBpm()/met.sub;met.aK=met.k;met.aT=actx.currentTime+.06;paintMet();
+  met.sub=effSub();met.dur=60/srcBpm()/met.sub;met.aK=met.k;met.aT=actx.currentTime+.06;paintMet();
  };
  function paintMet(){
-  const b=$("metBtn"),c=counting();b.classList.toggle("on",met.on&&!c);$("countIn").classList.toggle("on",c);
-  b.innerHTML=met.on&&!c?'<span class="pi">■</span><span>หยุด</span>':'<span class="pi">▶</span><span>เล่น</span>';
+  const b=$("metBtn");b.classList.toggle("on",met.on);
+  b.innerHTML=met.on?'<span class="pi">■</span><span>'+(counting()?"นับเข้า":"หยุด")+'</span>':'<span class="pi">▶</span><span>เล่น</span>';
   paintMetPads();
  }
 
@@ -2231,8 +2292,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   const vis=visible();
   vis.forEach(({p,i},j)=>padsBox.append(metPadEl(p,i,j,per)));
   if(editMode){
-   const a=el("button","pad add","+ เพิ่มปุ่มเมโทรนอม");a.onclick=()=>openMetSheet(null);padsBox.append(a);
-  }else if(!vis.length){const a=el("button","pad add","ยังไม่มีปุ่มเมโทรนอม · แตะเพื่อเพิ่ม");a.onclick=()=>{setEdit(true);openMetSheet(null)};padsBox.append(a)}
+   const a=el("button","pad add","+ เพิ่มการ์ด");a.onclick=()=>openMetSheet(null);padsBox.append(a);
+  }else if(!vis.length){const a=el("button","pad add","ยังไม่มีการ์ด · แตะเพื่อเพิ่ม");a.onclick=()=>{setEdit(true);openMetSheet(null)};padsBox.append(a)}
   padsBox.append(el("span","filler"));
   layoutPads();page=clamp(page,0,pages-1);padsBox.scrollLeft=page*pageW();paintPager();
   if(anim)setTimeout(()=>padsBox.classList.remove("anim"),800);
@@ -2315,13 +2376,13 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   const slots=[...order].sort((a,b)=>a-b);
   if(order.some((v,j)=>v!==slots[j])){
    const L=LIST(),next=L.slice();slots.forEach((s,j)=>next[s]=L[order[j]]);
-   setList(next);save();toast("ย้ายตำแหน่งปุ่มแล้ว");
+   setList(next);save();toast("ย้ายการ์ดแล้ว");
   }
   renderPads();
  }
  const setEdit=on=>{
   editMode=on;const t=$("editToggle");t.classList.toggle("on",on);t.innerHTML=on?"✓<span class=\"lb\"> เสร็จ</span>":"✎<span class=\"lb\"> แก้ไข</span>";
-  renderPads();if(on)toast("ลากเพื่อเรียงปุ่มเมโทรนอม · แตะการ์ดเพื่อแก้ไข");
+  renderPads();if(on)toast("แตะการ์ดเพื่อแก้ไข · ลากเพื่อเรียง");
  };
  $("editToggle").onclick=()=>setEdit(!editMode);
 
@@ -2345,16 +2406,34 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   paintMode();renderPads(true);
  }
 	 [...$("modes").children].forEach(b=>b.onclick=()=>{if(b.dataset.m==="data"){closeLoopView();openData()}else if(b.dataset.m==="loop"){if(dataOpen())closeData();openLoopView()}else{closeLoopView();if(dataOpen())closeData();setMode("met")}});
- SUBS.forEach(([v,sym,name])=>{const b=el("button","",sym);b.dataset.v=v;b.title=name;b.setAttribute("aria-label","แบ่งจังหวะ "+name);b.onclick=()=>setSub(v);$("subs").append(b)});
- $("subs").append(el("span","src"));
+ SUBS.forEach(([v,sym,name])=>{const b=el("button","",sym);b.dataset.v=v;b.title=name;b.setAttribute("aria-label","ซอยจังหวะ "+name);b.onclick=()=>setSub(v);$("subs").append(b)});
  function paintSubs(){
   const v=srcSub();[...$("subs").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",+b.dataset.v===v));
-  const s=$("subs").querySelector(".src");s.innerHTML="";
-  s.append(document.createTextNode(met.src?"ปุ่ม ":"BPM "),el("b","",met.src?(met.src.label||met.src.bpm+" BPM"):String(srcBpm())));
+  const b=$("x2Btn"),cap=met.x2&&!canX2();b.classList.toggle("on",met.x2);b.classList.toggle("cap",cap);b.setAttribute("aria-pressed",met.x2);
+  padsBox.classList.toggle("x2",met.x2&&!cap);paintTempo();
  }
+ // Row under the BPM: which card is loaded, or the way back when the tempo is temporary
+ function paintTempo(){
+  const tmp=!!(met.src&&met.liveBpm),saved=st.metPads.includes(met.src);
+  $("tsTxt").hidden=tmp;$("tsBack").hidden=!tmp;$("tsSave").hidden=!tmp||!saved;padsBox.classList.toggle("temp",tmp);
+  if(tmp){$("tsBack").textContent="↺ กลับ "+met.src.bpm;$("tsSave").textContent="บันทึก "+met.liveBpm;$("tsBack").setAttribute("aria-label","กลับไปความเร็วของการ์ด "+met.src.bpm+" BPM");$("tsSave").setAttribute("aria-label","บันทึก "+met.liveBpm+" BPM ลงการ์ด")}
+  else $("tsTxt").textContent=met.src?"การ์ด: "+(met.src.label||met.src.bpm+" BPM"):"แตะตัวเลขตามจังหวะเพลง";
+ }
+ const cardName=p=>"“"+(p.label||p.bpm+" BPM")+"”";
+ $("tsBack").onclick=()=>{if(!met.src)return;met.liveBpm=null;taps.length=0;paintBpm();toast("กลับมาที่ "+met.src.bpm+" BPM ของการ์ดแล้ว")};
+ $("tsSave").onclick=()=>{
+  const p=met.src,i=st.metPads.indexOf(p);if(i<0||!met.liveBpm)return;
+  p.bpm=met.liveBpm;met.liveBpm=null;taps.length=0;save();updMetPad(i);paintBpm();toast("การ์ด "+cardName(p)+" จำ "+p.bpm+" BPM แล้ว");
+ };
+ function toggleX2(){
+  if(!hasPerm("metronome"))return;
+  if(!met.x2&&!canX2()){toast("ความเร็วนี้ซอยละเอียดสุดแล้ว");return}
+  met.x2=!met.x2;navigator.vibrate?.(10);schedule();paintSubs();toast(met.x2?"ซอยจังหวะ ×2 · กดอีกครั้งเพื่อปิด":"ปิดซอยจังหวะ ×2 แล้ว");
+ }
+ $("x2Btn").onclick=toggleX2;
  function setSub(v){
   if(met.src)met.src.sub=v;else st.metSub=v;save();paintSubs();
-  const i=met.src?st.metPads.indexOf(met.src):-1;if(i>=0)updMetPad(i);
+  const i=met.src?st.metPads.indexOf(met.src):-1;if(i>=0){updMetPad(i);toast("การ์ด "+cardName(met.src)+" จำการซอย "+subSym(v)+" แล้ว")}
  }
 
  /* ---------- metronome pads ---------- */
@@ -2382,8 +2461,11 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  }
 	 function playMetPad(p){
 	  if(!hasPerm("metronome"))return;
-	  if(met.on&&met.src===p&&!counting()){metStop();return}
-	  if(met.src!==p)met.liveBpm=null;met.src=p;if(met.on)metStop();metStart();paintBpm();
+	  const temp=met.src===p&&!!met.liveBpm;
+	  if(met.on&&met.src===p&&!temp&&!counting()){metStop();return}
+	  // a card always starts at its own tempo, also when TAP or − + changed the tempo while it was selected
+	  met.liveBpm=null;taps.length=0;met.src=p;if(met.on)metStop();metStart();paintBpm();
+	  if(temp)toast("กลับมาที่ "+p.bpm+" BPM ของการ์ดแล้ว");
  }
  function paintMetPads(){
   if(!isMet())return;
@@ -2395,20 +2477,20 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   const songs=curSL().songs;let added=0;
   if(!songs.length){toast("เซ็ตลิสต์นี้ยังไม่มีเพลง");return}
   songs.forEach(s=>{if(st.metPads.length>=60||st.metPads.some(p=>p.label===s.title&&p.bpm===s.bpm&&p.sig===s.sig))return;st.metPads.push(cleanMetPad({label:s.title,bpm:s.bpm,sig:s.sig,sub:1,color:"amber"}));added++});
-  save();renderPads();toast(added?"เพิ่ม "+added+" ปุ่มจากเซ็ตลิสต์แล้ว":"มีปุ่มของทุกเพลงอยู่แล้ว");
+  save();renderPads();toast(added?"เพิ่ม "+added+" การ์ดจากเซ็ตลิสต์แล้ว":"มีการ์ดของทุกเพลงอยู่แล้ว");
  }
 
  /* metronome pad editor */
  let mEdit=null,mColor="amber",mSigPick="4/4",mSubPick=1,mTaps=[],mTrial=null;
  SIGS.forEach(s=>{const b=el("button","",s);b.dataset.s=s;b.onclick=()=>{mSigPick=s;paintSeg("mSig","s",s)};$("mSig").append(b)});
- SUBS.forEach(([v,sym,name])=>{const b=el("button","",sym);b.dataset.v=v;b.title=name;b.setAttribute("aria-label",name);b.onclick=()=>{mSubPick=v;paintSeg("mSub","v",v)};$("mSub").append(b)});
+ SUBS.forEach(([v,sym,name])=>{const b=el("button","",v===1?"♩ ปกติ":sym+" ×"+v);b.dataset.v=v;b.title=name;b.setAttribute("aria-label",name);b.onclick=()=>{mSubPick=v;paintSeg("mSub","v",v)};$("mSub").append(b)});
  COLORS.forEach(c=>{const b=el("button","c-"+c);b.dataset.c=c;b.append(el("i"),el("span","",COLOR_NAME[c]));b.onclick=()=>{mColor=c;paintSeg("mSwatches","c",c)};$("mSwatches").append(b)});
  const mBpmVal=()=>clamp(parseInt($("mBpm").value)||120,30,300);
  const mForm=()=>({label:$("mLabel").value.trim().slice(0,40),bpm:mBpmVal(),sig:mSigPick,sub:mSubPick,color:mColor});
  function openMetSheet(i){
   mEdit=Number.isInteger(i)?i:null;mTaps=[];
   const p=mEdit===null?{label:"",bpm:srcBpm(),sig:srcSig(),sub:1,color:"amber"}:st.metPads[mEdit];
-  $("mTitle").textContent=mEdit===null?"เพิ่มปุ่มเมโทรนอม":"แก้ไขปุ่มเมโทรนอม "+pad2(mEdit+1);
+  $("mTitle").textContent=mEdit===null?"เพิ่มการ์ด":"แก้ไขการ์ด "+pad2(mEdit+1);
   $("mLabel").value=p.label;$("mBpm").value=p.bpm;mSigPick=p.sig;mSubPick=p.sub||1;mColor=p.color;
   paintSeg("mSig","s",mSigPick);paintSeg("mSub","v",mSubPick);paintSeg("mSwatches","c",mColor);
   $("mDelete").hidden=$("mDup").hidden=mEdit===null;$("mTry").textContent="▶ ลอง";
@@ -2422,25 +2504,25 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  $("mTap").onclick=()=>{const v=tapTempo(mTaps);if(v){$("mBpm").value=v;if(mTrial)mTrial.bpm=v}};
  $("mTry").onclick=()=>{
   if(mTrial){endTrial();return}
-  mTrial=mForm();met.src=mTrial;if(met.on)metStop();metStart();$("mTry").textContent="■ หยุด";
+  mTrial=mForm();met.src=mTrial;met.liveBpm=null;if(met.on)metStop();metStart();paintBpm();$("mTry").textContent="■ หยุด";
  };
  $("mSave").onclick=()=>{
   const item=cleanMetPad(mForm());let idx=mEdit;
   const wasTrial=!!mTrial&&met.on&&met.src===mTrial;
-  if(mEdit===null){if(st.metPads.length>=60){toast("มีปุ่มเมโทรนอมได้สูงสุด 60 ปุ่ม");return}st.metPads.push(item);idx=st.metPads.length-1}
-  else{const old=st.metPads[mEdit];st.metPads[mEdit]=item;if(met.src===old)met.src=item}
+  if(mEdit===null){if(st.metPads.length>=60){toast("มีการ์ดได้สูงสุด 60 ใบ");return}st.metPads.push(item);idx=st.metPads.length-1}
+  else{const old=st.metPads[mEdit];st.metPads[mEdit]=item;if(met.src===old){met.src=item;met.liveBpm=null}}
   if(wasTrial)met.src=item;mTrial=null;
   save();showPadOnPage(idx);renderPads();closeM("mmodal");paintBpm();
  };
  $("mDelete").onclick=()=>{
   if(mEdit===null)return;const p=st.metPads[mEdit];
-  if(!confirm("ลบปุ่ม “"+(p.label||p.bpm+" BPM")+"” ใช่ไหม?"))return;
+  if(!confirm("ลบการ์ด “"+(p.label||p.bpm+" BPM")+"” ใช่ไหม?"))return;
 	  endTrial();if(met.src===p){if(met.on)metStop();met.src=null;met.liveBpm=null}
   st.metPads.splice(mEdit,1);save();renderPads();closeM("mmodal");paintBpm();
  };
  $("mDup").onclick=()=>{
   if(mEdit===null||st.metPads.length>=60)return;endTrial();
-  st.metPads.splice(mEdit+1,0,clone(st.metPads[mEdit]));save();showPadOnPage(mEdit+1);renderPads();closeM("mmodal");toast("ทำซ้ำปุ่มแล้ว");
+  st.metPads.splice(mEdit+1,0,clone(st.metPads[mEdit]));save();showPadOnPage(mEdit+1);renderPads();closeM("mmodal");toast("ทำซ้ำการ์ดแล้ว");
  };
 
  /* ---------- setlist card ---------- */
@@ -2461,21 +2543,14 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   const n=beatsOf(srcSig()),d=$("dots");
   if(d.children.length!==n){d.innerHTML="";for(let i=0;i<n;i++)d.append(el("i"))}
   const s=curSong();
-  if(met.src)$("songMeta").textContent="♩ "+(met.src.label||"ปุ่มเมโทรนอม")+" · "+met.src.sig+(met.src.sub>1?" "+subSym(met.src.sub):"");
+  if(met.src)$("songMeta").textContent="♩ "+(met.src.label||"การ์ด")+" · "+met.src.sig+(met.src.sub>1?" "+subSym(met.src.sub):"");
   else if(s)$("songMeta").textContent=songMeta(s);
   else $("songMeta").textContent="แตะ แก้ไข เพื่อเพิ่มเพลง";
   paintSubs();
  }
 	 const setBpm=v=>{
 	  v=clamp(Math.round(v),30,300);
-	  if(met.src){
-	   met.liveBpm=null;
-	   met.src.bpm=v;const i=st.metPads.indexOf(met.src);
-   // update the pad in place: rebuilding it on every step (70 ms while held) restarted its
-   // animation and lost the live beat display
-   const e=i>=0&&isMet()?padsBox.querySelector('.mpad[data-i="'+i+'"]'):null;
-   if(e){const b=e.querySelector(".t b");if(b)b.textContent=v;if(!met.src.label){const q=e.querySelector(".q");if(q)q.textContent=v+" BPM"}}
-  }
+	  if(met.src)met.liveBpm=v===met.src.bpm?null:v; // temporary: only the save button changes the card
   else st.bpm=v;
   saveSoon();paintBpm();
  };
@@ -2486,8 +2561,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 let taps=[],tapHinted=false;
 	 $("bpm").onclick=()=>{
 	  const v=tapTempo(taps);
-	  if(v){if(met.src){met.liveBpm=v;paintBpm();toast("ใช้ Tap BPM ชั่วคราว · ค่าแพดยังเดิม")}else setBpm(v)}
-  else if(!tapHinted){tapHinted=true;toast("Tap tempo · แตะต่อเนื่องตามจังหวะเพลง")}
+	  if(v)setBpm(v);
+  else if(!tapHinted){tapHinted=true;toast("แตะต่อเนื่องตามจังหวะเพลง เพื่อตั้งความเร็ว")}
   const b=$("bpm");b.classList.add("tap");setTimeout(()=>b.classList.remove("tap"),110);
  };
 	 function setSong(n){
@@ -2503,7 +2578,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  $("songPrev").onclick=()=>changeSong(-1);
  $("songNext").onclick=()=>changeSong(1);
  $("metBtn").onclick=metToggle;
- $("countIn").onclick=countIn;
+ $("countIn").onclick=()=>{closeM("menu");countIn()};
 
  /* ---------- setlist editor ---------- */
  function renderSlSheet(){
@@ -2590,6 +2665,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  });
  [...$("countBars").children].forEach(b=>b.onclick=()=>{st.countBars=+b.dataset.b;save();paintSeg("countBars","b",st.countBars)});
  [...$("metSound").children].forEach(b=>b.onclick=()=>{st.metSound=b.dataset.s;save();paintSeg("metSound","s",st.metSound);unlockAudio();if(!met.on&&actx){cancelTicks();testChan()}});
+ const paintSubSound=()=>{const m=subMode();paintSeg("subSound","v",m);$("subSoundHint").textContent=SUB_SOUNDS[m];$("subVolField").hidden=m==="same"};
+ [...$("subSound").children].forEach(b=>b.onclick=()=>{st.subSound=b.dataset.v;save();paintSubSound();unlockAudio();if(!met.on&&actx){cancelTicks();testChan(2)}});
  Object.entries(GRIDS).forEach(([id,[c,r,name]])=>{const b=el("button","",c+"×"+r+" "+name);b.dataset.g=id;b.onclick=()=>{st.grid=id;save();page=0;paintSeg("gridSeg","g",id);renderPads(true)};$("gridSeg").append(b)});
  [...$("metTextSeg").children].forEach(b=>b.onclick=()=>{st.metText=b.dataset.t;save();paintSeg("metTextSeg","t",st.metText);renderPads()});
  const TOGS=["metAccent","metFlash","countKeep","metWake"];
@@ -2597,7 +2674,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  function syncSettings(){
   Object.keys(OUT).forEach(k=>{$(k).value=st[k];$(OUT[k]).textContent=fmt[k](st[k])});
   paintSeg("metSound","s",st.metSound);paintSeg("gridSeg","g",st.grid);paintSeg("metTextSeg","t",st.metText);paintSeg("countBars","b",st.countBars);
-  TOGS.forEach(k=>$(k).classList.toggle("on",!!st[k]));
+  TOGS.forEach(k=>$(k).classList.toggle("on",!!st[k]));paintSubSound();
  }
 
  /* ---------- one mixer for every source: metronome · Loop · data ----------
@@ -2638,7 +2715,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   if(hasPerm("metronome")){
    grp("เมโทรนอม");
    box.append(mixStrip({e:"🥁",n:"เมโทรนอม",d:"คลิก · นับเข้า · จังหวะย่อย",muted:()=>st.mix.met.mute,setMute:v=>{st.mix.met.mute=v},
-    pan:{get:()=>st.mix.met.pan,set:v=>{st.mix.met.pan=v}},vol:{min:.05,max:1,get:()=>st.metVol,set:v=>{st.metVol=v}},test:()=>testChan("met")}));
+    pan:{get:()=>st.mix.met.pan,set:v=>{st.mix.met.pan=v}},vol:{min:.05,max:1,get:()=>st.metVol,set:v=>{st.metVol=v}},test:()=>testChan()}));
   }
   if(hasPerm("loop")){
    grp("Loop");
@@ -2657,10 +2734,11 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   const lt=$("mixTabs").querySelector('[data-x="loop"]');if(lt)lt.hidden=!hasPerm("loop");
   paintQMix();
  }
- function testChan(){
+ function testChan(sub=1){
   unlockAudio();if(!actx)return;
   const t=actx.currentTime+.05,n=beatsOf(srcSig());
-  for(let i=0;i<n;i++)playTick(t+i*60/srcBpm(),i===0?0:1);
+  // same accents as real playing, so 6/8 can be judged from the preview
+  for(let i=0;i<n*sub;i++){const b=i/sub;playTick(t+b*60/srcBpm(),i%sub?3:b===0&&st.metAccent?0:st.metAccent&&n>=6&&n%3===0&&b%3===0?2:1)}
  }
  const paintQMix=()=>{const q=$("qMix");if(!q)return;const c=st.data?.ch;q.textContent="คลิก "+panTxt(st.mix.met.pan)+(c?" · ดาต้า คลิก "+panTxt(c.click.pan)+" / เพลง "+panTxt(c.music.pan):"")+" · Loop "+panTxt(st.loop.masterPan||0)};
  [["ทุกเสียงตรงกลาง",0,0],["คลิกซ้าย · เพลงขวา",-1,1],["คลิกขวา · เพลงซ้าย",1,-1]].forEach(([t,cp,mp])=>{
@@ -2730,13 +2808,13 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 const zipU16=(v)=>[v&255,(v>>>8)&255],zipU32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
 	 async function zipPack(entries){const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;for(const entry of entries){const name=enc.encode(entry.name),data=entry.data instanceof Uint8Array?entry.data:new Uint8Array(entry.data),crc=zipCrc(data),local=new Uint8Array([0x50,0x4b,3,4,...zipU16(20),...zipU16(0),...zipU16(0),...zipU16(0),...zipU16(0),...zipU32(crc),...zipU32(data.length),...zipU32(data.length),...zipU16(name.length),...zipU16(0),...name,...data]);locals.push(local);centrals.push(new Uint8Array([0x50,0x4b,1,2,...zipU16(20),...zipU16(20),...zipU16(0),...zipU16(0),...zipU16(0),...zipU16(0),...zipU32(crc),...zipU32(data.length),...zipU32(data.length),...zipU16(name.length),...zipU16(0),...zipU16(0),...zipU16(0),...zipU16(0),...zipU32(0),...zipU32(offset),...name]));offset+=local.length}const central=centrals.reduce((n,x)=>n+x.length,0),end=new Uint8Array([0x50,0x4b,5,6,...zipU16(0),...zipU16(0),...zipU16(entries.length),...zipU16(entries.length),...zipU32(central),...zipU32(offset),...zipU16(0)]);const all=[...locals,...centrals,end],size=all.reduce((n,x)=>n+x.length,0),out=new Uint8Array(size);let pos=0;all.forEach(x=>{out.set(x,pos);pos+=x.length});return out}
 	 async function zipUnpack(buffer){const b=new Uint8Array(buffer),v=new DataView(buffer),dec=new TextDecoder(),out={};let p=0;while(p+4<=b.length&&v.getUint32(p,true)===0x04034b50){const method=v.getUint16(p+8,true),size=v.getUint32(p+18,true),nameLen=v.getUint16(p+26,true),extra=v.getUint16(p+28,true),name=dec.decode(b.slice(p+30,p+30+nameLen)),start=p+30+nameLen+extra;if(method!==0)throw new Error("ZIP ต้องเป็นไฟล์ที่สร้างจาก Banana Cue (store format)");if(start+size>b.length)throw new Error("ไฟล์ ZIP เสียหาย");const data=b.slice(start,start+size);if(zipCrc(data)!==v.getUint32(p+14,true))throw new Error("ตรวจพบข้อมูลใน ZIP เสียหาย");out[name]=data.buffer;p=start+size}if(!Object.keys(out).length)throw new Error("ไม่พบไฟล์พรีเซ็ทใน ZIP");return out}
-	 const snapshot=name=>({v:2,name:(name||st.presetName||"พรีเซ็ทของฉัน").slice(0,60),pads:[],targets:[],settings:{bpm:st.bpm,metSig:st.metSig,metSound:st.metSound,metVol:st.metVol,subVol:st.subVol,metSub:st.metSub,metAccent:st.metAccent,metFlash:st.metFlash,countBars:st.countBars,countKeep:st.countKeep},metPads:clone(st.metPads),loop:clone(st.loop)});
+	 const snapshot=name=>({v:2,name:(name||st.presetName||"พรีเซ็ทของฉัน").slice(0,60),pads:[],targets:[],settings:{bpm:st.bpm,metSig:st.metSig,metSound:st.metSound,metVol:st.metVol,subVol:st.subVol,subSound:subMode(),metSub:st.metSub,metAccent:st.metAccent,metFlash:st.metFlash,countBars:st.countBars,countKeep:st.countKeep},metPads:clone(st.metPads),loop:clone(st.loop)});
  const clean=raw=>{
   if(!raw||typeof raw!=="object")throw new Error("ไฟล์/รหัสนี้ไม่ใช่พรีเซ็ทของ Banana Cue");
   const str=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
   const num=(v,lo,hi)=>typeof v==="number"&&isFinite(v)?Math.min(hi,Math.max(lo,v)):undefined;
   const metPads=(Array.isArray(raw.metPads)?raw.metPads:[]).slice(0,60).map(cleanMetPad);
-	  const s=raw.settings&&typeof raw.settings==="object"?migrateSnd({...raw.settings}):null,settings=s?{bpm:clamp(Math.round(num(s.bpm,30,300)??120),30,300),metSig:SIGS.includes(s.metSig)?s.metSig:"4/4",metSound:SND_OK.includes(s.metSound)?s.metSound:"pro",metVol:clamp(num(s.metVol,0,1)??.8,0,1),subVol:clamp(num(s.subVol,0,1)??.45,0,1),metSub:[1,2,3,4].includes(s.metSub)?s.metSub:1,metAccent:s.metAccent!==false,metFlash:s.metFlash!==false,countBars:[0,1,2,4].includes(s.countBars)?s.countBars:1,countKeep:!!s.countKeep}:null;
+	  const s=raw.settings&&typeof raw.settings==="object"?migrateSnd({...raw.settings}):null,settings=s?{bpm:clamp(Math.round(num(s.bpm,30,300)??120),30,300),metSig:SIGS.includes(s.metSig)?s.metSig:"4/4",metSound:SND_OK.includes(s.metSound)?s.metSound:"pro",metVol:clamp(num(s.metVol,0,1)??.8,0,1),subVol:clamp(num(s.subVol,0,1)??.45,0,1),subSound:Object.hasOwn(SUB_SOUNDS,s.subSound)?s.subSound:null,metSub:[1,2,3,4].includes(s.metSub)?s.metSub:1,metAccent:s.metAccent!==false,metFlash:s.metFlash!==false,countBars:[0,1,2,4].includes(s.countBars)?s.countBars:1,countKeep:!!s.countKeep}:null;
 	  return {v:2,name:str(raw.name,60)||"พรีเซ็ทไม่มีชื่อ",pads:[],targets:[],settings,metPads,loop:raw.loop&&typeof raw.loop==="object"?cleanLoop(raw.loop):null,assets:Array.isArray(raw.assets)?raw.assets.slice(0,64):[],assetBytes:raw.assetBytes&&typeof raw.assetBytes==="object"?raw.assetBytes:{},code:str(raw.code,12)};
  };
  const status=(id,t,kind)=>{const e=$(id);e.textContent=t||"";e.className="status"+(kind?" "+kind:"")};
@@ -2758,7 +2836,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 async function collectLoopAssets(){const assets=[];let total=0;for(const l of loopLanes()){const cfg=st.loop.lanes[l.id];if(!cfg?.sampleName)continue;const raw=await idb.get(loopSampleKey(l.id));if(!raw)throw new Error("ไม่พบไฟล์ sample ของแทร็ก "+loopLaneName(l.id)+" ในเครื่อง");const bytes=raw instanceof Uint8Array?raw:new Uint8Array(raw);total+=bytes.byteLength;if(total>25*1024*1024)throw new Error("sample รวมกันเกิน 25 MB · ส่งแยกไฟล์หรือเอา sample บางแทร็กออกก่อน");assets.push({id:l.id,name:cfg.sampleName,type:"application/octet-stream",size:bytes.byteLength,chunks:Math.ceil(bytes.byteLength/(256*1024)),bytes})}return assets}
 	 let sentCode="";
 	 $("pSend").onclick=async()=>{
-	  if(!st.metPads.length&&!st.loop?.patternOrder?.length){status("pSendStatus","ไม่มีปุ่มเมโทรนอม หรือแพตเทิร์น Loop ให้แชร์","err");return}
+	  if(!st.metPads.length&&!st.loop?.patternOrder?.length){status("pSendStatus","ไม่มีการ์ดเมโทรนอม หรือแพตเทิร์น Loop ให้แชร์","err");return}
   st.presetName=$("pName").value.trim().slice(0,60);save();
   const btn=$("pSend");btn.disabled=true;status("pSendStatus","กำลังสร้างรหัส…");
   try{
@@ -2796,10 +2874,10 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   pending=p;
   $("pvName").textContent=p.name;
 	  const parts=[];
-	  if(p.metPads.length)parts.push("เมโทรนอม "+p.metPads.length+" ปุ่ม");
+	  if(p.metPads.length)parts.push("เมโทรนอม "+p.metPads.length+" การ์ด");
 	  if(p.loop)parts.push("Loop "+p.loop.patternOrder.length+" แพตเทิร์น · "+(LOOP_LANES.length+(p.loop.extraLanes?.length||0)-(p.loop.hiddenLanes?.length||0))+" แทร็ก");
 	  if(p.assets?.length)parts.push("sample "+p.assets.length+" ไฟล์");
-	  $("pvMeta").textContent=parts.join(" · ")||"พรีเซ็ทนี้ไม่มีปุ่มเมโทรนอม หรือ Loop";
+	  $("pvMeta").textContent=parts.join(" · ")||"พรีเซ็ทนี้ไม่มีการ์ดเมโทรนอม หรือ Loop";
 	  $("ckMet").disabled=!p.metPads.length;$("ckMet").checked=!!p.metPads.length;$("ckLoop").disabled=!p.loop;$("ckLoop").checked=!!p.loop;
   $("pPreview").hidden=false;
  };
@@ -2825,7 +2903,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 
 	 async function presetAssetBytes(p){const result={};for(const a of p.assets||[]){if(p.assetBytes?.[a.id]){result[a.id]=new Uint8Array(p.assetBytes[a.id]);continue}if(!p.code)throw new Error("ไฟล์นี้ไม่มีข้อมูล sample "+a.name);const bytes=new Uint8Array(a.size);for(let i=0;i<a.chunks;i++){const r=await fetch("/api/presets/"+p.code+"/assets/"+encodeURIComponent(a.id)+"/"+i);if(!r.ok)throw new Error("ดาวน์โหลด sample "+a.name+" ไม่สำเร็จ");const part=new Uint8Array(await r.arrayBuffer());bytes.set(part,i*256*1024)}if(bytes.byteLength!==a.size)throw new Error("ขนาด sample ไม่ครบ: "+a.name);result[a.id]=bytes}return result}
 	 async function applyPreset(p,{metPads=true,loop=true}={}){
-	  if(metPads){if(met.src&&met.on)metStop();met.src=null;met.liveBpm=null;if(p.metPads?.length)st.metPads=clone(p.metPads);if(p.settings)Object.assign(st,{bpm:p.settings.bpm,metSig:p.settings.metSig,metSound:p.settings.metSound,metVol:p.settings.metVol,subVol:p.settings.subVol,metSub:p.settings.metSub,metAccent:p.settings.metAccent,metFlash:p.settings.metFlash,countBars:p.settings.countBars,countKeep:p.settings.countKeep})}
+	  if(metPads){if(met.src&&met.on)metStop();met.src=null;met.liveBpm=null;if(p.metPads?.length)st.metPads=clone(p.metPads);if(p.settings)Object.assign(st,{bpm:p.settings.bpm,metSig:p.settings.metSig,metSound:p.settings.metSound,metVol:p.settings.metVol,subVol:p.settings.subVol,subSound:p.settings.subSound||st.subSound,metSub:p.settings.metSub,metAccent:p.settings.metAccent,metFlash:p.settings.metFlash,countBars:p.settings.countBars,countKeep:p.settings.countKeep})}
 	  if(loop&&p.loop){if(loop.playing||loop.starting)stopLoop();const bytes=await presetAssetBytes(p);st.loop=cleanLoop(p.loop);for(const id of Object.keys(loop.graph?.lanes||{})){if(!st.loop.lanes[id]){const node=loop.graph.lanes[id];Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(_){}});delete loop.graph.lanes[id]}}loop.sampleBuffers={};loop.sampleCtx=actx;for(const l of loopLanes()){const asset=(p.assets||[]).find(a=>a.id===l.id),data=bytes[l.id];if(data&&asset){await idb.put(loopSampleKey(l.id),data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength));st.loop.lanes[l.id].sampleName=asset.name}else if(st.loop.lanes[l.id].sampleName&&!await idb.get(loopSampleKey(l.id))){st.loop.lanes[l.id].sampleName=""}}loopEnsureGraph();renderLoopUI()}
 	  st.presetName=p.name||st.presetName;page=0;st.mode=metPads?"met":(loop&&p.loop?"loop":"met");
 	  save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();
@@ -2846,9 +2924,9 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   if(!st.presets?.length){box.append(el("p","empty","ยังไม่มีพรีเซ็ทที่บันทึกไว้"));return}
   st.presets.forEach((p,idx)=>{
    const row=el("div","pitem"),info=el("div");
-	   info.append(el("b","",p.name),el("small","","เมโทรนอม "+(p.metPads?.length||0)+" ปุ่ม · Loop "+(p.loop?.patternOrder?.length||0)+" แพตเทิร์น · "+new Date(p.savedAt).toLocaleDateString("th-TH",{day:"numeric",month:"short"})));
+	   info.append(el("b","",p.name),el("small","","เมโทรนอม "+(p.metPads?.length||0)+" การ์ด · Loop "+(p.loop?.patternOrder?.length||0)+" แพตเทิร์น · "+new Date(p.savedAt).toLocaleDateString("th-TH",{day:"numeric",month:"short"})));
    const ld=el("button","btn go","โหลด");
-	   ld.onclick=()=>{if(confirm("โหลดพรีเซ็ท “"+p.name+"” รวมค่าปุ่มเมโทรนอมและ Loop ใช่ไหม?")){applyPreset(clean(p));closePresets();toast("โหลดพรีเซ็ท “"+p.name+"” แล้ว")}};
+	   ld.onclick=()=>{if(confirm("โหลดพรีเซ็ท “"+p.name+"” แทนการ์ดเมโทรนอมและ Loop ที่ใช้อยู่ ใช่ไหม?")){applyPreset(clean(p));closePresets();toast("โหลดพรีเซ็ท “"+p.name+"” แล้ว")}};
    const del=el("button","btn danger","ลบ");del.setAttribute("aria-label","ลบ "+p.name);
    del.onclick=()=>{if(confirm("ลบพรีเซ็ท “"+p.name+"”?")){st.presets.splice(idx,1);save();renderMine()}};
    row.append(info,ld,del);box.append(row);
@@ -4084,6 +4162,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  else if(k==="ArrowDown"&&hasPerm("metronome")){e.preventDefault();goPage(page+1)}
 	  else if(k==="ArrowUp"&&hasPerm("metronome")){e.preventDefault();goPage(page-1)}
 	  else if(k==="KeyC"&&hasPerm("metronome"))countIn();
+	  else if(k==="KeyX"&&hasPerm("metronome")&&!loopViewOpen)toggleX2();
 	 });
 
  /* ---------- orientation ---------- */
@@ -4134,9 +4213,13 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  paintInstall();
 
  /* ---------- key authentication, permissions and cloud sync ---------- */
+	 const GUIDE_KEY="bananacue_guide_v5";
+	 const openGuide=()=>{try{localStorage.setItem(GUIDE_KEY,"1")}catch(e){}closeM("menu");openM("guideModal")};
+	 function firstGuide(){try{if(localStorage.getItem(GUIDE_KEY))return}catch(e){return}if(authProfile&&hasPerm("metronome")&&!audioBusy()&&!dataOpen()&&!document.querySelector(".modal.show"))openGuide()}
+	 $("guideBtn").onclick=openGuide;
 	 const AUTH_PROFILE_KEY="bc_last_profile_v1",DEVICE_KEY="bc_device_id_v1",SYNC_INTERVAL=20000;
 	 const PERM_LABELS={metronome:"เมโทรนอม",loop:"Loop",data:"Data",presets:"พรีเซ็ท",settings:"ตั้งค่า"};
-	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metText","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};
+	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","subSound","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metText","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};
 	 let authProfile=null,cloudRevision=0,lastPushed="",syncBusy=false,authOffline=false,syncTimer=0;
 	 const deviceId=(()=>{let id=localStorage.getItem(DEVICE_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(DEVICE_KEY,id)}return id})();
 	 const hasPerm=name=>!!authProfile&&(authProfile.owner||authProfile.permissions?.[name]===true);
@@ -4161,7 +4244,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  const stage=document.querySelector(".stage");if(stage)stage.hidden=!canMet&&!canLoop;
 	  if(authProfile&&!canMet){if(canLoop)openLoopView();else if(canData)openData()}
 	 }
-	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions()}
+	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
 	 function localSyncSnapshot(){
   const x=clone(st);delete x.data;
   if(x.mix&&typeof x.mix==="object"){
@@ -4197,7 +4280,9 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 }
 	 function cachedAuthProfile(){try{const p=JSON.parse(localStorage.getItem(AUTH_PROFILE_KEY)||"null");return p&&typeof p.id==="string"&&p.id&&(p.owner===true||p.permissions&&typeof p.permissions==="object")?p:null}catch(e){return null}}
 	 function restoreOfflineProfile(){const old=cachedAuthProfile();if(!authProfile&&old)unlockApp(old,{offline:true});else if(authProfile){authOffline=true;paintPermissions()}}
-	 function mergeCloudState(raw,{deleted=[]}={}){if(!raw||typeof raw!=="object")return;const localData=st.data,localTrack=st.mix?.track,remote=migrateSnd(clone(raw));delete remote.data;if(remote.mix&&typeof remote.mix==="object")delete remote.mix.track;Object.assign(st,remote);if(!SND_OK.includes(st.metSound))st.metSound="pro";for(const key of deleted){if(key==="mix.met"){if(st.mix)delete st.mix.met}else delete st[key]}st.data=localData;if(!st.mix)st.mix={};if(localTrack)st.mix.track=localTrack;save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();renderMine();paintDataT()}
+	 // a sync replaces the card objects: point the selected card at its new copy, or it loses its highlight and stop/save
+	 function relinkCard(cur,at){const L=Array.isArray(st.metPads)?st.metPads:[],same=p=>p&&p.label===cur.label&&p.sig===cur.sig,full=p=>same(p)&&p.bpm===cur.bpm&&p.sub===cur.sub&&p.color===cur.color,n=full(L[at])?L[at]:L.find(full)||(same(L[at])?L[at]:null);if(n){met.src=n;if(met.liveBpm===n.bpm)met.liveBpm=null}}
+	 function mergeCloudState(raw,{deleted=[]}={}){if(!raw||typeof raw!=="object")return;const localData=st.data,localTrack=st.mix?.track,remote=migrateSnd(clone(raw));delete remote.data;if(remote.mix&&typeof remote.mix==="object")delete remote.mix.track;const cur=met.src,at=st.metPads.indexOf(cur);Object.assign(st,remote);if(at>=0)relinkCard(cur,at);if(!SND_OK.includes(st.metSound))st.metSound="pro";for(const key of deleted){if(key==="mix.met"){if(st.mix)delete st.mix.met}else delete st[key]}st.data=localData;if(!st.mix)st.mix={};if(localTrack)st.mix.track=localTrack;save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();renderMine();paintDataT()}
  async function sha256Hex(bytes){const buf=bytes instanceof ArrayBuffer?bytes:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);const hash=await crypto.subtle.digest("SHA-256",buf);return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("")}
  const activeLoopSamples=()=>loopLanes().filter(l=>st.loop.lanes[l.id]?.sampleName).map(l=>({id:l.id,name:st.loop.lanes[l.id].sampleName,key:loopSampleKey(l.id)}));
  async function uploadLoopAsset(sample,bytes,remote){const size=bytes.byteLength,sha256=await sha256Hex(bytes),chunkBytes=256*1024,chunks=Math.ceil(size/chunkBytes);if(size<1||size>25*1024*1024)throw new Error("sample ต้องมีขนาดไม่เกิน 25 MB");if(remote&&remote.size===size&&remote.sha256===sha256&&remote.name===sample.name)return;
