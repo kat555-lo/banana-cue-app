@@ -1,5 +1,5 @@
 // Offline cache so the app keeps working at venues with no signal.
-const CACHE = "bananacue-v56";
+const CACHE = "bananacue-v57";
 const CORE = [
   "/", "/index.html", "/manifest.webmanifest", "/favicon.png", "/apple-touch-icon.png", "/icon-192.png",
   "/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp",
