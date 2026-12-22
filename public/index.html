@@ -3866,7 +3866,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
     alignment so click and music stay locked together. */
  function ptProcess(chIn,sr,semi,tempo,prog,clickCh){
   const n=chIn[0].length,r=Math.pow(2,semi/12),T=tempo/100,s=r/T,L=Math.max(1,Math.round(n/T));
-  const ck=chIn.length>1&&(clickCh===0||clickCh===1)?clickCh:-1;
+  // Keep detected click transients untouched only when pitch is unchanged; KEY shifts include every channel because the click side may contain guide vocals.
+  const ck=semi===0&&chIn.length>1&&(clickCh===0||clickCh===1)?clickCh:-1;
   const ch=ck<0?chIn:chIn.filter((_,i)=>i!==ck),C=ch.length;
   let N=Math.round(sr*.046);N-=N%2;const H=N/2,tol=Math.round(sr*.012),P=N+tol;
   const win=new Float32Array(N);for(let j=0;j<N;j++)win[j]=.5-.5*Math.cos(2*Math.PI*j/N);
@@ -3901,8 +3902,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
    if(prog&&oi-lastP>L/50){lastP=oi;prog(oi/L*.95)}
   }
   if(ck<0)return out;
-  // click side: every hit is moved to its new time untouched (no stretch, no pitch change),
-  // so clicks never smear, double or drop. Long stretches without hits are cut into short grains.
+  // With no key shift, move click hits to their new time untouched so tempo changes do not smear, double or drop them.
+  // Long stretches without hits are cut into short grains.
   const x=chIn[ck],y=new Float32Array(L);
   if(T===1)y.set(x.subarray(0,L));
   else{
