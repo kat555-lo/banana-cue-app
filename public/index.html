@@ -2451,7 +2451,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 const LOOK=.24; // Loop: seconds scheduled ahead; extra headroom for brief main-thread stalls
 	 const MET_LOOK=.8; // metronome: survives longer stalls, because queued ticks can be taken back (metRewind)
 	 // liveBpm: temporary tempo (TAP or − +) on top of the selected card. The card keeps its own bpm.
-	 const srcBpm=()=>met.liveBpm|| (met.src?met.src.bpm:curBpm());
+	 let dataMetBpm=null,dataMetActive=false;
+	 const srcBpm=()=>dataMetActive&&dataMetBpm?dataMetBpm:met.liveBpm|| (met.src?met.src.bpm:curBpm());
  const srcSig=()=>met.src?met.src.sig:curSig();
  const srcSub=()=>clamp((met.src?met.src.sub:st.metSub)|0||1,1,4); // saved with the card
  // The ×2 button doubles whatever the card already plays. Past 20 hits a second the voices would overlap.
@@ -3936,6 +3937,12 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   if(dp.proc&&dp.proc.key===ptKey(t))return{buf:dp.proc.buf,bs:100/v.tempo,rate:v.tempo/100};
   return null;
  }
+ function syncDataMetronome(){
+  const t=DT(),v=ptOf(t),rate=dp.playing&&dp.live?.id===dp.id?dp.live.rate:v.tempo/100;dataMetBpm=t?.bpm?clamp(Math.round(t.bpm*rate),30,300):null;
+  if(!dataMetActive)return;
+  if(met.on&&met.ready)schedule();
+  paintBpm();
+ }
  function ptCancel(){if(dp.job){try{dp.job.w&&dp.job.w.terminate()}catch(e){}dp.job=null}clearTimeout(dp.ptT);paintPT()}
  function ptStart(){
   const t=DT();if(!t||!dp.buf||dSpec()){if(dp.job)ptCancel();return}
@@ -3996,7 +4003,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  function setPT(semi,tempo){
   if(!hasPerm("data"))return;const t=DT();if(!t){toast("เพิ่มเพลงก่อน");return}
   const o=ptOf(t);semi=clamp(semi,-12,12);tempo=clamp(Math.round(tempo),50,150);if(semi===o.semi&&tempo===o.tempo)return;
-  t.semi=semi;t.tempo=tempo;saveSoon();paintPT();paintDataT();
+  t.semi=semi;t.tempo=tempo;syncDataMetronome();saveSoon();paintPT();paintDataT();
   // wait for taps to settle, then build the new version; the current one keeps playing meanwhile
   clearTimeout(dp.ptT);dp.ptT=setTimeout(()=>{if(!dp.buf)return;if(dSpec()){if(dp.job)ptCancel();if(dp.playing)dSwap();else if(dp.wantPlay){dp.wantPlay=false;dPlay()}}else ptStart();paintPT()},350);
  }
@@ -4060,7 +4067,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  if(!hasPerm("data"))return;
 	  const t=D.tracks[i];if(!t)return;
   if(dp.id===t.id&&dp.buf){if(play)dPlay();return}
-  dStop(true);ptCancel();dp.wantPlay=false;dp.proc=null;dp.live=null;D.cur=i;save();dp.loop=null;dp.sec=-2;dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
+  dStop(true);ptCancel();dp.wantPlay=false;dp.proc=null;dp.live=null;D.cur=i;syncDataMetronome();save();dp.loop=null;dp.sec=-2;dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
   unlockAudio();
   try{
    const ab=await idb.get(t.id);if(!ab)throw new Error("missing");
@@ -4090,8 +4097,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   n.m.gain.cancelScheduledValues(actx.currentTime);n.m.gain.setValueAtTime(masterVol(),actx.currentTime);
   if(dp.loop&&(dp.off<dp.loop.a-.01||dp.off>=dp.loop.b))dp.loop=null; // started outside the loop: drop it
   if(dp.loop){src.loopStart=dp.loop.a*dp.bs;src.loopEnd=dp.loop.b*dp.bs;src.loop=true}
-  const at=actx.currentTime+.03;src.start(at,Math.min(dp.off*dp.bs,Math.max(0,sp.buf.duration-.01)));dp.t0=at;dp.src=src;dp.playing=true;
-  src.onended=()=>{try{vol.disconnect()}catch(e){}if(dp.volNode===vol)dp.volNode=null;if(dp.src!==src)return;dp.playing=false;dp.src=null;dp.off=dDur();dEnded()};
+  const at=actx.currentTime+.03;src.start(at,Math.min(dp.off*dp.bs,Math.max(0,sp.buf.duration-.01)));dp.t0=at;dp.src=src;dp.playing=true;syncDataMetronome();
+  src.onended=()=>{try{vol.disconnect()}catch(e){}if(dp.volNode===vol)dp.volNode=null;if(dp.src!==src)return;dp.playing=false;dp.src=null;dp.off=dDur();syncDataMetronome();dEnded()};
   if(actx.state!=="running")keepAlive();
   if(!wantLock&&"wakeLock" in navigator&&!dp.locked){dp.locked=true;setWake(true,true)}
   paintDataT();loopData();
@@ -4099,7 +4106,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  function dPause(){
   if(dp.wantPlay){dp.wantPlay=false;paintDataT()}
   if(!dp.playing)return;
-  dp.off=dPos();const s=dp.src;dp.src=null;dp.volNode=null;dp.playing=false;try{s.stop()}catch(e){}
+  dp.off=dPos();const s=dp.src;dp.src=null;dp.volNode=null;dp.playing=false;try{s.stop()}catch(e){}syncDataMetronome();
   cancelFade();if(dp.locked){dp.locked=false;if(!met.lockedByMet)setWake(false,true)}
   paintDataT();
  }
@@ -4448,11 +4455,12 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  /* open / close + transport */
  function openData(){
   if(!hasPerm("data"))return;
+  dataMetActive=true;syncDataMetronome();
   const v=$("dview");v.classList.add("show");v.setAttribute("aria-hidden","false");
   paintZoom();renderData();loopData();tickDClock();
   if(DT()&&!dp.buf&&!dp.loading)loadTrack(D.cur);
  }
- function closeData(){const v=$("dview");v.classList.remove("show");v.setAttribute("aria-hidden","true");cancelAnimationFrame(dp.raf);if(dEditing){dEditing=false;$("dview").classList.remove("dedit")}}
+ function closeData(){const v=$("dview");v.classList.remove("show");v.setAttribute("aria-hidden","true");dataMetActive=false;dataMetBpm=null;if(met.on&&met.ready)schedule();paintBpm();cancelAnimationFrame(dp.raf);if(dEditing){dEditing=false;$("dview").classList.remove("dedit")}}
  const dataOpen=()=>$("dview").classList.contains("show");
  const tickDClock=()=>{const d=new Date();$("dClock").textContent=pad2(d.getHours())+":"+pad2(d.getMinutes())};
  setInterval(()=>{if(dataOpen())tickDClock()},5000);
