@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=JSON.parse(localStorage.getItem("bananacue_v1")||"{}").theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem("bananacue_v1")||"{}").theme;if(t)document.documentElement.dataset.theme=t;if(window.midiweb)document.documentElement.classList.add("midiweb")}catch(e){}</script>
 <style>
 :root{
  color-scheme:dark;
@@ -51,7 +51,16 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
 /* ---------- app shell (landscape first) ---------- */
 .app{position:fixed;inset:0;display:grid;grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px 8px;
- padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+	 padding:12px;
+		 padding:max(12px,constant(safe-area-inset-top)) max(12px,constant(safe-area-inset-right)) max(12px,constant(safe-area-inset-bottom)) max(12px,constant(safe-area-inset-left));
+		 padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+/* MIDIWeb Full Screen can report zero safe-area insets on notched iPhones. Keep this fallback scoped to MIDIWeb. */
+@media (orientation:landscape) and (min-width:600px) and (max-height:500px){
+	 html.midiweb .app,html.midiweb .dview{padding-left:max(48px,constant(safe-area-inset-left));padding-left:max(48px,env(safe-area-inset-left));padding-right:max(48px,constant(safe-area-inset-right));padding-right:max(48px,env(safe-area-inset-right))}
+	 html.midiweb .modal{padding-left:max(48px,constant(safe-area-inset-left));padding-left:max(48px,env(safe-area-inset-left));padding-right:max(48px,constant(safe-area-inset-right));padding-right:max(48px,env(safe-area-inset-right))}
+	 html.midiweb .drawer .sheet{padding-left:max(48px,constant(safe-area-inset-left));padding-left:max(48px,env(safe-area-inset-left));padding-right:max(48px,constant(safe-area-inset-right));padding-right:max(48px,env(safe-area-inset-right))}
+	 html.midiweb .key-gate{padding-left:max(48px,constant(safe-area-inset-left));padding-left:max(48px,env(safe-area-inset-left));padding-right:max(48px,constant(safe-area-inset-right));padding-right:max(48px,env(safe-area-inset-right))}
+}
 .box{border:1px solid var(--edge);background:#121211;border-radius:10px}
 
 /* ---------- top bar ---------- */
@@ -347,7 +356,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .panmeter i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber-glow)}
 
 /* ---------- sheets / drawer ---------- */
-.modal{position:fixed;inset:0;z-index:40;background:#000b;display:none;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;display:none;align-items:center;justify-content:center;padding:8px;padding:max(8px,constant(safe-area-inset-top)) max(8px,constant(safe-area-inset-right)) max(8px,constant(safe-area-inset-bottom)) max(8px,constant(safe-area-inset-left));padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .modal.show{display:flex}
 .sheet{width:min(100%,560px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#191916;border:1px solid var(--edge2);border-radius:16px;padding:16px;display:grid;gap:12px;align-content:start;animation:pop .2s}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
@@ -355,7 +364,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .sheet .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .drawer{justify-content:flex-end;align-items:stretch;padding:0}
 .drawer .sheet{width:min(100%,440px);max-height:none;height:100%;border-radius:18px 0 0 18px;border-right:0;animation:slide .22s ease-out;
- padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) 16px}
+	 padding:14px 16px;
+	 padding:max(14px,constant(safe-area-inset-top)) max(16px,constant(safe-area-inset-right)) max(16px,constant(safe-area-inset-bottom)) max(16px,constant(safe-area-inset-left));
+	 padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 @keyframes slide{from{transform:translateX(40px);opacity:.4}}
 .x{flex:none;width:36px;height:36px;border-radius:50%;background:var(--metal2);border:1px solid var(--edge2);color:var(--muted);font-size:15px}
 .sec{margin:8px 0 -2px;display:flex;align-items:center;gap:10px;font:600 11px var(--display);letter-spacing:.22em;color:var(--amber);text-transform:uppercase}
@@ -397,6 +408,34 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .qbtn small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qbtn.on{border-color:rgb(var(--acc));background:rgb(var(--acc) / .1)}
 .qbtn.on small{color:var(--amber)}
+.midi-map-status{min-height:20px;padding:8px 10px;border:1px solid var(--edge);border-radius:9px;background:#111110;color:var(--muted);font-size:12px;line-height:1.45}
+.midi-map-status.ok{border-color:rgb(95 220 143 / .4);color:var(--c-green)}
+.midi-map-status.err{border-color:rgb(255 90 74 / .4);color:var(--c-red)}
+.midi-map-connect{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.midi-map-actions{display:grid;gap:7px}
+.midi-map-action{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;padding:9px 10px;border:1px solid var(--edge);border-radius:10px;background:#111110}
+.midi-map-action b{min-width:0;font-size:13px;font-weight:600}
+.midi-map-action small{grid-column:1;min-width:0;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.midi-map-action .midi-map-buttons{grid-column:2;grid-row:1/3;display:flex;gap:5px}
+.midi-map-action .midi-map-buttons button{padding:7px 9px;border:1px solid var(--edge2);border-radius:8px;background:var(--metal2);color:var(--text);font-size:11px;white-space:nowrap}
+.midi-map-action .midi-map-buttons button.learn{border-color:rgb(var(--acc) / .5);color:var(--amber)}
+.midi-map-action .midi-map-buttons button:disabled{opacity:.4}
+.midi-map-sheet{width:min(100%,520px)}
+.midi-tempo-settings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.midi-tempo-settings .field{margin:0;min-width:0}
+.midi-tempo-settings .midi-feedback-field{grid-column:1/-1}
+.midi-tempo-settings .hint{grid-column:1/-1}
+.midi-calibration{grid-column:1/-1;padding:9px;border:1px solid var(--edge);border-radius:10px;background:#111110;display:grid;gap:7px}
+.midi-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.midi-cal-head .btn{padding:5px 8px;font-size:11px}
+.midi-calibration>.hint{margin:0;font-size:10.5px;line-height:1.4}
+.midi-cal-point{display:grid;grid-template-columns:70px 60px minmax(58px,1fr) minmax(72px,1fr);gap:5px;align-items:center}
+.midi-cal-point label{font-size:11px;color:var(--muted)}
+.midi-cal-point input{width:60px;min-width:0;height:34px;padding:4px 6px;text-align:center;font-size:14px}
+.midi-cal-point button{min-height:32px;padding:5px 7px;font-size:10px;white-space:nowrap}
+.midi-cal-point button:disabled{opacity:.4}
+.midi-cal-point small{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.3}
+@media(max-width:560px){.midi-tempo-settings{grid-template-columns:1fr}.midi-tempo-settings .midi-feedback-field,.midi-tempo-settings .hint,.midi-calibration{grid-column:1}.midi-cal-point{grid-template-columns:64px 54px minmax(54px,1fr) minmax(70px,1fr);gap:4px}.midi-cal-point input{width:54px}}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatches button{display:flex;align-items:center;gap:7px;padding:7px 11px 7px 8px;border-radius:99px;border:1px solid var(--edge2);background:#0f0f0d;font-size:13px;color:var(--muted)}
 .swatches button i{width:18px;height:18px;border-radius:50%;background:var(--c)}
@@ -428,6 +467,22 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .checks input{width:20px;height:20px;accent-color:rgb(var(--acc))}
 .status{font-size:13px;color:var(--muted);min-height:18px;margin:0}
 .status.err{color:var(--c-red)}.status.ok{color:var(--c-green)}
+.preset-sample-meter{display:grid;gap:7px;padding:10px 11px;border:1px solid var(--edge);border-radius:10px;background:#111110}
+.preset-sample-head,.preset-sample-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.preset-sample-head b{font-size:12px;color:var(--muted)}
+.preset-sample-head strong{font:700 13px var(--display);font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.preset-sample-track{height:7px;overflow:hidden;border-radius:99px;background:#ffffff12}
+.preset-sample-track i{display:block;width:0;height:100%;border-radius:inherit;background:var(--c-green);transition:width .2s ease,background .2s ease}
+.preset-sample-foot{font-size:10px;color:var(--dim)}
+.preset-sample-foot span:first-child{min-width:0;overflow-wrap:anywhere}
+.preset-sample-note{margin:0;font-size:10.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.preset-sample-meter[data-state="over"]{border-color:color-mix(in srgb,var(--c-red) 65%,var(--edge))}
+.preset-sample-meter[data-state="over"] .preset-sample-head strong,.preset-sample-meter[data-state="over"] .preset-sample-note{color:var(--c-red)}
+.preset-sample-meter[data-state="over"] .preset-sample-track i{background:var(--c-red)}
+.preset-sample-meter[data-state="missing"] .preset-sample-note,.preset-sample-meter[data-state="error"] .preset-sample-note{color:var(--c-red)}
+.preset-file-help{font-size:11px;color:var(--muted);line-height:1.5}
+.preset-file-help summary{width:max-content;max-width:100%;padding:3px 0;color:var(--amber);cursor:pointer;font-weight:600}
+.preset-file-help p{margin:5px 0 0}
 
 /* reorderable rows (members, songs) */
 .grip{touch-action:none;cursor:grab}
@@ -575,7 +630,9 @@ details.bulk[open]{display:grid;gap:10px}
 
 /* ---------- data (backing track) page: stereo file, one side click, other side music ---------- */
 .dview{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;gap:6px;
- padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+	 padding:12px;
+	 padding:max(12px,constant(safe-area-inset-top)) max(12px,constant(safe-area-inset-right)) max(12px,constant(safe-area-inset-bottom)) max(12px,constant(safe-area-inset-left));
+	 padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 .dview.show{display:flex;animation:pop .18s}
 .dtop{flex:none;display:flex;align-items:stretch;gap:6px;height:42px;min-width:0}
 .dtop .modes{height:auto}
@@ -613,6 +670,8 @@ details.bulk[open]{display:grid;gap:10px}
 .dcard .k em{font-style:normal;letter-spacing:.08em}
 .dcard .k .tset{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#24231f;border:1px solid var(--edge2);color:var(--amber);font-size:13px;line-height:1}
 .dcard .k .tset:active{background:rgb(var(--acc) / .18)}
+.dcard .k .d-drag-handle{display:none;flex:none;width:27px;height:27px;border:1px solid var(--edge2);border-radius:8px;background:#ffffff08;color:var(--muted);font:700 16px/1 var(--display);touch-action:none;user-select:none;cursor:grab}
+.dcard .k .d-drag-handle:active{color:var(--amber);border-color:rgb(var(--acc) / .8);cursor:grabbing}
 .dcard .ti{position:relative;font-weight:700;font-size:14.5px;line-height:1.2;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .dcard small{position:relative;margin-top:auto;font:500 10.5px var(--display);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
 .dcard small .voltag{flex:none;color:var(--muted);font-size:10px;padding:2px 5px;border-radius:5px;background:#ffffff0a;border:1px solid #ffffff0c}
@@ -624,12 +683,15 @@ details.bulk[open]{display:grid;gap:10px}
 .dcard.cur small .voltag{color:var(--amber);background:rgb(var(--acc) / .08);border-color:rgb(var(--acc) / .2)}
 .dcard.nxt .k em{color:var(--text)}
 .dcard.queued{border:1.5px dashed rgb(var(--acc))}
-.dcard .del,.dcard .mvl,.dcard .mvr{display:none;position:absolute;top:6px;width:30px;height:30px;border-radius:50%;place-items:center;font-size:14px;z-index:2}
-.dcard .del{right:6px;background:#e5392d;color:#fff;border:2px solid #fff}
-.dcard .mvl,.dcard .mvr{bottom:6px;top:auto;background:#000c;border:1px solid var(--edge2);color:var(--text)}
-.dcard .mvl{right:42px}.dcard .mvr{right:6px}
+.dcard .del{display:none;position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;place-items:center;font-size:14px;z-index:2;background:#e5392d;color:#fff;border:2px solid #fff}
 .dedit .dcard{border-style:dashed}
-.dedit .dcard .del,.dedit .dcard .mvl,.dedit .dcard .mvr{display:grid}
+.dedit .dcard .tset{display:none}
+.dedit .dcard .d-drag-handle{display:grid;place-items:center}
+.dedit .dcard .del{display:grid}
+.dedit .dlist{scroll-snap-type:none}
+.dedit .dcard.dragging{opacity:.55;cursor:grabbing!important;transform:scale(.98)}
+.dedit .dcard.drop-target{outline:2px solid #fff;outline-offset:2px}
+.dedit .dcard.ph{opacity:.22;border-style:dashed;box-shadow:none;transform:none}
 .dempty{flex:1;min-width:0;border:1.5px dashed var(--edge2);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:14px;text-align:center;padding:8px}
 .dempty small{color:var(--dim);font-size:12px}
 .dwave{position:relative;flex:1;min-height:64px;border:1px solid var(--edge);border-radius:12px;background:#0e0e0d;touch-action:none;overflow:hidden}
@@ -1042,7 +1104,7 @@ details.bulk[open]{display:grid;gap:10px}
 
 
 /* Key entry: one prominent field and confirmation button, with no persistent helper copy. */
-.key-gate{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 42%,#242117 0,#10100f 48%,#090908 100%)}
+.key-gate{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;padding:max(22px,constant(safe-area-inset-top)) max(22px,constant(safe-area-inset-right)) max(22px,constant(safe-area-inset-bottom)) max(22px,constant(safe-area-inset-left));padding:max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 42%,#242117 0,#10100f 48%,#090908 100%)}
 .key-gate[hidden]{display:none}
 .key-gate-card{width:min(100%,430px);display:grid;gap:14px;padding:clamp(18px,4vw,30px);border:1px solid #ffffff1c;border-radius:22px;background:linear-gradient(150deg,#1b1b18,#10100f 76%);box-shadow:0 24px 80px #000b}
 .key-gate-card input{width:100%;height:68px;padding:0 20px;border:1px solid #ffffff30;border-radius:14px;background:#090908;color:#fff;font:600 21px var(--display);letter-spacing:.08em;outline:none}
@@ -1067,8 +1129,12 @@ details.bulk[open]{display:grid;gap:10px}
 .key-list{display:grid;gap:8px;margin-top:10px}
 .key-row{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:8px;padding:10px;border:1px solid var(--edge);border-radius:11px;background:#111110}
 .key-row-head{display:flex;align-items:center;gap:7px;min-width:0}.key-row-head input{min-width:0;height:36px}.key-row-head small{flex:none;color:var(--muted);font-size:10px}
+.key-online-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#62635f;box-shadow:inset 0 0 0 1px #ffffff20;opacity:.8}
+.key-online-dot.online{background:#45d77b;box-shadow:0 0 0 3px rgb(69 215 123 / .14),0 0 10px rgb(69 215 123 / .62);opacity:1}
+.key-online-dot.offline{background:#62635f;box-shadow:inset 0 0 0 1px #ffffff20;opacity:.65}
 .key-row-rights{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 10px}.key-row-rights label{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:10px}.key-row-rights input{width:15px;height:15px;margin:0;accent-color:var(--amber)}
-.key-row-actions{display:flex;gap:5px}.key-row-actions button{padding:6px 8px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:10px}.key-row-actions .danger{color:var(--red)}
+.key-row-actions{display:flex;align-items:center;gap:5px}.key-row-actions button{padding:6px 8px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:10px}.key-row-actions .danger{color:var(--red)}
+.key-row-expiry{grid-column:1/-1;display:grid;gap:5px;color:var(--muted);font-size:11px}.key-row-expiry input{width:100%;min-height:38px;padding:7px 9px;font-size:14px}.key-secret-row{grid-column:1/-1;display:flex;align-items:center;gap:7px;min-width:0}.key-secret-row code{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--amber);font:600 12px var(--display)}.key-secret-row button{padding:6px 9px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:11px}
 .key-secret-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:8px;border:1px solid var(--edge);border-radius:8px;background:#0c0c0b}.key-secret-row code{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--amber);font:700 13px var(--display);letter-spacing:.05em}.key-secret-row small{flex:1;min-width:180px;color:var(--muted);font-size:11px}.key-secret-row button{min-height:34px;padding:5px 10px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:11px}
 .loop-color-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .loop-color-choice{min-height:58px;display:grid;place-items:center;gap:3px;border:1px solid var(--edge2);border-radius:11px;background:#111110;color:var(--muted);font-size:10px}
@@ -1331,7 +1397,7 @@ details.bulk[open]{display:grid;gap:10px}
 .gback{flex:none;height:36px;padding:0 12px;border-radius:10px;background:var(--metal2);border:1px solid var(--edge2);font-size:13.5px;font-weight:600}
 .gbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #guideHome,.gbody article{display:grid;gap:12px;align-content:start}
-.gtabs button{padding:10px 4px;font-size:13.5px;white-space:nowrap}
+.gtabs{display:flex;flex-wrap:wrap;gap:4px}.gtabs button{flex:1 1 auto;padding:10px 4px;font-size:13.5px;white-space:nowrap}
 .gtopics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
 .gtopic{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:11px;align-items:center;padding:9px 12px 9px 9px;border-radius:11px;background:var(--metal);border:1px solid var(--edge);text-align:left}
 .gtopic:active{background:var(--metal2)}
@@ -1383,7 +1449,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v5.8</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v6.1</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -1517,6 +1583,8 @@ details.bulk[open]{display:grid;gap:10px}
   <form id="keyCreateForm" class="key-create-form">
    <label class="field"><span>ชื่อคีย์</span><input id="keyCreateName" maxlength="60" placeholder="เช่น มือกลอง / ห้องซ้อม"></label>
    <label class="field"><span>กำหนดคีย์เอง (ตั้งแต่ 1 ตัว · เว้นว่างให้สุ่ม)</span><input id="keyCreateValue" maxlength="80" placeholder="เช่น BC1 หรือ my-key · สูงสุด 80 ตัว" autocapitalize="characters" spellcheck="false"></label>
+   <div class="field"><label for="keyCreateExpiry">อายุคีย์</label><select id="keyCreateExpiry"><option value="never">ถาวร · ไม่หมดอายุ</option><option value="3600000">1 ชั่วโมง</option><option value="86400000">1 วัน</option><option value="604800000">7 วัน</option><option value="2592000000">30 วัน</option><option value="7776000000">90 วัน</option><option value="custom">กำหนดวันและเวลาเอง</option></select></div>
+   <div class="field" id="keyCreateExpiryCustomWrap" hidden><label for="keyCreateExpiryCustom">หมดอายุวันที่และเวลา</label><input id="keyCreateExpiryCustom" type="datetime-local"></div>
    <div class="key-rights" id="keyCreateRights"></div>
    <button class="btn go wide" type="submit">＋ สร้างคีย์</button>
   </form>
@@ -1539,6 +1607,7 @@ details.bulk[open]{display:grid;gap:10px}
    <button class="qbtn" id="guideBtn"><span class="e">💡</span><span>วิธีใช้<small>Loop · ดาต้า · แพน</small></span></button>
    <button class="qbtn" id="setlistBtn" hidden><span class="e">🎵</span><span>เซ็ตลิสต์<small id="qSetlist">—</small></span></button>
    <button class="qbtn" id="presetBtn"><span class="e">💾</span><span>พรีเซ็ท<small>ส่ง / โหลด / บันทึก</small></span></button>
+   <button class="qbtn" id="midiMapBtn"><span class="e">🎹</span><span>MIDI Map<small>เล่น/หยุด · เลือกการ์ด Loop</small></span></button>
    <button class="qbtn" id="mixBtn" style="grid-column:1/-1"><span class="e">🎚️</span><span>มิกเซอร์ · ความดังและแพนทุกเสียง<small id="qMix">เมโทรนอม · Loop · ดาต้า</small></span></button>
    <button class="qbtn" id="keyManageBtn" hidden><span class="e">🔑</span><span>จัดการคีย์<small>เจ้าของ</small></span></button>
    <button class="qbtn" id="wakeTog"><span class="e">☀︎</span><span>กันจอดับ<small id="wakeState">ปิดอยู่</small></span></button>
@@ -1585,6 +1654,37 @@ details.bulk[open]{display:grid;gap:10px}
   <button class="btn wide" id="installBtn">📲 ติดตั้งแอปลงเครื่อง (iPhone / Android)</button>
   <p class="hint"><b>คีย์บอร์ด / แป้นเหยียบบลูทูธ:</b> <span class="kbd">Space</span> เล่น/หยุด (เมโทรนอม · Loop · ดาต้า ตามหน้าที่เปิด) · <span class="kbd">←</span><span class="kbd">→</span> หรือ PageUp/PageDown เปลี่ยนหน้าการ์ด (หน้าดาต้า = เปลี่ยนเพลง) · <span class="kbd">X</span> ซอยจังหวะ ×2 · <span class="kbd">C</span> นับเข้า · <span class="kbd">M</span> เปิด/ปิดหน้าดาต้า · หน้าดาต้า: <span class="kbd">B</span> มาร์ก <span class="kbd">L</span> วนท่อน <span class="kbd">F</span> เฟด <span class="kbd">S</span> หยุด · <span class="kbd">Esc</span> หยุดการเล่น</p>
   <p class="hint"><b>ต่อเข้ามิกเซอร์:</b> ใช้สาย 3.5mm/USB-C/Lightning เข้าช่อง Line ของมิกเซอร์ แล้วส่งเข้า Aux/มอนิเตอร์ เปิดเสียงโทรศัพท์สุดแล้วคุมระดับที่มิกเซอร์ iOS 17 ขึ้นไปเมโทรนอมดังได้แม้เปิดโหมดเงียบ · <b>แยกซ้าย/ขวา:</b> ใช้สาย TRS → 2×TS (Y-cable) แล้วตั้งแพนคลิก/ดาต้าในมิกเซอร์ของแอป</p>
+ </div>
+</div>
+
+<!-- MIDI Map: independently assign Loop transport, BPM and pattern controls -->
+<div class="modal" id="midiMapModal" role="dialog" aria-modal="true" aria-labelledby="midiMapTitle">
+ <div class="sheet midi-map-sheet">
+  <div class="head"><h3 id="midiMapTitle">MIDI Map · Loop</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
+  <p class="hint">เชื่อมคอนโทรลเลอร์ แล้วกด “เรียนรู้” ข้างคำสั่ง จากนั้นกดปุ่ม/หมุน knob เพื่อผูก MIDI แยกแต่ละคำสั่ง</p>
+  <button class="glink midi-help-link" data-guide="midi-map" type="button">ดูวิธีใช้ MIDI Map</button>
+  <div class="midi-map-connect">
+   <button class="btn go" id="midiConnect" type="button">เชื่อมต่อ MIDI</button>
+   <button class="btn" id="midiBluetooth" type="button">Bluetooth MIDI</button>
+  </div>
+  <div class="field"><label for="midiInputSelect">อุปกรณ์ MIDI <small>เลือกอุปกรณ์ก่อนเรียนรู้</small></label><select id="midiInputSelect"><option value="">ยังไม่เชื่อมต่อ</option></select></div>
+  <div class="midi-tempo-settings">
+   <div class="field"><label for="midiTempoMode">โหมด knob BPM <small>ใช้กับ CC ที่ผูกกับ Knob BPM</small></label><select id="midiTempoMode"><option value="absolute">Absolute · ตำแหน่ง knob = 30–300 BPM</option><option value="relative">Relative · หมุนเพิ่ม/ลด BPM</option></select></div>
+   <div class="field"><label for="midiBpmStep">ความละเอียดปุ่มเพิ่ม/ลด BPM</label><select id="midiBpmStep"><option value="1">1 BPM ต่อครั้ง</option><option value="2">2 BPM ต่อครั้ง</option><option value="5">5 BPM ต่อครั้ง</option><option value="10">10 BPM ต่อครั้ง</option></select></div>
+   <div class="field midi-feedback-field"><label for="midiOutputSelect">ส่งค่า BPM กลับไปคอนโทรลเลอร์ <small>เลือก output หากอุปกรณ์รองรับ MIDI feedback</small></label><select id="midiOutputSelect"><option value="">ปิด MIDI feedback</option></select></div>
+   <div class="midi-calibration" id="midiCalibration">
+    <div class="midi-cal-head"><b>ปรับเทียบ knob BPM · 2 จุด</b><button class="btn" id="midiCalReset" type="button">รีเซ็ต</button></div>
+    <p class="hint">ตั้งฮาร์ดแวร์เป็น BPM ในช่อง กด “ฟัง CC” แล้วหมุนจนหน้าจอฮาร์ดแวร์ตรงค่า จากนั้นกด “บันทึก CC” ทำ 2 ค่าที่ต่างกัน เช่น 110 และ 160</p>
+    <div class="midi-cal-point"><label for="midiCalBpm1">จุด 1 · BPM</label><input id="midiCalBpm1" type="number" min="30" max="300" step="1" value="110"><button class="btn" id="midiCalListen1" type="button">ฟัง CC</button><button class="btn" id="midiCalSave1" type="button" disabled>บันทึก CC</button><small id="midiCalValue1">ยังไม่ได้ฟัง CC</small><small id="midiCalSaved1">ยังไม่บันทึก</small></div>
+    <div class="midi-cal-point"><label for="midiCalBpm2">จุด 2 · BPM</label><input id="midiCalBpm2" type="number" min="30" max="300" step="1" value="160"><button class="btn" id="midiCalListen2" type="button">ฟัง CC</button><button class="btn" id="midiCalSave2" type="button" disabled>บันทึก CC</button><small id="midiCalValue2">ยังไม่ได้ฟัง CC</small><small id="midiCalSaved2">ยังไม่บันทึก</small></div>
+    <p class="hint" id="midiCalStatus">ยังไม่ปรับเทียบ · ใช้สเกล CC ทั่วไป 30–300 BPM</p>
+   </div>
+   <p class="hint" id="midiTempoHint">Absolute: CC 0–127 ปรับ BPM 30–300 · เลือก output เพื่อส่งค่า CC กลับ (ถ้าคอนโทรลเลอร์รองรับ)</p>
+  </div>
+  <p class="midi-map-status" id="midiMapStatus" aria-live="polite">ยังไม่ได้เชื่อมต่อ MIDI</p>
+  <div class="sec">ควบคุม Loop</div>
+  <div class="midi-map-actions" id="midiMapActions"></div>
+  <p class="hint">ปุ่ม BPM เพิ่ม/ลดใช้ step ที่เลือก · Absolute knob ส่งค่า CC กลับได้เฉพาะอุปกรณ์ที่รองรับ feedback; ค่า MIDI ที่รับเข้าจะไม่ echo กลับ · การเลือกการ์ดยังเข้าคิวตามปกติ · ผังแยกเก็บในเบราว์เซอร์เครื่องนี้</p>
  </div>
 </div>
 
@@ -1662,14 +1762,20 @@ details.bulk[open]{display:grid;gap:10px}
 
   <div class="ppane on" data-pane="send">
    <div class="field"><label for="pName">ชื่อพรีเซ็ท</label><input type="text" id="pName" maxlength="60" placeholder="เช่น โชว์ร้านเหล้า เสาร์นี้"></div>
-	   <p class="hint">แชร์การ์ดเมโทรนอม <b id="pMetCount">0</b> ใบ พร้อมแพตเทิร์น Loop และเสียง sample ที่ใช้อยู่ได้สูงสุดรวม 25 MB</p>
+   <p class="hint">แชร์การ์ดเมโทรนอม <b id="pMetCount">0</b> ใบ พร้อมแพตเทิร์น Loop และเสียง sample ที่ใช้อยู่ได้สูงสุดรวม 25 MB</p>
+   <div class="preset-sample-meter" id="pSampleMeter" data-state="loading" aria-live="polite">
+    <div class="preset-sample-head"><b id="pSampleLabel">ขนาด Sample รวมใน Loop</b><strong id="pSampleSize">กำลังคำนวณ…</strong></div>
+    <div class="preset-sample-track" role="meter" aria-labelledby="pSampleLabel" aria-valuemin="0" aria-valuemax="26214400" aria-valuenow="0"><i id="pSampleFill"></i></div>
+    <div class="preset-sample-foot"><span id="pSampleInfo">กำลังอ่านไฟล์ในเครื่อง</span><span>จำกัด 25 MB</span></div>
+    <p class="preset-sample-note" id="pSampleNote"></p>
+   </div>
    <button class="btn go wide" id="pSend">📤 สร้างรหัส &amp; ลิงก์สำหรับส่ง</button>
    <div class="card" id="pResult" hidden>
     <div class="codebox"><div><small>รหัสพรีเซ็ท</small><b id="pCode">——————</b></div><button class="btn" id="pCopyCode">คัดลอก</button></div>
     <div class="btnrow"><button class="btn go" id="pShare" style="flex:1">ส่งลิงก์…</button><button class="btn" id="pCopyLink" style="flex:1">คัดลอกลิงก์</button></div>
    </div>
    <p class="status" id="pSendStatus"></p>
-	   <div class="card"><h4>ไม่มีอินเทอร์เน็ต?</h4><p class="hint">ส่งทั้งแพตเทิร์นและ sample เป็นไฟล์ผ่าน AirDrop / LINE ได้</p><button class="btn" id="pExport">💾 ส่งเป็นไฟล์ .zip</button></div>
+   <div class="card"><h4>ไม่มีอินเทอร์เน็ต?</h4><p class="hint">ส่งทั้งแพตเทิร์นและ sample เป็นไฟล์ผ่าน AirDrop / LINE ได้</p><button class="btn" id="pExport">💾 ส่งเป็นไฟล์ .zip</button><details class="preset-file-help"><summary>วิธีส่งพรีเซ็ทเป็นไฟล์</summary><p>กด “ส่งเป็นไฟล์ .zip” แล้วส่งไฟล์ที่ได้ผ่าน AirDrop, LINE หรือช่องทางอื่น ผู้รับเปิดพรีเซ็ท → แท็บ “โหลด” → “เปิดจากไฟล์พรีเซ็ท” แล้วเลือกไฟล์เพื่อดูตัวอย่างและกดโหลด ไฟล์นี้มีทั้งการ์ดเมโทรนอม แพตเทิร์น Loop และ Sample ที่แนบอยู่ หาก Sample รวมเกิน 25 MB ต้องลดขนาดก่อนส่ง</p></details></div>
   </div>
 
   <div class="ppane" data-pane="load">
@@ -1820,7 +1926,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="head"><button class="gback" id="guideBack" type="button" hidden>‹ หัวข้อ</button><h3 id="guideTitle">วิธีใช้ Banana Cue</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
   <div class="gbody" id="guideBody">
    <div id="guideHome">
-    <div class="seg gtabs" id="guideTabs" aria-label="หมวดวิธีใช้"><button data-g="loop" type="button">Loop</button><button data-g="data" type="button">ดาต้า</button><button data-g="pan" type="button">แพน · ต่อสาย</button><button data-g="met" type="button">เมโทรนอม</button></div>
+    <div class="seg gtabs" id="guideTabs" aria-label="หมวดวิธีใช้"><button data-g="loop" type="button">Loop</button><button data-g="data" type="button">ดาต้า</button><button data-g="pan" type="button">แพน · ต่อสาย</button><button data-g="met" type="button">เมโทรนอม</button><button data-g="midi" type="button">MIDI Map</button></div>
     <div class="gtopics" id="guideTopics"></div>
    </div>
 
@@ -2043,11 +2149,31 @@ details.bulk[open]{display:grid;gap:10px}
    <article hidden data-t="data-list" data-g="data" data-ic="≡" data-title="เรียงเพลงและเล่นต่อเนื่อง" data-sub="ลำดับโชว์ ลบเพลง เพลงถัดไป">
     <dl class="gdl">
      <dt><kbd>✎ แก้ไข</kbd> มุมขวาบน</dt><dd>เปิดโหมดจัดรายการ กดอีกครั้งเมื่อเสร็จ</dd>
-     <dt><kbd>‹</kbd> <kbd>›</kbd> บนการ์ดเพลง</dt><dd>เลื่อนลำดับ</dd>
+     <dt><kbd>⠿</kbd> บนการ์ดเพลง</dt><dd>กดค้างที่จุดจับแล้วลากการ์ดไปตำแหน่งใหม่ การ์ดจะลอยตามนิ้วและมีกรอบบอกจุดวาง</dd>
      <dt><kbd>✕</kbd> บนการ์ดเพลง</dt><dd>ลบเพลงออกจากเครื่อง</dd>
      <dt>จบเพลงแล้วเตรียมเพลงถัดไป</dt><dd>เมนู ☰ › ดาต้า ขึ้นเพลงต่อไปรอไว้ แต่ยังไม่เล่น</dd>
      <dt>เล่นเพลงถัดไปต่อทันที</dt><dd>เมนู ☰ › ดาต้า เล่นต่อเองโดยไม่ต้องกด</dd>
     </dl>
+   </article>
+
+   <article hidden data-t="midi-map" data-g="midi" data-ic="🎹" data-title="ตั้งค่า MIDI Map" data-sub="จับปุ่ม เล่น/หยุด เลือก Loop และควบคุม BPM">
+    <p>MIDI Map ใช้ปุ่มและ knob ของคอนโทรลเลอร์ Bluetooth MIDI เพื่อสั่งเล่น Loop เลือกแพตเทิร์น เริ่มใหม่ และปรับ BPM ได้ ผังปุ่มเก็บไว้ในเบราว์เซอร์เครื่องนี้</p>
+    <ol class="gsteps">
+     <li>เชื่อมคอนโทรลเลอร์กับ iPhone ผ่าน <b>MIDIWeb Browser</b> หรือแอป <b>midimittr</b> แล้วกลับมาที่ Banana Cue</li>
+     <li>เปิด <kbd>☰</kbd> › <kbd>MIDI Map</kbd> แล้วเปิด <kbd>Bluetooth MIDI</kbd> หากจำเป็น จากนั้นกด <kbd>เชื่อมต่อ MIDI</kbd></li>
+     <li>เลือกอุปกรณ์ MIDI หรือ <kbd>ทุกอุปกรณ์</kbd> แล้วกด <kbd>เรียนรู้</kbd> ข้างคำสั่งที่ต้องการ</li>
+     <li>กดปุ่มบนฮาร์ดแวร์ หรือหมุน knob สำหรับ <kbd>Knob BPM (CC)</kbd> เมื่อขึ้นว่าบันทึกแล้ว ผังคำสั่งนั้นพร้อมใช้</li>
+    </ol>
+    <dl class="gdl">
+     <dt><kbd>เล่น / หยุด Loop</kbd></dt><dd>สลับเล่นและหยุดตามการทำงานปกติของ Loop</dd>
+     <dt><kbd>เริ่มใหม่ Loop</kbd></dt><dd>ขอเริ่มห้องใหม่ตามจังหวะที่แอปกำหนด</dd>
+     <dt><kbd>เลือกการ์ด Loop</kbd></dt><dd>แตะปุ่มที่ผูกไว้เพื่อเลือกหรือเข้าคิวแพตเทิร์นนั้น</dd>
+     <dt><kbd>ปุ่ม BPM − / +</kbd></dt><dd>เพิ่มหรือลดตามค่า step ที่เลือกไว้ 1, 2, 5 หรือ 10 BPM</dd>
+     <dt><kbd>Absolute</kbd></dt><dd>ตำแหน่ง knob แทนค่า BPM; ถ้าค่าไม่ตรงฮาร์ดแวร์ ให้เรียนรู้ knob แล้วปรับเทียบ 2 จุดตาม BPM ที่แสดงบนฮาร์ดแวร์ เช่น 110 และ 160</dd>
+     <dt><kbd>Relative</kbd></dt><dd>ใช้กับ knob แบบหมุนเพิ่ม/ลด โดยขยับทีละ step; เลือกแบบนี้เมื่อฮาร์ดแวร์ส่งค่าการหมุนสัมพัทธ์</dd>
+     <dt><kbd>MIDI feedback</kbd></dt><dd>เลือก Output ได้เมื่อคอนโทรลเลอร์รองรับรับค่ากลับ; ปิดไว้ได้หากไม่ต้องการส่ง BPM กลับ</dd>
+    </dl>
+    <p class="gtip"><b>หากไม่พบอุปกรณ์</b>ตรวจว่าเชื่อม Bluetooth MIDI สำเร็จและเบราว์เซอร์อนุญาต Web MIDI แล้วกดเชื่อมต่ออีกครั้ง · บน iPhone ให้เปิดผ่าน MIDIWeb Browser ตามที่แอปแจ้ง · กด <kbd>ลบ</kbd> ข้างคำสั่งเพื่อยกเลิกผังปุ่ม</p>
    </article>
 
    <!-- pan and cables -->
@@ -3158,18 +3284,34 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const openPresets=tab=>{
   closeM("menu");
   $("pName").value=st.presetName;$("pMetCount").textContent=st.metPads.length;
-  showTab(tab||"send");renderMine();openM("pmodal");
+  showTab(tab||"send");renderMine();openM("pmodal");refreshPresetSampleSize();
  };
  const closePresets=()=>closeM("pmodal");
  const showTab=t=>{
   [...$("ptabs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===t));
   document.querySelectorAll("#pmodal .ppane").forEach(p=>p.classList.toggle("on",p.dataset.pane===t));
+  if(t==="send")refreshPresetSampleSize();
  };
  [...$("ptabs").children].forEach(b=>b.onclick=()=>showTab(b.dataset.p));
  $("presetBtn").onclick=()=>openPresets();
  $("pName").addEventListener("change",e=>{st.presetName=e.target.value.trim().slice(0,60);save()});
 
-	 async function collectLoopAssets(){const assets=[];let total=0;for(const l of loopLanes()){const cfg=st.loop.lanes[l.id];if(!cfg?.sampleName)continue;const raw=await idb.get(loopSampleKey(l.id));if(!raw)throw new Error("ไม่พบไฟล์ sample ของแทร็ก "+loopLaneName(l.id)+" ในเครื่อง");const bytes=raw instanceof Uint8Array?raw:new Uint8Array(raw);total+=bytes.byteLength;if(total>25*1024*1024)throw new Error("sample รวมกันเกิน 25 MB · ส่งแยกไฟล์หรือเอา sample บางแทร็กออกก่อน");assets.push({id:l.id,name:cfg.sampleName,type:"application/octet-stream",size:bytes.byteLength,chunks:Math.ceil(bytes.byteLength/(256*1024)),bytes})}return assets}
+	 const PRESET_SAMPLE_LIMIT=25*1024*1024;let presetSampleRefreshToken=0;
+	 async function refreshPresetSampleSize(){
+	  const token=++presetSampleRefreshToken,box=$("pSampleMeter"),fill=$("pSampleFill"),sizeText=$("pSampleSize"),info=$("pSampleInfo"),note=$("pSampleNote"),bar=box.querySelector('[role="meter"]');
+	  if(!$("pmodal").classList.contains("show")||!document.querySelector('#pmodal .ppane[data-pane="send"]').classList.contains("on"))return;
+	  box.dataset.state="loading";sizeText.textContent="กำลังคำนวณ…";info.textContent="กำลังอ่านไฟล์ในเครื่อง";note.textContent="";fill.style.width="0%";bar.setAttribute("aria-valuenow","0");
+	  try{
+	   const samples=loopLanes().filter(l=>st.loop.lanes[l.id]?.sampleName).map(l=>({id:l.id,name:st.loop.lanes[l.id].sampleName}));let total=0,found=0;const missing=[];
+	   for(const sample of samples){const raw=await idb.get(loopSampleKey(sample.id));if(token!==presetSampleRefreshToken)return;if(!raw){missing.push(sample.name);continue}total+=raw.byteLength;found++}
+	   if(token!==presetSampleRefreshToken)return;
+	   const over=total>PRESET_SAMPLE_LIMIT,percent=Math.min(100,total/PRESET_SAMPLE_LIMIT*100),mb=(total/1024/1024).toFixed(2),remaining=Math.max(0,(PRESET_SAMPLE_LIMIT-total)/1024/1024).toFixed(2);
+	   box.dataset.state=over?"over":missing.length?"missing":"ready";sizeText.textContent=mb+" / 25 MB"+(over?" · เกิน":"");fill.style.width=percent+"%";bar.setAttribute("aria-valuenow",String(Math.min(PRESET_SAMPLE_LIMIT,total)));
+	   info.textContent=samples.length?(missing.length?"พบ "+found+"/"+samples.length+" ไฟล์ · ขาด "+missing.length:samples.length+" ไฟล์ · เหลือ "+remaining+" MB"):"ไม่มี Sample แนบอยู่กับ Loop";
+	   note.textContent=over?"เกินขีดจำกัด 25 MB · ลดขนาดหรือนำ Sample บางแทร็กออกก่อนสร้างรหัส":missing.length?"ไม่พบไฟล์ในเครื่อง: "+missing.slice(0,3).join(", ")+(missing.length>3?" และอีก "+(missing.length-3)+" ไฟล์":""):samples.length?"คำนวณจากไฟล์ Sample ที่แนบอยู่กับ Loop":"เมื่อเพิ่ม Sample ตัวเลขจะแสดงที่นี่อัตโนมัติ";
+	  }catch(e){if(token!==presetSampleRefreshToken)return;box.dataset.state="error";sizeText.textContent="ตรวจขนาดไม่ได้";info.textContent="ลองปิดแล้วเปิดหน้าพรีเซ็ทอีกครั้ง";note.textContent="อ่านข้อมูล Sample จากเครื่องไม่สำเร็จ"}
+	 }
+	 async function collectLoopAssets(){const assets=[];let total=0;for(const l of loopLanes()){const cfg=st.loop.lanes[l.id];if(!cfg?.sampleName)continue;const raw=await idb.get(loopSampleKey(l.id));if(!raw)throw new Error("ไม่พบไฟล์ sample ของแทร็ก "+loopLaneName(l.id)+" ในเครื่อง");const bytes=raw instanceof Uint8Array?raw:new Uint8Array(raw);total+=bytes.byteLength;if(total>PRESET_SAMPLE_LIMIT)throw new Error("sample รวมกันเกิน 25 MB · ลดขนาดหรือเอา sample บางแทร็กออกก่อน");assets.push({id:l.id,name:cfg.sampleName,type:"application/octet-stream",size:bytes.byteLength,chunks:Math.ceil(bytes.byteLength/(256*1024)),bytes})}return assets}
 	 let sentCode="";
 	 $("pSend").onclick=async()=>{
 	  if(!st.metPads.length&&!st.loop?.patternOrder?.length){status("pSendStatus","ไม่มีการ์ดเมโทรนอม หรือแพตเทิร์น Loop ให้แชร์","err");return}
@@ -3240,10 +3382,11 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 async function presetAssetBytes(p){const result={};for(const a of p.assets||[]){if(p.assetBytes?.[a.id]){result[a.id]=new Uint8Array(p.assetBytes[a.id]);continue}if(!p.code)throw new Error("ไฟล์นี้ไม่มีข้อมูล sample "+a.name);const bytes=new Uint8Array(a.size);for(let i=0;i<a.chunks;i++){const r=await fetch("/api/presets/"+p.code+"/assets/"+encodeURIComponent(a.id)+"/"+i);if(!r.ok)throw new Error("ดาวน์โหลด sample "+a.name+" ไม่สำเร็จ");const part=new Uint8Array(await r.arrayBuffer());bytes.set(part,i*256*1024)}if(bytes.byteLength!==a.size)throw new Error("ขนาด sample ไม่ครบ: "+a.name);result[a.id]=bytes}return result}
 	 async function applyPreset(p,{metPads=true,loop=true}={}){
 	  if(metPads){if(met.src&&met.on)metStop();met.src=null;met.liveBpm=null;if(p.metPads?.length)st.metPads=clone(p.metPads);if(p.settings)Object.assign(st,{bpm:p.settings.bpm,metSig:p.settings.metSig,metSound:p.settings.metSound,metVol:p.settings.metVol,subVol:p.settings.subVol,subSound:p.settings.subSound||st.subSound,metSub:p.settings.metSub,metAccent:p.settings.metAccent,metFlash:p.settings.metFlash,countBars:p.settings.countBars,countKeep:p.settings.countKeep})}
-	  if(loop&&p.loop){if(loop.playing||loop.starting)stopLoop();const bytes=await presetAssetBytes(p);st.loop=cleanLoop(p.loop);for(const id of Object.keys(loop.graph?.lanes||{})){if(!st.loop.lanes[id]){const node=loop.graph.lanes[id];Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(_){}});delete loop.graph.lanes[id]}}loop.sampleBuffers={};loop.sampleCtx=actx;for(const l of loopLanes()){const asset=(p.assets||[]).find(a=>a.id===l.id),data=bytes[l.id];if(data&&asset){await idb.put(loopSampleKey(l.id),data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength));st.loop.lanes[l.id].sampleName=asset.name}else if(st.loop.lanes[l.id].sampleName&&!await idb.get(loopSampleKey(l.id))){st.loop.lanes[l.id].sampleName=""}}loopEnsureGraph();renderLoopUI()}
-	  st.presetName=p.name||st.presetName;page=0;st.mode=metPads?"met":(loop&&p.loop?"loop":"met");
-	  save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();
-	 };
+  if(loop&&p.loop){if(loop.playing||loop.starting)stopLoop();const bytes=await presetAssetBytes(p);st.loop=cleanLoop(p.loop);for(const id of Object.keys(loop.graph?.lanes||{})){if(!st.loop.lanes[id]){const node=loop.graph.lanes[id];Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(_){}});delete loop.graph.lanes[id]}}loop.sampleBuffers={};loop.sampleCtx=actx;for(const l of loopLanes()){const asset=(p.assets||[]).find(a=>a.id===l.id),data=bytes[l.id];if(data&&asset){await idb.put(loopSampleKey(l.id),data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength));st.loop.lanes[l.id].sampleName=asset.name}else if(st.loop.lanes[l.id].sampleName&&!await idb.get(loopSampleKey(l.id))){st.loop.lanes[l.id].sampleName=""}}loopEnsureGraph();renderLoopUI()}
+  st.presetName=p.name||st.presetName;page=0;st.mode=metPads?"met":(loop&&p.loop?"loop":"met");
+  save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();
+  refreshPresetSampleSize();
+ };
 	 $("pApply").onclick=async()=>{
 	  if(!pending)return;const opt={metPads:$("ckMet").checked,loop:$("ckLoop").checked};if(!opt.metPads&&!opt.loop){toast("เลือกเมโทรนอม หรือ Loop อย่างน้อยหนึ่งอย่าง");return}
 	  const btn=$("pApply");btn.disabled=true;try{status("pLoadStatus","กำลังโหลดข้อมูลพรีเซ็ท…");await applyPreset(pending,opt);closePresets();toast("โหลดพรีเซ็ท “"+pending.name+"” แล้ว")}catch(e){status("pLoadStatus",e.message,"err")}finally{btn.disabled=false}
@@ -3548,7 +3691,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  st.loop.patternOrder.forEach(k=>{const p=st.loop.patterns[k];if(p&&!p.steps[id])p.steps[id]=Array(LOOP_STEPS).fill(false)});
 	  if(actx)loopEnsureGraph();save();renderLoopUI();renderLoopMixer();toast("เพิ่มแทร็ก "+name+" แล้ว");return id;
 	 }
-		 async function deleteLoopLane(id){if(!loopLaneDef(id))return;if(loop.playing||loop.starting){toast("หยุด Loop ก่อนลบแทร็ก");return}if(!confirm("ลบแทร็ก "+loopLaneName(id)+" และ sample ที่แนบไว้ใช่ไหม?"))return;if(loop.auditionLane===id)stopLoopAudition();try{await idb.del(loopSampleKey(id))}catch(e){}delete st.loop.lanes[id];delete loop.sampleBuffers[id];st.loop.extraLanes=st.loop.extraLanes.filter(l=>l.id!==id);if(LOOP_LANES.some(l=>l.id===id)){st.loop.hiddenLanes=st.loop.hiddenLanes||[];if(!st.loop.hiddenLanes.includes(id))st.loop.hiddenLanes.push(id)}st.loop.patternOrder.forEach(k=>{delete st.loop.patterns[k]?.steps[id]});const node=loop.graph?.lanes[id];if(node)Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(e){}});if(loop.graph?.lanes)delete loop.graph.lanes[id];if(loopFxLane===id)loopFxLane=null;save();renderLoopUI();renderLoopMixer();toast("ลบแทร็กแล้ว");return true}
+	 async function deleteLoopLane(id){if(!loopLaneDef(id))return;if(loop.playing||loop.starting){toast("หยุด Loop ก่อนลบแทร็ก");return}if(!confirm("ลบแทร็ก "+loopLaneName(id)+" และ sample ที่แนบไว้ใช่ไหม?"))return;if(loop.auditionLane===id)stopLoopAudition();try{await idb.del(loopSampleKey(id))}catch(e){}delete st.loop.lanes[id];delete loop.sampleBuffers[id];st.loop.extraLanes=st.loop.extraLanes.filter(l=>l.id!==id);if(LOOP_LANES.some(l=>l.id===id)){st.loop.hiddenLanes=st.loop.hiddenLanes||[];if(!st.loop.hiddenLanes.includes(id))st.loop.hiddenLanes.push(id)}st.loop.patternOrder.forEach(k=>{delete st.loop.patterns[k]?.steps[id]});const node=loop.graph?.lanes[id];if(node)Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(e){}});if(loop.graph?.lanes)delete loop.graph.lanes[id];if(loopFxLane===id)loopFxLane=null;save();renderLoopUI();renderLoopMixer();refreshPresetSampleSize();toast("ลบแทร็กแล้ว");return true}
 		 $("loopAddLane").onclick=addLoopLane;
  /* loop card editor: same flow as the metronome pad editor (name · colour · delete · duplicate) */
 	 let lcKey=null,lcColor="amber",lcRes=32;
@@ -3591,7 +3734,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  save();closeM("lnmodal");renderLoopGrid();renderLoopMixer();if(loopFxLane===lnId&&$("loopLaneFxModal").classList.contains("show"))paintLoopLaneFx();toast("บันทึกแทร็กแล้ว");
 	 };
 	 $("lnSampleLoad").onclick=()=>{if(!lnId)return;$("loopSampleFile").dataset.lane=lnId;$("loopSampleFile").click()};
-	 $("lnSampleClear").onclick=async()=>{const id=lnId,cfg=id&&st.loop.lanes[id];if(!cfg)return;try{await idb.del(loopSampleKey(id))}catch(e){}cfg.sampleName="";delete loop.sampleBuffers[id];save();$("lnSampleName").textContent="เสียงในตัว (สังเคราะห์)";$("lnSampleClear").hidden=true;renderLoopGrid();renderLoopMixer();toast("กลับไปใช้เสียงในตัวแล้ว")};
+	 $("lnSampleClear").onclick=async()=>{const id=lnId,cfg=id&&st.loop.lanes[id];if(!cfg)return;try{await idb.del(loopSampleKey(id))}catch(e){}cfg.sampleName="";delete loop.sampleBuffers[id];save();$("lnSampleName").textContent="เสียงในตัว (สังเคราะห์)";$("lnSampleClear").hidden=true;renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();toast("กลับไปใช้เสียงในตัวแล้ว")};
 	 $("lnTry").onclick=()=>{if(lnId)loopAudition(lnId)};
 	 $("lnEq").onclick=()=>{const id=lnId;if(!id)return;closeM("lnmodal");openLoopLaneFx(id)};
 	 $("lnDelete").onclick=async()=>{const id=lnId;if(id&&await deleteLoopLane(id))closeM("lnmodal")};
@@ -3637,7 +3780,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 		 function loopPatternHits(k){const p=st.loop.patterns[k];return loopLanes().reduce((n,l)=>n+(p.steps[l.id]?.slice(0,st.loop.bars*LOOP_TICKS_PER_BAR).filter(Boolean).length||0),0)}
  function renderLoopTempoSlots(){
   const box=$("loopTempoSlots");if(!box)return;box.innerHTML="";box.classList.toggle("editing",loopTempoEditMode);
-  st.loop.tempoSlots.forEach((slot,i)=>{const card=el("div","loop-tempo-card"+(st.loop.bpm===slot.bpm?" on":"")),pick=el("button","","");card.dataset.index=String(i);pick.type="button";pick.className="tempo-pick";pick.dataset.index=String(i);pick.setAttribute("aria-label",(loopTempoEditMode?"แก้ BPM ":"เลือก ")+slot.bpm+" BPM");pick.onclick=()=>{if(loopTempoSuppressClick){loopTempoSuppressClick=false;return}if(loopTempoEditMode){openLoopTempoEditor(i);return}st.loop.bpm=slot.bpm;save();renderLoopUI()};pick.onkeydown=e=>{if(!loopTempoEditMode||!["ArrowLeft","ArrowUp","ArrowRight","ArrowDown"].includes(e.key))return;e.preventDefault();moveLoopTempoSlot(i,i+(["ArrowRight","ArrowDown"].includes(e.key)?1:-1))};
+  st.loop.tempoSlots.forEach((slot,i)=>{const card=el("div","loop-tempo-card"+(st.loop.bpm===slot.bpm?" on":"")),pick=el("button","","");card.dataset.index=String(i);pick.type="button";pick.className="tempo-pick";pick.dataset.index=String(i);pick.setAttribute("aria-label",(loopTempoEditMode?"แก้ BPM ":"เลือก ")+slot.bpm+" BPM");pick.onclick=()=>{if(loopTempoSuppressClick){loopTempoSuppressClick=false;return}if(loopTempoEditMode){openLoopTempoEditor(i);return}setLoopBpm(slot.bpm);save();renderLoopUI()};pick.onkeydown=e=>{if(!loopTempoEditMode||!["ArrowLeft","ArrowUp","ArrowRight","ArrowDown"].includes(e.key))return;e.preventDefault();moveLoopTempoSlot(i,i+(["ArrowRight","ArrowDown"].includes(e.key)?1:-1))};
       const val=el("b","",slot.bpm);pick.append(val);pick.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;text-align:center";card.append(pick);if(loopTempoEditMode){const grip=el("button","tempo-drag-handle","⋮");grip.type="button";grip.title="ลากเพื่อเรียง";grip.setAttribute("aria-label","ลากเพื่อเรียงช่อง "+slot.bpm+" BPM");card.append(grip)}box.append(card);
   });
   const add=el("button","loop-tempo-card add","＋");add.type="button";add.title="เพิ่มช่องความเร็ว";add.setAttribute("aria-label","เพิ่มช่องความเร็ว");add.onclick=()=>openLoopTempoEditor(-1);box.append(add)
@@ -3812,8 +3955,115 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 $("loopLaneFxModal").addEventListener("click",e=>{if(e.target===e.currentTarget||e.target.closest("[data-close]"))stopLoopAudition()});
 	 const openLoopMixer=()=>openMixer("loop");
  
-		 $("loopPlay").onclick=toggleLoop;$("loopEditorPlay").onclick=toggleLoop;$("loopRestart").onclick=restartLoop;$("loopMixer").onclick=openLoopMixer;$("loopEditorMixer").onclick=openLoopMixer;$("loopBack").onclick=closeLoopEditor;
-	 $("loopAddPattern").onclick=addLoopPattern;
+			 $("loopPlay").onclick=toggleLoop;$("loopEditorPlay").onclick=toggleLoop;$("loopRestart").onclick=restartLoop;$("loopMixer").onclick=openLoopMixer;$("loopEditorMixer").onclick=openLoopMixer;$("loopBack").onclick=closeLoopEditor;
+			 const MIDI_MAP_KEY="bananacue_midi_map_v1";
+			 let midiAccess=null,midiPendingAction=null;
+			 let midiMappings=(()=>{try{const v=JSON.parse(localStorage.getItem(MIDI_MAP_KEY)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(_){return{}}})();
+				 const midiCCDown=new Map();
+				 let midiCalibrationPending=0,midiCalLiveValues={1:null,2:null};
+				 const MIDI_SETTINGS_KEY="bananacue_midi_settings_v1";
+				 let midiSettings=(()=>{try{const v=JSON.parse(localStorage.getItem(MIDI_SETTINGS_KEY)||"{}");return{tempoMode:v.tempoMode==="relative"?"relative":"absolute",bpmStep:[1,2,5,10].includes(+v.bpmStep)?+v.bpmStep:1,outputId:typeof v.outputId==="string"?v.outputId:"",calibration:v.calibration&&typeof v.calibration==="object"?v.calibration:null}}catch(_){return{tempoMode:"absolute",bpmStep:1,outputId:"",calibration:null}}})();
+				 function midiSettingsSave(){try{localStorage.setItem(MIDI_SETTINGS_KEY,JSON.stringify(midiSettings))}catch(_){midiMapStatus("บันทึกการตั้งค่า MIDI ไม่ได้","err")}}
+				 const midiInputLabel=input=>[input.manufacturer,input.name].filter(Boolean).join(" ")||"MIDI controller";
+				 function midiMapSave(){try{localStorage.setItem(MIDI_MAP_KEY,JSON.stringify(midiMappings))}catch(_){midiMapStatus("บันทึกผังปุ่มไม่ได้ · ตรวจพื้นที่จัดเก็บในเบราว์เซอร์","err")}}
+				 function midiMapStatus(text,type=""){const node=$("midiMapStatus");node.textContent=text;node.classList.toggle("ok",type==="ok");node.classList.toggle("err",type==="err")}
+			 function midiTargets(){return[{id:"loop.toggle",label:"เล่น / หยุด Loop"},{id:"loop.restart",label:"เริ่มใหม่ Loop"},{id:"loop.bpmDown",label:"ลด BPM"},{id:"loop.bpmUp",label:"เพิ่ม BPM"},{id:"loop.bpmKnob",label:"Knob BPM (CC)"},...st.loop.patternOrder.map(key=>({id:"loop.pattern:"+key,label:"เลือก · "+(st.loop.patternNames[key]||key),patternKey:key}))]}
+			 function midiBindingText(binding){if(!binding)return"ยังไม่ได้ผูกปุ่ม";return(binding.deviceName||"MIDI controller")+" · Ch "+binding.channel+" · "+(binding.type==="note"?"Note ":"CC ")+binding.number}
+			 function midiCalibrationBindingKey(binding){return binding?[binding.deviceId||"",binding.deviceName||"",binding.channel,binding.number].join("|"):""}
+				 function midiTempoCalibration(){const c=midiSettings.calibration,b=midiMappings["loop.bpmKnob"];if(!c||!b||c.bindingKey!==midiCalibrationBindingKey(b))return null;const cc1=+c.cc1,cc2=+c.cc2,bpm1=+c.bpm1,bpm2=+c.bpm2;if(![cc1,cc2,bpm1,bpm2].every(Number.isFinite)||cc1<0||cc1>127||cc2<0||cc2>127||bpm1<30||bpm1>300||bpm2<30||bpm2>300||cc1===cc2||bpm1===bpm2)return null;return{cc1,cc2,bpm1,bpm2}}
+				 function midiBpmFromCC(value){const c=midiTempoCalibration();return c?clamp(Math.round(c.bpm1+(value-c.cc1)*(c.bpm2-c.bpm1)/(c.cc2-c.cc1)),30,300):clamp(Math.round(30+value*270/127),30,300)}
+				 function midiCCFromBpm(bpm){const c=midiTempoCalibration();return c?clamp(Math.round(c.cc1+(bpm-c.bpm1)*(c.cc2-c.cc1)/(c.bpm2-c.bpm1)),0,127):clamp(Math.round((bpm-30)*127/270),0,127)}
+				 function paintMidiCalibrationUI(){const binding=midiMappings["loop.bpmKnob"],c=midiSettings.calibration,same=!!(c&&binding&&c.bindingKey===midiCalibrationBindingKey(binding));for(const i of [1,2]){const saved=same&&Number.isFinite(+c["cc"+i])&&Number.isFinite(+c["bpm"+i]),live=midiCalLiveValues[i];if(saved){$("midiCalBpm"+i).value=String(c["bpm"+i]);$("midiCalSaved"+i).textContent="บันทึกแล้ว · "+c["bpm"+i]+" BPM = CC "+c["cc"+i]}else{$("midiCalSaved"+i).textContent="ยังไม่บันทึก"}$("midiCalValue"+i).textContent=live===null?(midiCalibrationPending===i?"กำลังฟัง CC…":"ยังไม่ได้ฟัง CC"):"ค่า CC ล่าสุด: "+live;$("midiCalSave"+i).disabled=live===null;$("midiCalListen"+i).disabled=!midiAccess||!binding||binding.type!=="cc"}const active=midiTempoCalibration();$("midiCalStatus").textContent=active?"กำลังใช้การปรับเทียบ 2 จุด · ค่าเข้าและ feedback อิงสเกลฮาร์ดแวร์":"ยังใช้สเกลทั่วไป 30–300 BPM · จับและบันทึก CC ให้ครบ 2 จุดเพื่อปรับเทียบ"}
+				 function refreshMidiOutputs(){const select=$("midiOutputSelect"),outputs=[...(midiAccess?.outputs?.values()||[])].filter(output=>output.state==="connected");select.replaceChildren(new Option("ปิด MIDI feedback",""));outputs.forEach(output=>select.add(new Option(midiInputLabel(output),output.id)));select.value=outputs.some(output=>output.id===midiSettings.outputId)?midiSettings.outputId:""}
+				 function sendMidiTempoFeedback(){if(midiSettings.tempoMode!=="absolute")return;const binding=midiMappings["loop.bpmKnob"],output=[...(midiAccess?.outputs?.values()||[])].find(item=>item.id===midiSettings.outputId&&item.state==="connected");if(!binding||binding.type!=="cc"||!output||typeof output.send!=="function")return;const cc=midiCCFromBpm(st.loop.bpm),hardwareBpm=midiBpmFromCC(cc);try{output.send([0xb0+(binding.channel-1),binding.number,cc]);if(hardwareBpm!==st.loop.bpm){st.loop.bpm=hardwareBpm;saveSoon();$("loopTempoReadout").textContent=String(hardwareBpm);renderLoopTempoSlots()}}catch(error){console.warn("MIDI BPM feedback failed",error)}}
+			 function renderMidiMapActions(){
+		  const box=$("midiMapActions"),targets=midiTargets(),valid=new Set(targets.map(target=>target.id));let removed=false;
+		  Object.keys(midiMappings).forEach(id=>{if(id.startsWith("loop.pattern:")&&!valid.has(id)){delete midiMappings[id];removed=true}});if(removed)midiMapSave();
+		  box.replaceChildren();
+		  targets.forEach(target=>{
+		   const row=el("div","midi-map-action"),title=el("b","",target.label),detail=el("small","",midiBindingText(midiMappings[target.id])),buttons=el("span","midi-map-buttons");
+		   const learn=el("button","learn",midiPendingAction===target.id?"กดปุ่ม…":"เรียนรู้");learn.type="button";learn.disabled=!midiAccess;
+		   learn.onclick=()=>{if(!midiAccess){midiMapStatus("กด “เชื่อมต่อ MIDI” ก่อน","err");return}if(!$("midiInputSelect").value){midiMapStatus("เลือกอุปกรณ์ MIDI ก่อนเรียนรู้","err");return}midiPendingAction=target.id;renderMidiMapActions();midiMapStatus("กำลังเรียนรู้ “"+target.label+"” · กดปุ่มบนคอนโทรลเลอร์")};
+		   const clear=el("button","","ลบ");clear.type="button";clear.disabled=!midiMappings[target.id];clear.onclick=()=>{delete midiMappings[target.id];midiCCDown.delete(target.id);if(target.id==="loop.bpmKnob"){midiSettings.calibration=null;midiSettingsSave();paintMidiCalibrationUI()}midiMapSave();renderMidiMapActions();midiMapStatus("ลบผังปุ่มแล้ว","ok")};
+		   buttons.append(learn,clear);row.append(title,detail,buttons);box.append(row)
+		  })
+		 }
+			 function refreshMidiInputs(){
+			  if(!midiAccess)return;midiCCDown.clear();refreshMidiOutputs();const select=$("midiInputSelect"),previous=select.value,inputs=[...midiAccess.inputs.values()].filter(input=>input.state==="connected");
+		  select.replaceChildren(new Option("ทุกอุปกรณ์", "*"));
+		  inputs.forEach(input=>{select.add(new Option(midiInputLabel(input),input.id));input.onmidimessage=event=>handleMidiInput(event,input)});
+		  select.value=[...select.options].some(option=>option.value===previous)?previous:"*";
+		  renderMidiMapActions();if(!inputs.length)midiMapStatus("ยังไม่พบ MIDI input · เชื่อมต่อ Bluetooth MIDI แล้วลองรีเฟรชรายการ","err");else midiMapStatus("พบ MIDI input "+inputs.length+" รายการ","ok")
+		 }
+		 async function connectMidiInputs(){
+		  if(!navigator.requestMIDIAccess){midiMapStatus("เบราว์เซอร์นี้ไม่มี Web MIDI · เปิด Banana Cue ผ่าน MIDIWeb Browser บน iPhone","err");return}
+		  try{unlockAudio();midiAccess=await navigator.requestMIDIAccess({sysex:false});midiAccess.onstatechange=refreshMidiInputs;refreshMidiInputs();if(midiAccess.inputs.size)midiMapStatus("เชื่อมต่อ MIDI แล้ว · เลือกอุปกรณ์แล้วกดเรียนรู้","ok");else midiMapStatus("อนุญาต MIDI แล้ว · เชื่อมต่อคอนโทรลเลอร์ Bluetooth MIDI ก่อน","err")}
+		  catch(error){console.warn("Web MIDI access failed",error);midiMapStatus("ขอสิทธิ์ MIDI ไม่สำเร็จ · ตรวจการอนุญาตของ MIDIWeb Browser","err")}
+		 }
+		 function decodeMidiMessage(event){
+		  const data=event.data;if(!data||data.length<3)return null;const command=data[0]&0xf0,channel=(data[0]&0x0f)+1,number=data[1],value=data[2];
+		  if(command===0x90)return value?{type:"note",edge:"press",channel,number,value}:{type:"note",edge:"release",channel,number,value};
+		  if(command===0x80)return{type:"note",edge:"release",channel,number,value};
+		  if(command===0xb0)return{type:"cc",channel,number,value};return null
+		 }
+		 function sameMidiDevice(binding,input){return binding.deviceId===input.id||(!binding.deviceId&&binding.deviceName===midiInputLabel(input))||(binding.deviceName===midiInputLabel(input)&&binding.manufacturer===(input.manufacturer||""))}
+		 function midiActionConflict(next){return Object.entries(midiMappings).some(([id,b])=>id!==next.actionId&&b.deviceId===next.deviceId&&b.type===next.type&&b.channel===next.channel&&b.number===next.number)}
+			 function captureMidiBinding(actionId,input,message){
+			  const binding={actionId,patternKey:actionId.startsWith("loop.pattern:")?actionId.slice("loop.pattern:".length):null,type:message.type,channel:message.channel,number:message.number,deviceId:input.id,deviceName:midiInputLabel(input),manufacturer:input.manufacturer||"",threshold:64};
+			  if(actionId==="loop.bpmKnob"&&message.type!=="cc"){midiMapStatus("Knob BPM ต้องส่ง MIDI CC · หมุน knob แล้วลองเรียนรู้อีกครั้ง","err");return}
+			  if(midiActionConflict(binding)){midiMapStatus("ปุ่มนี้ถูกผูกกับคำสั่งอื่นแล้ว · ลบผังเดิมหรือกดปุ่มอื่น","err");return}
+			  midiMappings[actionId]=binding;if(actionId==="loop.bpmKnob"){midiSettings.calibration=null;midiSettingsSave();paintMidiCalibrationUI()}midiMapSave();midiPendingAction=null;renderMidiMapActions();midiMapStatus("บันทึกแล้ว · "+midiBindingText(binding),"ok")
+			 }
+			 function runMidiLoopAction(binding){
+			  if(!hasPerm("loop")){toast("คีย์นี้ยังไม่ได้เปิดสิทธิ์ Loop");return}
+			  if(binding.actionId==="loop.toggle"){
+			   if(!loop.playing&&!loop.starting){if(dataOpen())closeData();if(!loopViewOpen)openLoopView()}
+			   toggleLoop();return
+			  }
+			  if(binding.actionId==="loop.restart"){restartLoop();return}
+			  if(binding.actionId==="loop.bpmDown"){setLoopBpm(st.loop.bpm-midiSettings.bpmStep,{feedback:false});return}
+			  if(binding.actionId==="loop.bpmUp"){setLoopBpm(st.loop.bpm+midiSettings.bpmStep,{feedback:false});return}
+			  const key=binding.patternKey;if(!key||!st.loop.patternOrder.includes(key)){renderMidiMapActions();return}
+			  if(dataOpen())closeData();if(!loopViewOpen)openLoopView();if(loopEditorOpen)closeLoopEditor();chooseLoopPattern(key)
+			 }
+			 function handleMidiInput(event,input){
+			  const message=decodeMidiMessage(event);if(!message)return;
+			  const selected=$("midiInputSelect").value;if(midiPendingAction&&(selected==="*"||selected===input.id)){
+			   if((message.type==="note"&&message.edge==="press")||message.type==="cc"){captureMidiBinding(midiPendingAction,input,message);return}
+			  }
+			  for(const binding of Object.values(midiMappings)){
+			   if(binding.type!==message.type||binding.channel!==message.channel||binding.number!==message.number||!sameMidiDevice(binding,input))continue;
+			   if(binding.actionId==="loop.bpmKnob"){
+			    if(!hasPerm("loop")){toast("คีย์นี้ยังไม่ได้เปิดสิทธิ์ Loop");continue}
+			    if(message.type!=="cc")continue;
+			    if(midiCalibrationPending){const point=midiCalibrationPending;midiCalLiveValues[point]=message.value;$("midiCalValue"+point).textContent="ค่า CC ล่าสุด: "+message.value;$("midiCalSave"+point).disabled=false;return}
+			    if(midiSettings.tempoMode==="absolute"){const bpm=midiBpmFromCC(message.value);if(bpm!==st.loop.bpm)setLoopBpm(bpm,{feedback:false})}
+			    else if(message.value!==0&&message.value!==64){const bpm=st.loop.bpm+(message.value<=63?1:-1)*midiSettings.bpmStep;setLoopBpm(bpm,{feedback:false})}
+			    continue
+			   }
+			   if(message.type==="note"){if(message.edge==="press")runMidiLoopAction(binding);continue}
+		   const active=message.value>=(binding.threshold||64),wasActive=midiCCDown.get(binding.actionId)||false;
+		   if(active&&!wasActive)runMidiLoopAction(binding);midiCCDown.set(binding.actionId,active)
+		  }
+		 }
+		 $("midiConnect").onclick=connectMidiInputs;
+		 $("midiBluetooth").onclick=()=>{const bridge=window.midiweb;if(typeof bridge?.openBluetoothMIDI==="function"){try{bridge.openBluetoothMIDI();midiMapStatus("เรียกหน้าตั้งค่า Bluetooth MIDI แล้ว · เชื่อมอุปกรณ์แล้วกลับมากด “เชื่อมต่อ MIDI”","ok")}catch(error){console.warn("Bluetooth MIDI bridge failed",error);midiMapStatus("เปิดหน้าตั้งค่าไม่ได้ · เชื่อมต่อจาก MIDIWeb Browser แล้วลองใหม่","err")}}else midiMapStatus("เปิด Bluetooth MIDI จาก MIDIWeb Browser หรือเชื่อมผ่าน midimittr แล้วกลับมากด “เชื่อมต่อ MIDI”")};
+		 $("midiMapBtn").onclick=()=>{closeM("menu");renderMidiMapActions();paintMidiCalibrationUI();openM("midiMapModal")};
+		 $("midiMapModal").addEventListener("click",event=>{if(event.target===$("midiMapModal")||event.target.closest("[data-close]")){midiPendingAction=null;midiCalibrationPending=0;midiCalLiveValues={1:null,2:null};renderMidiMapActions();paintMidiCalibrationUI()}});
+		 $("midiInputSelect").onchange=()=>{midiPendingAction=null;renderMidiMapActions();midiMapStatus("เลือกอุปกรณ์แล้ว · กด “เรียนรู้” ข้างคำสั่งที่ต้องการ")};
+				 const refreshMidiTempoHint=()=>{$("midiTempoHint").textContent=midiSettings.tempoMode==="absolute"?"Absolute: ก่อนปรับเทียบใช้สเกล CC 0–127 = 30–300 BPM · feedback ส่งจากแอปและอาจ snap ตามขั้น BPM ที่ฮาร์ดแวร์รับได้":"Relative: CC 1–63 เพิ่ม, 65–127 ลด · 0/64 ไม่ทำงาน · ใช้ step ที่เลือก";$("midiCalibration").hidden=midiSettings.tempoMode!=="absolute";paintMidiCalibrationUI()};
+			 $("midiTempoMode").value=midiSettings.tempoMode;$("midiBpmStep").value=String(midiSettings.bpmStep);refreshMidiTempoHint();
+			 $("midiTempoMode").onchange=()=>{midiSettings.tempoMode=$("midiTempoMode").value==="relative"?"relative":"absolute";midiSettingsSave();refreshMidiTempoHint();if(midiSettings.tempoMode==="absolute")sendMidiTempoFeedback()};
+			 $("midiBpmStep").onchange=()=>{midiSettings.bpmStep=[1,2,5,10].includes(+$("midiBpmStep").value)?+$("midiBpmStep").value:1;midiSettingsSave()};
+				 $("midiOutputSelect").onchange=()=>{midiSettings.outputId=$("midiOutputSelect").value;midiSettingsSave();sendMidiTempoFeedback()};
+
+function listenMidiCalibrationPoint(point){const binding=midiMappings["loop.bpmKnob"];if(!midiAccess||!binding||binding.type!=="cc"){midiMapStatus("เชื่อมต่อ MIDI และเรียนรู้ Knob BPM (CC) ก่อน","err");return}midiCalibrationPending=point;midiCalLiveValues[point]=null;$("midiCalValue"+point).textContent="กำลังฟัง CC…";$("midiCalSave"+point).disabled=true;midiMapStatus("ตั้งฮาร์ดแวร์เป็น "+$("midiCalBpm"+point).value+" BPM แล้วหมุน knob จนถึงค่านั้น จากนั้นกดบันทึก CC")}
+function saveMidiCalibrationPoint(point){const binding=midiMappings["loop.bpmKnob"],cc=midiCalLiveValues[point],bpm=+$("midiCalBpm"+point).value;if(!binding||binding.type!=="cc"||cc===null||!Number.isFinite(bpm)||bpm<30||bpm>300){midiMapStatus("ไม่มีค่า CC หรือ BPM ไม่ถูกต้อง · ฟัง CC แล้วตรวจค่า 30–300 BPM","err");return}const key=midiCalibrationBindingKey(binding),other=point===1?2:1,old=midiSettings.calibration;if(old&&old.bindingKey===key&&old["bpm"+other]!==undefined&&(Number(old["bpm"+other])===Math.round(bpm)||Number(old["cc"+other])===cc)){midiMapStatus("จุดที่ "+point+" ต้องใช้ทั้ง BPM และ CC ต่างจากอีกจุด","err");return}let c=old;if(!c||c.bindingKey!==key)c={bindingKey:key};c["cc"+point]=cc;c["bpm"+point]=Math.round(bpm);midiSettings.calibration=c;midiSettingsSave();midiCalibrationPending=0;midiCalLiveValues[point]=null;paintMidiCalibrationUI();const active=midiTempoCalibration();midiMapStatus(active?"ปรับเทียบ 2 จุดแล้ว · "+c.bpm1+" BPM ↔ CC "+c.cc1+" · "+c.bpm2+" BPM ↔ CC "+c.cc2:"บันทึกจุด "+point+" แล้ว · ทำอีกจุดด้วย BPM ที่ต่างกัน","ok")}
+$("midiCalListen1").onclick=()=>listenMidiCalibrationPoint(1);$("midiCalListen2").onclick=()=>listenMidiCalibrationPoint(2);$("midiCalSave1").onclick=()=>saveMidiCalibrationPoint(1);$("midiCalSave2").onclick=()=>saveMidiCalibrationPoint(2);
+$("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPending=0;midiCalLiveValues={1:null,2:null};midiSettingsSave();paintMidiCalibrationUI();midiMapStatus("ล้างการปรับเทียบแล้ว · กลับไปใช้สเกล CC 30–300 BPM","ok")};
+
+		 renderMidiMapActions();
+		 $("loopAddPattern").onclick=addLoopPattern;
 	 $("loopEditToggle").onclick=()=>{if(loopEditorOpen)closeLoopEditor();loopEditMode=!loopEditMode;const b=$("loopEditToggle");b.classList.toggle("on",loopEditMode);b.setAttribute("aria-pressed",String(loopEditMode));b.innerHTML=loopEditMode?'✓<span class="lb"> เสร็จ</span>':'✎<span class="lb"> แก้ไข</span>';b.title=loopEditMode?"เสร็จสิ้นการแก้ไข Loop":"แก้ไข Loop";loopTempoEditMode=loopEditMode;renderLoopPatternButtons();renderLoopTempoSlots();if(loopEditMode)toast("แตะการ์ดเพื่อแก้ step ชื่อ สี · แตะ BPM เพื่อแก้ · ลากเพื่อเรียง")};
  const setLoopGrid=v=>{st.loop.grid=LOOP_GRIDS.includes(v)?v:"4x3";loopPage=0;save();renderLoopUI()};
  $("loopSettingsGrid").onchange=()=>setLoopGrid($("loopSettingsGrid").value);
@@ -3825,7 +4075,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  $("loopBars").onchange=e=>setLoopBars(e.target.value);$("loopSettingsBars").onchange=e=>setLoopBars(e.target.value);
  $("loopPagePrev").onclick=()=>{loopPage=Math.max(0,loopPage-1);renderLoopPatternButtons()};$("loopPageNext").onclick=()=>{loopPage=Math.min(Math.ceil(st.loop.patternOrder.length/loopPageSize())-1,loopPage+1);renderLoopPatternButtons()};
  window.addEventListener("resize",()=>{if(loopViewOpen)renderLoopPatternButtons()});
-  const setLoopBpm=v=>{st.loop.bpm=clamp(Math.round(v),30,300);saveSoon();$("loopTempoReadout").textContent=String(st.loop.bpm);renderLoopTempoSlots()};
+  const setLoopBpm=(v,{feedback=true}={})=>{st.loop.bpm=clamp(Math.round(v),30,300);saveSoon();$("loopTempoReadout").textContent=String(st.loop.bpm);renderLoopTempoSlots();if(feedback)sendMidiTempoFeedback()};
  hold($("loopBpmDown"),()=>setLoopBpm(st.loop.bpm-1));
   hold($("loopBpmUp"),()=>setLoopBpm(st.loop.bpm+1));
 	 $("loopTapTempo").onclick=()=>{const v=tapTempo(loop.taps),b=$("loopTapTempo");b.classList.add("tap");setTimeout(()=>b.classList.remove("tap"),110);if(v)setLoopBpm(v)};
@@ -3843,7 +4093,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 $("loopSampleConfirm").onclick=async()=>{
 	  if(!hasPerm("loop"))return;
 	  const p=pendingLoopSample;if(!p)return;const btn=$("loopSampleConfirm");btn.disabled=true;
-	  try{let buf=p.buffer;if(p.ctx!==actx){if(!actx)throw new Error("audio context unavailable");buf=await decode(p.bytes.slice(0));p.ctx=actx;p.buffer=buf}if(!hasPerm("loop"))return;await idb.put(loopSampleKey(p.id),p.bytes);const cfg=st.loop.lanes[p.id];cfg.sampleName=p.name;loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=buf;save();renderLoopGrid();renderLoopMixer();if(lnId===p.id&&$("lnmodal").classList.contains("show")){$("lnSampleName").textContent=p.name;$("lnSampleClear").hidden=false}stopLoopSamplePreview();pendingLoopSample=null;closeM("loopSamplePreviewModal");toast("แทรก "+p.name+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
+	  try{let buf=p.buffer;if(p.ctx!==actx){if(!actx)throw new Error("audio context unavailable");buf=await decode(p.bytes.slice(0));p.ctx=actx;p.buffer=buf}if(!hasPerm("loop"))return;await idb.put(loopSampleKey(p.id),p.bytes);const cfg=st.loop.lanes[p.id];cfg.sampleName=p.name;loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=buf;save();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();if(lnId===p.id&&$("lnmodal").classList.contains("show")){$("lnSampleName").textContent=p.name;$("lnSampleClear").hidden=false}stopLoopSamplePreview();pendingLoopSample=null;closeM("loopSamplePreviewModal");toast("แทรก "+p.name+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
 	  catch(err){toast(err?.name==="QuotaExceededError"?"พื้นที่เก็บไฟล์ในเครื่องไม่พอ":"บันทึก sample ไม่สำเร็จ · sample เดิมยังอยู่")}
 	  finally{btn.disabled=false}
 	 };
@@ -4242,18 +4492,17 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   fixCur();
   const box=$("dList"),sl=box.scrollLeft;box.innerHTML="";$("dview").classList.toggle("dedit",dEditing);
   D.tracks.forEach((t,i)=>{
-   const cur=i===D.cur,b=el("div","dcard"+(cur?" cur":"")+(i===D.cur+1?" nxt":"")+(i===dp.queued?" queued":""));b.setAttribute("role","button");b.tabIndex=0;
+   const cur=i===D.cur,b=el("div","dcard"+(cur?" cur":"")+(i===D.cur+1?" nxt":"")+(i===dp.queued?" queued":""));b.dataset.trackId=t.id;b.setAttribute("role","button");b.tabIndex=0;
    if(cur&&dp.pk){const k=el("canvas");miniWave(k,dp.pk[t.clickCh===1?0:1]);b.append(k)}
    const st_=cur?curState(t):i===D.cur+1?"ถัดไป":i===dp.queued?"แตะอีกครั้ง":"";
-   const k=el("span","k"),num=el("span","",pad2(i+1)),state=el("em","",st_),settings=el("button","tset","⚙");
-   settings.type="button";settings.setAttribute("aria-label","ตั้งค่าเพลง "+t.title);settings.title="ตั้งค่าเพลง";settings.onclick=e=>{e.stopPropagation();openTrackSet(i)};k.append(num,state,settings);
+   const k=el("span","k"),grip=el("button","d-drag-handle","⠿"),num=el("span","",pad2(i+1)),state=el("em","",st_),settings=el("button","tset","⚙");
+   grip.type="button";grip.setAttribute("aria-label","ลากเพื่อเรียงเพลง "+t.title);grip.title="กดค้างแล้วลากเพื่อเรียงเพลง";grip.onpointerdown=e=>{if(!dEditing)return;e.stopPropagation();startDataTrackDrag(e,t.id)};grip.onclick=e=>e.stopPropagation();
+   settings.type="button";settings.setAttribute("aria-label","ตั้งค่าเพลง "+t.title);settings.title="ตั้งค่าเพลง";settings.onclick=e=>{e.stopPropagation();openTrackSet(i)};k.append(grip,num,state,settings);
    const del=el("button","del","✕");del.setAttribute("aria-label","ลบ "+t.title);del.onclick=e=>{e.stopPropagation();delTrack(i)};
-   const ml=el("button","mvl","‹"),mr=el("button","mvr","›");
-   ml.onclick=e=>{e.stopPropagation();moveTrack(i,-1)};mr.onclick=e=>{e.stopPropagation();moveTrack(i,1)};
    const meta=el("small","",[t.bpm?t.bpm+" BPM":"— BPM",t.key||"",fmtMS(t.dur)].filter(Boolean).join(" · "));
    meta.append(el("span","voltag","VOL "+Math.round(clamp(+t.vol||0,0,1.5)*100)+"%"));
-   b.append(k,el("b","ti",t.title),meta,del,ml,mr);
-   b.onclick=()=>pickTrack(i);
+   b.append(k,el("b","ti",t.title),meta,del);
+   b.onclick=()=>{if(!dTrackSuppressClick)pickTrack(i)};
    box.append(b);
   });
   if(!D.tracks.length){const e=el("button","dempty");e.append(document.createTextNode("แตะเพื่อเพิ่มไฟล์ดาต้า"),el("small","","MP3 / WAV / M4A สเตอริโอ · ข้างหนึ่งคลิก ข้างหนึ่งเพลง · เก็บไว้ในเครื่อง ใช้ได้แม้ไม่มีเน็ต"));e.onclick=()=>$("dFile").click();box.append(e)}
@@ -4333,10 +4582,38 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   idb.del(t.id).catch(()=>{});renderData();
   if(DT()&&!dp.buf)loadTrack(D.cur);
  }
- function moveTrack(i,d){
-  const j=i+d;if(j<0||j>=D.tracks.length)return;
-  const cur=DT();[D.tracks[i],D.tracks[j]]=[D.tracks[j],D.tracks[i]];D.cur=D.tracks.indexOf(cur);save();renderData();
+ function moveTrack(from,to){
+  if(from<0||from>=D.tracks.length||to<0||to>=D.tracks.length||from===to)return;
+  const cur=DT(),queued=dp.queued>=0?D.tracks[dp.queued]:null,[track]=D.tracks.splice(from,1);D.tracks.splice(to,0,track);D.cur=D.tracks.indexOf(cur);dp.queued=queued?D.tracks.indexOf(queued):-1;save();renderData();
  }
+ let dTrackDrag=null,dTrackSuppressClick=false;
+ function startDataTrackDrag(e,id){
+  if(!dEditing||!e.isPrimary||(e.button!==undefined&&e.button!==0)||dTrackDrag)return;
+  e.preventDefault();e.currentTarget.setPointerCapture?.(e.pointerId);dTrackDrag={id,targetId:id,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false,raf:0,lift:null,lastX:e.clientX,lastY:e.clientY};
+ }
+ function paintDataTrackTarget(x,y){
+  if(!dTrackDrag)return;const box=$("dList");box.querySelectorAll(".drop-target").forEach(n=>n.classList.remove("drop-target"));
+  const target=document.elementFromPoint(x,y)?.closest(".dcard[data-track-id]");
+  if(target&&box.contains(target)){dTrackDrag.targetId=target.dataset.trackId;target.classList.add("drop-target")}else dTrackDrag.targetId=null;
+ }
+ function dataTrackAutoScroll(){
+  if(!dTrackDrag?.moved)return;const drag=dTrackDrag,box=$("dList"),r=box.getBoundingClientRect(),x=drag.lastX,y=drag.lastY,band=42;
+  if(y>=r.top&&y<=r.bottom&&x>=r.left&&x<=r.right){let dx=0;if(x<r.left+band)dx=-Math.max(2,Math.ceil((r.left+band-x)*.2));else if(x>r.right-band)dx=Math.max(2,Math.ceil((x-(r.right-band))*.2));if(dx){const before=box.scrollLeft;box.scrollLeft=clamp(before+dx,0,box.scrollWidth-box.clientWidth);if(box.scrollLeft!==before)paintDataTrackTarget(x,y);drag.raf=requestAnimationFrame(dataTrackAutoScroll);return}}
+  drag.raf=0;
+ }
+ document.addEventListener("pointermove",e=>{
+  const drag=dTrackDrag;if(!drag||e.pointerId!==drag.pointerId)return;drag.lastX=e.clientX;drag.lastY=e.clientY;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+  if(!drag.moved){drag.moved=true;dTrackSuppressClick=true;const source=[...$("dList").querySelectorAll(".dcard[data-track-id]")].find(n=>n.dataset.trackId===drag.id);if(source){source.classList.add("dragging");drag.lift=liftCardGhost(source,e.clientX,e.clientY)}}
+  moveCardGhost(drag.lift,e.clientX,e.clientY);paintDataTrackTarget(e.clientX,e.clientY);
+  const r=$("dList").getBoundingClientRect();if((e.clientX<r.left+42||e.clientX>r.right-42)&&!drag.raf)drag.raf=requestAnimationFrame(dataTrackAutoScroll);else if(drag.raf&&e.clientX>=r.left+42&&e.clientX<=r.right-42){cancelAnimationFrame(drag.raf);drag.raf=0}
+ });
+ function finishDataTrackDrag(commit){
+  if(!dTrackDrag)return;const drag=dTrackDrag;dTrackDrag=null;if(drag.raf)cancelAnimationFrame(drag.raf);removeCardGhost(drag.lift);$("dList").querySelectorAll(".dragging,.drop-target").forEach(n=>n.classList.remove("dragging","drop-target"));
+  if(commit&&drag.moved){const from=D.tracks.findIndex(t=>t.id===drag.id),to=D.tracks.findIndex(t=>t.id===drag.targetId);if(from>=0&&to>=0&&from!==to)moveTrack(from,to);setTimeout(()=>{dTrackSuppressClick=false},180)}else dTrackSuppressClick=false;
+ }
+ document.addEventListener("pointerup",e=>{if(dTrackDrag&&e.pointerId===dTrackDrag.pointerId)finishDataTrackDrag(true)});
+ document.addEventListener("pointercancel",e=>{if(dTrackDrag&&e.pointerId===dTrackDrag.pointerId)finishDataTrackDrag(false)});
  async function importFiles(files){
   unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
   try{navigator.storage?.persist?.()}catch(e){}
@@ -4483,7 +4760,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  $("slHealth").onclick=e=>{e.stopPropagation();openMixer("main")};
  paintAudioHealth();
  $("dMenu").onclick=()=>{paintInstall();renderLoopUI();openM("menu")};
- $("dEdit").onclick=()=>{dEditing=!dEditing;$("dEdit").classList.toggle("on",dEditing);$("dEdit").querySelector("small").textContent=dEditing?"เสร็จ":"แก้ไข";renderData();if(dEditing)toast("แตะเพลงเพื่อแก้ชื่อ/BPM/คีย์ · ‹ › เรียงลำดับ · ✕ ลบ")};
+ $("dEdit").onclick=()=>{dEditing=!dEditing;$("dEdit").classList.toggle("on",dEditing);$("dEdit").querySelector("small").textContent=dEditing?"เสร็จ":"แก้ไข";renderData();if(dEditing)toast("แตะเพลงเพื่อแก้ไข · กดค้าง ⠿ แล้วลากเพื่อเรียง · ✕ ลบ")};
  $("dPlay").onclick=()=>dp.playing||dp.wantPlay?dPause():dPlay();
  $("dStop").onclick=()=>dStop();
  $("dFade").onclick=dFade;
@@ -4570,7 +4847,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 
  /* ---------- key authentication, permissions and cloud sync ---------- */
 	 /* ---------- user guide: topic list → detail ---------- */
-	 const GUIDE_KEY="bananacue_guide_v5",GUIDE_PERM={loop:"loop",data:"data",met:"metronome"};
+	 const GUIDE_KEY="bananacue_guide_v5",GUIDE_PERM={loop:"loop",data:"data",met:"metronome",midi:"loop"};
 	 const gArts=[...$("guideBody").querySelectorAll("article")],guideAllowed=g=>!GUIDE_PERM[g]||hasPerm(GUIDE_PERM[g]);
 	 let guideTab="loop";
 	 [["KICK","#ffd60a",[0,8]],["SNARE","#ff6b6b",[4,12]],["C-HAT","#5bd6a0",[0,2,4,6,8,10,12,14]]].forEach(([n,k,on])=>{
@@ -4679,7 +4956,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 function mergeCloudState(raw,{deleted=[]}={}){if(!raw||typeof raw!=="object")return;const localData=st.data,localTrack=st.mix?.track,remote=migrateSnd(clone(raw));delete remote.data;if(remote.mix&&typeof remote.mix==="object")delete remote.mix.track;const cur=met.src,at=st.metPads.indexOf(cur);Object.assign(st,remote);if(at>=0)relinkCard(cur,at);if(!SND_OK.includes(st.metSound))st.metSound="pro";for(const key of deleted){if(key==="mix.met"){if(st.mix)delete st.mix.met}else delete st[key]}st.data=localData;if(!st.mix)st.mix={};if(localTrack)st.mix.track=localTrack;save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();renderMine();paintDataT()}
  async function sha256Hex(bytes){const buf=bytes instanceof ArrayBuffer?bytes:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);const hash=await crypto.subtle.digest("SHA-256",buf);return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("")}
  const activeLoopSamples=()=>loopLanes().filter(l=>st.loop.lanes[l.id]?.sampleName).map(l=>({id:l.id,name:st.loop.lanes[l.id].sampleName,key:loopSampleKey(l.id)}));
- async function uploadLoopAsset(sample,bytes,remote){const size=bytes.byteLength,sha256=await sha256Hex(bytes),chunkBytes=256*1024,chunks=Math.ceil(size/chunkBytes);if(size<1||size>25*1024*1024)throw new Error("sample ต้องมีขนาดไม่เกิน 25 MB");if(remote&&remote.size===size&&remote.sha256===sha256&&remote.name===sample.name)return;
+ async function uploadLoopAsset(sample,bytes,remote){const size=bytes.byteLength,sha256=await sha256Hex(bytes),chunkBytes=256*1024,chunks=Math.ceil(size/chunkBytes);if(size<1||size>PRESET_SAMPLE_LIMIT)throw new Error("sample ต้องมีขนาดไม่เกิน 25 MB");if(remote&&remote.size===size&&remote.sha256===sha256&&remote.name===sample.name)return;
   await authFetch("assets/"+encodeURIComponent(sample.id),{method:"PUT",body:JSON.stringify({name:sample.name,size,sha256})});
   for(let i=0;i<chunks;i++){const part=bytes.slice(i*chunkBytes,Math.min(size,(i+1)*chunkBytes));await authFetch("assets/"+encodeURIComponent(sample.id)+"/"+i,{method:"PUT",headers:{"content-type":"application/octet-stream"},body:part})}
   await authFetch("assets/"+encodeURIComponent(sample.id)+"/complete",{method:"POST",body:"{}"});
@@ -4687,7 +4964,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  async function downloadLoopAsset(remote,sample){const chunkBytes=256*1024,out=new Uint8Array(remote.size);for(let i=0;i<remote.chunks;i++){const {res}=await authFetch("assets/"+encodeURIComponent(remote.id)+"/"+i);const part=new Uint8Array(await res.arrayBuffer());out.set(part,i*chunkBytes)}if(out.byteLength!==remote.size||await sha256Hex(out)!==remote.sha256)throw new Error("ตรวจความถูกต้อง sample "+remote.name+" ไม่ผ่าน");await idb.put(sample.key,out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength));st.loop.lanes[sample.id].sampleName=remote.name;delete loop.sampleBuffers[sample.id];save()}
  async function syncLoopAssets(remoteAssets=[]){if(!hasPerm("loop"))return;const samples=activeLoopSamples(),byId=new Map(remoteAssets.map(a=>[a.id,a]));
   for(const sample of samples){const remote=byId.get(sample.id),local=await idb.get(sample.key).catch(()=>null);if(remote&&remote.complete!==false){if(!local||await sha256Hex(local)!==remote.sha256||st.loop.lanes[sample.id].sampleName!==remote.name)await downloadLoopAsset(remote,sample);byId.delete(sample.id)}else if(local){await uploadLoopAsset(sample,local,remote);byId.delete(sample.id)}}
-  const active=new Set(samples.map(x=>x.id));for(const asset of byId.values())if(!active.has(asset.id))await authFetch("assets/"+encodeURIComponent(asset.id),{method:"DELETE"});
+  const active=new Set(samples.map(x=>x.id));for(const asset of byId.values())if(!active.has(asset.id))await authFetch("assets/"+encodeURIComponent(asset.id),{method:"DELETE"});refreshPresetSampleSize();
  }
 	 async function pushCloudState(retries=1){
 	  if(!hasStatePerm()||authOffline)return;
@@ -4708,20 +4985,30 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  catch(e){if(e.status===401)showKeyGate("เซสชันนี้ถูกย้ายหรือยกเลิก · กรุณากรอกคีย์ใหม่");else if(!navigator.onLine||e instanceof TypeError)restoreOfflineProfile();else toast(e.message||"ซิงก์ไม่สำเร็จ")}
 	  finally{syncBusy=false}
 	 }
- $("keyGateForm").addEventListener("submit",async e=>{e.preventDefault();const key=$("keyGateInput").value.trim();if(!key){$("keyGate").classList.add("has-error");return}authSetBusy(true);try{const {body}=await authFetch("login",{method:"POST",body:JSON.stringify({key,deviceId,deviceLabel:navigator.userAgent.includes("iPhone")?"iPhone":"อุปกรณ์ที่ลงชื่อเข้าใช้"})});cloudRevision=0;lastPushed="";unlockApp(body.profile);await authSyncCycle(true);renderLoopUI();toast("เข้าสู่ระบบแล้ว · ข้อมูล Data ยังคงอยู่ในเครื่องนี้")}catch(err){if(err.status===401)showKeyGate("คีย์ไม่ถูกต้องหรือถูกยกเลิก");else toast(err.message||"เข้าสู่ระบบไม่ได้ · ตรวจอินเทอร์เน็ต")}finally{authSetBusy(false)}});
+ $("keyGateForm").addEventListener("submit",async e=>{e.preventDefault();const key=$("keyGateInput").value.trim();if(!key){$("keyGate").classList.add("has-error");return}authSetBusy(true);try{const {body}=await authFetch("login",{method:"POST",body:JSON.stringify({key,deviceId,deviceLabel:navigator.userAgent.includes("iPhone")?"iPhone":"อุปกรณ์ที่ลงชื่อเข้าใช้"})});cloudRevision=0;lastPushed="";unlockApp(body.profile);await authSyncCycle(true);renderLoopUI();toast("เข้าสู่ระบบแล้ว · ข้อมูล Data ยังคงอยู่ในเครื่องนี้")}catch(err){if(err.status===401)showKeyGate(err.message||"คีย์ไม่ถูกต้องหรือถูกยกเลิก");else toast(err.message||"เข้าสู่ระบบไม่ได้ · ตรวจอินเทอร์เน็ต")}finally{authSetBusy(false)}});
  $("keyLogout").onclick=async()=>{try{await authFetch("logout",{method:"POST",body:"{}"})}catch(_){}showKeyGate()};
+ function keyExpiryLocal(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16):""}
+ let keyPresenceTimer=0,keyPresenceBusy=false;
+ async function refreshKeyPresence(){
+  if(keyPresenceBusy||!authProfile?.owner||!navigator.onLine||!$("keyManagerModal").classList.contains("show"))return;keyPresenceBusy=true;
+  try{const {body}=await authFetch("keys/presence"),byId=new Map(body.keys.map(item=>[item.id,!!item.online]));$("keyList").querySelectorAll(".key-online-dot").forEach(dot=>{if(!byId.has(dot.dataset.keyId))return;const online=byId.get(dot.dataset.keyId);dot.classList.toggle("online",online);dot.classList.toggle("offline",!online);dot.setAttribute("aria-label",online?"ออนไลน์":"ออฟไลน์")})}catch(_){}finally{keyPresenceBusy=false}
+ }
+ function startKeyPresencePolling(){clearInterval(keyPresenceTimer);keyPresenceTimer=setInterval(()=>{if(!$("keyManagerModal").classList.contains("show")){clearInterval(keyPresenceTimer);keyPresenceTimer=0;return}refreshKeyPresence()},SYNC_INTERVAL)}
+ new MutationObserver(()=>{if(!$("keyManagerModal").classList.contains("show")&&keyPresenceTimer){clearInterval(keyPresenceTimer);keyPresenceTimer=0}}).observe($("keyManagerModal"),{attributes:true,attributeFilter:["class"]});
  async function renderKeyManager({keepCreated=false}={}){
   if(!authProfile?.owner)return;
   const box=$("keyList");box.innerHTML="กำลังโหลด…";if(!keepCreated)$("keyCreated").hidden=true;
   try{
    const {body}=await authFetch("keys");box.innerHTML="";
    for(const info of body.keys){
-    const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input");name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");
-    head.append(name,el("small","",info.owner?"OWNER":info.active?"ใช้อยู่: "+(info.device||"อุปกรณ์"):"ว่าง"));
+    const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input"),dot=el("span","key-online-dot"+(info.online?" online":" offline"));name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");dot.dataset.keyId=info.id;dot.setAttribute("role","img");dot.setAttribute("aria-label",info.online?"ออนไลน์":"ออฟไลน์");
+    head.append(name,dot);if(info.owner)head.append(el("small","","OWNER"));
     const rights=el("div","key-row-rights");
     for(const [perm,label] of Object.entries(PERM_LABELS)){const l=el("label"),cb=el("input");cb.type="checkbox";cb.checked=info.owner||info.permissions?.[perm]===true;cb.disabled=info.owner;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));rights.append(l)}
+    let expiry=null,expiryLabel=null,secretRow=null;
     if(!info.owner){
-     const secretRow=el("div","key-secret-row");
+     expiryLabel=el("label","key-row-expiry");const expiryText=el("span","","วันหมดอายุ · เว้นว่างเพื่อไม่หมดอายุ");expiry=el("input");expiry.type="datetime-local";expiry.value=keyExpiryLocal(info.expiresAt);expiry.setAttribute("aria-label","วันและเวลาหมดอายุของคีย์");expiryLabel.append(expiryText,expiry);
+     secretRow=el("div","key-secret-row");
      if(info.key){
       const secret=el("code","", "••••••••"),reveal=el("button","","แสดง"),copyBtn=el("button","","คัดลอก");let shown=false;
       reveal.type=copyBtn.type="button";reveal.onclick=()=>{shown=!shown;secret.textContent=shown?info.key:"••••••••";reveal.textContent=shown?"ซ่อน":"แสดง"};copyBtn.onclick=()=>copy(info.key);secretRow.append(secret,reveal,copyBtn);
@@ -4729,19 +5016,19 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
       secretRow.append(el("small","key-legacy-note","คีย์เดิมกู้คืนไม่ได้จากข้อมูลที่มี"));
       const rotate=el("button","","ออกคีย์ใหม่");rotate.type="button";rotate.onclick=async()=>{if(!confirm("คีย์เดิมนี้กู้คืนไม่ได้ การออกคีย์ใหม่จะทำให้คีย์เดิมใช้เข้าสู่ระบบไม่ได้ และอุปกรณ์ที่ใช้อยู่ต้องกรอกคีย์ใหม่ ยืนยันหรือไม่?"))return;try{const {body:rotated}=await authFetch("keys/"+encodeURIComponent(info.id)+"/rotate",{method:"POST"});$("keyCreatedValue").textContent=rotated.key;$("keyCreated").hidden=false;await renderKeyManager({keepCreated:true});toast("ออกคีย์ใหม่แล้ว · คัดลอกคีย์ใหม่ให้ผู้ใช้") }catch(err){toast(err.message)}};secretRow.append(rotate);
      }
-     row.append(secretRow);
     }
     const actions=el("div","key-row-actions"),saveBtn=el("button","","บันทึก"),delBtn=el("button","danger","ลบ");saveBtn.type=delBtn.type="button";saveBtn.disabled=info.owner;
-    saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions})});toast("บันทึกสิทธิ์คีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};
+    saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const expiresAt=expiry?.value?new Date(expiry.value).toISOString():null;await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions,expiresAt})});toast("บันทึกคีย์และวันหมดอายุแล้ว");renderKeyManager()}catch(err){toast(err.message)}};
     delBtn.disabled=info.owner;delBtn.onclick=async()=>{if(!confirm("ลบคีย์ “"+info.name+"” และข้อมูล cloud ของคีย์นี้ใช่ไหม?"))return;try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"DELETE"});toast("ลบคีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};
-    actions.append(saveBtn,delBtn);row.append(head,rights,actions);box.append(row);
+    actions.append(saveBtn,delBtn);row.append(head,actions,rights);if(expiryLabel)row.append(expiryLabel);if(secretRow)row.append(secretRow);box.append(row);
    }
    if(!body.keys.length)box.append(el("p","hint","ยังไม่มีคีย์ผู้ใช้"));
   }catch(err){box.textContent=err.message}
  }
  const keyCreateRights=$("keyCreateRights");Object.entries(PERM_LABELS).forEach(([perm,label])=>{const l=el("label","key-right"),cb=el("input");cb.type="checkbox";cb.checked=true;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));keyCreateRights.append(l)});
- $("keyCreateForm").addEventListener("submit",async e=>{e.preventDefault();if(!authProfile?.owner)return;const name=$("keyCreateName").value.trim(),custom=$("keyCreateValue").value.trim(),permissions={};keyCreateRights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const {body}=await authFetch("keys",{method:"POST",body:JSON.stringify({name,key:custom||undefined,permissions})});$("keyCreatedValue").textContent=body.key;$("keyCreated").hidden=false;$("keyCreateName").value="";$("keyCreateValue").value="";toast("สร้างคีย์แล้ว · ดูหรือคัดลอกได้จากรายการ") ;renderKeyManager({keepCreated:true})}catch(err){toast(err.message)}});
- $("keyCopyCreated").onclick=()=>copy($("keyCreatedValue").textContent);$("keyManageBtn").onclick=()=>{closeM("menu");renderKeyManager();openM("keyManagerModal")};
+ $("keyCreateForm").addEventListener("submit",async e=>{e.preventDefault();if(!authProfile?.owner)return;const name=$("keyCreateName").value.trim(),custom=$("keyCreateValue").value.trim(),permissions={};keyCreateRights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const duration=$("keyCreateExpiry").value;let expiresAt=null;if(duration==="custom"){const at=Date.parse($("keyCreateExpiryCustom").value);if(!Number.isFinite(at)||at<=Date.now())throw new Error("กำหนดวันหมดอายุในอนาคต");expiresAt=new Date(at).toISOString()}else if(duration!=="never")expiresAt=new Date(Date.now()+Number(duration)).toISOString();const {body}=await authFetch("keys",{method:"POST",body:JSON.stringify({name,key:custom||undefined,permissions,expiresAt})});$("keyCreatedValue").textContent=body.key;$("keyCreated").hidden=false;$("keyCreateName").value="";$("keyCreateValue").value="";$("keyCreateExpiry").value="never";$("keyCreateExpiryCustomWrap").hidden=true;$("keyCreateExpiryCustom").value="";toast("สร้างคีย์แล้ว · ดูหรือคัดลอกได้จากรายการ");renderKeyManager({keepCreated:true})}catch(err){toast(err.message)}});
+ $("keyCopyCreated").onclick=()=>copy($("keyCreatedValue").textContent);$("keyManageBtn").onclick=()=>{closeM("menu");renderKeyManager();openM("keyManagerModal");startKeyPresencePolling()};
+ $("keyCreateExpiry").onchange=()=>{$("keyCreateExpiryCustomWrap").hidden=$("keyCreateExpiry").value!=="custom"};
  document.addEventListener("click",e=>{const target=e.target.closest("#presetBtn,#menuBtn,[data-m='met'],[data-m='loop'],[data-m='data']");if(!target)return;const p=target.id==="presetBtn"?"presets":target.id==="menuBtn"?"settings":target.dataset.m==="met"?"metronome":target.dataset.m;if(!hasPerm(p)){e.preventDefault();e.stopImmediatePropagation();toast("คีย์นี้ยังไม่ได้รับสิทธิ์ "+(PERM_LABELS[p]||p));return}},{capture:true});
  $("keyGate").hidden=false;authSyncCycle(true);syncTimer=setInterval(()=>authSyncCycle(false),SYNC_INTERVAL);window.addEventListener("online",()=>authSyncCycle(false));
  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{});

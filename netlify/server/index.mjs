@@ -73,9 +73,14 @@ function mergeProjectedState(current, incoming) {
   for (const [key, value] of Object.entries(incoming || {})) out[key] = key === "mix" ? { ...(out.mix || {}), ...value } : value;
   delete out.data; if (out.mix) delete out.mix.track; return out;
 }
+const keyOnline = record => {
+  const last = Date.parse(record.lastSeenAt || ""), expiry = record.expiresAt ? Date.parse(record.expiresAt) : Infinity;
+  return !!record.activeSessionHash && Number.isFinite(last) && last <= Date.now() + 10000 && Date.now() - last < 70000 && expiry > Date.now();
+};
 const publicKeyInfo = record => ({ id: record.id, name: record.name, owner: !!record.owner,
   permissions: record.owner ? { ...ALL_PERMISSIONS } : cleanPermissions(record.permissions),
-  active: !!record.activeSessionHash, device: record.activeDeviceLabel || "", createdAt: record.createdAt });
+  active: !!record.activeSessionHash, online: keyOnline(record), expiresAt: record.expiresAt || null,
+  device: record.activeDeviceLabel || "", createdAt: record.createdAt });
 const assetPrefix = accountId => `asset:${accountId}:`;
 const sessionCookie = (token, req, clear = false) => {
   const secure = new URL(req.url).protocol === "https:" ? "; Secure" : "";
@@ -123,6 +128,11 @@ async function sessionContext(req) {
   if (!session || session.expiresAt < Date.now()) return null;
   const record = await keyStore.get(keyBlob(session.keyHash), { type: "json" });
   if (!record || record.revokedAt || record.activeSessionHash !== tokenHash) return null;
+  if (record.expiresAt && (!Number.isFinite(Date.parse(record.expiresAt)) || Date.parse(record.expiresAt) <= Date.now())) {
+    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = ""; record.lastSeenAt = null;
+    await keyStore.setJSON(keyBlob(record.keyHash), record);
+    return null;
+  }
   return { tokenHash, session, record };
 }
 async function ownerContext(req) {
@@ -169,10 +179,11 @@ async function handleAuth(req, parts) {
     const keyHash = await hashText(rawKey);
     const record = await keyStore.get(keyBlob(keyHash), { type: "json" });
     if (!record || record.revokedAt) return json({ error: "คีย์ไม่ถูกต้อง" }, 401);
+    if (record.expiresAt && (!Number.isFinite(Date.parse(record.expiresAt)) || Date.parse(record.expiresAt) <= Date.now())) return json({ error: "คีย์นี้หมดอายุแล้ว" }, 401);
     const token = randomToken(32), tokenHash = await hashText(token), expiresAt = Date.now() + 30 * 24 * 60 * 60 * 1000;
     record.activeSessionHash = tokenHash; record.activeDeviceId = deviceId;
     record.activeDeviceLabel = deviceLabel.slice(0, 60) || "อุปกรณ์ที่ลงชื่อเข้าใช้";
-    record.lastLoginAt = new Date().toISOString();
+    record.lastLoginAt = new Date().toISOString(); record.lastSeenAt = record.lastLoginAt;
     await keyStore.setJSON(keyBlob(keyHash), record);
     await sessionStore.setJSON(`session:${tokenHash}`, { keyHash, accountId: record.accountId, deviceId, expiresAt });
     const headers = { "set-cookie": sessionCookie(token, req) };
@@ -182,7 +193,7 @@ async function handleAuth(req, parts) {
   if (route[0] === "logout" && route.length === 1 && method === "POST") {
     const ctx = await sessionContext(req);
     if (ctx) {
-      ctx.record.activeSessionHash = null; ctx.record.activeDeviceId = ""; ctx.record.activeDeviceLabel = "";
+      ctx.record.activeSessionHash = null; ctx.record.activeDeviceId = ""; ctx.record.activeDeviceLabel = ""; ctx.record.lastSeenAt = null;
       await keyStore.setJSON(keyBlob(ctx.record.keyHash), ctx.record);
       await sessionStore.delete(`session:${ctx.tokenHash}`);
     }
@@ -194,7 +205,16 @@ async function handleAuth(req, parts) {
   const accountId = ctx.record.accountId;
 
   if (route[0] === "profile" && route.length === 1 && method === "GET") {
+    ctx.record.lastSeenAt = new Date().toISOString();
+    await keyStore.setJSON(keyBlob(ctx.record.keyHash), ctx.record);
     return json({ profile: publicKeyInfo(ctx.record) });
+  }
+
+  if (route[0] === "keys" && route.length === 2 && route[1] === "presence" && method === "GET") {
+    if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
+    const listing = await keyStore.list({ prefix: "key:" });
+    const rows = await Promise.all(listing.blobs.map(x => keyStore.get(x.key, { type: "json" })));
+    return json({ keys: rows.filter(x => x && !x.revokedAt).map(record => ({ id: record.id, online: keyOnline(record) })) });
   }
 
   if (route[0] === "keys" && route.length === 1 && method === "GET") {
@@ -209,6 +229,13 @@ async function handleAuth(req, parts) {
     const parsed = await readJson(req, 4096); if (parsed.error) return parsed.error;
     const name = str(parsed.value?.name, 60);
     if (!name) return json({ error: "กรุณาตั้งชื่อคีย์" }, 400);
+    let expiresAt = null;
+    if (parsed.value?.expiresAt !== undefined && parsed.value.expiresAt !== null && parsed.value.expiresAt !== "") {
+      if (typeof parsed.value.expiresAt !== "string") return json({ error: "วันหมดอายุไม่ถูกต้อง" }, 400);
+      const expiration = Date.parse(parsed.value.expiresAt);
+      if (!Number.isFinite(expiration) || expiration <= Date.now()) return json({ error: "วันหมดอายุต้องเป็นเวลาในอนาคต" }, 400);
+      expiresAt = new Date(expiration).toISOString();
+    }
     let plaintext = str(parsed.value?.key, 80), hash = "";
     if (plaintext && (!/^[a-z0-9_-]{1,80}$/i.test(plaintext))) return json({ error: "คีย์กำหนดเองต้องมี 1–80 ตัว ใช้ได้เฉพาะตัวอักษร ตัวเลข _ และ -" }, 400);
     if (plaintext) {
@@ -225,7 +252,7 @@ async function handleAuth(req, parts) {
     let keyCipher; try { keyCipher = await encryptKey(plaintext); } catch { return json({ error: "เข้ารหัสคีย์ไม่สำเร็จ · ตรวจค่ากุญแจเซิร์ฟเวอร์" }, 503); }
     const id = randomToken(12), record = { id, accountId: randomToken(16), keyHash: hash, name,
       owner: false, permissions: cleanPermissions(parsed.value?.permissions), createdAt: new Date().toISOString(),
-      activeSessionHash: null, activeDeviceId: "", activeDeviceLabel: "", keyCipher };
+      activeSessionHash: null, activeDeviceId: "", activeDeviceLabel: "", lastSeenAt: null, expiresAt, keyCipher };
     await keyStore.setJSON(keyBlob(hash), record); await keyStore.setJSON(`id:${id}`, { keyHash: hash });
     return json({ key: plaintext, keyInfo: publicKeyInfo(record) }, 201);
   }
@@ -237,7 +264,7 @@ async function handleAuth(req, parts) {
     let keyCipher; try { keyCipher = await encryptKey(plaintext); } catch { return json({ error: "เข้ารหัสคีย์ไม่สำเร็จ · ตรวจค่ากุญแจเซิร์ฟเวอร์" }, 503); }
     const oldHash = record.keyHash, oldSessionHash = record.activeSessionHash;
     record.keyHash = newHash; record.keyCipher = keyCipher;
-    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = "";
+    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = ""; record.lastSeenAt = null;
     await keyStore.setJSON(keyBlob(newHash), record);
     await keyStore.setJSON(`id:${record.id}`, { keyHash: newHash });
     await keyStore.delete(keyBlob(oldHash));
@@ -250,6 +277,17 @@ async function handleAuth(req, parts) {
     const parsed = await readJson(req, 4096); if (parsed.error) return parsed.error;
     if (typeof parsed.value?.name === "string") record.name = str(parsed.value.name, 60) || record.name;
     if (parsed.value?.permissions && typeof parsed.value.permissions === "object") record.permissions = cleanPermissions(parsed.value.permissions);
+    if (Object.hasOwn(parsed.value || {}, "expiresAt")) {
+      const value = parsed.value.expiresAt;
+      if (value === null || value === "") delete record.expiresAt;
+      else {
+        if (typeof value !== "string") return json({ error: "วันหมดอายุไม่ถูกต้อง" }, 400);
+        const expiration = Date.parse(value);
+        if (!Number.isFinite(expiration)) return json({ error: "วันหมดอายุไม่ถูกต้อง" }, 400);
+        record.expiresAt = new Date(expiration).toISOString();
+        if (expiration <= Date.now()) { record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = ""; record.lastSeenAt = null; }
+      }
+    }
     await keyStore.setJSON(keyBlob(record.keyHash), record);
     return json({ keyInfo: publicKeyInfo(record) });
   }
