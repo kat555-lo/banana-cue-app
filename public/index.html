@@ -2492,10 +2492,11 @@ details.bulk[open]{display:grid;gap:10px}
 const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const clone=o=>JSON.parse(JSON.stringify(o));
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY))||{}}catch(e){return{}}};
+ const hadStoredState=(()=>{try{return !!(localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY))}catch(e){return false}})();
  const saved=load();
  const st=Object.assign({theme:"banana",presetName:"",presets:[],grid:"3x2",
   setlists:[clone(DEFAULT_SETLIST)],sl:0,song:0,bpm:120,metSig:"4/4",metStandaloneV1:false,
-	  metSound:"pro",metVol:.8,subVol:.45,subSound:"same",metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,metText:"m",clockMode:"time",showStart:0,loop:makeLoopState()},load());
+  metSound:"pro",metVol:.8,subVol:.45,subSound:"same",metSub:1,metFlash:true,mode:"met",metPads:clone(DEFAULT_METPADS),mix:clone(MIX_DEF),metAccent:true,countBars:1,countKeep:false,metWake:true,metText:"m",clockMode:"time",showStart:0,loop:makeLoopState()},load());
  // Migrate old installations: preserve setlists, metronome settings/pads and data, discard removed cue/TTS settings.
  ["pads","targets","target","history","voice","rate","pitch","volume","repeat","chime","prefix","resetTarget","filter","metDuck","duckOff","autoAnnounce"].forEach(k=>delete st[k]);
  st.mode="met";
@@ -5026,6 +5027,8 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 const PERM_LABELS={metronome:"เมโทรนอม",loop:"Loop",data:"Data",presets:"พรีเซ็ท",settings:"ตั้งค่า"};
 	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","subSound","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metText","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};
 	 let authProfile=null,cloudRevision=0,lastPushed="",syncBusy=false,authOffline=false,syncTimer=0;
+	 let loopBaseProfileId="",loopSyncBase=null;
+	 const loopSyncBaseKey=id=>"bc_loop_sync_base_v1:"+id;
 	 const deviceId=(()=>{let id=localStorage.getItem(DEVICE_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(DEVICE_KEY,id)}return id})();
 	 const hasPerm=name=>!!authProfile&&(authProfile.owner||authProfile.permissions?.[name]===true);
 	 const hasStatePerm=()=>["metronome","loop","presets","settings"].some(hasPerm);
@@ -5049,7 +5052,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  const stage=document.querySelector(".stage");if(stage)stage.hidden=!canMet&&!canLoop;
 	  if(authProfile&&!canMet){if(canLoop)openLoopView();else if(canData)openData()}
 	 }
-	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
+	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;loopBaseProfileId=profile?.id||"";try{const raw=loopBaseProfileId&&localStorage.getItem(loopSyncBaseKey(loopBaseProfileId));loopSyncBase=raw?cleanLoop(JSON.parse(raw)):null}catch(_){loopSyncBase=null}localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
 	 function localSyncSnapshot(){
   const x=clone(st);delete x.data;
   if(x.mix&&typeof x.mix==="object"){
@@ -5060,7 +5063,16 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   if(!authProfile?.owner){const allowed=new Set();for(const [perm,fields] of Object.entries(SYNC_FIELD_PERMISSIONS))if(hasPerm(perm))for(const key of fields)allowed.add(key);for(const key of Object.keys(x))if(key!=="mix"&&!allowed.has(key))delete x[key]}
   return x
  }
- const sameSyncValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+	 const sameSyncValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+	 function saveLoopSyncBase(profileId,value){if(!profileId||!value)return;try{localStorage.setItem(loopSyncBaseKey(profileId),JSON.stringify(value));if(profileId===loopBaseProfileId)loopSyncBase=cleanLoop(value)}catch(e){console.warn("Could not persist Loop sync baseline",e)}}
+	 function loopIsCustomized(value){return !!value&&!sameSyncValue(cleanLoop(value),makeLoopState())}
+	 function resolveInitialLoop(localLoop,remoteLoop){
+	  const local=cleanLoop(localLoop),remote=remoteLoop&&typeof remoteLoop==="object"?cleanLoop(remoteLoop):makeLoopState();
+	  if(sameSyncValue(local,remote))return{loop:remote,conflict:false,canSaveBase:true};
+	  if(loopSyncBase){const localChanged=!sameSyncValue(local,loopSyncBase),remoteChanged=!sameSyncValue(remote,loopSyncBase);if(!localChanged)return{loop:remote,conflict:false,canSaveBase:true};if(!remoteChanged)return{loop:local,conflict:false,canSaveBase:false};return{loop:local,conflict:true,canSaveBase:false}}
+	  if(hadStoredState&&loopIsCustomized(local))return{loop:local,conflict:true,canSaveBase:false};
+	  return{loop:remote,conflict:false,canSaveBase:true}
+	 }
 	 function readSyncBase(){try{return JSON.parse(lastPushed||"{}")||{}}catch(e){return{}}}
 	 function cloudBaseline(remote,local=localSyncSnapshot()){
 	  const baseline=clone(local);
@@ -5103,14 +5115,15 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 async function pushCloudState(retries=1){
 	  if(!hasStatePerm()||authOffline)return;
 	  const snapshot=localSyncSnapshot(),serialized=JSON.stringify(snapshot);if(serialized===lastPushed)return;
-	  try{const {body}=await authFetch("state",{method:"PUT",body:JSON.stringify({baseRevision:cloudRevision,state:snapshot})});cloudRevision=body.revision;lastPushed=serialized}
+	  try{const {body}=await authFetch("state",{method:"PUT",body:JSON.stringify({baseRevision:cloudRevision,state:snapshot})});cloudRevision=body.revision;lastPushed=serialized;if(hasPerm("loop")&&snapshot.loop)saveLoopSyncBase(authProfile?.id,snapshot.loop)}
 	  catch(e){if(e.status!==409||!e.body||retries<=0)throw e;const remote=e.body.state||{},merged=mergeConcurrentState(readSyncBase(),snapshot,remote);cloudRevision=Number(e.body.revision)||0;mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(remote,snapshot));notifySyncConflicts(merged.conflicts);return pushCloudState(retries-1)}
 	 }
 	 async function fetchCloudState({initial=false}={}){
 	  if(!hasStatePerm()){lastPushed=JSON.stringify(localSyncSnapshot());return{assets:[]}}
 	  const {body}=await authFetch("state?since="+(initial?-1:cloudRevision)),changed=body.revision!==cloudRevision;cloudRevision=body.revision||0;
-	  if(initial){if(body.state){mergeCloudState(body.state);lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()))}else{lastPushed="";await pushCloudState()}}
+	  if(initial){if(body.state){const loopChoice=hasPerm("loop")?resolveInitialLoop(st.loop,body.state.loop):null;mergeCloudState(body.state);if(loopChoice){st.loop=loopChoice.loop;save();renderLoopUI();if(loopChoice.canSaveBase)saveLoopSyncBase(authProfile?.id,loopChoice.loop)}lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()));if(loopChoice?.conflict)notifySyncConflicts(["loop"])}else{lastPushed="";await pushCloudState()}}
 	  else if(changed&&body.state){const local=localSyncSnapshot();if(JSON.stringify(local)===lastPushed){const merged=mergeConcurrentState(readSyncBase(),local,body.state);mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()))}else{const merged=mergeConcurrentState(readSyncBase(),local,body.state);mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(body.state,local));notifySyncConflicts(merged.conflicts)}}
+	  if(!initial&&changed&&body.state&&hasPerm("loop")&&body.state.loop&&sameSyncValue(st.loop,cleanLoop(body.state.loop)))saveLoopSyncBase(authProfile?.id,st.loop);
 	  return{assets:body.assets||[]}
 	 }
 	 async function authSyncCycle(initial=false){
