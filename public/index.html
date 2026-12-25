@@ -4435,7 +4435,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   ["click","music"].forEach(k=>{n[k].g.gain.setTargetAtTime(chVolD(k),t,.015);if(n[k].p)n[k].p.pan.setTargetAtTime(clamp(D.ch[k].pan,-1,1),t,.015)});
  }
  const decode=ab=>new Promise((res,rej)=>{try{const p=actx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}});
- function peaksOf(buf){
+	 function peaksOf(buf){
   const n=Math.ceil(buf.duration*PPS),out=[],sr=buf.sampleRate,step=sr/PPS;
   for(let c=0;c<Math.min(2,buf.numberOfChannels);c++){
    const d=buf.getChannelData(c),pk=new Float32Array(n);
@@ -4443,8 +4443,12 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
    out.push(pk);
   }
   if(out.length===1)out.push(out[0]);
-  return out;
- }
+	  return out;
+	 }
+	 function scheduleDataPeaks(id,buf){
+	  const run=()=>{if(!hasPerm("data"))return;let pk;try{pk=peaksOf(buf)}catch(e){return}const entry=dataBufferCache.get(id);if(entry?.buf===buf)cacheDataBuffer(id,buf,pk);if(dp.id===id&&dp.buf===buf){dp.pk=pk;renderData()}};
+	  if(window.requestIdleCallback)requestIdleCallback(run,{timeout:1200});else setTimeout(run,120);
+	 }
  // Guess which side is the click (mostly silence between short hits) and its tempo.
  function analyse(pk){
   const stat=a=>{let mx=0;for(const v of a)if(v>mx)mx=v;let q=0;for(const v of a)if(v<mx*.06)q++;return{mx,quiet:q/a.length}};
@@ -4464,15 +4468,16 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 		  if(!hasPerm("data"))return;
 		  const t=D.tracks[i];if(!t)return;
 	  if(dp.id===t.id&&dp.buf){if(play)dPlay();return}
+	  if(dataPreloading){dataPreloadToken++;dataPreloading=false}
 	  dStop(true);ptCancel();dp.wantPlay=false;dp.proc=null;dp.live=null;D.cur=i;syncDataMetronome();save();dp.loop=null;dp.sec=-2;dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
 	  unlockAudio();
 	  try{
 	   const entry=await getDataBuffer(t.id),buf=entry.buf;
 	   if(dp.loading!==t.id||!hasPerm("data")){if(dp.loading===t.id)dp.loading="";return}
-		   dp.buf=buf;dp.pk=entry.pk||peaksOf(buf);if(!entry.pk&&entry.bytes)cacheDataBuffer(t.id,buf,dp.pk);t.dur=buf.duration;save();
+		   dp.buf=buf;dp.pk=entry.pk||null;if(!entry.pk)scheduleDataPeaks(t.id,buf);t.dur=buf.duration;save();
 	  }catch(e){if(dp.loading===t.id){dp.id="";toast("เปิดไฟล์นี้ไม่ได้ · ลองลบแล้วเพิ่มใหม่")}}
 		  if(dp.loading===t.id)dp.loading="";
-		  renderData();if(dp.buf&&dp.id===t.id)ptStart();if(play&&dp.buf)dPlay();
+	  renderData();if(dp.buf&&dp.id===t.id)ptStart();if(play&&dp.buf)dPlay();if(dp.buf&&dp.id===t.id)setTimeout(()=>{if(dp.buf&&dp.id===t.id&&!dp.loading)preloadDataTracks()},180);
 	 }
 	 async function preloadDataTracks(){
 	  if(dataPreloading||!hasPerm("data")||!D.tracks.length)return;dataPreloading=true;const token=++dataPreloadToken,cur=D.cur,next=D.tracks[cur+1]?.id;
@@ -4480,7 +4485,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  for(const id of ids){
 	   if(token!==dataPreloadToken||!hasPerm("data"))break;
 	   if(dataBufferCache.has(id))continue;
-	   try{const entry=await getDataBuffer(id);if(entry.bytes&&dataBufferCache.has(id)&&!entry.pk){await new Promise(r=>setTimeout(r,0));const pk=peaksOf(entry.buf);cacheDataBuffer(id,entry.buf,pk)}}catch(e){}
+	   try{await getDataBuffer(id)}catch(e){}
 	  }
 	  if(token===dataPreloadToken)dataPreloading=false;
 	 }
@@ -4894,7 +4899,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   dataMetActive=true;syncDataMetronome();
   const v=$("dview");v.classList.add("show");v.setAttribute("aria-hidden","false");
   paintZoom();renderData();loopData();tickDClock();
-	  if(DT()&&!dp.buf&&!dp.loading)loadTrack(D.cur);preloadDataTracks();
+	  if(DT()&&!dp.buf&&!dp.loading)loadTrack(D.cur);else if(dp.buf)preloadDataTracks();
  }
  function closeData(){const v=$("dview");v.classList.remove("show");v.setAttribute("aria-hidden","true");dataMetActive=false;dataMetBpm=null;if(met.on&&met.ready)schedule();paintBpm();cancelAnimationFrame(dp.raf);if(dEditing){dEditing=false;$("dview").classList.remove("dedit")}}
  const dataOpen=()=>$("dview").classList.contains("show");
