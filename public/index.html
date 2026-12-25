@@ -48,7 +48,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 [hidden]{display:none!important}
-
 /* ---------- app shell (landscape first) ---------- */
 .app{position:fixed;inset:0;display:grid;grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px 8px;
 	 padding:12px;
@@ -62,7 +61,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 	 html.midiweb .key-gate{padding-left:max(48px,constant(safe-area-inset-left));padding-left:max(48px,env(safe-area-inset-left));padding-right:max(48px,constant(safe-area-inset-right));padding-right:max(48px,env(safe-area-inset-right))}
 }
 .box{border:1px solid var(--edge);background:#121211;border-radius:10px}
-
 /* ---------- top bar ---------- */
 .top{grid-column:1/-1;display:flex;align-items:stretch;gap:6px;height:42px;min-width:0}
 .brand{flex:1;width:auto;margin-right:2px;display:flex;align-items:center;gap:8px;min-width:0}
@@ -103,7 +101,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .stopbtn{flex:none;padding:0 20px;border-radius:10px;font:700 14px var(--display);letter-spacing:.18em;color:#fff;display:flex;align-items:center;gap:8px;background:#e5392d}
 .stopbtn i{width:10px;height:10px;border-radius:2px;background:#fff}
 .stopbtn:active{transform:translateY(1px);filter:brightness(.92)}
-
 /* ---------- left column: setlist + metronome ---------- */
 .side{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
 .sidehead{display:none;justify-content:space-between;align-items:center;padding:0 3px;font:600 9.5px var(--display);letter-spacing:.2em;color:var(--dim)}
@@ -122,7 +119,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .mem.all:not(.on){color:var(--text);border-color:var(--edge2)}
 .mem.on::after{content:"✓";font-size:14px;font-weight:700;margin-left:-2px}
 .mem.all.on::after{display:none}
-
 .sl{flex:none;min-height:0;grid-template-rows:auto auto auto;align-content:start;padding:10px;display:grid;gap:8px;border-radius:13px;border:1px solid var(--edge2);background:linear-gradient(155deg,#191916,#111110 72%);box-shadow:0 8px 24px #0004;transition:box-shadow .08s}
 .sl.down{animation:down .18s}
 @keyframes down{0%{box-shadow:0 0 0 1px rgb(var(--acc) / .7)}100%{box-shadow:0 0 0 0 transparent}}
@@ -167,7 +163,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .slbtn.play.on{background:transparent;color:var(--amber);box-shadow:0 0 0 2px rgb(var(--acc)) inset;animation:glow 1s infinite}
 .slbtn.play.on .pi{background:var(--amber);color:var(--on-acc);padding-left:0;font-size:10px}
 @keyframes glow{50%{box-shadow:0 0 0 1px rgb(var(--acc) / .5) inset}}
-
 .stagecheck{flex:1;min-height:0;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border:1px solid var(--edge2);border-radius:13px;background:linear-gradient(155deg,#181815,#10100f 78%);box-shadow:0 8px 24px #0003}
 .stagecheck .sc-head{display:flex;align-items:center;gap:8px;min-width:0}
 .stagecheck .sc-icon{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgb(var(--acc) / .12);border:1px solid rgb(var(--acc) / .25);color:var(--amber);font-size:16px}
@@ -187,7 +182,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .stagecheck .sc-note{min-height:27px;margin:0;padding:6px 8px;border-radius:8px;background:#ffffff05;color:var(--muted);font-size:10.5px;line-height:1.4}
 .stagecheck .sc-note.live{color:var(--amber);background:rgb(var(--acc) / .08)}
 @media (max-height:370px){.stagecheck{justify-content:flex-start;padding:6px;gap:4px}.stagecheck .sc-head{gap:5px}.stagecheck .sc-icon{width:22px;height:22px;border-radius:7px;font-size:13px}.stagecheck .sc-title b{font-size:10px}.stagecheck .sc-title small{display:none}.stagecheck .sc-routes{gap:4px}.stagecheck .sc-route{padding:3px 4px;gap:1px}.stagecheck .sc-route small{font-size:8px}.stagecheck .sc-route b{font-size:8.5px}.stagecheck .sc-tests{gap:3px}.stagecheck .sc-test{min-height:23px;padding:0 5px;font-size:9.5px;gap:3px}.stagecheck .sc-test small{font-size:8px}.stagecheck .sc-note{padding:3px 4px;min-height:0;font-size:8.5px;line-height:1.15}}
-
 .loop-view{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:2px 0;overflow:hidden}
 .loop-head{display:grid;gap:5px;min-width:0}
 .loop-controls{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
@@ -205,48 +199,10 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .loop-patterns button.queued{border-style:dashed;border-color:var(--c-green);color:var(--c-green)}
 .loop-status{flex:1;min-width:0;margin-left:3px;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .modes button[data-m=loop].live:not(.on){color:var(--amber)}.modes button[data-m=loop].live::after{content:"";width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--amber);box-shadow:0 0 7px var(--amber)}
-.loop-grid-wrap{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge2) transparent}
-.loop-grid{display:grid;gap:4px;min-width:0;--loop-steps:16}
-.loop-lane{display:grid;grid-template-columns:92px repeat(var(--loop-steps),minmax(19px,1fr));gap:3px;align-items:center;min-width:0}
-.loop-lane-name{height:32px;min-width:0;padding:0 6px;border:1px solid var(--edge);border-radius:7px;background:#141412;display:flex;align-items:center;gap:4px;color:var(--text);font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden}
-.loop-lane-name .em{flex:none;font-size:13px}.loop-lane-name .nm{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font:600 10px var(--display);color:var(--text)}
-.loop-sample{flex:none;width:22px;height:22px;border-radius:6px;background:#ffffff08;color:var(--amber);font:700 14px var(--display)}
-.loop-sample.loaded{color:var(--c-green);background:#5fdc8f14}
-.loop-step{height:32px;min-width:0;border-radius:6px;border:1px solid var(--edge);background:#111110;position:relative;transition:background .08s,border-color .08s,transform .08s}
-.loop-step:nth-child(4n + 2){border-left-color:#625b3a}
-.loop-step.on{background:color-mix(in srgb,var(--lane-color) 43%,#111110);border-color:var(--lane-color);box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--lane-color) 56%,transparent)}
-.loop-step.playhead{outline:2px solid var(--amber);outline-offset:-2px;z-index:1}
-.loop-step:active{transform:scale(.94)}
 .loop-foot{display:flex;align-items:center;gap:8px;min-width:0;color:var(--dim);font-size:10px}
 .loop-foot .btn{padding:5px 8px;font-size:10px}.loop-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.loop-mix-list{display:grid;gap:6px;max-height:min(66vh,480px);overflow:auto;overscroll-behavior:contain}
-.loop-mix-row{padding:6px;border:1px solid var(--edge);border-radius:10px;background:#111110;display:grid;gap:4px}
-.loop-mix-head{display:flex;align-items:center;gap:6px;min-width:0}.loop-mix-head b{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.loop-mix-head button{padding:4px 7px;border:1px solid var(--edge2);border-radius:7px;background:#191917;color:var(--muted);font-size:10px}
-.loop-mix-head button.on{color:var(--amber);border-color:var(--amber);background:rgb(var(--acc) / .1)}
-.loop-mix-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.loop-mix-controls .pr{min-width:0;display:grid;grid-template-columns:32px minmax(0,1fr) 42px;align-items:center;gap:5px;font:600 9px var(--display);color:var(--muted)}
-.loop-mix-controls .pr input{min-width:0;margin:0;height:18px}.loop-mix-controls .pr output{text-align:right;color:var(--text);font:600 9px var(--display)}
-.loop-mix-head .loop-fx-open{color:var(--amber);border-color:rgb(var(--acc) / .45);white-space:nowrap}
-.sheet.loop-fx-sheet{width:min(100%,760px)}
-.loop-fx-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--edge);border-radius:10px;background:#111110}
-.loop-fx-top div{min-width:0;display:flex;flex-direction:column;gap:3px}.loop-fx-top b{font-size:14px}.loop-fx-top small{color:var(--dim);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.loop-fx-top button,.loop-fx-cut button{flex:none;padding:8px 11px;border:1px solid rgb(var(--acc) / .5);border-radius:9px;background:rgb(var(--acc) / .12);color:var(--amber);font-size:12px;font-weight:700}
-.loop-fx-plots{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
-.loop-fx-plot{min-width:0;padding:7px;border:1px solid var(--edge);border-radius:10px;background:#0d0d0c}
-.loop-fx-plot h4{margin:0 0 5px;color:var(--muted);font:600 10px var(--display);letter-spacing:.1em}
-.loop-fx-plot canvas{display:block;width:100%;height:150px}
-.loop-eq-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.loop-eq-controls .pr{min-width:0;display:grid;grid-template-columns:70px minmax(0,1fr) 42px;align-items:center;gap:6px;padding:8px;border:1px solid var(--edge);border-radius:9px;background:#111110;font:600 10px var(--display);color:var(--muted)}
-.loop-eq-controls .pr input{min-width:0;margin:0;height:20px}.loop-eq-controls .pr output{text-align:right;color:var(--text);font:600 10px var(--display)}
-.loop-fx-cut{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.6fr) auto;align-items:center;gap:8px;padding:9px;border:1px solid var(--edge);border-radius:10px;background:#111110}
-.loop-fx-cut label{display:flex;align-items:center;gap:8px;color:var(--text);font-size:12px;font-weight:600}
-.loop-fx-cut input[type=checkbox]{width:19px;height:19px;accent-color:rgb(var(--acc))}
-.loop-fx-cut input[type=range]{min-width:0;width:100%;margin:0}.loop-fx-cut small{color:var(--dim);font-size:10px}
-@media(max-width:560px){.loop-fx-plots{grid-template-columns:1fr}.loop-fx-plot canvas{height:130px}.loop-eq-controls{grid-template-columns:1fr}.loop-fx-cut{grid-template-columns:1fr 1fr}.loop-fx-cut small{grid-column:1/-1}}
-@media(max-height:450px) and (orientation:landscape){.loop-fx-sheet{gap:7px;padding:10px}.loop-fx-plot{padding:5px}.loop-fx-plot canvas{height:92px}.loop-eq-controls .pr{padding:5px}.loop-fx-cut{gap:5px;padding:6px}}
 .loop-sample-file{display:none!important}
-@media (max-height:370px){.loop-view{gap:4px}.loop-head{gap:3px}.loop-controls{gap:4px}.loop-controls .btn{padding:4px 7px;font-size:10px}.loop-tempo{height:25px}.loop-tempo b{font-size:13px}.loop-tempo button{width:22px}.loop-patterns button{height:22px;min-width:30px}.loop-lane{grid-template-columns:76px repeat(var(--loop-steps),minmax(18px,1fr));gap:2px}.loop-lane-name,.loop-step{height:23px}.loop-lane-name{padding:0 3px;gap:2px}.loop-lane-name .nm{font-size:8px}.loop-sample{width:18px;height:18px;font-size:11px}.loop-step{border-radius:4px}.loop-foot{font-size:8px}.loop-foot .btn{padding:3px 6px;font-size:9px}}
-
+@media (max-height:370px){.loop-view{gap:4px}.loop-head{gap:3px}.loop-controls{gap:4px}.loop-controls .btn{padding:4px 7px;font-size:10px}.loop-tempo{height:25px}.loop-tempo b{font-size:13px}.loop-tempo button{width:22px}.loop-patterns button{height:22px;min-width:30px}.loop-foot{font-size:8px}.loop-foot .btn{padding:3px 6px;font-size:9px}}
 /* ---------- stage: toolbar + pads ---------- */
 .stage{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:0}
 .toolbar{flex:none;display:flex;align-items:center;gap:6px;height:34px;min-width:0}
@@ -301,7 +257,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .pad.add{--c:var(--dim);border:1.5px dashed var(--edge2);align-items:center;justify-content:center;color:var(--muted);font-size:15px;background:transparent;box-shadow:none}
 .pad.add::before{display:none}
 .pad.add.imp{border-style:dotted;font-size:13.5px}
-
 /* metronome and data navigation */
 .modes{flex:none;display:flex;height:34px;border:1px solid var(--edge2);border-radius:11px;padding:2px;gap:2px;background:#0f0f0d}
 .modes button{position:relative;height:100%;padding:0 13px;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;transition:background .12s,color .12s}
@@ -318,7 +273,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .subs button.on{border-color:rgb(var(--acc) / .7);color:var(--amber);background:rgb(var(--acc) / .1)}
 .subs .src{flex:none;margin-left:auto;font-size:11.5px;color:var(--dim);white-space:nowrap;padding-right:2px}
 .subs .src b{color:var(--amber);font-weight:600}
-
 /* metronome pads */
 .mpad{padding:9px 12px 9px 16px;gap:2px}
 .mpad .t{display:flex;align-items:baseline;gap:5px;margin:auto 0 0;-webkit-line-clamp:unset;overflow:visible;line-height:1.15;padding-bottom:.06em;white-space:nowrap;overflow-wrap:normal;min-width:0}
@@ -336,25 +290,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .mpad.sel{border-color:var(--c);border-style:solid}
 .mpad.beat{background:color-mix(in srgb,var(--c) 24%,#141413)}
 .mpad.beat1{background:color-mix(in srgb,var(--c) 36%,#141413)}
-
 /* mixer */
-.chan{border:1px solid var(--edge);border-radius:12px;padding:11px 12px;background:#121210;display:grid;gap:9px}
-.chan .ch{display:flex;align-items:center;gap:10px}
-.chan .ch b{flex:1;min-width:0;font-weight:600;font-size:15px}
-.chan .ch b small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
-.chan .ch .e{font-size:19px;flex:none;width:26px;text-align:center}
-.chan .pr{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:10px;align-items:center}
-.chan .pr>span{font:600 10px var(--display);letter-spacing:.16em;color:var(--dim);min-width:34px}
-.chan .pr output{font:600 12.5px var(--display);color:var(--amber);text-align:right;font-variant-numeric:tabular-nums}
-.chan .lcr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.chan .lcr button{padding:8px 0;border-radius:8px;border:1px solid var(--edge2);background:#0f0f0d;color:var(--muted);font:600 13px var(--display)}
-.chan .lcr button.on{background:rgb(var(--acc) / .14);border-color:rgb(var(--acc) / .7);color:var(--amber)}
-.chan.off{opacity:.55}
-.chan .mute{padding:6px 10px;border-radius:8px;border:1px solid var(--edge2);font:700 11px var(--display);letter-spacing:.12em;color:var(--muted)}
-.chan .mute.on{background:#ff4b3e22;border-color:#ff4b3e88;color:var(--red)}
-.panmeter{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,rgb(var(--acc) / .25),#ffffff10 50%,rgb(var(--acc) / .25))}
-.panmeter i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber-glow)}
-
 /* ---------- sheets / drawer ---------- */
 .modal{position:fixed;inset:0;z-index:40;background:#000b;display:none;align-items:center;justify-content:center;padding:8px;padding:max(8px,constant(safe-area-inset-top)) max(8px,constant(safe-area-inset-right)) max(8px,constant(safe-area-inset-bottom)) max(8px,constant(safe-area-inset-left));padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .modal.show{display:flex}
@@ -483,7 +419,6 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .preset-file-help{font-size:11px;color:var(--muted);line-height:1.5}
 .preset-file-help summary{width:max-content;max-width:100%;padding:3px 0;color:var(--amber);cursor:pointer;font-weight:600}
 .preset-file-help p{margin:5px 0 0}
-
 /* reorderable rows (members, songs) */
 .grip{touch-action:none;cursor:grab}
 .erow,.srow{display:flex;align-items:center;gap:8px;padding:6px;border-radius:11px;background:var(--metal);border:1px solid var(--edge)}
@@ -518,18 +453,15 @@ details.bulk[open]{display:grid;gap:10px}
 .steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgb(var(--acc) / .14);color:var(--amber);font:700 14px var(--display)}
 .steps .ico{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 5px;border-radius:6px;background:var(--metal2);border:1px solid var(--edge2);font-size:14px;vertical-align:-3px}
 .warn{border-color:#ff4b3e55;background:#ff4b3e12}
-
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:85;
  background:#26251f;border:1px solid var(--edge2);color:var(--text);padding:10px 18px;border-radius:999px;font-size:14px;transition:.25s;box-shadow:0 10px 30px #000a;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
 /* ---------- rotate hint ---------- */
 .rotate{display:none}
 .phone{width:54px;height:92px;border:3px solid var(--amber);border-radius:13px;position:relative;animation:turn 2.6s ease-in-out infinite;box-shadow:0 0 24px rgb(var(--acc) / .25)}
 .phone::after{content:"";position:absolute;left:50%;bottom:6px;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:var(--amber)}
 @keyframes turn{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
-
 /* ---------- compact heights (iPhone landscape in Safari) ---------- */
 @media (max-height:370px){
  .top{height:40px}.logo{width:32px;height:32px}.lcd .tx{font-size:15px}
@@ -540,7 +472,6 @@ details.bulk[open]{display:grid;gap:10px}
 @media (max-height:330px){.toolbar{height:30px}.modes{height:30px}.fchip,.pager,.tool{height:26px}}
 @media (max-width:760px) and (orientation:landscape){.nm span{display:none}.nm b{font-size:15px}.onair span:last-child{display:none}.onair{padding:0 13px}.stopbtn{padding:0 16px}}
 @media (max-width:700px) and (orientation:landscape){.nm{display:none}.brand{width:auto}.tool .lb{display:none}.modes .lb{display:none}}
-
 /* ---------- portrait fallback ---------- */
 @media (orientation:portrait){
  body:not(.pok) .rotate{display:flex;position:fixed;inset:0;z-index:80;background:#0b0b0af4;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px}
@@ -559,7 +490,6 @@ details.bulk[open]{display:grid;gap:10px}
  .tool .lb{display:none}
  .modes .lb{display:none}
 }
-
 /* ---------- Loop mode: dedicated tempo bank and pattern workspace ---------- */
 .loop-side{display:none;flex:1;min-height:0;flex-direction:column;gap:9px}
 .loop-side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 3px;color:var(--muted);font:600 10px var(--display);letter-spacing:.18em}
@@ -594,11 +524,11 @@ details.bulk[open]{display:grid;gap:10px}
 .app.loopmode .toolbar .subs,.app.loopmode .toolbar .pager,.app.loopmode .toolbar #editToggle{display:none!important}
 .loop-view{grid-template-rows:minmax(0,1fr);padding:0}
 .loop-home{min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:7px}
-.loop-home-head,.loop-editor-head{display:flex;align-items:center;gap:8px;min-width:0}
+.loop-home-head{display:flex;align-items:center;gap:8px;min-width:0}
 .loop-heading{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}
-.loop-home-head h2,.loop-editor-head h2{margin:0;min-width:0;flex:1;font:700 16px var(--display);color:var(--text)}
+.loop-home-head h2{margin:0;min-width:0;flex:1;font:700 16px var(--display);color:var(--text)}
 .loop-home-head .loop-status{margin-left:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.loop-home-head .btn,.loop-editor-head .btn{padding:6px 9px;font-size:11px}
+.loop-home-head .btn{padding:6px 9px;font-size:11px}
 .loop-home-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .loop-home-actions,.loop-pagebar{display:flex;align-items:center;gap:5px;min-width:0}
 .loop-home-actions .btn,.loop-pagebar button{height:30px;padding:0 9px;border:1px solid var(--edge2);border-radius:8px;background:#171715;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
@@ -615,19 +545,10 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-pattern-card .pattern-color{position:absolute;right:8px;top:8px;width:23px;height:23px;padding:2px;border:1px solid var(--edge2);border-radius:50%;background:#171715;cursor:pointer}
 .loop-pattern-card .pattern-color::-webkit-color-swatch-wrapper{padding:0}.loop-pattern-card .pattern-color::-webkit-color-swatch{border:0;border-radius:50%}
 .loop-pattern-card:active{transform:scale(.99)}
-.loop-editor{grid-template-rows:auto minmax(0,1fr) auto}
-.loop-editor-head .loop-editor-tools{display:flex;align-items:center;gap:5px}
-.loop-editor-head select{width:auto;min-width:68px;padding:5px 18px 5px 7px;border-radius:8px;font-size:11px}
-.loop-grid-wrap{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge2) transparent}
-.loop-editor .loop-lane-name,.loop-editor .loop-step{height:clamp(32px,5vh,44px)}
-.loop-editor-foot{display:flex;align-items:center;gap:8px;min-width:0;color:var(--dim);font-size:10px}
-.loop-editor-foot .btn{padding:5px 8px;font-size:10px}
-@media (max-height:370px){.loop-tempo-card{min-height:53px;padding:6px}.loop-tempo-card b{font-size:20px}.loop-side{gap:5px}.loop-transport{padding-top:5px}.loop-transport button{height:34px;font-size:10px}.loop-pattern-card{padding:6px;gap:3px}.loop-home,.loop-editor{gap:5px}.loop-home-actions .btn,.loop-pagebar button{height:26px}}
+@media (max-height:370px){.loop-tempo-card{min-height:53px;padding:6px}.loop-tempo-card b{font-size:20px}.loop-side{gap:5px}.loop-transport{padding-top:5px}.loop-transport button{height:34px;font-size:10px}.loop-pattern-card{padding:6px;gap:3px}.loop-home{gap:5px}.loop-home-actions .btn,.loop-pagebar button{height:26px}}
 @media (max-width:900px){.loop-patterns{grid-template-columns:repeat(3,minmax(0,1fr))}.loop-pattern-card{height:100%;align-self:stretch}.loop-home-tools{gap:5px}.loop-home-actions{gap:3px}.loop-home-actions .btn{padding:0 7px}}
 @media (max-width:700px) and (orientation:landscape){.app.loopmode .clock{min-width:96px;padding:2px 8px}.app.loopmode .clock b,.app.loopmode .clock.show b{font-size:20px}.loop-side-head{font-size:9px}.loop-tempo-card{min-height:56px}.loop-transport{grid-template-columns:1fr 1fr 1.15fr;gap:3px}.loop-transport button{height:30px;padding:0 2px;font-size:9px}.loop-pattern-card{padding:6px 7px}.loop-home-head h2{font-size:13px}.loop-home-head .loop-status{display:none}.loop-home-actions .btn{font-size:9px;padding:0 5px}.loop-pagebar span{min-width:75px;font-size:9px}}
 @media (max-height:450px) and (orientation:landscape){.loop-side{gap:4px}.loop-side-head{padding:0 2px}.loop-tempo-adjust button{height:27px}.loop-tempo-slots{gap:4px}.loop-tempo-card{min-height:42px;padding:5px}.loop-tempo-card b{font-size:19px}.loop-tempo-card small{margin-top:2px;font-size:9px}.loop-side-hint{display:none}.loop-transport{margin-top:auto;padding-top:4px;gap:4px}.loop-transport button{height:31px;font-size:10px}}
-@media (max-height:450px) and (orientation:landscape){.loop-editor .loop-lane-name,.loop-editor .loop-step{height:25px}}
-
 /* ---------- data (backing track) page: stereo file, one side click, other side music ---------- */
 .dview{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;gap:6px;
 	 padding:12px;
@@ -782,7 +703,6 @@ details.bulk[open]{display:grid;gap:10px}
 @media (max-height:370px){.dtracks{height:74px}.dbar{height:54px}.dtop{height:38px}.dsecs{height:30px}.dcard{padding:6px 9px 6px 13px}}
 @media (orientation:portrait){.dtop .modes .lb{display:inline}.dtop{flex-wrap:wrap;height:auto}.dtop .modes{flex-basis:100%;height:38px}.dtop .modes button{flex:1;justify-content:center}.dtop>*{min-height:42px}.dtop .clock,.dtop .onair{display:none}
  .dtracks{height:96px}.dbar{flex-wrap:wrap;height:auto}.dbar>*{height:54px}.dtime{width:100%;height:auto;padding:8px 10px}.dpt{flex-basis:100%}.dpt .ptg{flex:1}.dpt .ptv{flex:1}}
-
 /* ---------- v19: centered clock, compact stage check, single-row loop controls ---------- */
 .top{position:relative}
 .top>.clock{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:2}
@@ -819,9 +739,6 @@ details.bulk[open]{display:grid;gap:10px}
 .app.loopmode .modes button{min-width:29px;padding:0 5px}
 .loop-patterns .loop-pattern-card.empty{height:100%;min-height:0;align-self:stretch}
 .loop-toolbar-tools #loopEditToggle.on{background:var(--amber);color:var(--on-acc);border-color:var(--amber)}
-.loop-editor{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;overflow:hidden}
-.loop-editor-head .loop-editor-tools{gap:4px}
-.loop-editor-head .btn{padding:5px 7px;font-size:10px}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media(max-height:450px) and (orientation:landscape){
  .side{gap:4px}
@@ -861,42 +778,7 @@ details.bulk[open]{display:grid;gap:10px}
  .loop-toolbar-tools .loop-pagebar span{min-width:30px}
 }
 /* Five-band draggable parametric EQ with live RTA on the same graph. */
-.sheet.loop-fx-sheet{width:min(100%,980px);max-height:100%}
-.loop-fx-plots{grid-template-columns:minmax(0,1fr)}
-.loop-fx-plot canvas{height:clamp(150px,28vh,260px);touch-action:none;cursor:crosshair}
-.loop-fx-plot h4{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.loop-eq-legend{display:flex;gap:12px;flex-wrap:wrap;padding:4px 2px 0;color:var(--muted);font:500 9px var(--display)}
-.loop-eq-legend span{display:flex;align-items:center;gap:5px}
-.loop-eq-legend i{width:13px;height:3px;border-radius:3px;background:#ffd60a}
-.loop-eq-legend span:last-child i{background:#58d6a0}
 .loop-rta-note{margin:2px 0 0;font-size:9px;line-height:1.35}
-.loop-eq-controls{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.loop-eq-band{min-width:0;padding:6px;border:1px solid var(--edge);border-radius:9px;background:#111110;display:grid;gap:4px}
-.loop-eq-band-head{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0}
-.loop-eq-band-head b{font:700 9px var(--display);letter-spacing:.08em;color:var(--amber)}
-.loop-eq-band-head output{min-width:0;color:var(--text);font:600 8px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-.loop-eq-band .pr{min-width:0;display:grid;grid-template-columns:25px minmax(0,1fr) 30px;align-items:center;gap:3px;padding:2px 0;border:0;background:transparent;font:600 8px var(--display);color:var(--dim)}
-.loop-eq-band .pr input{min-width:0;margin:0;height:15px}
-.loop-eq-band .pr output{text-align:right;color:var(--muted);font:600 8px var(--display)}
-.loop-fx-lowcut{display:grid;grid-template-columns:auto minmax(100px,1fr) auto minmax(100px,.65fr) auto;align-items:center;gap:7px;padding:7px 9px;border:1px solid var(--edge);border-radius:9px;background:#111110}
-.loop-fx-lowcut label{display:flex;align-items:center;gap:5px;color:var(--text);font-size:10px;font-weight:700;white-space:nowrap}
-.loop-fx-lowcut input[type=checkbox]{width:17px;height:17px;accent-color:rgb(var(--acc))}
-.loop-fx-lowcut input[type=range]{min-width:0;width:100%;margin:0}
-.loop-fx-lowcut output{min-width:35px;color:var(--amber);font:600 9px var(--display);text-align:right;white-space:nowrap}
-@media(max-height:450px) and (orientation:landscape){
- .loop-fx-sheet{gap:7px;padding:9px}
- .loop-fx-plot{padding:5px}
- .loop-fx-plot canvas{height:clamp(105px,27vh,145px)}
- .loop-eq-legend{padding-top:1px;font-size:8px}
- .loop-eq-controls{gap:3px}
- .loop-eq-band{padding:3px;gap:2px}
- .loop-eq-band .pr{grid-template-columns:20px minmax(0,1fr) 24px;gap:2px}
- .loop-eq-band .pr input{height:12px}
- .loop-fx-lowcut{gap:4px;padding:4px 6px}
- .loop-fx-cut{gap:4px;padding:5px}
-}
-
-
 /* ---------- iPhone-first refinements ---------- */
 .app.loopmode .modes .lb{display:inline}
 .loop-pattern-card{
@@ -928,70 +810,19 @@ details.bulk[open]{display:grid;gap:10px}
  .stagecheck .sc-test small{display:block;font-size:8px}.stagecheck .sc-note{min-height:24px;padding:5px 7px;font-size:9px}
  .loop-pattern-card{padding:5px 7px 5px 10px}
 }
-.loop-fx-sheet{width:min(100%,820px);max-height:100%;overflow-y:auto;gap:10px;padding:14px}
 .loop-patterns.editing .loop-pattern-card:not(.empty){cursor:grab;touch-action:none;user-select:none}
 .loop-patterns.editing .loop-pattern-card.dragging{opacity:.55;cursor:grabbing!important;transform:scale(.98)}
 .loop-patterns.editing .loop-pattern-card.drop-target{outline:2px solid #fff;outline-offset:2px}
 .loop-patterns.editing .loop-pattern-card.ph{opacity:.22;border-style:dashed;box-shadow:none;transform:none}
-.loop-fx-top{min-height:56px;padding:9px 11px}
-.loop-fx-top button{min-width:48px;min-height:44px;padding:8px 13px}
-.loop-fx-plot{min-width:0;padding:8px;border:1px solid var(--edge);border-radius:13px;background:#0d0d0c}
-.loop-fx-plot h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 5px;color:var(--muted);font:700 10px var(--display);letter-spacing:.12em}
 .eq-rta-label{color:#58d6a0}
-.loop-fx-plot canvas{display:block;width:100%;height:clamp(170px,31vh,270px);touch-action:none;cursor:crosshair}
-.loop-eq-legend{display:flex;gap:8px 14px;flex-wrap:wrap;padding:5px 2px 0;color:var(--muted);font:500 10px var(--body)}
-.loop-eq-legend span{display:flex;align-items:center;gap:6px}.loop-eq-legend i{width:14px;height:3px;border-radius:3px;background:#ffd60a}.loop-eq-legend span:last-child i{background:#58d6a0}
-.loop-eq-band-select{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.loop-eq-band-select button{min-width:0;min-height:48px;padding:4px 3px;border:1px solid var(--edge2);border-radius:10px;background:#111110;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.loop-eq-band-select button b{font:700 14px var(--display);color:inherit}.loop-eq-band-select button small{font:600 8px var(--display);letter-spacing:.08em;color:var(--dim)}
-.loop-eq-band-select button.on{border-color:rgb(var(--acc) / .78);background:rgb(var(--acc) / .14);color:var(--amber);box-shadow:inset 0 0 0 1px rgb(var(--acc) / .15)}
-.loop-eq-selected{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 2px;color:var(--muted);font:600 11px var(--display)}
-.loop-eq-selected output{color:var(--text);font:700 12px var(--display);font-variant-numeric:tabular-nums}
-.loop-eq-controls{display:grid;grid-template-columns:1fr;gap:4px}
-.loop-eq-controls .eq-control-row,.loop-fx-lowcut .eq-control-row{display:grid;grid-template-columns:48px minmax(0,1fr) 66px;align-items:center;gap:9px;min-height:46px;padding:4px 9px;border:1px solid var(--edge);border-radius:10px;background:#111110;color:var(--muted);font:700 10px var(--display);letter-spacing:.08em}
-.eq-control-row input[type=range]{width:100%;height:36px;min-width:0;margin:0;accent-color:var(--amber);touch-action:pan-x}
-.eq-control-row output{color:var(--text);font:700 12px var(--display);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.loop-eq-reset{min-height:42px;padding:0 12px;border:1px solid var(--edge2);border-radius:9px;background:#171715;color:var(--muted);font-size:12px;font-weight:600}
-.loop-eq-reset:active{color:var(--amber);border-color:rgb(var(--acc) / .5)}
-.loop-fx-lowcut{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:9px;border:1px solid rgb(88 214 160 / .26);border-radius:12px;background:linear-gradient(145deg,rgb(88 214 160 / .07),#111110 75%)}
-.loop-fx-lowcut-head{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.loop-fx-lowcut-head label{min-height:40px;display:flex;align-items:center;gap:9px;color:var(--text);font-size:12px;font-weight:700;letter-spacing:.12em}
-.loop-fx-lowcut-head input[type=checkbox]{width:23px;height:23px;accent-color:#58d6a0}
-.loop-fx-lowcut-head output{color:#58d6a0;font:700 12px var(--display)}
-.loop-fx-lowcut .eq-control-row{min-height:42px;padding:2px 8px;background:#0e0e0d}
-.loop-fx-lowcut .eq-control-row input[type=range]{accent-color:#58d6a0}
 #loopLaneFxModal{align-items:flex-end}
-#loopLaneFxModal .loop-fx-sheet{border-radius:18px 18px 0 0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
-#loopLaneFxModal .loop-eq-legend{font-size:9px}
 @media(max-width:600px){
  .modal.drawer .sheet{width:100%;max-width:none;border-radius:0;height:100%;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
  .app.loopmode .modes button{min-width:0;padding:0 8px}
- .loop-fx-sheet{width:100%;padding:10px;gap:8px}
- .loop-fx-plot canvas{height:clamp(150px,29vh,230px)}
- .loop-eq-band-select{gap:4px}.loop-eq-band-select button{min-height:46px}
- .loop-eq-controls .eq-control-row,.loop-fx-lowcut .eq-control-row{grid-template-columns:43px minmax(0,1fr) 58px;gap:6px;min-height:44px;padding:3px 7px}
 }
 @media(max-height:450px) and (orientation:landscape){
  #loopLaneFxModal{align-items:center}
- #loopLaneFxModal .loop-fx-sheet{width:min(100%,900px);max-height:100%;padding:5px 8px;gap:4px;border-radius:14px}
-	 #loopLaneFxModal .head h3{font-size:13px}#loopLaneFxModal .head .x{width:30px;height:30px}
- .loop-fx-top{min-height:34px;padding:3px 7px}.loop-fx-top b{font-size:12px}.loop-fx-top small{font-size:8px}.loop-fx-top button{min-height:30px;padding:3px 9px;font-size:10px}
-	 .loop-fx-plot{padding:4px}.loop-fx-plot h4{margin-bottom:1px;font-size:8px}.loop-fx-plot canvas{height:clamp(120px,36vh,150px)}
- .loop-eq-legend{display:none}
- .loop-eq-band-select button{min-height:35px}.loop-eq-band-select button b{font-size:12px}.loop-eq-band-select button small{font-size:7px}
- .loop-eq-selected{min-height:20px;font-size:8px}.loop-eq-selected output{font-size:9px}
- .loop-eq-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
- .loop-eq-controls .eq-control-row{grid-template-columns:1fr;gap:0;min-height:40px;padding:2px 5px;font-size:8px}
- .loop-eq-controls .eq-control-row input[type=range]{height:20px}
- .loop-eq-controls .eq-control-row output{font-size:9px}
- .loop-eq-reset{min-height:28px;padding:0 6px;font-size:9px}
- .loop-fx-lowcut{grid-template-columns:125px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:3px;padding:4px}
- .loop-fx-lowcut-head{grid-column:1;grid-row:1;min-height:33px;gap:3px}
- .loop-fx-lowcut-head label{min-height:30px;font-size:9px;gap:5px}.loop-fx-lowcut-head input[type=checkbox]{width:19px;height:19px}.loop-fx-lowcut-head output{font-size:9px}
-	 .loop-fx-lowcut .eq-control-row{grid-row:1;min-height:33px;grid-template-columns:27px minmax(0,1fr) 42px;gap:2px;padding:0 3px;font-size:8px}
-	 .loop-fx-lowcut .eq-control-row input[type=range]{height:25px}.loop-fx-lowcut .eq-control-row output{font-size:8px;min-width:0}
 	}
-
 /* Loop cards share the metronome pad layout; the pattern name replaces BPM. */
 .loop-pattern-card.pad{padding:9px 12px 9px 16px;gap:2px;border:1px solid color-mix(in srgb,var(--c) 28%,#262522);background:color-mix(in srgb,var(--c) 6%,#141413);text-align:left;display:flex;flex-direction:column;place-items:initial}
 .loop-pattern-card.pad::before{top:14px;bottom:14px;width:3px;background:var(--c)}
@@ -1010,20 +841,11 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-pattern-card.pad.empty{padding:4px;background:transparent;border:1px dashed var(--edge2);box-shadow:none;display:grid;place-items:center}
 .loop-pattern-card.pad.empty::before{display:none}
 .loop-pattern-card.pad .pattern-color{z-index:2;right:7px;top:7px;width:28px;height:28px;padding:3px;opacity:.92}
-.loop-editor .loop-lane{grid-template-columns:124px repeat(var(--loop-steps),minmax(22px,1fr));gap:4px}
-.loop-editor .loop-lane-name,.loop-editor .loop-step{height:clamp(36px,8vh,48px)}
-.loop-editor .loop-lane-name{padding:0 7px;gap:5px;border-radius:9px;font-size:11px}
-.loop-editor .loop-lane-name .nm{font-size:11px}
-.loop-lane-sample-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--c-green);font:500 8px var(--display)}
-.loop-editor .loop-sample{width:26px;height:26px;border-radius:8px;font-size:15px}
-.loop-editor .loop-step{border-radius:8px}
 .loop-sample-preview-info{padding:12px;border:1px solid var(--edge);border-radius:11px;background:#111110;color:var(--muted);font-size:13px;line-height:1.5}
 .loop-sample-preview-info b{display:block;margin-bottom:4px;color:var(--text);font-size:15px;overflow-wrap:anywhere}
 .loop-sample-preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .loop-sample-preview-actions button{min-height:44px}
 @media(max-height:450px) and (orientation:landscape){
-	 .loop-editor .loop-lane-name,.loop-editor .loop-step{height:clamp(36px,8vh,44px)}
-	 .loop-editor .loop-lane{grid-template-columns:124px repeat(var(--loop-steps),minmax(22px,1fr))}
 	 .loop-pattern-card.pad{padding:3px 7px 20px 10px;gap:1px}
 	 .loop-pattern-card.pad .t{position:relative;transform:translateX(-1.5px);padding:0 22px}
 	 .loop-pattern-card.pad .t b{font-size:clamp(17px,5vh,28px);line-height:1;text-align:center}
@@ -1032,7 +854,6 @@ details.bulk[open]{display:grid;gap:10px}
 	 #loopPatterns .loop-pattern-card.pad .md{position:absolute;left:9px;right:9px;bottom:4px;width:auto;height:6px;margin:0;gap:3px;z-index:1}
 	 #loopPatterns .loop-pattern-card.pad .md i{flex:1;max-width:none;height:6px;min-width:0;border-radius:3px}
 }
-
 /* v2.4: two-column Loop tempo list, bottom-aligned TAP controls and iPhone landscape fit. */
 .app.loopmode.loop-editing{grid-template-columns:minmax(0,1fr)}
 .app.loopmode.loop-editing .side{display:none}
@@ -1065,28 +886,11 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-transport #loopPlay{font-size:18px}
 .loop-transport #loopRestart{font-size:15px;color:var(--text)}
 .loop-transport #loopRestart.queued{border-color:rgb(var(--acc) / .8);background:rgb(var(--acc) / .12);color:var(--amber)}
-.loop-grid-wrap{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;overscroll-behavior-y:contain}
-.loop-grid{width:max-content;min-width:100%;min-height:max-content;align-content:start}
-.loop-editor .loop-lane{width:max-content;min-width:100%;grid-template-columns:180px repeat(var(--loop-steps),minmax(32px,36px));gap:5px}
-.loop-editor .loop-lane-name,.loop-editor .loop-step{height:44px}
-.loop-lane-name{gap:3px}
-.loop-lane-play{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:5px;overflow:hidden;text-align:left}
-.loop-lane-play .em{flex:none;color:var(--lane-color)}
-.loop-lane-play .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font:600 11px var(--display);color:var(--text)}
-.loop-lane-action{flex:none;width:23px;height:25px;border:1px solid var(--edge);border-radius:6px;background:#ffffff08;color:var(--muted);font-size:12px}
-.loop-lane-action:active{color:var(--amber);border-color:rgb(var(--acc) / .55)}
-.loop-lane-name .loop-sample{width:25px;height:25px}
-.loop-editor-foot{flex-wrap:wrap;min-height:38px}
-.loop-editor-foot .btn{min-height:34px;padding:5px 10px;font-size:11px}
-.loop-editor-foot span{flex:1;min-width:180px}
 .loop-pattern-card.pad .md{height:auto;gap:3px;margin-top:4px}
 .loop-pattern-card.pad .md i{display:grid;place-items:center;flex:1;max-width:none;height:14px;border-radius:4px;background:#ffffff0b;color:var(--muted);font:700 9px/1 var(--display);font-style:normal}
 .loop-pattern-card.pad .md i.current{background:var(--c);color:#14130f}
 .loop-pattern-card.pad .md i.current,.loop-pattern-card.pad.on .md i.current{background:#fff;color:#111;box-shadow:0 0 0 1px #fff,0 0 10px #fff,0 0 22px #ffffffc9;transform:scale(1.04);animation:loopBeatFlash .32s ease-out}
 @keyframes loopBeatFlash{0%{background:#ffffff99;box-shadow:0 0 0 1px #fff,0 0 4px #fff;transform:scale(.92)}35%{background:#fff;box-shadow:0 0 0 2px #fff,0 0 18px #fff,0 0 32px #ffffffd9;transform:scale(1.07)}100%{background:#fff;box-shadow:0 0 0 1px #fff,0 0 10px #fff,0 0 22px #ffffffc9;transform:scale(1.04)}}
-.loop-eq-toggle{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 11px;border:1px solid var(--edge2);border-radius:9px;background:#111110;color:var(--muted);font:700 12px var(--display)}
-.loop-eq-toggle input{width:18px;height:18px;margin:0;accent-color:var(--amber)}
-.loop-eq-toggle:has(input:checked){border-color:rgb(var(--acc) / .7);background:rgb(var(--acc) / .12);color:var(--amber)}
 @media(max-height:450px) and (orientation:landscape){
  .loop-side{gap:5px}
  .loop-tempo-slots{flex:1 1 auto;grid-auto-rows:42px;min-height:0;max-height:none;gap:5px}
@@ -1099,10 +903,7 @@ details.bulk[open]{display:grid;gap:10px}
  .loop-tap-large{min-height:42px;font-size:14px}
  .loop-transport button{height:50px;font-size:14px}
  .loop-transport #loopPlay{font-size:16px}
- .loop-editor .loop-lane-name,.loop-editor .loop-step{height:42px}
 }
-
-
 /* Key entry: one prominent field and confirmation button, with no persistent helper copy. */
 .key-gate{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;padding:max(22px,constant(safe-area-inset-top)) max(22px,constant(safe-area-inset-right)) max(22px,constant(safe-area-inset-bottom)) max(22px,constant(safe-area-inset-left));padding:max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 42%,#242117 0,#10100f 48%,#090908 100%)}
 .key-gate[hidden]{display:none}
@@ -1141,9 +942,6 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-color-choice i{width:22px;height:22px;border:2px solid #ffffff66;border-radius:50%;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
 .loop-color-choice.on{border-color:var(--c);color:var(--text);background:color-mix(in srgb,var(--c) 16%,#111110)}
 .loop-pattern-card.pad button.pattern-color{display:grid;place-items:center;padding:0;color:var(--c);font-size:14px;line-height:1}
-.loop-editor-head #loopEditorPlay{flex:none;min-width:68px;min-height:34px;padding:5px 9px;font-size:12px}
-.loop-editor-head #loopEditorPlay.running{background:transparent;border-color:rgb(var(--acc) / .75);color:var(--amber)}
-.loop-editor-head #loopEditorPlay:disabled{opacity:.6}
 .loop-pattern-card.pad.add{min-height:72px;padding:4px;background:transparent;border:1.5px dashed var(--edge2);box-shadow:none;align-items:center;justify-content:center;color:var(--muted);font:500 clamp(18px,2.8vw,28px) var(--display)}
 .loop-pattern-card.pad.add::before{display:none}
 .loop-pattern-card.pad.add:active{border-color:var(--amber);color:var(--amber);transform:scale(.98)}
@@ -1152,20 +950,12 @@ details.bulk[open]{display:grid;gap:10px}
 @keyframes queuedBeatFlash{0%,100%{filter:brightness(1);border-color:#d8d7d1;box-shadow:0 0 7px #ffffff22}35%{filter:brightness(1.14);border-color:#fff;background:color-mix(in srgb,#fff 15%,#141413);box-shadow:0 0 12px #ffffff38}}
 @media(prefers-reduced-motion:reduce){.loop-pattern-card.pad.queued.beat-flash{animation:none}}
 @media(max-width:680px){.key-row{grid-template-columns:1fr}.key-row-actions{justify-content:flex-end}.key-row-rights{grid-column:1}}
-@media(max-height:450px) and (orientation:landscape){.key-gate-card{width:min(100%,390px);gap:10px;padding:17px}.key-gate-card input{height:56px}.key-gate-card button{height:50px}.loop-editor-head #loopEditorPlay{min-width:48px;padding:5px 6px;font-size:11px}}
-
+@media(max-height:450px) and (orientation:landscape){.key-gate-card{width:min(100%,390px);gap:10px;padding:17px}.key-gate-card input{height:56px}.key-gate-card button{height:50px}}
 .app.auth-data-only .side,.app.auth-data-only .stage{display:none!important}
 .app.auth-no-met #slCard,.app.auth-no-met #stageCheck,.app.auth-no-met #padwrap,.app.auth-no-met #subs,.app.auth-no-met .pager,.app.auth-no-met #editToggle{display:none!important}
 .app.auth-no-loop #loopView,.app.auth-no-loop #loopToolbarTools,.app.auth-no-loop #loopSidePanel{display:none!important}
 /* ---------- v3.9: one design language for metronome and Loop, one mixer ---------- */
-.mixer-sheet{width:min(100%,600px)}
 .xpane{display:none;gap:10px}.xpane.on{display:grid}
-.chans{display:grid;gap:8px}
-.mixgrp{margin:6px 2px -2px;font:600 10px var(--display);letter-spacing:.22em;color:var(--amber)}
-.chan .ch{flex-wrap:wrap}
-.chan .ch .btn.sm{padding:6px 9px;font-size:12px}
-.chan .mute.solo.on{background:rgb(var(--acc) / .16);border-color:rgb(var(--acc) / .7);color:var(--amber)}
-.chan .eqb.on{color:var(--amber);border-color:rgb(var(--acc) / .6)}
 #loopLaneFxModal,#lnmodal,#lcmodal{z-index:45}#loopSamplePreviewModal{z-index:46}
 /* Loop side: same card as the metronome, then the saved tempos */
 .app.loopmode .loop-side{display:flex;flex-direction:column;gap:6px;min-height:0}
@@ -1239,7 +1029,6 @@ details.bulk[open]{display:grid;gap:10px}
 #loopPatterns .loop-pattern-card.pad.on .t b{color:#fff;text-shadow:0 0 12px color-mix(in srgb,var(--c) 60%,transparent)}
 #loopPatterns .loop-pattern-card.pad .t small{display:none}
 #loopPatterns .loop-pattern-card.pad .q{color:#e8e7e2}
-.lc-steps{display:block;width:100%;min-height:52px;margin:2px 0 4px;font-size:16px;font-weight:700}
 .top>.clock,.dtop .clock{min-width:112px;height:42px;padding:2px 14px;background:linear-gradient(180deg,#20201d,#111110);border-color:#6b695f;box-shadow:inset 0 1px 0 #ffffff0c}
 .clock small{color:#c9c7c0}
 .clock b,.clock.show b{color:#fff;font-size:23px;text-shadow:0 0 10px #ffffff44}
@@ -1406,7 +1195,7 @@ details.bulk[open]{display:grid;gap:10px}
 .gtopic small{display:block;font-size:12.5px;line-height:1.4;color:#aaa396}
 .gtopic em{font-style:normal;color:var(--muted);font-size:18px}
 .gbody article{font-size:14.5px;line-height:1.65;color:#d3cdc0}
-.gbody article>p{margin:0}.gbody article>.btn{justify-self:start}.loop-editor-foot [data-guide]{color:var(--text)}.gbody article b{color:var(--text);font-weight:600}
+.gbody article>p{margin:0}.gbody article>.btn{justify-self:start}.gbody article b{color:var(--text);font-weight:600}
 .gbody article h4{margin:8px 0 -4px;font-size:15.5px;line-height:1.45;color:var(--text)}
 .gbody kbd{display:inline-block;padding:0 7px;border-radius:6px;border:1px solid var(--edge2);background:var(--metal2);font:600 13px/1.65 var(--body);color:var(--text)}
 .gsteps{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:8px}
@@ -1438,43 +1227,7 @@ details.bulk[open]{display:grid;gap:10px}
 .glink{justify-self:start;padding:6px 0;font-size:13px;font-weight:600;color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.gdl{grid-template-columns:minmax(0,1fr)}.gdl dt{border-bottom:0;padding-bottom:0}.gdl dd{padding-top:2px}.gtabs button{font-size:12.5px;padding:10px 1px}.gbeat{gap:2px;grid-template-columns:44px repeat(16,minmax(0,1fr))}}
 @media (max-height:450px) and (orientation:landscape){.sheet.guide{padding:11px;gap:8px}}
-
 /* v6.2 Loop sound workflow: one clear lane panel, readable EQ controls, and inline sample comparison. */
-.lane-sound-settings{display:grid;gap:9px}
-.lane-sound-card,.lane-volume-card{padding:11px;border:1px solid var(--edge);border-radius:12px;background:linear-gradient(145deg,#171715,#111110)}
-.lane-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--text);font-size:14px;font-weight:700}
-.lane-section-title small{padding:3px 7px;border-radius:99px;background:#ffffff0b;color:var(--amber);font:600 9px var(--display);letter-spacing:.08em}
-.lane-sample-current{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border-radius:9px;background:#0c0c0b;border:1px solid #ffffff0d}
-.lane-sample-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgb(var(--acc) / .14);color:var(--amber);font-size:18px}
-.lane-sample-copy{min-width:0;display:grid;gap:2px}
-.lane-sample-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-size:13px}
-.lane-sample-copy small,.lane-volume-label small{color:var(--dim);font-size:10.5px;line-height:1.35}
-.lane-sample-actions{display:grid;grid-template-columns:minmax(92px,.72fr) minmax(150px,1.35fr) auto;gap:7px;margin-top:8px}
-.lane-sample-actions button{min-height:42px;white-space:nowrap}
-.lane-volume-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
-.lane-volume-label span{display:grid;gap:2px}
-.lane-volume-label b{font-size:13px;color:var(--text)}
-.lane-volume-label output{min-width:55px;text-align:right;color:var(--amber);font:700 15px var(--display);font-variant-numeric:tabular-nums}
-#lnVolume{width:100%;height:34px;margin:0;accent-color:var(--amber);touch-action:pan-x}
-.lane-eq-open{min-height:42px;border-color:rgb(var(--acc) / .35);color:var(--amber)}
-.lane-advanced{border:1px solid var(--edge);border-radius:11px;background:#111110;overflow:hidden}
-.lane-advanced summary{min-height:42px;padding:0 12px;display:flex;align-items:center;color:var(--muted);cursor:pointer;font-size:12px;font-weight:600;list-style:none}
-.lane-advanced summary::-webkit-details-marker{display:none}
-.lane-advanced summary::after{content:"＋";margin-left:auto;color:var(--amber);font:600 15px var(--display)}
-.lane-advanced[open] summary::after{content:"−"}
-.lane-advanced>.switch,.lane-advanced>.field{margin:0 10px 9px}
-.lane-editor-actions{margin-top:2px}
-.loop-fx-top{border:1px solid var(--edge);border-radius:11px;background:#121210}
-.loop-fx-top>div{min-width:0}
-.loop-fx-top>div b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.loop-rta-help{padding:0 2px;color:var(--muted);font-size:10.5px;line-height:1.45}
-.loop-rta-help summary{width:max-content;max-width:100%;color:var(--amber);cursor:pointer;font-weight:600}
-.loop-rta-help p{margin:4px 0 0}
-.loop-eq-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.loop-eq-controls .eq-control-row{min-width:0;grid-template-columns:43px minmax(0,1fr) 58px;gap:5px;padding:4px 7px}
-.loop-eq-controls .eq-control-row>span{font-size:9px;letter-spacing:.04em}
-.loop-eq-controls .eq-control-row input[type=range]{min-width:0}
-.loop-eq-selected{min-height:32px;padding:0 3px;border-bottom:1px solid var(--edge)}
 .sample-picker-tip{margin:0;color:var(--muted);font-size:11.5px;line-height:1.5}
 .sample-choice-list{display:grid;gap:5px;max-height:min(26vh,180px);overflow:auto;overscroll-behavior:contain}
 .sample-choice-list[hidden]{display:none}
@@ -1488,67 +1241,163 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-sample-preview-info{min-width:0}
 .loop-sample-preview-info b{overflow-wrap:anywhere}
 .loop-sample-preview-actions button{min-height:48px;font-weight:700}
-@media(max-width:650px){
- .lane-sample-actions{grid-template-columns:1fr 1fr}
- .lane-sample-actions #lnSampleClear{grid-column:1/-1}
- .loop-eq-controls{grid-template-columns:1fr}
-}
-@media(max-height:450px) and (orientation:landscape){
- #lnmodal .sheet{max-height:100%;overflow-y:auto;gap:8px;padding:10px}
- .lane-sound-settings{gap:6px}
- .lane-sound-card,.lane-volume-card{padding:8px}
- .lane-section-title{margin-bottom:5px}
- .lane-sample-current{padding:5px 8px}
- .lane-sample-icon{width:29px;height:29px}
- .lane-sample-actions{margin-top:5px}
- .lane-sample-actions button{min-height:36px;padding-top:5px;padding-bottom:5px}
- .lane-volume-card{padding:6px 9px}
- #lnVolume{height:27px}
- .lane-eq-open{min-height:36px}
- .lane-advanced summary{min-height:34px}
- .loop-eq-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- .loop-eq-controls .eq-control-row{min-height:40px;padding:2px 5px}
- .loop-fx-plot canvas{height:clamp(112px,31vh,138px)}
-	 .loop-rta-help{font-size:9px}
-	}
-	.loop-fx-plot canvas{height:clamp(190px,36vh,280px)}
-	.loop-eq-selected #loopEqSelectedLabel{color:var(--amber);font-weight:700}
-	.loop-eq-controls .eq-control-row,.loop-fx-lowcut .eq-control-row{display:grid;grid-template-columns:1fr;grid-template-rows:auto 58px auto;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:112px;padding:6px 4px;border:1px solid var(--edge);border-radius:12px;background:linear-gradient(160deg,#171715,#0f0f0e);letter-spacing:.06em}
-	.loop-eq-controls .eq-control-row{min-height:118px}
-	.eq-knob-label{color:var(--muted);font:700 10px var(--display);letter-spacing:.1em}
-	.eq-knob{position:relative;width:54px;height:54px;flex:none;padding:0;border:2px solid #625f55;border-radius:50%;background:radial-gradient(circle at 34% 27%,#3b3a34 0,#24231f 38%,#121211 76%);box-shadow:inset 0 1px 2px #ffffff20,0 3px 7px #0008;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
-	.eq-knob::before{content:"";position:absolute;left:50%;top:5px;width:3px;height:13px;border-radius:3px;background:var(--amber);box-shadow:0 0 7px rgb(var(--acc) / .6);transform:translateX(-50%) rotate(var(--knob-angle,0deg));transform-origin:50% 21px}
-	.eq-knob::after{content:"";position:absolute;inset:13px;border:1px solid #ffffff16;border-radius:50%;pointer-events:none}
-	.eq-knob:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
-	.eq-knob.dragging{filter:brightness(1.2);box-shadow:0 0 0 3px rgb(var(--acc) / .17),inset 0 1px 2px #ffffff20,0 3px 7px #0008}
-	.eq-knob[aria-disabled="true"]{opacity:.38;pointer-events:none}
-	.loop-eq-controls .eq-control-row output,.loop-fx-lowcut .eq-control-row output{color:var(--text);font:700 11px var(--display);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
-	.loop-fx-lowcut{grid-template-columns:repeat(2,minmax(0,1fr))}
-	.loop-fx-lowcut-head{grid-column:1/-1}
-	@media(max-height:450px) and (orientation:landscape){.loop-fx-plot canvas{height:clamp(190px,52vh,250px)}.loop-eq-controls .eq-control-row{min-height:112px}}
-	@media(max-width:650px){.loop-eq-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.loop-eq-controls .eq-control-row{min-height:108px;padding:5px 2px}.eq-knob{width:50px;height:50px}.eq-knob::before{transform-origin:50% 19px}}
-	.loop-fx-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,260px);gap:10px;align-items:stretch;min-width:0}
-	.loop-fx-main>.loop-fx-plot{min-width:0}
-	.loop-fx-controls-column{display:flex;flex-direction:column;gap:5px;min-width:0}
-	.loop-fx-controls-column .loop-eq-selected{min-height:30px}
-	.loop-fx-controls-column .loop-eq-controls{grid-template-columns:1fr;gap:5px}
-	.loop-fx-controls-column .loop-eq-controls .eq-control-row{grid-template-columns:45px 44px minmax(0,1fr);grid-template-rows:1fr;justify-items:stretch;align-items:center;gap:5px;min-height:55px;padding:4px 6px;letter-spacing:.03em}
-	.loop-fx-controls-column .loop-eq-controls .eq-knob{width:40px;height:40px}
-	.loop-fx-controls-column .loop-eq-controls .eq-knob::before{top:3px;transform-origin:50% 17px}
-	.loop-fx-controls-column .loop-eq-controls .eq-knob::after{inset:10px}
-	.loop-fx-controls-column .loop-eq-controls .eq-control-row output{text-align:right;font-size:10px}
-	.loop-fx-controls-column .loop-eq-controls .loop-eq-reset-all{width:100%;min-height:36px}
-	.loop-fx-lowcut{grid-template-columns:minmax(130px,.7fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px}
-	.loop-fx-lowcut-head{grid-column:1;grid-row:1}
-	.loop-fx-lowcut .eq-control-row{grid-template-columns:minmax(0,1fr) 42px minmax(48px,auto);grid-template-rows:1fr;min-height:55px;gap:5px;padding:4px 6px}
-	.loop-fx-lowcut .eq-knob{width:38px;height:38px}
-	.loop-fx-lowcut .eq-knob::before{top:3px;transform-origin:50% 16px}
-	@media(max-height:450px) and (orientation:landscape){.loop-fx-main{grid-template-columns:minmax(0,1fr) minmax(210px,250px);gap:7px}.loop-fx-controls-column .loop-eq-controls .eq-control-row{min-height:52px}.loop-fx-plot canvas{height:clamp(172px,48vh,205px)}}
-	@media(max-width:650px){.loop-fx-main{grid-template-columns:minmax(0,1fr) minmax(124px,.62fr);gap:5px}.loop-fx-controls-column .loop-eq-controls{grid-template-columns:1fr;gap:3px}.loop-fx-controls-column .loop-eq-controls .eq-control-row{grid-template-columns:28px 34px minmax(0,1fr);grid-template-rows:1fr;gap:2px;min-height:48px;padding:3px 4px}.loop-fx-controls-column .loop-eq-controls .eq-knob{width:32px;height:32px}.loop-fx-controls-column .loop-eq-controls .eq-knob::before{transform-origin:50% 14px}.loop-fx-controls-column .loop-eq-controls .eq-knob::after{inset:8px}.loop-fx-controls-column .loop-eq-controls .eq-control-row>span{font-size:8px;letter-spacing:0}.loop-fx-controls-column .loop-eq-controls .eq-control-row output{text-align:right;font-size:8px}.loop-fx-lowcut{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px}.loop-fx-lowcut-head{grid-column:1/-1;grid-row:auto}.loop-fx-lowcut .eq-control-row{grid-template-columns:minmax(0,1fr) 30px minmax(30px,auto);min-height:50px;padding:3px;gap:2px}.loop-fx-lowcut .eq-control-row>span{font-size:8px;letter-spacing:0}.loop-fx-lowcut .eq-control-row output{font-size:8px}}
-	@media(max-height:450px) and (orientation:landscape){#loopLaneFxModal .loop-fx-sheet{max-height:100%;box-sizing:border-box;gap:3px;padding:3px 6px}#loopLaneFxModal .loop-fx-top{min-height:30px;padding:1px 6px}#loopLaneFxModal .loop-fx-plot canvas{height:clamp(132px,36vh,148px)}#loopLaneFxModal .loop-rta-help{display:none}#loopLaneFxModal .loop-fx-lowcut{gap:3px;padding:3px 5px}#loopLaneFxModal .loop-fx-lowcut-head{min-height:28px}#loopLaneFxModal .loop-fx-lowcut-head label{min-height:28px}#loopLaneFxModal .loop-fx-lowcut-head input[type=checkbox]{width:18px;height:18px}#loopLaneFxModal .loop-fx-lowcut .eq-control-row{min-height:44px;padding:2px 4px}}
-	@media(max-height:450px) and (orientation:landscape){#loopLaneFxModal .loop-fx-sheet{gap:2px;padding:2px 6px}#loopLaneFxModal .loop-fx-top{min-height:28px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-selected{min-height:22px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-control-row{grid-template-columns:40px 40px minmax(0,1fr);min-height:40px;padding:2px 4px;gap:3px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-knob{width:38px;height:38px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-knob::before{transform-origin:50% 16px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-knob::after{inset:9px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .loop-eq-reset-all{min-height:28px}}
-	@media(max-height:350px) and (orientation:landscape){#loopLaneFxModal .loop-fx-sheet{gap:1px;padding:1px 5px}#loopLaneFxModal .head{min-height:24px;gap:4px}#loopLaneFxModal .head h3{font-size:12px}#loopLaneFxModal .head .x{min-width:26px;min-height:24px;padding:2px}#loopLaneFxModal .loop-fx-top{min-height:26px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-selected{min-height:18px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-control-row{grid-template-columns:40px 38px minmax(0,1fr);min-height:38px;padding:1px 4px;gap:3px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-knob{width:36px;height:36px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-knob::before{transform-origin:50% 15px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .eq-knob::after{inset:8px}#loopLaneFxModal .loop-fx-controls-column .loop-eq-controls .loop-eq-reset-all{min-height:24px}#loopLaneFxModal .loop-fx-lowcut-head,#loopLaneFxModal .loop-fx-lowcut-head label{min-height:24px}#loopLaneFxModal .loop-fx-lowcut .eq-control-row{min-height:40px;padding:1px 3px}#loopLaneFxModal .loop-fx-lowcut .eq-knob{width:34px;height:34px}#loopLaneFxModal .loop-fx-lowcut .eq-knob::before{transform-origin:50% 14px}}
+/* ---------- v7.0: step editor, EQ and mixer rebuilt around one-screen layouts and sideways drags ---------- */
+.ico{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fader{position:relative;height:38px;min-width:0;border-radius:10px;background:#0c0c0b;border:1px solid var(--edge2);overflow:hidden;touch-action:pan-y;cursor:ew-resize}
+.fader>i{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--mc,rgb(var(--acc))) 34%,transparent)}
+.fader::after{content:"";position:absolute;top:4px;bottom:4px;left:clamp(2px,calc(var(--p) - 3px),calc(100% - 8px));width:6px;border-radius:4px;background:var(--mc,rgb(var(--acc)))}
+.fader>u{position:absolute;top:0;height:5px;width:1px;background:#ffffff66}
+.fader>output{position:absolute;right:12px;top:0;bottom:0;display:flex;align-items:center;font:700 14px var(--display);font-variant-numeric:tabular-nums;color:var(--text);text-shadow:0 1px 3px #000;pointer-events:none}
+.fader.drag{border-color:var(--mc,rgb(var(--acc)))}
+.fader:focus-visible,.knob:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
+/* step editor takes the whole screen */
+.app.loop-editing{grid-template-rows:minmax(0,1fr)!important}
+.app.loop-editing>.top,.app.loop-editing .toolbar{display:none!important}
+.app.loop-editing .stage{grid-row:1;grid-template-rows:minmax(0,1fr)}
+.app.loop-editing .loop-view{height:100%;min-height:0}
+.loop-editor{height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px}
+.ed-bar{display:flex;align-items:center;gap:6px;min-width:0}
+.ed-gap{flex:1}
+.ed-b{flex:none;height:38px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--edge2);border-radius:10px;background:var(--metal2);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.ed-b.sq{width:38px;padding:0}
+.ed-b.go{min-width:92px;background:var(--amber);border-color:var(--amber);color:var(--on-acc)}
+.ed-b.go.running{background:transparent;color:var(--amber)}
+.ed-b.hi{border-color:rgb(var(--acc) / .55);color:var(--amber);background:rgb(var(--acc) / .1)}
+.ed-b:active{filter:brightness(1.25)}
+.ed-switch{flex:none;display:flex;align-items:stretch;height:38px;border:1px solid var(--edge2);border-radius:10px;background:#111110;overflow:hidden}
+.ed-switch>button{width:36px;font:600 19px var(--display);color:var(--muted)}
+.ed-switch>button:active{background:#ffffff14}
+.ed-switch>.ed-card{width:auto;min-width:104px;max-width:180px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:7px}
+.ed-card i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.ed-card b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px var(--body);color:var(--text)}
+.ed-card small{flex:none;font:500 10.5px var(--display);color:var(--muted)}
+.ed-bpm>#edTap{width:66px;display:grid;align-content:center;line-height:1.1}
+.ed-bpm b{font:700 16px var(--display);color:var(--amber);font-variant-numeric:tabular-nums}
+.ed-bpm small{font:400 9.5px var(--body);color:var(--muted)}
+.ed-tools .ed-b,.ed-tools .ed-pages button,.ed-tools .seg{height:34px}
+.ed-tools .ed-b.sq{width:38px}
+.ed-pages{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.ed-pages button{flex:none;min-width:44px;padding:0 9px;display:grid;align-content:center;justify-items:center;line-height:1.15;border:1px solid var(--edge2);border-radius:9px;background:#111110;color:var(--muted);font:600 13px var(--body)}
+.ed-pages small{font-size:9.5px;font-weight:400}
+.ed-pages button.on{border-color:var(--amber);background:rgb(var(--acc) / .14);color:var(--amber)}
+.ed-pages button.live{box-shadow:inset 0 -3px 0 var(--amber)}
+.ed-res{flex:none}.ed-res button{padding:0 10px;font:600 12.5px var(--body)}
+.ed-grid{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;scrollbar-color:var(--edge2) transparent}
+.ed-row{flex:1 0 34px;max-height:64px;display:grid;grid-template-columns:112px repeat(var(--n),minmax(0,1fr));gap:3px;--lane-color:var(--amber)}
+.ed-rul{flex:0 0 17px;position:sticky;top:0;z-index:2;background:var(--bg)}
+.ed-rul span{display:grid;place-items:center;border-radius:5px;color:var(--dim);font:500 11px var(--display)}
+.ed-rul .b{color:var(--text);font-weight:700;font-size:13px}
+.ed-rul .ed-corner{justify-content:start;color:var(--muted);font:400 10.5px var(--body)}
+.ed-rul .head{background:var(--amber);color:var(--on-acc)}
+.ed-lane{min-width:0;display:flex;border:1px solid var(--edge);border-left:3px solid var(--lane-color);border-radius:9px;background:#151513;overflow:hidden}
+.ed-name{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding-left:7px;text-align:left}
+.ed-name .em{flex:none;color:var(--lane-color);font-size:13px}
+.ed-name .nm{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12.5px var(--body);color:var(--text)}
+.ed-name:active{background:#ffffff14}
+.ed-more{flex:none;width:32px;display:grid;place-items:center;color:var(--muted)}
+.ed-cell{min-width:0;border-radius:7px;border:1px solid #2c2b27;background:#1b1b18;touch-action:pan-y}
+.ed-cell.alt{background:#121210}
+.ed-cell.b{border-left-color:#77725f}
+.ed-cell.on{background:var(--lane-color);border-color:var(--lane-color);box-shadow:inset 0 -4px 0 #0000002e}
+.ed-cell.head{box-shadow:inset 0 0 0 2px #ffffffb0}
+.ed-row.quiet .ed-name,.ed-row.quiet .ed-cell{opacity:.38}.ed-row.quiet .ed-more{color:var(--red)}
+.ed-foot{flex:0 0 32px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.ed-add{flex:none;width:112px;height:30px;border:1px dashed var(--edge2);border-radius:9px;color:var(--amber);font-size:12.5px;font-weight:600}
+@media(max-width:780px){.ed-b span{display:none}.ed-b.hi span{display:inline}.ed-row{grid-template-columns:106px repeat(var(--n),minmax(0,1fr))}.ed-add{width:106px}.ed-more{width:28px}.ed-switch>.ed-card{min-width:84px;max-width:130px}.ed-b.go{min-width:78px}.ed-switch>button{width:32px}}
+@media(max-height:380px){.ed-row{flex-basis:31px}.ed-rul{flex-basis:16px}.ed-grid{gap:3px}.loop-editor{gap:5px}}
+@media(max-width:560px){.ed-bar{flex-wrap:wrap}.ed-gap{display:none}.ed-foot span{display:none}}
+
+/* loop sheets */
+#lcmodal .head h3,#lnmodal .head h3{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.beat-sheet{width:min(100%,860px)}
+.beat-sheet .head .seg{flex:none}.beat-sheet .head .seg button{padding:8px 12px}
+.beat-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.beat-card,.ln-fill{display:grid;gap:8px;padding:10px;border:1px solid var(--edge2);border-radius:12px;background:#111110;text-align:left}
+.beat-card b,.ln-fill b{font-size:14px;font-weight:600}
+.beat-card.on{border-color:var(--amber);background:rgb(var(--acc) / .12)}
+.beat-card:active,.ln-fill:active{border-color:var(--amber)}
+.mini{display:grid;gap:3px}
+.mini>span{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}
+.mini i{height:7px;border-radius:2px;background:#ffffff14}.mini i.on{background:var(--k)}
+.lane-sheet{width:min(100%,620px)}
+.ln-badge{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--lane-color,rgb(var(--acc))) 18%,#111110);color:var(--lane-color,rgb(var(--acc)));font-size:17px}
+.ln-pane{display:grid;gap:10px;align-content:start}
+.ln-fills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ln-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ln-sound{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:#111110}
+.ln-sound>div{flex:1;min-width:0;display:grid}
+.ln-sound b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.ln-sound small,.ln-line small{display:block;color:var(--muted);font-size:11.5px}
+.ln-line{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:42px;font-size:14px}
+@media(max-width:560px){.ln-fills{grid-template-columns:1fr 1fr}.ln-sound{flex-wrap:wrap}.ln-sound>div{flex-basis:100%}.ln-line{grid-template-columns:86px minmax(0,1fr) auto}}
+
+/* EQ: graph on top, six ranges, then three equal knobs */
+.sheet.eq-sheet{width:min(100%,900px);height:min(100%,620px);grid-template-rows:auto minmax(90px,1fr) auto auto;align-content:stretch;gap:8px;padding:10px 12px;overflow:hidden}
+.eq-sheet .head{gap:8px}
+.eq-sheet .head h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq-sheet .head .btn{height:36px;padding:0 14px}
+.eq-sheet .head select{width:auto;max-width:170px;height:36px;padding:0 10px;font-size:13.5px}
+.eq-plot{position:relative;min-height:0;border:1px solid var(--edge);border-radius:12px;background:#0d0d0c;overflow:hidden}
+.eq-plot canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.eq-bands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.eq-bands button{min-width:0;height:44px;display:grid;align-content:center;justify-items:center;gap:1px;border:1px solid var(--edge2);border-radius:10px;background:#111110;color:var(--muted)}
+.eq-bands b{font-size:13px;font-weight:600;white-space:nowrap}
+.eq-bands small{font:500 11px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.eq-bands .used small{color:var(--text)}
+.eq-bands .on{border-color:var(--amber);background:rgb(var(--acc) / .14);color:var(--amber)}
+.eq-knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.knob,.eq-lc{min-width:0;height:72px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 10px;border:1px solid var(--edge2);border-radius:14px;background:#141412}
+.knob{touch-action:none;cursor:ew-resize}
+.knob.drag{border-color:var(--amber);background:#1b1a14}
+.knob-dial{position:relative;flex:none;width:56px;height:56px;border-radius:50%;background:conic-gradient(from 225deg,#35332c 0 var(--from),rgb(var(--acc)) var(--from) var(--to),#35332c var(--to) 270deg,transparent 270deg)}
+.knob-dial::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#2a2924;border:3px solid #141412}
+.knob-dial::after{content:"";position:absolute;inset:0;transform:rotate(var(--a));background:linear-gradient(var(--text),var(--text)) 50% 11px/3px 13px no-repeat}
+.knob-tx{min-width:0;display:grid;gap:2px}
+.knob-tx small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.knob-tx output{min-width:76px;font:700 18px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.eq-lc{color:var(--muted);font-size:14px}.eq-lc.on{color:var(--text)}.eq-lc .tog{pointer-events:none}
+@media(max-width:560px){.eq-bands{grid-template-columns:repeat(3,minmax(0,1fr))}.knob,.eq-lc{height:112px;flex-direction:column;gap:6px;padding:0 4px;text-align:center}.knob-tx small{font-size:10.5px}.knob-tx output{min-width:0;font-size:15px}.eq-sheet .head select{max-width:110px}}
+@media(min-height:560px){.knob,.eq-lc{height:92px}.knob-dial{width:68px;height:68px}}
+
+/* mixer: one row per source */
+.sheet.mixer-sheet{width:min(100%,900px);gap:8px;padding:10px 12px}
+.mixer-sheet .head .seg{flex:1;max-width:420px}.mixer-sheet .head .seg button{padding:8px 4px}
+.mixer-sheet .xpane{gap:8px}
+.mx-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mx-route{min-width:0;min-height:42px;padding:3px 8px;border:1px solid var(--edge2);border-radius:10px;background:#111110;display:grid;align-content:center;line-height:1.3}
+.mx-route b{font-size:13px;font-weight:600}.mx-route small{color:var(--muted);font-size:10.5px}
+.mx-route.on{border-color:var(--amber);background:rgb(var(--acc) / .12)}.mx-route.on b{color:var(--amber)}
+.mx-list{display:grid;gap:5px}
+.mx-row{display:grid;grid-template-columns:134px minmax(90px,1fr) 120px auto;align-items:center;gap:8px;padding:4px 6px;border:1px solid var(--edge);border-radius:12px;background:#131311}
+.mx-name{min-width:0;display:flex;align-items:center;gap:9px;text-align:left}
+.mx-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#ffffff0d;color:var(--mc,rgb(var(--acc)));font-size:15px}
+.mx-tx{min-width:0;display:grid;line-height:1.25}
+.mx-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;font-weight:600}
+.mx-tx small{color:var(--muted);font-size:10.5px;white-space:nowrap}
+.mx-lcr{display:grid;grid-template-columns:repeat(3,1fr);height:38px;border:1px solid var(--edge2);border-radius:10px;overflow:hidden}
+.mx-lcr.none{visibility:hidden}
+.mx-lcr button{color:var(--muted);font:700 14px var(--display)}
+.mx-lcr button+button{border-left:1px solid var(--edge)}
+.mx-lcr .on{background:rgb(var(--acc) / .18);color:var(--amber)}
+.mx-btns{display:flex;gap:5px;min-width:81px}
+.mx-b{flex:none;min-width:38px;height:38px;padding:0 8px;display:grid;place-items:center;border:1px solid var(--edge2);border-radius:10px;background:#0f0f0d;color:var(--muted);font:600 12.5px var(--body)}
+.mx-b.on{border-color:var(--amber);background:rgb(var(--acc) / .16);color:var(--amber)}
+.mx-b.mu.on{border-color:var(--red);background:#ff4b3e26;color:var(--red)}
+.mx-row.off .mx-name,.mx-row.off .fader{opacity:.42}
+.mx-fine{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:2px 4px 4px;color:var(--muted);font-size:12px}
+@media(max-width:780px){.mx-row{grid-template-columns:116px minmax(80px,1fr) 93px auto;gap:6px}.mx-name{gap:6px}}
+@media(max-width:600px){.mx-row{grid-template-columns:minmax(0,1fr) auto auto}.mx-row>.fader{grid-column:1/-1;grid-row:2}.mx-lcr{width:108px}}
+@media(max-width:480px){.mx-lcr{grid-column:1;grid-row:3}.mx-btns{grid-column:2/-1;justify-content:end}.mx-row .mx-name{grid-column:1/-1}}
+
+@media(max-height:430px){.mx-row{padding:2px 6px}.mx-row .fader,.mx-lcr,.mx-b{height:35px}.mx-list{gap:4px}.mx-ic{width:30px;height:30px}}
+
+/* settings drawer tabs */
+#menuTabs{position:sticky;top:0;z-index:3;min-height:42px}
+.ed-res button,#beatScope button,#mixTabs button{white-space:nowrap}
+.mt-off{display:none!important}
+.loop-toolbar-tools #loopWrite{height:30px;padding:0 13px;border-radius:99px;background:var(--amber);border-color:var(--amber);color:var(--on-acc);font-size:12.5px;font-weight:700}
+#beatModal{z-index:45}
 </style>
 </head>
 <body>
@@ -1560,7 +1409,7 @@ details.bulk[open]{display:grid;gap:10px}
 </div>
 <div class="app">
  <header class="top">
-  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v6.2</span></span></div>
+  <div class="brand fixed"><span class="logo"><img src="/.netlify/images?url=/img/banana-cue-logo.jpg&w=162&fm=webp" width="42" height="42" alt="Banana Cue"></span><span class="nm"><b>BANANA<i>CUE</i></b><span class="app-version">v7.0</span></span></div>
  <button class="audio-reset-top" id="xReset" type="button" title="รีเซ็ตระบบเสียง" aria-label="รีเซ็ตระบบเสียง"><span aria-hidden="true">↻</span><span>รีเซ็ตระบบเสียง</span></button>
  <span class="top-spacer" aria-hidden="true"></span>
  <button class="box clock" id="clock" title="แตะเพื่อสลับ เวลา / เวลาโชว์ · กดค้างเพื่อปิดเวลาโชว์"><small id="clockLabel">เวลา</small><b id="clockTime">--:--</b></button>
@@ -1611,8 +1460,9 @@ details.bulk[open]{display:grid;gap:10px}
     <span class="loop-chip" id="loopChip" aria-hidden="true"></span>
     <button class="tool" id="loopAddPattern" type="button" hidden>＋</button>
     <div class="pager loop-pagebar" id="loopPageBar" aria-label="เปลี่ยนหน้าการ์ด Loop"><button id="loopPagePrev" type="button" aria-label="หน้าก่อน">‹</button><span id="loopPageLabel">1/1</span><button id="loopPageNext" type="button" aria-label="หน้าถัดไป">›</button></div>
-    <button class="tool acc" id="loopEditToggle" type="button" aria-pressed="false">✎<span class="lb"> แก้ไข</span></button>
-    <button class="tool" id="loopMixer" type="button" aria-label="มิกซ์เสียง Loop">🎚<span class="lb"> เสียง Loop</span></button>
+    <button class="tool" id="loopWrite" type="button">▦ เขียนจังหวะ</button>
+    <button class="tool acc" id="loopEditToggle" type="button" aria-pressed="false">✎<span class="lb"> จัดการ</span></button>
+    <button class="tool" id="loopMixer" type="button" aria-label="มิกซ์เสียง Loop">🎚<span class="lb"> มิกซ์</span></button>
    </div>
   </div>
   <div class="padwrap" id="padwrap"><div class="pads" id="pads"></div></div>
@@ -1622,9 +1472,27 @@ details.bulk[open]{display:grid;gap:10px}
     <div class="loop-patterns" id="loopPatterns" role="group" aria-label="ช่องแพตเทิร์น Loop"></div>
    </div>
    <div class="loop-editor" id="loopEditor" hidden>
-	    <div class="loop-editor-head"><button class="btn" id="loopBack" type="button">‹ กลับ</button><button class="btn go" id="loopEditorPlay" type="button" aria-label="เล่น Loop">▶ เล่น</button><h2 id="loopEditorTitle">แก้ MIDI · A</h2><div class="loop-editor-tools"><select id="loopResolution" aria-label="ความละเอียด MIDI"><option value="16">1/16</option><option value="32">1/32</option></select><select id="loopBars" aria-label="ความยาวลูป"><option value="1">1 ห้อง</option><option value="2">2 ห้อง</option><option value="4">4 ห้อง</option></select><button class="btn" id="loopEditorMixer" type="button">🎚 มิกซ์</button><button class="btn" id="loopEditorCard" type="button">⚙ การ์ด</button></div></div>
-    <div class="loop-grid-wrap"><div class="loop-grid" id="loopGrid"></div></div>
-    <div class="loop-editor-foot"><button class="btn" id="loopClear" type="button">ล้างแพตเทิร์น</button><button class="btn go" id="loopAddLane" type="button">＋ เพิ่มแทร็ก</button><span>แตะชื่อแทร็กเพื่อฟัง · ⚙ ตั้งค่าเสียง · Sample · ความดัง · EQ · แตะช่องเพื่อเปิด/ปิดโน้ต</span><button class="btn" data-guide="loop-edit" type="button">วิธีใช้</button></div>
+    <div class="ed-bar">
+     <button class="ed-b" id="loopBack" type="button">‹ เสร็จ</button>
+     <button class="ed-b go" id="loopEditorPlay" type="button">▶ เล่น</button>
+     <div class="ed-switch"><button id="edPrev" type="button" aria-label="การ์ดก่อนหน้า">‹</button><button class="ed-card" id="edCard" type="button" aria-label="ชื่อและสีการ์ด"><i></i><b id="loopEditorTitle">A</b><small id="edCardPos"></small></button><button id="edNext" type="button" aria-label="การ์ดถัดไป">›</button></div>
+     <span class="ed-gap"></span>
+     <div class="ed-switch ed-bpm"><button id="edBpmDown" type="button" aria-label="ลด BPM">−</button><button id="edTap" type="button" aria-label="แตะตามจังหวะเพื่อตั้ง BPM"><b id="edBpm">120</b><small>แตะตามเพลง</small></button><button id="edBpmUp" type="button" aria-label="เพิ่ม BPM">+</button></div>
+     <button class="ed-b" id="loopEditorMixer" type="button" data-ico="mix"><span>มิกซ์</span></button>
+     <button class="ed-b" id="loopEditorCard" type="button" data-ico="card"><span>การ์ด</span></button>
+    </div>
+    <div class="ed-bar ed-tools">
+     <div class="ed-pages" id="edPages" role="group" aria-label="เลือกห้องที่จะแก้"></div>
+     <button class="ed-b" id="edAddBar" type="button">＋ ห้อง</button>
+     <div class="seg ed-res" id="loopResolution" role="group" aria-label="ความถี่ของช่อง"><button data-r="16" type="button">ปกติ</button><button data-r="32" type="button">ถี่ ×2</button></div>
+     <span class="ed-gap"></span>
+     <button class="ed-b hi" id="edBeats" type="button" data-ico="wand"><span>จังหวะสำเร็จรูป</span></button>
+     <button class="ed-b" id="edCopy" type="button" data-ico="copy" aria-label="คัดลอกห้องนี้ไปทุกห้อง"><span>ใช้ทุกห้อง</span></button>
+     <button class="ed-b sq" id="loopClear" type="button" data-ico="trash" aria-label="ล้างทั้งการ์ด"></button>
+     <button class="ed-b sq" id="edUndo" type="button" data-ico="undo" aria-label="ย้อนกลับ"></button>
+     <button class="ed-b sq" id="edRedo" type="button" data-ico="redo" aria-label="ทำซ้ำสิ่งที่ย้อน"></button>
+    </div>
+    <div class="ed-grid" id="loopGrid"></div>
    </div>
    <input class="loop-sample-file" type="file" id="loopSampleFile" accept="audio/*,.wav,.mp3,.m4a,.aac,.aif,.aiff,.flac,.ogg" multiple>
   </section>
@@ -1638,56 +1506,57 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="btnrow"><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="loopTempoSave" type="button">บันทึก</button></div>
  </div>
 </div>
-<!-- loop card editor (mirrors the metronome pad editor) -->
+<!-- loop card sheet -->
 <div class="modal" id="lcmodal" role="dialog" aria-modal="true" aria-labelledby="lcTitle">
  <div class="sheet">
-  <h3 id="lcTitle">แก้ไขการ์ด Loop</h3>
-  <button class="btn go lc-steps" id="lcSteps" type="button">▦ แก้ step / แก้ไข Loop</button>
+  <div class="head"><h3 id="lcTitle">ตั้งค่าการ์ด</h3><button class="btn go" id="lcSave" type="button">เสร็จ</button></div>
   <div class="field"><label for="lcName">ชื่อการ์ด <small>เช่น เวิร์ส · ฮุก · โซโล่</small></label><input type="text" id="lcName" maxlength="24" placeholder="เช่น ฮุก"></div>
-  <div class="field"><label>ความละเอียด step <small>โน้ตเดิมเก็บไว้ทั้งหมด</small></label><div class="seg" id="lcRes"><button data-r="16" type="button">1/16</button><button data-r="32" type="button">1/32</button></div></div>
   <div class="field"><label>สี</label><div class="swatches" id="lcSwatches"></div></div>
-  <div class="btnrow"><button class="btn danger" id="lcDelete" type="button">ลบ</button><button class="btn" id="lcDup" type="button">ทำซ้ำ</button><span class="spacer"></span><button class="btn" data-close>ยกเลิก</button><button class="btn go" id="lcSave" type="button">บันทึก</button></div>
+  <div class="field"><label>ความยาวลูป <small>ใช้ร่วมกันทุกการ์ด</small></label><div class="seg" id="lcBars"><button data-b="1" type="button">1 ห้อง</button><button data-b="2" type="button">2 ห้อง</button><button data-b="4" type="button">4 ห้อง</button></div></div>
+  <div class="btnrow"><button class="btn danger" id="lcDelete" type="button">ลบการ์ด</button><span class="spacer"></span><button class="btn" id="lcDup" type="button">ทำซ้ำ</button><button class="btn" id="lcNew" type="button">＋ การ์ดใหม่</button></div>
  </div>
 </div>
 
-<!-- loop lane (track) editor -->
+<!-- ready-made beats -->
+<div class="modal" id="beatModal" role="dialog" aria-modal="true" aria-labelledby="beatTitle">
+ <div class="sheet beat-sheet">
+  <div class="head"><h3 id="beatTitle">จังหวะสำเร็จรูป</h3><div class="seg" id="beatScope" role="group" aria-label="ใส่ที่ไหน"><button data-v="all" type="button">ทุกห้อง</button><button data-v="bar" type="button">ห้องนี้</button></div><span class="ed-gap"></span><button class="btn" id="beatPlay" type="button">▶ ฟัง</button><button class="btn go" data-close type="button">เสร็จ</button></div>
+  <div class="beat-list" id="beatList"></div>
+  <p class="hint">แตะเพื่อใส่ทันที แล้วแก้ต่อเองได้ · แทนที่โน้ตเดิมของกลองในตัว · ไม่ชอบกด ↶ ย้อนกลับ</p>
+ </div>
+</div>
+
+<!-- loop lane (track) sheet -->
 <div class="modal" id="lnmodal" role="dialog" aria-modal="true" aria-labelledby="lnTitle">
- <div class="sheet">
-  <h3 id="lnTitle">ตั้งค่าแทร็ก</h3>
-  <div class="row2">
-   <div class="field"><label for="lnName">ชื่อแทร็ก</label><input type="text" id="lnName" maxlength="40" placeholder="เช่น KICK"></div>
-   <div class="field"><label for="lnIcon">สัญลักษณ์ <small>emoji 1 ตัว</small></label><input type="text" id="lnIcon" maxlength="8" placeholder="♫"></div>
+ <div class="sheet lane-sheet">
+  <div class="head"><span class="ln-badge" id="lnBadge" aria-hidden="true">♫</span><h3 id="lnTitle">แทร็ก</h3><button class="btn" id="lnTry" type="button">▶ ฟัง</button><button class="btn go" id="lnSave" type="button">เสร็จ</button></div>
+  <div class="seg" id="lnTabs" role="tablist"><button data-v="beat" role="tab" type="button">จังหวะ</button><button data-v="sound" role="tab" type="button">เสียง</button><button data-v="info" role="tab" type="button">ชื่อ / ลบ</button></div>
+  <div data-ln="beat" class="ln-pane">
+   <div class="ln-fills" id="lnFills"></div>
+   <div class="ln-moves"><button class="btn" id="lnLeft" type="button">‹ เลื่อนซ้าย</button><button class="btn" id="lnRight" type="button">เลื่อนขวา ›</button><button class="btn danger" id="lnClear" type="button">ล้างแถวนี้</button></div>
   </div>
-  <div id="lnSampleBox" class="lane-sound-settings">
-   <section class="lane-sound-card" aria-label="Sample และเสียงแทร็ก">
-    <div class="lane-section-title"><span>เสียงของแทร็ก</span><small>Sample</small></div>
-    <div class="lane-sample-current"><span class="lane-sample-icon" aria-hidden="true">♫</span><span class="lane-sample-copy"><b id="lnSampleName">เสียงในตัว (สังเคราะห์)</b><small id="lnSampleHelp">เลือก Sample หรือใช้เสียงสังเคราะห์ของแอป</small></span></div>
-    <div class="lane-sample-actions"><button class="btn" id="lnTry" type="button">▶ ฟังเสียง</button><button class="btn go" id="lnSampleLoad" type="button">เลือก / เปลี่ยน Sample</button><button class="btn sm danger" id="lnSampleClear" type="button">ใช้เสียงในตัว</button></div>
-   </section>
-   <section class="lane-volume-card" aria-label="ปรับความดังแทร็ก">
-    <label class="lane-volume-label" for="lnVolume"><span><b>ความดังแทร็ก</b><small>ปรับระดับเสียงเฉพาะแทร็กนี้</small></span><output id="lnVolumeValue">100%</output></label>
-    <input id="lnVolume" type="range" min="0" max="1.5" step="0.01" value="1" aria-label="ความดังแทร็ก">
-   </section>
-   <button class="btn lane-eq-open" id="lnEq" type="button">🎚 ปรับ EQ ของแทร็ก</button>
-   <details class="lane-advanced" id="lnAdvanced">
-    <summary>ตั้งค่าเพิ่มเติม · ตัดหางเสียง</summary>
-    <div class="switch"><div>ตัดความยาวเสียง<small>หยุด Sample ตามเวลาที่ตั้งไว้ เพื่อกันเสียงยาวทับกัน</small></div><button class="tog" id="lnCut" type="button" aria-label="ตัดความยาวเสียง"></button></div>
-    <div class="field" id="lnCutField"><label for="lnCutMs">ความยาวเสียง <b id="lnCutVal">500 ms</b></label><input id="lnCutMs" type="range" min="20" max="2000" step="10" value="500"></div>
-   </details>
+  <div data-ln="sound" class="ln-pane" hidden>
+   <div class="ln-sound"><div><b id="lnSampleName">เสียงในตัว</b><small id="lnSampleHelp"></small></div><button class="btn sm" id="lnSampleClear" type="button">ใช้เสียงในตัว</button><button class="btn sm go" id="lnSampleLoad" type="button">ใช้ไฟล์เสียงของฉัน</button></div>
+   <div class="ln-line"><span>ความดัง</span><div id="lnVol"></div><button class="mx-b mu" id="lnMute" type="button"></button></div>
+   <div class="ln-line"><span>โทนเสียง</span><button class="btn" id="lnEq" type="button">เปิด EQ</button></div>
+   <div class="ln-line"><span>ตัดหางเสียง<small>กันเสียงยาวทับกัน</small></span><div id="lnCutField"></div><button class="tog" id="lnCut" type="button" aria-label="ตัดความยาวเสียง"></button></div>
   </div>
-  <div class="btnrow lane-editor-actions"><button class="btn danger" id="lnDelete" type="button">ลบแทร็ก</button><span class="spacer"></span><button class="btn" data-close>ปิด</button><button class="btn go" id="lnSave" type="button">บันทึกชื่อ</button></div>
+  <div data-ln="info" class="ln-pane" hidden>
+   <div class="row2">
+    <div class="field"><label for="lnName">ชื่อแทร็ก</label><input type="text" id="lnName" maxlength="40" placeholder="เช่น KICK"></div>
+    <div class="field"><label for="lnIcon">สัญลักษณ์ <small>emoji 1 ตัว</small></label><input type="text" id="lnIcon" maxlength="8" placeholder="♫"></div>
+   </div>
+   <div class="btnrow"><button class="btn danger" id="lnDelete" type="button">ลบแทร็กนี้</button></div>
+  </div>
  </div>
 </div>
 
 <div class="modal" id="loopLaneFxModal" role="dialog" aria-modal="true" aria-labelledby="loopLaneFxTitle">
- <div class="sheet loop-fx-sheet">
-  <div class="head"><h3 id="loopLaneFxTitle">ปรับ EQ ของแทร็ก</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
-	  <div class="loop-fx-top"><div><b id="loopFxLaneName">แทร็ก</b><small id="loopFxSampleName">เสียงในตัว</small></div><label class="loop-eq-toggle"><input id="loopEqEnabled" type="checkbox"><span>เปิด EQ</span></label><button id="loopFxAudition" type="button">▶ ฟังเดี่ยว</button></div>
-	  <div class="loop-fx-main">
-	   <section class="loop-fx-plot"><h4><span>แตะจุดเลือก · แตะ 2 ครั้งรีเซ็ต · ลาก FREQ / GAIN</span><span class="eq-rta-label">RTA · ระดับเสียงสด</span></h4><canvas id="loopEqCanvas" aria-label="กราฟ EQ ห้าแบนด์และ RTA บนสเกลความถี่ลอการิทึม แตะจุดเลือกย่าน แตะสองครั้งเพื่อรีเซ็ต หรือลากเพื่อปรับความถี่และเกน"></canvas><div class="loop-eq-legend"><span><i></i> EQ · เส้นเหลือง</span><span><i></i> RTA · สเปกตรัมเสียง</span></div><details class="loop-rta-help"><summary>วิธีอ่านกราฟและปรับ EQ</summary><p>แกนนอนเป็นความถี่แบบลอการิทึม · แตะจุดเพื่อเลือกย่าน · แตะจุดเดิมสองครั้งเพื่อรีเซ็ตย่านนั้น · หมุน FREQ / GAIN / Q ที่อยู่ด้านขวา หรือแตะค้างแล้วลากจุดเพื่อปรับ FREQ กับ GAIN</p></details></section>
-	   <aside class="loop-fx-controls-column" aria-label="พารามิเตอร์ EQ ของย่านที่เลือก"><div class="loop-eq-selected"><span id="loopEqSelectedLabel">กำลังปรับ · SUB</span><output id="loopEqSelectedReadout">—</output></div><div class="loop-eq-controls" id="loopEqControls" aria-label="ปรับความถี่ เกน และ Q ของแบนด์ที่เลือก"></div></aside>
-	  </div>
-	  <section class="loop-fx-lowcut" aria-label="ตั้งค่า Low Cut"><div class="loop-fx-lowcut-head"><label><input id="loopLowCutEnabled" type="checkbox"><span>LOW CUT</span></label><output id="loopLowCutFreqReadout">35 Hz</output></div><div id="loopLowCutFreqControl"></div><div id="loopLowCutQControl"></div></section>
+ <div class="sheet eq-sheet">
+  <div class="head"><h3 id="loopLaneFxTitle">EQ</h3><button class="tog" id="loopEqEnabled" type="button" aria-label="เปิดหรือปิด EQ"></button><span class="ed-gap"></span><select id="eqTone" aria-label="โทนสำเร็จรูป"><option value="" selected>โทนสำเร็จรูป…</option></select><button class="btn" id="loopFxAudition" type="button">▶ ฟัง</button><button class="x" data-close aria-label="ปิด">✕</button></div>
+  <div class="eq-plot"><canvas id="loopEqCanvas" aria-label="กราฟ EQ ลากจุดซ้ายขวาเพื่อเปลี่ยนย่าน ขึ้นลงเพื่อเพิ่มหรือลด แตะสองครั้งเพื่อรีเซ็ตจุด"></canvas></div>
+  <div class="eq-bands" id="eqBands" role="group" aria-label="เลือกย่านเสียง"></div>
+  <div class="eq-knobs" id="eqKnobs"></div>
  </div>
 </div>
 
@@ -1722,6 +1591,7 @@ details.bulk[open]{display:grid;gap:10px}
 <div class="modal drawer" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
  <div class="sheet">
   <div class="head"><h3 id="menuTitle">ตั้งค่า</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
+  <div class="seg" id="menuTabs" role="group" aria-label="หมวดตั้งค่า"><button data-v="gen" type="button">ทั่วไป</button><button data-v="met" type="button">เมโทรนอม</button><button data-v="loop" type="button">Loop</button><button data-v="data" type="button">ดาต้า</button></div>
   <div class="installbar" id="installBar" hidden>
    <img src="/icon-192.png" alt="">
    <div><b>ติดตั้งแอป Banana Cue</b><small>เปิดเต็มจอแนวนอน ใช้ได้แม้ไม่มีเน็ต</small></div>
@@ -1757,13 +1627,13 @@ details.bulk[open]{display:grid;gap:10px}
   <p class="hint">ปัดซ้าย–ขวาเพื่อเปลี่ยนหน้า · กด <b>แก้ไข</b> แล้วลากการ์ดเมโทรนอมเพื่อจัดเรียง · ลากไปค้างที่ขอบจอเพื่อย้ายข้ามหน้า</p>
 
   <div class="sec">ตั้งค่า Loop</div>
-  <div class="row2">
+  <div class="card">
    <div class="field"><label for="loopSettingsGrid">รูปแบบการ์ด</label><select id="loopSettingsGrid"><option value="2x2">2 × 2 ใหญ่มาก</option><option value="3x2">3 × 2 ใหญ่</option><option value="4x2">4 × 2 กลาง</option><option value="4x3">4 × 3 เล็ก</option><option value="4x4">4 × 4 เล็กมาก</option></select></div>
    <div class="field"><label for="loopSettingsText">ขนาดชื่อการ์ดลูป <small>แยกจากเมโทรนอม</small></label><select id="loopSettingsText"><option value="s">เล็ก</option><option value="m">กลาง</option><option value="l">ใหญ่</option><option value="xl">ใหญ่มาก</option></select></div>
    <div class="field"><label for="loopSettingsWeight">ความหนาตัวหนังสือการ์ดลูป</label><select id="loopSettingsWeight"><option value="300">บาง</option><option value="400">ปกติ</option><option value="500">กลาง</option><option value="600">หนา</option><option value="700">หนามาก</option></select></div>
    <div class="field"><label for="loopSettingsBars">ความยาวลูป</label><select id="loopSettingsBars"><option value="1">1 ห้อง</option><option value="2">2 ห้อง</option><option value="4">4 ห้อง</option></select></div>
   </div>
-  <p class="hint">ขนาดการ์ด Loop ตั้งที่นี่เหมือนการ์ดเมโทรนอม · ความยาวลูปเปลี่ยนได้ในหน้าแก้ step ด้วย</p>
+  <p class="hint">ขนาดการ์ด Loop ตั้งที่นี่เหมือนการ์ดเมโทรนอม · ความยาวลูปใช้ร่วมกันทุกการ์ด เปลี่ยนได้ในหน้าเขียนจังหวะด้วย</p>
 
   <div class="sec">ดาต้า</div>
   <div>
@@ -1861,21 +1731,20 @@ details.bulk[open]{display:grid;gap:10px}
 <!-- mixer -->
 <div class="modal" id="xmodal" role="dialog" aria-modal="true" aria-labelledby="xTitle">
  <div class="sheet mixer-sheet">
-  <div class="head"><h3 id="xTitle">มิกเซอร์</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
-  <div class="seg ptabs" id="mixTabs" style="grid-template-columns:1fr 1fr"><button data-x="main" class="on" type="button">เสียงหลัก</button><button data-x="loop" type="button">Loop แทร็ก</button></div>
+  <div class="head"><h3 id="xTitle">มิกเซอร์</h3><div class="seg" id="mixTabs"><button data-x="main" class="on" type="button">เสียงหลัก</button><button data-x="loop" type="button">แทร็ก Loop</button><button data-x="sys" type="button">ช่วยเหลือ</button></div><button class="x" data-close aria-label="ปิด">✕</button></div>
   <div class="xpane on" data-xpane="main">
-   <p class="hint">ทุกเสียงอยู่ที่นี่ที่เดียว · ตั้ง L / C / R แล้วใช้สาย Y-cable (TRS → 2×TS) แยกเข้ามิกเซอร์ 2 ช่อง เช่น คลิกออกซ้ายไปหูวง เพลงออกขวาไปลำโพงหน้าเวที</p>
-   <button class="glink" data-guide="pan-basic" type="button">แพนยังไง ต่อข้างไหน</button>
-   <div class="btnrow" id="mixPresets"></div>
-   <div class="chans" id="chans"></div>
+   <div class="mx-routes" id="mixPresets" role="group" aria-label="แยกเสียงซ้ายขวา"></div>
+   <div class="mx-list" id="chans"></div>
    <p class="hint" id="panNote" hidden><b>เครื่องนี้แพนเสียงไม่ได้</b> · เบราว์เซอร์รุ่นเก่าไม่รองรับ ลองอัปเดต iOS / Chrome</p>
   </div>
-  <div class="xpane" data-xpane="loop">
-   <p class="hint">ลาก <b>VOL</b> เพื่อปรับความดัง · <b>EQ</b> เพื่อแต่งโทน · <b>⚙ ตั้งค่า</b> เพื่อเปลี่ยน Sample หรือปรับชื่อแทร็ก · SOLO ใช้ฟังแทร็กเดียว</p>
-   <div class="chans" id="loopMixList"></div>
+  <div class="xpane" data-xpane="loop"><div class="mx-list" id="loopMixList"></div></div>
+  <div class="xpane" data-xpane="sys">
+   <div class="ahealth"><div class="ahbox" id="audioHealth"></div><button class="btn sm" id="dReset" type="button">🔄 รีเซ็ตระบบเสียง</button></div>
+   <p class="hint">เสียงเร็ว ช้า หรือเพี้ยน ให้แตะรีเซ็ต แอปเปิดระบบเสียงใหม่แล้วเล่นต่อจากจุดเดิม</p>
+   <p class="hint"><b>ลากแถบ</b>ซ้าย–ขวา = ปรับความดัง · <b>แตะแถบ 2 ครั้ง</b> = กลับค่าเริ่มต้น · <b>L C R</b> = ออกซ้าย กลาง ขวา · <b>±</b> = ปรับซ้าย–ขวาละเอียด</p>
+   <p class="hint">แยกคลิกกับเพลงเข้ามิกเซอร์ 2 ช่อง ใช้สาย Y (TRS → 2×TS) เช่น คลิกไปหูฟังวง เพลงไปลำโพงหน้าเวที</p>
+   <button class="glink" data-guide="pan-basic" type="button">แพนยังไง ต่อข้างไหน</button>
   </div>
-  <div class="ahealth"><div class="ahbox" id="audioHealth"></div><button class="btn sm" id="dReset" type="button">🔄 รีเซ็ตระบบเสียง</button></div>
-  <p class="hint">ทุกเสียงผ่านตัวกันเสียงแตก (ลิมิตเตอร์) ก่อนออกลำโพง · ถ้าเสียงเร็ว/ช้า/เพี้ยน แตะรีเซ็ต แอปจะเปิดระบบเสียงใหม่แล้วเล่นต่อจากจุดเดิม</p>
  </div>
 </div>
 
@@ -2084,57 +1953,59 @@ details.bulk[open]{display:grid;gap:10px}
      <dt><kbd>−</kbd> <kbd>+</kbd></dt><dd>ปรับทีละ 1 กดค้างเพื่อเลื่อนเร็ว (30–300)</dd>
      <dt>ช่องความเร็วทางซ้าย</dt><dd>แตะเพื่อใช้ความเร็วนั้นทันที เปลี่ยนระหว่างเล่นได้</dd>
      <dt><kbd>＋</kbd> ท้ายช่องความเร็ว</dt><dd>เพิ่มความเร็วใหม่</dd>
-     <dt><kbd>✎ แก้ไข</kbd></dt><dd>แตะช่องความเร็วเพื่อแก้ตัวเลข หรือลาก ⋮ เพื่อเรียงใหม่</dd>
+     <dt><kbd>✎ จัดการ</kbd></dt><dd>แตะช่องความเร็วเพื่อแก้ตัวเลข หรือลาก ⋮ เพื่อเรียงใหม่</dd>
     </dl>
     <p class="gtip"><b>ความเร็วใช้ร่วมกันทุกการ์ด Loop</b>เปลี่ยน BPM แล้วทุกการ์ดเปลี่ยนตาม</p>
    </article>
 
    <article hidden data-t="loop-edit" data-g="loop" data-ic="▦" data-title="สร้างและแก้จังหวะ" data-sub="ใส่กระเดื่อง สแนร์ ไฮแฮต ทีละช่อง">
     <ol class="gsteps">
-     <li>กด <kbd>✎ แก้ไข</kbd> แล้วแตะการ์ดที่จะแก้ ถ้าต้องการการ์ดใหม่ แตะ <kbd>+ เพิ่มการ์ด Loop</kbd> ที่หน้าสุดท้าย</li>
-     <li>กด <kbd>▦ แก้ step / แก้ไข Loop</kbd></li>
-     <li>เลือก <kbd>1/16</kbd> ถ้าเพิ่งเริ่ม ช่องน้อยกว่า ดูง่ายกว่า</li>
-     <li>แตะช่องเพื่อใส่เสียง แตะซ้ำเพื่อเอาออก แอปบันทึกให้เอง</li>
-     <li>กด <kbd>‹ กลับ</kbd> เมื่อเสร็จ</li>
+     <li>ในหน้า Loop กด <kbd>▦ เขียนจังหวะ</kbd> จะเปิดการ์ดที่เลือกอยู่ทันที เปลี่ยนใบด้วย <kbd>‹</kbd> <kbd>›</kbd></li>
+     <li>ถ้าไม่อยากเริ่มจากศูนย์ กด <kbd>จังหวะสำเร็จรูป</kbd> แล้วเลือกแนวที่ใกล้เคียง</li>
+     <li>แตะช่องเพื่อใส่เสียง แตะซ้ำเพื่อเอาออก ลากไปด้านข้างเพื่อใส่หลายช่องรวดเดียว</li>
+     <li>กด <kbd>▶ เล่น</kbd> ฟังไปแก้ไปได้ พลาดก็กด <kbd>↶</kbd></li>
+     <li>กด <kbd>‹ เสร็จ</kbd> แอปบันทึกให้เองตลอด</li>
     </ol>
     <figure class="gfig"><figcaption>จังหวะร็อกพื้นฐาน 1 ห้อง แบบ 1/16</figcaption><div class="gbeat" id="guideBeat" role="img" aria-label="กระเดื่องช่อง 1 และ 9 สแนร์ช่อง 5 และ 13 ไฮแฮตทุกช่องคี่"></div></figure>
     <dl class="gdl">
      <dt>แตะชื่อแทร็ก</dt><dd>ฟังเสียงของแทร็กนั้น</dd>
-     <dt><kbd>⚙</kbd> ข้างชื่อแทร็ก</dt><dd>เปลี่ยนชื่อ นำเสียงเข้า ตัดความยาวเสียง หรือลบแทร็ก</dd>
-     <dt><kbd>1 / 2 / 4 ห้อง</kbd></dt><dd>ความยาวลูป ใช้ร่วมกันทุกการ์ด ต้องหยุดเล่นก่อนจึงเปลี่ยนได้</dd>
-     <dt><kbd>1/32</kbd></dt><dd>ช่องละเอียดขึ้น 2 เท่า สำหรับรัวเร็วๆ</dd>
-     <dt><kbd>ล้างแพตเทิร์น</kbd></dt><dd>ลบทุกช่องของการ์ดนี้</dd>
+     <dt><kbd>•••</kbd> ข้างชื่อแทร็ก</dt><dd>เติมจังหวะให้ทั้งแถว เลื่อนโน้ต เปลี่ยนเสียง ความดัง EQ ชื่อ หรือลบแทร็ก</dd>
+     <dt><kbd>＋ ห้อง</kbd></dt><dd>ต่อลูปเป็น 2 หรือ 4 ห้อง ห้องใหม่จะเหมือนห้องเดิมไว้ก่อน ความยาวใช้ร่วมกันทุกการ์ด ลดได้ที่ปุ่ม <kbd>การ์ด</kbd></dd>
+     <dt><kbd>ใช้ทุกห้อง</kbd></dt><dd>คัดลอกห้องที่เห็นอยู่ไปทุกห้อง</dd>
+     <dt><kbd>ถี่ ×2</kbd></dt><dd>ช่องละเอียดขึ้น 2 เท่า (1/32) สำหรับรัวเร็วๆ</dd>
+     <dt>ถังขยะ</dt><dd>ล้างทั้งการ์ด กด <kbd>↶</kbd> เอากลับมาได้</dd>
     </dl>
-    <p class="gtip"><b>อยากฟังไปแก้ไป</b>แตะเล่นการ์ดนั้นก่อน แล้วค่อยเข้าไปแก้ ปุ่ม ▶ ในหน้าแก้จะเล่นการ์ดที่เลือกเล่นล่าสุด ซึ่งอาจไม่ใช่การ์ดที่กำลังแก้</p>
+    <p class="gtip"><b>ปุ่ม ▶ เล่นการ์ดที่กำลังแก้เสมอ</b>ถ้ามีการ์ดอื่นเล่นอยู่ การ์ดนี้จะเข้าคิวแล้วเปลี่ยนให้เมื่อจบรอบ</p>
+    <button class="btn go" data-gact="write" type="button">เปิดหน้าเขียนจังหวะ</button>
    </article>
 
    <article hidden data-t="loop-sample" data-g="loop" data-ic="📂" data-title="เอาเสียงของเราเข้า Loop" data-sub="ใส่ไฟล์กลองหรือเอฟเฟกต์แทนเสียงในตัว">
     <ol class="gsteps">
-     <li>เข้าหน้าแก้จังหวะ: <kbd>✎ แก้ไข</kbd> › แตะการ์ด › <kbd>▦ แก้ step / แก้ไข Loop</kbd></li>
-     <li>กด <kbd>⚙</kbd> ข้างชื่อแทร็กที่จะเปลี่ยนเสียง เช่น KICK</li>
-     <li>กด <kbd>📂 นำเข้า sample</kbd> แล้วเลือกไฟล์</li>
-     <li>กด <kbd>▶ ฟังตัวอย่าง</kbd> ถ้าใช่ กด <kbd>แทรก sample นี้</kbd></li>
+     <li>ในหน้า Loop กด <kbd>▦ เขียนจังหวะ</kbd></li>
+     <li>กด <kbd>•••</kbd> ข้างชื่อแทร็กที่จะเปลี่ยนเสียง เช่น KICK แล้วเลือกแท็บ <b>เสียง</b></li>
+     <li>กด <kbd>ใช้ไฟล์เสียงของฉัน</kbd> แล้วเลือกไฟล์</li>
+     <li>กด <kbd>▶ ฟังเสียงนี้</kbd> ถ้าใช่ กด <kbd>ใช้ Sample นี้</kbd></li>
      <li>แตะช่องในแทร็กนั้น เพื่อกำหนดว่าเสียงดังตรงไหน</li>
     </ol>
     <dl class="gdl">
      <dt>ไฟล์ที่ใช้ได้</dt><dd>WAV, MP3, M4A และไฟล์เสียงอื่นที่เครื่องเปิดได้ ไม่เกิน 25 MB</dd>
-     <dt>เพิ่มแทร็กใหม่</dt><dd>กด <kbd>＋ เพิ่มแทร็ก</kbd> ตั้งชื่อ กดเพิ่ม แล้วกด ⚙ ของแทร็กนั้นเพื่อนำเสียงเข้า</dd>
-     <dt>เสียงยาวจนทับกัน</dt><dd>เปิด <b>ตัดความยาวเสียง</b> ใน ⚙ ตั้งได้ 20–2000 ms แล้วกดบันทึก</dd>
-     <dt>กลับไปเสียงเดิม</dt><dd>กด <kbd>ใช้เสียงในตัว</kbd> ใน ⚙</dd>
+     <dt>เพิ่มแทร็กใหม่</dt><dd>กด <kbd>＋ เพิ่มแทร็ก</kbd> ใต้ตาราง ตั้งชื่อแล้วกดเพิ่ม แอปเปิดแท็บเสียงให้เลือกไฟล์ต่อทันที</dd>
+     <dt>เสียงยาวจนทับกัน</dt><dd>เปิด <b>ตัดหางเสียง</b> ในแท็บเสียง ตั้งได้ 20–2000 ms</dd>
+     <dt>กลับไปเสียงเดิม</dt><dd>กด <kbd>ใช้เสียงในตัว</kbd> ในแท็บเสียง</dd>
     </dl>
     <p class="gtip"><b>ใช้เสียงสั้นๆ ทีละเม็ดจะดีที่สุด</b>แอปไม่ยืดหรือหดไฟล์ตาม BPM ถ้าใส่กลองที่อัดมาทั้งห้อง ความเร็วต้องตรงกับ BPM ของ Loop เอง และเสียงที่ใส่จะเปลี่ยนในทุกการ์ดที่ใช้แทร็กนั้น</p>
    </article>
 
    <article hidden data-t="loop-mix" data-g="loop" data-ic="🎚" data-title="มิกซ์และ EQ รายแทร็ก" data-sub="ดัง เบา ปิด ฟังเดี่ยว แต่งโทน">
-    <p>กด <kbd>🎚 มิกซ์</kbd> ในหน้า Loop แล้วดูแท็บ <b>Loop แทร็ก</b></p>
+    <p>กด <kbd>🎚 มิกซ์</kbd> ในหน้า Loop จะเปิดแท็บ <b>แทร็ก Loop</b> 1 แทร็ก = 1 แถว</p>
     <dl class="gdl">
-     <dt><kbd>VOL</kbd></dt><dd>ความดังของแทร็ก 0–150%</dd>
-     <dt><kbd>PAN</kbd> / L C R</dt><dd>วางแทร็กซ้าย กลาง ขวา ใช้เมื่อ Loop รวมอยู่ตรงกลาง</dd>
-     <dt><kbd>MUTE</kbd></dt><dd>ปิดเสียงแทร็กนั้น</dd>
-     <dt><kbd>SOLO</kbd></dt><dd>ฟังเฉพาะแทร็กนั้น อย่าลืมปิดก่อนเล่นจริง</dd>
-     <dt><kbd>EQ</kbd></dt><dd>ลากจุดบนกราฟเพื่อเพิ่มหรือลดย่านเสียง 5 จุด · <b>LOW CUT</b> ตัดเสียงต่ำที่ไม่ต้องการ</dd>
+     <dt>แถบยาว</dt><dd>ลากซ้าย–ขวาเพื่อปรับความดัง 0–150% แตะ 2 ครั้งเพื่อกลับค่าเริ่มต้น</dd>
+     <dt><kbd>L</kbd> <kbd>C</kbd> <kbd>R</kbd></dt><dd>วางแทร็กซ้าย กลาง ขวา ใช้เมื่อ Loop รวมอยู่ตรงกลาง</dd>
+     <dt>รูปลำโพง</dt><dd>ปิด/เปิดเสียงแทร็กนั้น สีแดง = ปิดอยู่</dd>
+     <dt><kbd>เดี่ยว</kbd></dt><dd>ฟังเฉพาะแทร็กนั้น อย่าลืมปิดก่อนเล่นจริง</dd>
+     <dt><kbd>EQ</kbd></dt><dd>เลือกย่านเสียง แล้วลากปุ่มหมุนไปทางขวา = เพิ่ม ทางซ้าย = ลด หรือลากจุดบนกราฟ มี <b>โทนสำเร็จรูป</b> ให้เลือกด้วย</dd>
     </dl>
-    <p class="gtip"><b>ความดังรวมของ Loop</b>อยู่แท็บ “เสียงหลัก” แถว “Loop · รวม”</p>
+    <p class="gtip"><b>ความดังรวมของ Loop</b>อยู่แถวบนสุด “Loop รวม”</p>
     <button class="btn go" data-gact="mixloop" type="button">เปิดมิกซ์ Loop</button>
    </article>
 
@@ -2144,8 +2015,8 @@ details.bulk[open]{display:grid;gap:10px}
     <p class="glive" data-glive></p>
     <ol class="gsteps">
      <li>กด <kbd>🎚 มิกซ์</kbd> แล้วเลือกแท็บ <b>เสียงหลัก</b></li>
-     <li>หาแถว <b>Loop · รวม</b></li>
-     <li>กด <kbd>L ซ้าย</kbd> <kbd>C กลาง</kbd> หรือ <kbd>R ขวา</kbd></li>
+     <li>หาแถว <b>Loop รวม</b></li>
+     <li>กด <kbd>L</kbd> ซ้าย <kbd>C</kbd> กลาง หรือ <kbd>R</kbd> ขวา</li>
     </ol>
     <dl class="gdl">
      <dt>คนดูต้องได้ยินกลอง</dt><dd>Loop ข้างเดียวกับเพลง</dd>
@@ -2157,13 +2028,14 @@ details.bulk[open]{display:grid;gap:10px}
    </article>
 
    <article hidden data-t="loop-cards" data-g="loop" data-ic="✎" data-title="จัดการการ์ด Loop" data-sub="ชื่อ สี เรียง ทำซ้ำ ขนาดการ์ด">
-    <p>กด <kbd>✎ แก้ไข</kbd> ก่อนทุกครั้ง เสร็จแล้วกด <kbd>✓ เสร็จ</kbd></p>
+    <p>ในหน้า Loop กด <kbd>✎ จัดการ</kbd> เพื่อเรียงการ์ด เสร็จแล้วกด <kbd>✓ เสร็จ</kbd></p>
     <dl class="gdl">
-     <dt>แตะการ์ด</dt><dd>เปลี่ยนชื่อและสี เช่น เวิร์ส ฮุก โซโล่ แล้วกดบันทึก</dd>
+     <dt>แตะการ์ด</dt><dd>เปิดหน้าเขียนจังหวะของใบนั้น</dd>
+     <dt>ปุ่ม <kbd>การ์ด</kbd> ในหน้าเขียน</dt><dd>เปลี่ยนชื่อ สี ความยาวลูป เพิ่มการ์ดใหม่</dd>
      <dt><kbd>ทำซ้ำ</kbd></dt><dd>คัดลอกการ์ด เหมาะกับทำฟิลหรือท่อนที่ต่างกันนิดเดียว</dd>
      <dt>ลากการ์ด หรือ <kbd>‹</kbd> <kbd>›</kbd></dt><dd>เรียงลำดับใหม่</dd>
-     <dt><kbd>ลบ</kbd></dt><dd>ลบการ์ด ต้องเหลืออย่างน้อย 1 ใบ และลบใบที่กำลังเล่นไม่ได้</dd>
-     <dt>ขนาดการ์ดและตัวหนังสือ</dt><dd>เมนู ☰ › ตั้งค่า Loop</dd>
+     <dt><kbd>ลบการ์ด</kbd></dt><dd>ลบการ์ด ต้องเหลืออย่างน้อย 1 ใบ และลบใบที่กำลังเล่นไม่ได้</dd>
+     <dt>ขนาดการ์ดและตัวหนังสือ</dt><dd>เมนู ☰ › แท็บ Loop</dd>
     </dl>
    </article>
 
@@ -2332,10 +2204,10 @@ details.bulk[open]{display:grid;gap:10px}
     <dl class="gdl">
      <dt>คลิกกับเพลงดังปนกันทั้งสองข้าง</dt><dd>ดูว่าไม่ได้ตั้ง “ทุกเสียงตรงกลาง” ไว้ สายหรือหัวแปลงไม่ใช่แบบโมโน และปิด “เสียงโมโน” ในการช่วยการเข้าถึงของโทรศัพท์</dd>
      <dt>ลำโพงบลูทูธตัวเดียว</dt><dd>มักรวมซ้ายขวาเป็นเสียงเดียว แยกคลิกไม่ได้ ใช้สายแทน</dd>
-     <dt>ดาต้าเงียบ</dt><dd>ดูปุ่ม 🥁 🎵 ว่าเป็นตัวแดงไหม แล้วดู MUTE และ VOL ของ “ดาต้า · มาสเตอร์” ในมิกซ์</dd>
-     <dt>Loop เงียบบางแทร็ก</dt><dd>มีแทร็กอื่นเปิด SOLO ค้าง หรือแทร็กนั้นเปิด MUTE</dd>
-     <dt>เสียงเร็ว ช้า หรือแตก</dt><dd>กด <kbd>🔄 รีเซ็ตระบบเสียง</kbd> ในมิกซ์</dd>
-     <dt>ไม่มีเสียงเลย</dt><dd>เพิ่มเสียงโทรศัพท์ ปิดโหมดเงียบ แล้วกดทดสอบในมิกซ์</dd>
+     <dt>ดาต้าเงียบ</dt><dd>ดูปุ่ม 🥁 🎵 ว่าเป็นตัวแดงไหม แล้วดูรูปลำโพงและแถบความดังของ “ดาต้า รวม” ในมิกซ์</dd>
+     <dt>Loop เงียบบางแทร็ก</dt><dd>มีแทร็กอื่นกด “เดี่ยว” ค้างไว้ หรือแทร็กนั้นปิดเสียงอยู่</dd>
+     <dt>เสียงเร็ว ช้า หรือแตก</dt><dd>กด <kbd>🔄 รีเซ็ตระบบเสียง</kbd> ในมิกซ์ แท็บช่วยเหลือ</dd>
+     <dt>ไม่มีเสียงเลย</dt><dd>เพิ่มเสียงโทรศัพท์ ปิดโหมดเงียบ แล้วแตะชื่อเสียงในมิกซ์เพื่อทดสอบ</dd>
     </dl>
     <button class="btn go" data-gact="mixer" type="button">เปิดมิกเซอร์</button>
    </article>
@@ -2982,7 +2854,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  $("loopHome").hidden=!loopViewOpen||loopEditorOpen;$("loopEditor").hidden=!loopViewOpen||!loopEditorOpen;
 	  $("loopToolbarTools").hidden=!loopViewOpen;
 	  const onHome=loopViewOpen&&!loopEditorOpen;
-	  $("loopPageBar").hidden=!onHome;$("loopChip").hidden=!onHome;$("loopEditToggle").hidden=!onHome;$("loopMixer").hidden=!loopViewOpen;
+	  $("loopPageBar").hidden=!onHome;$("loopChip").hidden=!onHome;$("loopEditToggle").hidden=!onHome;$("loopWrite").hidden=!onHome;$("loopMixer").hidden=!loopViewOpen;
 	  app.classList.toggle("loopmode",loopViewOpen);app.classList.toggle("loop-editing",loopViewOpen&&loopEditorOpen);
 	  const pg=document.querySelector(".pager:not(.loop-pagebar)");if(pg)pg.hidden=loopViewOpen;
 	  $("editToggle").hidden=loopViewOpen;$("metMixer").hidden=loopViewOpen;paintSubs();
@@ -3244,7 +3116,20 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  };
 
 	 /* ---------- settings drawer ---------- */
-	 $("menuBtn").onclick=()=>{paintInstall();renderLoopUI();openM("menu")};
+ /* settings drawer: one topic at a time instead of one long page */
+ {const sheet=$("menu").querySelector(".sheet"),bar=$("menuTabs");let cur="gen";
+  const map=t=>/เมโทรนอม/.test(t)?"met":/Loop/.test(t)?"loop":/ดาต้า/.test(t)?"data":"gen";
+  [...sheet.children].forEach(n=>{if(n===bar||n.classList.contains("head"))return;if(n.classList.contains("sec"))cur=map(n.textContent);n.dataset.mt=cur});
+  bar.onclick=e=>{const b=e.target.closest("[data-v]");if(b)menuTab(b.dataset.v)};}
+ function menuTab(v){
+  const perm={met:"metronome",loop:"loop",data:"data"};[...$("menuTabs").children].forEach(b=>{b.hidden=!!perm[b.dataset.v]&&!hasPerm(perm[b.dataset.v])});
+  if(perm[v]&&!hasPerm(perm[v]))v="gen";paintSeg("menuTabs","v",v);document.querySelectorAll("#menu [data-mt]").forEach(n=>n.classList.toggle("mt-off",n.dataset.mt!==v));$("menu").querySelector(".sheet").scrollTop=0;
+ }
+ /* short option lists are shown as buttons; the select stays as the source of truth */
+ const selectSegs=[["loopSettingsGrid",v=>v.replace("x","×")],["loopSettingsText"],["loopSettingsWeight"],["loopSettingsBars"]].map(([id,f])=>{
+  const s=$(id),g=el("div","seg");g.setAttribute("role","group");[...s.options].forEach(o=>{const b=el("button","",f?f(o.value):o.textContent);b.type="button";b.dataset.v=o.value;b.setAttribute("aria-label",o.textContent);b.onclick=()=>{s.value=o.value;s.dispatchEvent(new Event("change"));paintSelectSegs()};g.append(b)});s.hidden=true;s.after(g);return[s,g]});
+ function paintSelectSegs(){selectSegs.forEach(([s,g])=>[...g.children].forEach(b=>{const on=b.dataset.v===s.value;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))}))}
+	 $("menuBtn").onclick=()=>{paintInstall();renderLoopUI();menuTab($("menuTabs").querySelector(".on")?.dataset.v||"gen");openM("menu")};
 	 const pct=v=>Math.round(v*100)+"%";
  const fmt={subVol:pct};
  const OUT={subVol:"subVolVal"};
@@ -3265,61 +3150,79 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   TOGS.forEach(k=>$(k).classList.toggle("on",!!st[k]));paintSubSound();
  }
 
- /* ---------- one mixer for every source: metronome · Loop · data ----------
-  * Every channel uses the same strip (MUTE · L/C/R · PAN · VOL), so the metronome, the Loop and the
-  * data player are adjusted the same way. Loop and data end in the shared limiter (outNode); the metronome goes straight out. */
- const panTxt=v=>Math.abs(v)<.02?"C":(v<0?"L ":"R ")+Math.round(Math.abs(v)*100);
- function slider(label,min,max,step,val,fmtFn,onInput){
-  const r=el("label","pr"),inp=el("input"),out=el("output","",fmtFn(val));
-  inp.type="range";inp.min=min;inp.max=max;inp.step=step;inp.value=val;inp.setAttribute("aria-label",label);
-  inp.addEventListener("input",()=>{out.textContent=fmtFn(+inp.value);onInput(+inp.value)});
-  r.append(el("span","",label),inp,out);return r;
+ /* ---------- shared controls ---------- */
+ const ICO={undo:"M9 14 4 9l5-5M4 9h10a5.5 5.5 0 0 1 0 11h-3",redo:"m15 14 5-5-5-5M20 9H10a5.5 5.5 0 0 0 0 11h3",copy:"M9 9h11v11H9zM5 15H4V4h11v1",
+  wand:"M4 20 14 10M15 3v4M13 5h4M20 9v4M18 11h4M8 4v3M6.5 5.5h3",trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",mix:"M4 7h9M18 7h2M4 17h2M11 17h9M15.500 4.500v5M8.500 14.500v5",
+  card:"M4 6h16v12H4zM8 10h5M8 14h8",dots:"M5 12h.01M12 12h.01M19 12h.01",on:"M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12",off:"M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5",
+  met:"M9 3h6l4 18H5zM12 16l6-10",grid:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",click:"M4 11v2M8 8v8M12 4v16M16 8v8M20 11v2",music:"M9 18V6l11-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0M20 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0",out:"M4 12h15M13 6l6 6-6 6"};
+ const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
+ /* Wide horizontal fader. Dragging is relative to the finger, so touching it never makes the level jump. Double tap = default. */
+ function fader({label,min,max,step=.01,val,def,fmt:f,snap=0,onInput}){
+  const n=el("div","fader"),fill=el("i"),out=el("output"),bi=min<0;let cur=+val,drag=null,last=0;
+  n.tabIndex=0;n.setAttribute("role","slider");n.setAttribute("aria-label",label);n.setAttribute("aria-valuemin",min);n.setAttribute("aria-valuemax",max);
+  const pos=v=>(v-min)/(max-min)*100;
+  const paint=(v,notify)=>{cur=clamp(+v,min,max);if(notify){if(snap&&Math.abs(cur-def)<snap)cur=def;cur=+(Math.round(cur/step)*step).toFixed(4)}
+   const p=pos(cur),z=bi?pos(0):0;fill.style.left=Math.min(p,z)+"%";fill.style.width=Math.abs(p-z)+"%";n.style.setProperty("--p",p+"%");out.textContent=f(cur);n.setAttribute("aria-valuenow",cur);n.setAttribute("aria-valuetext",f(cur));if(notify)onInput(cur)};
+  if(def!==undefined){const m=el("u");m.style.left=pos(def)+"%";n.append(m)}
+  n.addEventListener("pointerdown",e=>{if(e.button)return;drag={x:e.clientX,v:cur,moved:false};n.setPointerCapture?.(e.pointerId);n.classList.add("drag")});
+  n.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<4)return;drag.moved=true;paint(drag.v+dx/n.clientWidth*(max-min),true)});
+  const end=e=>{if(!drag)return;const d=drag;drag=null;n.classList.remove("drag");
+   if(e.type==="pointercancel"){if(d.moved)paint(d.v,true);return}
+   if(!d.moved){const now=performance.now();if(def!==undefined&&now-last<380){last=0;paint(def,true);toast(label+" · กลับค่าเริ่มต้น")}else last=now}};
+  n.addEventListener("pointerup",end);n.addEventListener("pointercancel",end);
+  n.addEventListener("keydown",e=>{const s=Math.max(step,(max-min)/50),d={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s,PageUp:s*5,PageDown:-s*5}[e.key];if(d)paint(cur+d,true);else if(e.key==="Home")paint(min,true);else if(e.key==="End")paint(max,true);else return;e.preventDefault();e.stopPropagation()});
+  n.setValue=v=>paint(v,false);n.append(fill,out);paint(cur,false);return n;
  }
- const paintLcr=(box,v)=>[...box.children].forEach((b,i)=>b.classList.toggle("on",Math.abs(v-(i-1))<.02));
+
+ /* ---------- one mixer for every source: metronome · Loop · data ----------
+  * One source = one row (name · level · L/C/R · mute), so the whole mix is visible without scrolling.
+  * Loop and data end in the shared limiter (outNode); the metronome goes straight out. */
+ const panTxt=v=>Math.abs(v)<.02?"C":(v<0?"L ":"R ")+Math.round(Math.abs(v)*100);
  const xOpen=()=>$("xmodal").classList.contains("show");
  const mixAll=()=>{applyMix();loopApplyMix();paintStageCheck();paintQMix()};
- const mixCommit=()=>{save();mixAll();renderMixer()};
+ const mixCommit=()=>{save();mixAll();renderMixer();renderLoopMixer()};
  const mixLive=()=>{mixAll();saveSoon()};
- function mixStrip(o){
-  const m=!!o.muted(),card=el("div","chan"+(m?" off":"")),h=el("div","ch"),nm=el("b","",o.n);if(o.d)nm.append(el("small","",o.d));
-  h.append(el("span","e",o.e),nm);(o.extra||[]).forEach(b=>h.append(b));
-  const commit=o.commit||mixCommit,live=o.live||mixLive;
-  if(o.test){const t=el("button","btn sm",o.testLabel||"▶ ทดสอบ");t.type="button";t.setAttribute("aria-label","ทดสอบเสียง "+o.n);t.onclick=o.test;h.append(t)}
-  const mu=el("button","mute"+(m?" on":""),"MUTE");mu.type="button";mu.setAttribute("aria-pressed",String(m));mu.onclick=()=>{o.setMute(!o.muted());commit()};h.append(mu);
-  card.append(h);
+ const mixFine=new Set();
+ function mixRow(o){
+  const m=!!o.muted(),row=el("div","mx-row"+(m?" off":""));if(o.color)row.style.setProperty("--mc",o.color);row.dataset.row=o.id;
+  const nm=el(o.test?"button":"div","mx-name"),ic=el("span","mx-ic"),tx=el("span","mx-tx");
+  if(o.ico)ic.innerHTML=ico(o.ico);else ic.textContent=o.e;tx.append(el("b","",o.n),el("small","",o.test?"▶ แตะเพื่อฟัง":o.d));nm.append(ic,tx);
+  if(o.test){nm.type="button";nm.setAttribute("aria-label","ทดสอบเสียง "+o.n);nm.onclick=o.test}
+  row.append(nm,fader({label:"ความดัง "+o.n,min:0,max:o.vol.max,val:o.vol.get(),def:o.vol.def,snap:.02,fmt:pct,onInput:v=>{o.vol.set(Math.max(o.vol.min||0,v));mixLive()}}));
+  const lcr=el("div","mx-lcr"),paintL=()=>{const v=o.pan.get();[...lcr.querySelectorAll("[data-v]")].forEach(b=>{const on=Math.abs(v-+b.dataset.v)<.02;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})};
   if(o.pan){
-   const lcr=el("div","lcr");
-   [[-1,"L ซ้าย"],[0,"C กลาง"],[1,"R ขวา"]].forEach(([v,t])=>{const b=el("button","",t);b.type="button";b.onclick=()=>{o.pan.set(v);commit()};lcr.append(b)});
-   paintLcr(lcr,o.pan.get());
-   card.append(lcr,slider("PAN",-1,1,.05,o.pan.get(),panTxt,v=>{o.pan.set(v);paintLcr(lcr,v);live()}));
-  }
-  card.append(slider("VOL",o.vol.min,o.vol.max,.01,o.vol.get(),pct,v=>{o.vol.set(v);live()}));
-  return card;
+   [[-1,"L","ซ้าย"],[0,"C","กลาง"],[1,"R","ขวา"]].forEach(([v,t,a])=>{const b=el("button","",t);b.type="button";b.dataset.v=v;b.setAttribute("aria-label",o.n+" ออก"+a);b.onclick=()=>{o.pan.set(v);mixCommit()};lcr.append(b)});paintL();
+  }else lcr.classList.add("none");
+  row.append(lcr);
+  const bs=el("div","mx-btns"),btn=(cls,html,label,fn,on)=>{const b=el("button","mx-b "+cls+(on?" on":""));b.type="button";b.innerHTML=html;b.setAttribute("aria-label",label+" "+o.n);b.title=label;if(on!==undefined)b.setAttribute("aria-pressed",String(!!on));b.onclick=fn;bs.append(b)};
+  btn("mu",ico(m?"off":"on"),m?"เปิดเสียง":"ปิดเสียง",()=>{o.setMute(!o.muted());mixCommit()},m);
+  if(o.solo)btn("so","เดี่ยว","ฟังเฉพาะ",()=>{o.solo.set(!o.solo.get());mixCommit()},o.solo.get());
+  if(o.eq)btn("eq","EQ","แต่งโทน",o.eq.open,o.eq.on);
+  if(o.gear)btn("",ico("dots"),"ตั้งค่า",o.gear);
+  if(o.pan&&!o.gear)btn("fine","±","ปรับซ้าย–ขวาละเอียด",()=>{mixFine.has(o.id)?mixFine.delete(o.id):mixFine.add(o.id);renderMixer();renderLoopMixer()},mixFine.has(o.id));
+  row.append(bs);
+  if(o.pan&&mixFine.has(o.id)){const f=el("div","mx-fine");f.append(el("span","","ซ้าย"),fader({label:"แพน "+o.n,min:-1,max:1,val:o.pan.get(),def:0,snap:.05,fmt:panTxt,onInput:v=>{o.pan.set(v);paintL();mixLive()}}),el("span","","ขวา"));row.append(f)}
+  return row;
  }
  const busyForTest=()=>{if(met.on||dp.playing||loop.playing||loop.starting){toast("หยุดการเล่นก่อน แล้วค่อยทดสอบเสียง");return true}return false};
+ const loopMasterRow=()=>mixRow({id:"loop",ico:"grid",n:"Loop รวม",d:"ทุกแทร็กรวมกัน",muted:()=>!!st.loop.masterMute,setMute:v=>{st.loop.masterMute=v},
+  pan:{get:()=>st.loop.masterPan||0,set:v=>{st.loop.masterPan=v}},vol:{max:1.2,def:.85,get:()=>st.loop.masterVol,set:v=>{st.loop.masterVol=v}}});
+ const MIX_ROUTES=[["คลิกขวา · เพลงซ้าย","ออกงาน",1,-1],["คลิกซ้าย · เพลงขวา","ออกงาน กลับข้าง",-1,1],["ทุกเสียงตรงกลาง","ซ้อม / ลำโพงตัวเดียว",0,0]];
  function renderMixer(){
   const box=$("chans");if(!box)return;box.innerHTML="";
-  const grp=t=>box.append(el("div","mixgrp",t));
-  if(hasPerm("metronome")){
-   grp("เมโทรนอม");
-   box.append(mixStrip({e:"🥁",n:"เมโทรนอม",d:"คลิก · นับเข้า · จังหวะย่อย",muted:()=>st.mix.met.mute,setMute:v=>{st.mix.met.mute=v},
-    pan:{get:()=>st.mix.met.pan,set:v=>{st.mix.met.pan=v}},vol:{min:.05,max:1,get:()=>st.metVol,set:v=>{st.metVol=v}},test:()=>testChan()}));
-  }
-  if(hasPerm("loop")){
-   grp("Loop");
-   box.append(mixStrip({e:"▦",n:"Loop · รวม",d:"ความดังรวมของเครื่องทำจังหวะ · ปรับรายแทร็กที่แท็บ Loop แทร็ก",muted:()=>!!st.loop.masterMute,setMute:v=>{st.loop.masterMute=v},
-    pan:{get:()=>st.loop.masterPan||0,set:v=>{st.loop.masterPan=v}},vol:{min:0,max:1.2,get:()=>st.loop.masterVol,set:v=>{st.loop.masterVol=v}}}));
-  }
+  if(hasPerm("metronome"))box.append(mixRow({id:"met",ico:"met",n:"เมโทรนอม",muted:()=>st.mix.met.mute,setMute:v=>{st.mix.met.mute=v},
+   pan:{get:()=>st.mix.met.pan,set:v=>{st.mix.met.pan=v}},vol:{min:.05,max:1,def:.8,get:()=>st.metVol,set:v=>{st.metVol=v}},test:()=>testChan()}));
+  if(hasPerm("loop"))box.append(loopMasterRow());
   if(hasPerm("data")){
-   grp("ดาต้า");
-   [["click","🥁","ดาต้า · คลิก","ช่องคลิกในไฟล์ · ส่งเข้าหูวง"],["music","🎵","ดาต้า · เพลง","ช่องเพลงในไฟล์ · ส่งลำโพงหน้าเวที"]].forEach(([k,e,n,d])=>box.append(mixStrip({e,n,d,
-    muted:()=>!!D.ch[k].mute,setMute:v=>{D.ch[k].mute=v},pan:{get:()=>D.ch[k].pan,set:v=>{D.ch[k].pan=v}},vol:{min:0,max:1.5,get:()=>D.ch[k].vol,set:v=>{D.ch[k].vol=v}},
+   [["click","click","คลิกดาต้า"],["music","music","เพลงดาต้า"]].forEach(([k,i,n])=>box.append(mixRow({id:"d-"+k,ico:i,n,
+    muted:()=>!!D.ch[k].mute,setMute:v=>{D.ch[k].mute=v},pan:{get:()=>D.ch[k].pan,set:v=>{D.ch[k].pan=v}},vol:{max:1.5,def:1,get:()=>D.ch[k].vol,set:v=>{D.ch[k].vol=v}},
     test:()=>{if(!busyForTest())runStageTest(k)}})));
-   box.append(mixStrip({e:"🎛️",n:"ดาต้า · มาสเตอร์",d:"ความดังรวมของไฟล์ · ปรับรายเพลงได้ใน ⚙ ของแต่ละเพลง",muted:()=>!!st.mix.track.mute,setMute:v=>{st.mix.track.mute=v},
-    vol:{min:0,max:1,get:()=>st.mix.track.vol,set:v=>{st.mix.track.vol=v}}}));
+   box.append(mixRow({id:"d-all",ico:"out",n:"ดาต้า รวม",d:"คลิก + เพลง",muted:()=>!!st.mix.track.mute,setMute:v=>{st.mix.track.mute=v},vol:{max:1,def:MIX_DEF.track?.vol??1,get:()=>st.mix.track.vol,set:v=>{st.mix.track.vol=v}}}));
   }
   $("panNote").hidden=canPan();
   const lt=$("mixTabs").querySelector('[data-x="loop"]');if(lt)lt.hidden=!hasPerm("loop");
+  [...$("mixPresets").children].forEach((b,i)=>{const [,,c,m]=MIX_ROUTES[i],eq=(a,z)=>Math.abs(a-z)<.02;
+   const on=(!hasPerm("metronome")||eq(st.mix.met.pan,c))&&(!hasPerm("data")||eq(D.ch.click.pan,c)&&eq(D.ch.music.pan,m))&&(!hasPerm("loop")||eq(st.loop.masterPan||0,m));b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
   paintQMix();
  }
  function testChan(sub=1){
@@ -3329,8 +3232,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   for(let i=0;i<n*sub;i++){const b=i/sub;playTick(t+b*60/srcBpm(),i%sub?3:b===0&&st.metAccent?0:st.metAccent&&n>=6&&n%3===0&&b%3===0?2:1)}
  }
  const paintQMix=()=>{const q=$("qMix");if(!q)return;const c=st.data?.ch;q.textContent="คลิก "+panTxt(st.mix.met.pan)+(c?" · ดาต้า คลิก "+panTxt(c.click.pan)+" / เพลง "+panTxt(c.music.pan):"")+" · Loop "+panTxt(st.loop.masterPan||0)};
- [["ทุกเสียงตรงกลาง",0,0],["คลิกซ้าย · เพลงขวา",-1,1],["คลิกขวา · เพลงซ้าย",1,-1]].forEach(([t,cp,mp])=>{
-  const b=el("button","btn sm",t);b.type="button";
+ MIX_ROUTES.forEach(([t,sub,cp,mp])=>{
+  const b=el("button","mx-route");b.type="button";b.append(el("b","",t),el("small","",sub));
   b.title="เมโทรนอมและคลิกดาต้า → "+panTxt(cp)+" · เพลงดาต้าและ Loop → "+panTxt(mp);
   b.onclick=()=>{st.mix.met.pan=cp;D.ch.click.pan=cp;D.ch.click.mute=false;D.ch.music.pan=mp;st.loop.masterPan=mp;mixCommit();toast(t)};$("mixPresets").append(b);
  });
@@ -3717,7 +3620,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  if(!loop.playing)return;
   if(actx){const lat=Math.min(.5,actx.outputLatency||actx.baseLatency||0),now=actx.currentTime-lat;let n=-1;
    while(loop.q.length&&loop.q[0].t<=now)n=loop.q.shift().step;
-   if(n>=0){loop.visualStep=n;{const bs=LOOP_TICKS_PER_BAR/4;if(n%bs===0){const bi=Math.floor(n/bs)%4;[...$("loopDots").children].forEach((d,i)=>d.classList.toggle("on",i===bi));if(bi===0){const c=$("loopCard");c.classList.remove("down");void c.offsetWidth;c.classList.add("down")}}}if(loopViewOpen){document.querySelectorAll(".loop-step.playhead").forEach(x=>x.classList.remove("playhead"));document.querySelectorAll('.loop-step[data-step="'+n+'"]').forEach(x=>x.classList.add("playhead"))}const beatSteps=LOOP_TICKS_PER_BAR/4,beat=Math.floor(n/beatSteps)%4;if(loop.restartAtStep!==null&&n%beatSteps===0){const rb=$("loopRestart");rb.classList.remove("beat");void rb.offsetWidth;rb.classList.add("beat")}if(loop.queued&&n%beatSteps===0){const queuedCard=document.querySelector("#loopPatterns .loop-pattern-card.queued");if(queuedCard){queuedCard.classList.remove("beat-flash");void queuedCard.offsetWidth;queuedCard.classList.add("beat-flash")}}document.querySelectorAll("#loopPatterns .loop-pattern-card").forEach(card=>card.querySelectorAll(".md i").forEach((cell,i)=>cell.classList.toggle("current",card.dataset.patternKey===loop.current&&i===beat)))}
+   if(n>=0){loop.visualStep=n;{const bs=LOOP_TICKS_PER_BAR/4;if(n%bs===0){const bi=Math.floor(n/bs)%4;[...$("loopDots").children].forEach((d,i)=>d.classList.toggle("on",i===bi));if(bi===0){const c=$("loopCard");c.classList.remove("down");void c.offsetWidth;c.classList.add("down")}}}if(loopViewOpen){if(loopEditorOpen)paintEdHead(n)}const beatSteps=LOOP_TICKS_PER_BAR/4,beat=Math.floor(n/beatSteps)%4;if(loop.restartAtStep!==null&&n%beatSteps===0){const rb=$("loopRestart");rb.classList.remove("beat");void rb.offsetWidth;rb.classList.add("beat")}if(loop.queued&&n%beatSteps===0){const queuedCard=document.querySelector("#loopPatterns .loop-pattern-card.queued");if(queuedCard){queuedCard.classList.remove("beat-flash");void queuedCard.offsetWidth;queuedCard.classList.add("beat-flash")}}document.querySelectorAll("#loopPatterns .loop-pattern-card").forEach(card=>card.querySelectorAll(".md i").forEach((cell,i)=>cell.classList.toggle("current",card.dataset.patternKey===loop.current&&i===beat)))}
 	  }
 	  loop.raf=requestAnimationFrame(loopVisual);
 	 }
@@ -3729,7 +3632,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  const restart=$("loopRestart");restart.disabled=loop.starting;restart.classList.toggle("on",rq);restart.setAttribute("aria-pressed",String(rq));
 	  restart.classList.toggle("queued",rq);restart.innerHTML=rq?'<span class="ri" aria-hidden="true">✕</span><span class="rl">ยกเลิก<small>รอเข้าจังหวะ 1</small></span>':'<span class="ri" aria-hidden="true">↻</span><span class="rl">เริ่มใหม่</span>';restart.setAttribute("aria-label",rq?"ยกเลิกการเริ่มใหม่":"เริ่มรอบใหม่");
 	  restart.title=rq?"แตะเพื่อยกเลิกการเริ่มใหม่":loop.playing?"เริ่มรอบใหม่ (รอถึงจังหวะ 3 แล้วเข้าจังหวะ 1)":"เล่นจากจังหวะ 1";
-	  $("loopBars").disabled=run;$("loopTempoReadout").textContent=String(st.loop.bpm);
+	  $("loopTempoReadout").textContent=String(st.loop.bpm);
 	  $("loopCard").classList.toggle("run",loop.playing);$("loopNow").textContent=loop.playing?" · "+nm(loop.current):"";
 	  const tab=document.querySelector('#modes button[data-m="loop"]');if(tab){tab.classList.toggle("live",run);tab.classList.toggle("playing",loop.playing)}
 	  const status=$("loopStatus");if(status)status.textContent=loop.starting?"กำลังเริ่มเสียง…":loop.playing?"กำลังเล่น "+nm(loop.current)+(loop.queued?" · คิว "+nm(loop.queued):loop.stopAtStep!==null?" · หยุดเมื่อจบห้อง":rq?" · เริ่มใหม่ที่จังหวะ 1":""):"เลือกการ์ดเพื่อเล่น";
@@ -3740,13 +3643,13 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	   else if(loop.stopAtStep!==null)chip.append(document.createTextNode(" · หยุดเมื่อจบห้อง"));
 	   else if(rq)chip.append(document.createTextNode(" · เริ่มใหม่ที่จังหวะ 1"));
 	   chip.append(document.createTextNode(" · "+st.loop.bars+" ห้อง"));}
-	  const eb=$("loopEditorPlay");if(eb){eb.classList.toggle("running",loop.playing);eb.textContent=loop.starting?"…":loop.playing?"■ หยุด":"▶ เล่น";eb.setAttribute("aria-label",loop.playing?"หยุด Loop":"เล่น Loop")}
+	  paintEdHeadbar();paintBeatPlay();
 	  paintStageCheck();
 	 }
 	 function addLoopPattern(){
  const k=nextLoopKey();if(!k){toast("จำนวนแพตเทิร์นสูงสุด 256 ลูป");return}
-	 st.loop.patternOrder.push(k);st.loop.patterns[k]=loopPatternForState();st.loop.patternNames[k]=k;const cn=COLORS[(st.loop.patternOrder.length-1)%COLORS.length];st.loop.patternColorNames[k]=cn;st.loop.patternColors[k]=LOOP_PALETTE[cn];st.loop.selected=k;if(!loop.playing)loop.current=k;
- loopPage=Math.floor((st.loop.patternOrder.length-1)/loopPageSize());save();renderLoopUI();toast("เพิ่ม LOOP "+k+" แล้ว")
+	 st.loop.patternOrder.push(k);st.loop.patterns[k]=loopPatternForState();st.loop.patterns[k].resolution=16;st.loop.patternNames[k]=k;const cn=COLORS[(st.loop.patternOrder.length-1)%COLORS.length];st.loop.patternColorNames[k]=cn;st.loop.patternColors[k]=LOOP_PALETTE[cn];st.loop.selected=k;if(!loop.playing)loop.current=k;
+ loopPage=Math.floor((st.loop.patternOrder.length-1)/loopPageSize());save();renderLoopUI();openLoopEditor(k)
  }
 	 function renderLoopPatternButtons(){
 	  const box=$("loopPatterns");if(!box)return;box.innerHTML="";box.classList.toggle("editing",loopEditMode);
@@ -3767,7 +3670,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	   const md=el("span","md");
 	   for(let beat=0;beat<4;beat++){const on=loopLanes().some(l=>p.steps[l.id]?.slice(beat*beatSteps,beat*beatSteps+beatSteps).some(Boolean)),cur=loop.playing&&loop.current===k&&Math.floor(loop.visualStep/beatSteps)%4===beat,cell=el("i",(on?"on ":"")+(cur?"current":""));cell.setAttribute("aria-hidden","true");md.append(cell)}
 	   card.append(kline,title,q,md);if(loopEditMode)card.append(el("span","grip","⠿"));
-	   const activate=()=>{if(loopEditMode)openLoopCardSheet(k);else chooseLoopPattern(k)};
+	   const activate=()=>{if(loopEditMode)openLoopEditor(k);else chooseLoopPattern(k)};
 	   card.onclick=e=>{if(loopCardSuppressClick){e.preventDefault();e.stopPropagation();return}const mv=e.target.closest("[data-mv]");if(loopEditMode&&mv){moveLoopPattern(k,+mv.dataset.mv);return}activate()};
 	   card.onkeydown=e=>{if(loopEditMode&&["ArrowLeft","ArrowUp","ArrowRight","ArrowDown"].includes(e.key)){e.preventDefault();moveLoopPattern(k,["ArrowRight","ArrowDown"].includes(e.key)?1:-1);return}if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}};
 	   box.append(card);
@@ -3808,7 +3711,6 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  if(st.loop.selected===k)st.loop.selected=st.loop.patternOrder[0];if(!loop.playing)loop.current=st.loop.selected;
  loopPage=Math.min(loopPage,Math.max(0,Math.ceil(st.loop.patternOrder.length/loopPageSize())-1));save();renderLoopUI();toast("ลบการ์ด Loop แล้ว");return true;
 }
-		 function renameLoopLane(id){openLaneSheet(id)}
 		 function addLoopLane(){openLaneSheet(null)}
 	 function createLoopLane(name,icon){
 	  const id="x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -3818,90 +3720,173 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  if(actx)loopEnsureGraph();save();renderLoopUI();renderLoopMixer();toast("เพิ่มแทร็ก "+name+" แล้ว");return id;
 	 }
 	 async function deleteLoopLane(id){if(!loopLaneDef(id))return;if(loop.playing||loop.starting){toast("หยุด Loop ก่อนลบแทร็ก");return}if(!confirm("ลบแทร็ก "+loopLaneName(id)+" และ sample ที่แนบไว้ใช่ไหม?"))return;if(loop.auditionLane===id)stopLoopAudition();try{await idb.del(loopSampleKey(id))}catch(e){}delete st.loop.lanes[id];delete loop.sampleBuffers[id];st.loop.extraLanes=st.loop.extraLanes.filter(l=>l.id!==id);if(LOOP_LANES.some(l=>l.id===id)){st.loop.hiddenLanes=st.loop.hiddenLanes||[];if(!st.loop.hiddenLanes.includes(id))st.loop.hiddenLanes.push(id)}st.loop.patternOrder.forEach(k=>{delete st.loop.patterns[k]?.steps[id]});const node=loop.graph?.lanes[id];if(node)Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(e){}});if(loop.graph?.lanes)delete loop.graph.lanes[id];if(loopFxLane===id)loopFxLane=null;save();renderLoopUI();renderLoopMixer();refreshPresetSampleSize();toast("ลบแทร็กแล้ว");return true}
-		 $("loopAddLane").onclick=addLoopLane;
- /* loop card editor: same flow as the metronome pad editor (name · colour · delete · duplicate) */
-	 let lcKey=null,lcColor="amber",lcRes=32;
-	 COLORS.forEach(c=>{const b=el("button","c-"+c);b.type="button";b.dataset.c=c;b.append(el("i"),el("span","",COLOR_NAME[c]));b.onclick=()=>{lcColor=c;paintSeg("lcSwatches","c",c)};$("lcSwatches").append(b)});
-	 [...$("lcRes").children].forEach(b=>b.onclick=()=>{lcRes=+b.dataset.r;paintSeg("lcRes","r",lcRes)});
+
+ /* loop card sheet: name · colour · length, applied as you go */
+	 let lcKey=null;
+	 COLORS.forEach(c=>{const b=el("button","c-"+c);b.type="button";b.dataset.c=c;b.append(el("i"),el("span","",COLOR_NAME[c]));b.onclick=()=>{if(!st.loop.patterns[lcKey])return;st.loop.patternColorNames[lcKey]=c;st.loop.patternColors[lcKey]=LOOP_PALETTE[c];lcApply()};$("lcSwatches").append(b)});
+	 function paintLoopCardSheet(){paintSeg("lcSwatches","c",COLORS.includes(st.loop.patternColorNames[lcKey])?st.loop.patternColorNames[lcKey]:"amber");paintSeg("lcBars","b",st.loop.bars)}
 	 function openLoopCardSheet(k){
-	  if(!st.loop.patterns[k])return;lcKey=k;const p=st.loop.patterns[k];
-	  $("lcTitle").textContent="แก้ไขการ์ด Loop "+pad2(st.loop.patternOrder.indexOf(k)+1);$("lcName").value=st.loop.patternNames[k]||k;
-	  lcColor=COLORS.includes(st.loop.patternColorNames[k])?st.loop.patternColorNames[k]:"amber";lcRes=p.resolution===16?16:32;
-	  paintSeg("lcSwatches","c",lcColor);paintSeg("lcRes","r",lcRes);$("lcDelete").disabled=st.loop.patternOrder.length<=1;openM("lcmodal");
+	  if(!st.loop.patterns[k])return;lcKey=k;$("lcTitle").textContent="ตั้งค่าการ์ด "+pad2(st.loop.patternOrder.indexOf(k)+1);$("lcName").value=st.loop.patternNames[k]||k;
+	  $("lcDelete").disabled=st.loop.patternOrder.length<=1;paintLoopCardSheet();openM("lcmodal");
 	 }
-	 function lcApply(){const k=lcKey,p=st.loop.patterns[k];if(!p)return false;st.loop.patternNames[k]=$("lcName").value.trim().slice(0,24)||k;st.loop.patternColorNames[k]=lcColor;st.loop.patternColors[k]=LOOP_PALETTE[lcColor];p.resolution=lcRes;save();return true}
-	 $("lcSave").onclick=()=>{if(!lcApply())return;closeM("lcmodal");renderLoopPatternButtons();if(loopEditorOpen)renderLoopGrid()};
-	 $("lcSteps").onclick=()=>{if(!lcApply())return;closeM("lcmodal");openLoopEditor(lcKey)};
+	 function lcApply(){save();paintLoopCardSheet();renderLoopPatternButtons();renderLoopGrid()}
+	 $("lcName").addEventListener("input",()=>{if(!st.loop.patterns[lcKey])return;st.loop.patternNames[lcKey]=$("lcName").value.trim().slice(0,24)||lcKey;saveSoon();paintEdHeadbar()});
+	 [...$("lcBars").children].forEach(b=>b.onclick=()=>{setLoopBars(b.dataset.b);paintLoopCardSheet()});
+	 $("lcSave").onclick=()=>{closeM("lcmodal");renderLoopPatternButtons()};
+	 $("lcNew").onclick=()=>{closeM("lcmodal");addLoopPattern()};
 	 $("lcDelete").onclick=()=>{const k=lcKey;if(!deleteLoopPattern(k))return;closeM("lcmodal");if(loopEditorOpen&&!st.loop.patterns[loopEditorPattern])closeLoopEditor()};
 	 $("lcDup").onclick=()=>{
-	  const src=lcKey,k=nextLoopKey();if(!st.loop.patterns[src])return;if(!k){toast("มีการ์ด Loop ได้สูงสุด 256 การ์ด");return}lcApply();
+	  const src=lcKey,k=nextLoopKey();if(!st.loop.patterns[src])return;if(!k){toast("มีการ์ด Loop ได้สูงสุด 256 การ์ด");return}
 	  const o=st.loop.patternOrder;o.splice(o.indexOf(src)+1,0,k);st.loop.patterns[k]=clone(st.loop.patterns[src]);
 	  st.loop.patternNames[k]=((st.loop.patternNames[src]||src).slice(0,21)+" 2");st.loop.patternColorNames[k]=st.loop.patternColorNames[src];st.loop.patternColors[k]=st.loop.patternColors[src];
-	  loopPage=Math.floor(o.indexOf(k)/loopPageSize());save();closeM("lcmodal");renderLoopPatternButtons();toast("ทำซ้ำการ์ดแล้ว");
+	  loopPage=Math.floor(o.indexOf(k)/loopPageSize());save();closeM("lcmodal");openLoopEditor(k);toast("ทำซ้ำแล้ว · กำลังแก้ใบใหม่");
 	 };
-	 $("loopEditorCard").onclick=()=>openLoopCardSheet(loopEditorPattern||st.loop.selected);
-	 /* loop track editor: replaces the old name / emoji prompts and holds the sample + sound cut */
-	 let lnId=null,lnCutOn=false;
-	 const paintLnCut=()=>{$("lnCut").classList.toggle("on",lnCutOn);$("lnCutField").hidden=!lnCutOn;$("lnCutVal").textContent=$("lnCutMs").value+" ms"};
-	 function openLaneSheet(id){
-	  const cfg=id?st.loop.lanes[id]:null,def=id?loopLaneDef(id):null;if(id&&(!cfg||!def))return;lnId=id||null;
-	  $("lnTitle").textContent=id?"ตั้งค่าแทร็ก · "+loopLaneName(id):"เพิ่มแทร็กใหม่";
-	  $("lnName").value=id?loopLaneName(id):"แทร็ก "+(st.loop.extraLanes.length+1);$("lnIcon").value=id?(cfg.displayIcon||def.icon||"♫"):"♫";
-	  $("lnSampleBox").hidden=!id;$("lnDelete").hidden=$("lnTry").hidden=$("lnEq").hidden=!id;$("lnSave").textContent=id?"บันทึก":"เพิ่มแทร็ก";
-	  if(id){$("lnSampleName").textContent=cfg.sampleName||"เสียงในตัว (สังเคราะห์)";$("lnSampleHelp").textContent=cfg.sampleName?"เสียง Sample ที่ใช้อยู่ · กดฟังเพื่อตรวจสอบ":"ใช้เสียงสังเคราะห์ในตัว · เลือก Sample เพิ่มได้";$("lnSampleClear").hidden=!cfg.sampleName;$("lnSampleLoad").textContent=cfg.sampleName?"เปลี่ยน Sample":"เลือก Sample";$("lnVolume").value=String(clamp(cfg.vol,0,1.5));$("lnVolumeValue").textContent=pct(cfg.vol);lnCutOn=!!cfg.cutEnabled;$("lnCutMs").value=String(clamp(cfg.cutMs||500,20,2000));paintLnCut();$("lnAdvanced").open=lnCutOn}
-	  openM("lnmodal");
+	 $("loopEditorCard").onclick=()=>openLoopCardSheet(edKey());
+	 /* loop track sheet: rhythm shortcuts · sound · name. Changes apply immediately. */
+	 let lnId=null;
+	 const LANE_FILLS=[["ทุกจังหวะ",[0,4,8,12]],["จังหวะ 1 กับ 3",[0,8]],["จังหวะ 2 กับ 4",[4,12]],["จังหวะยก",[2,6,10,14]],["ถี่ ×2",[0,2,4,6,8,10,12,14]],["ถี่ ×4",[...Array(16).keys()]]];
+	 const miniSteps=(rows,cls="mini")=>{const m=el("span",cls);m.setAttribute("aria-hidden","true");rows.forEach(([hits,color])=>{const r=el("span");r.style.setProperty("--k",color);for(let i=0;i<16;i++)r.append(el("i",hits.includes(i)?"on":""));m.append(r)});return m};
+	 function showLaneTab(t){[...$("lnTabs").children].forEach(b=>{const on=b.dataset.v===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});document.querySelectorAll("#lnmodal [data-ln]").forEach(p=>{p.hidden=p.dataset.ln!==t})}
+	 [...$("lnTabs").children].forEach(b=>b.onclick=()=>showLaneTab(b.dataset.v));
+	 function paintLaneSheet(){
+	  const cfg=lnId&&st.loop.lanes[lnId],def=lnId&&loopLaneDef(lnId);if(!cfg||!def)return;
+	  $("lnmodal").style.setProperty("--lane-color",def.color);$("lnTitle").textContent=loopLaneName(lnId);$("lnBadge").textContent=def.icon;
+	  $("lnSampleName").textContent=cfg.sampleName||"เสียงในตัว";$("lnSampleHelp").textContent=cfg.sampleName?"กำลังใช้ไฟล์เสียงของคุณ":"เสียงกลองที่มากับแอป";$("lnSampleClear").hidden=!cfg.sampleName;$("lnSampleLoad").textContent=cfg.sampleName?"เปลี่ยนไฟล์เสียง":"ใช้ไฟล์เสียงของฉัน";
+	  const mu=$("lnMute");mu.innerHTML=ico(cfg.mute?"off":"on");mu.classList.toggle("on",cfg.mute);mu.setAttribute("aria-pressed",String(cfg.mute));mu.setAttribute("aria-label",cfg.mute?"เปิดเสียงแทร็ก":"ปิดเสียงแทร็ก");
+	  $("lnVol").replaceChildren(fader({label:"ความดังแทร็ก",min:0,max:1.5,val:cfg.vol,def:1,snap:.02,fmt:pct,onInput:v=>{const c=st.loop.lanes[lnId];if(c){c.vol=v;loopApplyMix();saveSoon()}}}));
+	  $("lnCut").classList.toggle("on",!!cfg.cutEnabled);$("lnCut").setAttribute("aria-pressed",String(!!cfg.cutEnabled));$("lnCutField").hidden=!cfg.cutEnabled;
+	  $("lnCutField").replaceChildren(fader({label:"ความยาวเสียง",min:20,max:Math.max(2000,cfg.cutMs),step:10,val:cfg.cutMs,def:500,fmt:v=>Math.round(v)+" ms",onInput:v=>{const c=st.loop.lanes[lnId];if(c){c.cutMs=v;saveSoon()}}}));
+	  const box=$("lnFills");box.innerHTML="";
+	  LANE_FILLS.forEach(([t,h])=>{const b=el("button","ln-fill");b.type="button";b.append(el("b","",t),miniSteps([[h,def.color]]));b.onclick=()=>{edLane(lnId,(a,n)=>{for(let i=0;i<n;i++)a[i]=i%2===0&&h.includes((i/2)%16)});toast(loopLaneName(lnId)+" · "+t)};box.append(b)});
 	 }
-	 $("lnCut").onclick=()=>{lnCutOn=!lnCutOn;$("lnAdvanced").open=lnCutOn||$("lnAdvanced").open;paintLnCut()};$("lnCutMs").addEventListener("input",paintLnCut);
-	 $("lnVolume").addEventListener("input",()=>{const cfg=lnId&&st.loop.lanes[lnId];if(!cfg)return;cfg.vol=clamp(+$("lnVolume").value,0,1.5);$("lnVolumeValue").textContent=pct(cfg.vol);loopApplyMix();saveSoon()});
+	 function openLaneSheet(id,tab="beat"){
+	  if(id&&(!st.loop.lanes[id]||!loopLaneDef(id)))return;lnId=id||null;
+	  $("lnName").value=id?loopLaneName(id):"แทร็ก "+(st.loop.extraLanes.length+1);$("lnIcon").value=id?(st.loop.lanes[id].displayIcon||loopLaneDef(id).icon||"♫"):"♫";
+	  $("lnTabs").hidden=$("lnTry").hidden=$("lnDelete").hidden=!id;$("lnSave").textContent=id?"เสร็จ":"＋ เพิ่มแทร็ก";
+	  if(id)paintLaneSheet();else{$("lnmodal").style.removeProperty("--lane-color");$("lnTitle").textContent="เพิ่มแทร็กใหม่";$("lnBadge").textContent="＋"}
+	  showLaneTab(id?(loopEditorOpen?tab:tab==="beat"?"sound":tab):"info");$("lnTabs").querySelector('[data-v="beat"]').hidden=!loopEditorOpen;openM("lnmodal");
+	 }
+	 const lnInfo=()=>{const cfg=lnId&&st.loop.lanes[lnId];if(!cfg)return;const name=$("lnName").value.trim().slice(0,40);if(name)cfg.displayName=name;cfg.displayIcon=Array.from($("lnIcon").value.trim()).slice(0,3).join("");$("lnTitle").textContent=loopLaneName(lnId);$("lnBadge").textContent=loopLaneDef(lnId).icon;saveSoon();renderLoopGrid()};
+	 $("lnName").addEventListener("input",lnInfo);$("lnIcon").addEventListener("input",lnInfo);
+	 $("lnCut").onclick=()=>{const c=lnId&&st.loop.lanes[lnId];if(!c)return;c.cutEnabled=!c.cutEnabled;save();paintLaneSheet()};
+	 $("lnMute").onclick=()=>{const c=lnId&&st.loop.lanes[lnId];if(!c)return;c.mute=!c.mute;save();loopApplyMix();paintLaneSheet();renderLoopGrid();renderLoopMixer()};
+	 $("lnLeft").onclick=()=>edShift(-1);$("lnRight").onclick=()=>edShift(1);
+	 $("lnClear").onclick=()=>{edLane(lnId,(a,n)=>a.fill(false,0,n));toast("ล้างแถว "+loopLaneName(lnId)+" แล้ว · กด ↶ เพื่อย้อนกลับ")};
 	 $("lnSave").onclick=()=>{
-	  const name=$("lnName").value.trim().slice(0,40);if(!name){$("lnName").focus();toast("ใส่ชื่อแทร็กก่อน");return}
-	  const icon=Array.from($("lnIcon").value.trim()).slice(0,3).join("");
-	  if(!lnId){if(!hasPerm("loop"))return;createLoopLane(name,icon||"♫");closeM("lnmodal");return}
-	  const cfg=st.loop.lanes[lnId];if(!cfg)return;cfg.displayName=name;cfg.displayIcon=icon;cfg.vol=clamp(+$("lnVolume").value,0,1.5);cfg.cutEnabled=lnCutOn;cfg.cutMs=clamp(+$("lnCutMs").value||500,20,60000);
-	  save();closeM("lnmodal");renderLoopGrid();renderLoopMixer();if(loopFxLane===lnId&&$("loopLaneFxModal").classList.contains("show"))paintLoopLaneFx();toast("บันทึกแทร็กแล้ว");
+	  if(lnId){closeM("lnmodal");renderLoopMixer();return}
+	  const name=$("lnName").value.trim().slice(0,40);if(!name){$("lnName").focus();toast("ใส่ชื่อแทร็กก่อน");return}if(!hasPerm("loop"))return;
+	  const id=createLoopLane(name,Array.from($("lnIcon").value.trim()).slice(0,3).join("")||"♫");openLaneSheet(id,"sound");
 	 };
 	 $("lnSampleLoad").onclick=()=>{if(!lnId)return;$("loopSampleFile").dataset.lane=lnId;$("loopSampleFile").click()};
-	 $("lnSampleClear").onclick=async()=>{const id=lnId,cfg=id&&st.loop.lanes[id];if(!cfg)return;try{await idb.del(loopSampleKey(id))}catch(e){}cfg.sampleName="";delete loop.sampleBuffers[id];save();$("lnSampleName").textContent="เสียงในตัว (สังเคราะห์)";$("lnSampleClear").hidden=true;renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();toast("กลับไปใช้เสียงในตัวแล้ว")};
+	 $("lnSampleClear").onclick=async()=>{const id=lnId,cfg=id&&st.loop.lanes[id];if(!cfg)return;try{await idb.del(loopSampleKey(id))}catch(e){}cfg.sampleName="";delete loop.sampleBuffers[id];save();if(lnId===id)paintLaneSheet();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();toast("กลับไปใช้เสียงในตัวแล้ว")};
 	 $("lnTry").onclick=()=>{if(lnId)loopAudition(lnId)};
 	 $("lnEq").onclick=()=>{const id=lnId;if(!id)return;closeM("lnmodal");openLoopLaneFx(id)};
 	 $("lnDelete").onclick=async()=>{const id=lnId;if(id&&await deleteLoopLane(id))closeM("lnmodal")};
 
-		 function renderLoopGrid(){
-	  const box=$("loopGrid");if(!box)return;box.innerHTML="";
-		  const key=loopEditorPattern||st.loop.selected,p=st.loop.patterns[key],resolution=p?.resolution===16?16:32,stride=LOOP_TICKS_PER_BAR/resolution,total=st.loop.bars*resolution;
-	  $("loopEditorTitle").textContent="แก้ MIDI · "+(st.loop.patternNames[key]||key);$("loopResolution").value=String(resolution);
-	  box.style.setProperty("--loop-steps",total);
+	 /* ---------- step editor ----------
+	  * One screen shows one bar (half a bar at 1/32), so notes never need sideways scrolling and a horizontal drag paints.
+	  * Patterns are always looked up fresh because a cloud sync can replace st.loop while the editor is open. */
+	 let edPage=0,edUndo=[],edRedo=[],edStroke=null,edCols=[],edCol=-1,edScope="all";
+	 const edKey=()=>st.loop.patterns[loopEditorPattern]?loopEditorPattern:st.loop.selected,edPat=()=>st.loop.patterns[edKey()];
+	 function edView(){const res=edPat()?.resolution===16?16:32,cells=Math.min(res,window.innerWidth<560?8:16),total=st.loop.bars*res,pages=Math.max(1,total/cells);edPage=clamp(edPage,0,pages-1);return{res,cells,total,pages,stride:LOOP_TICKS_PER_BAR/res,first:edPage*cells,perBar:res/cells}}
+	 const edSnap=()=>({key:edKey(),steps:clone(edPat().steps)});
+	 function edPush(){edUndo.push(edSnap());if(edUndo.length>40)edUndo.shift();edRedo=[]}
+	 function edDone(){save();renderLoopGrid()}
+	 function edSwap(from,to){const s=from.pop();if(!s||s.key!==edKey())return;to.push(edSnap());const p=edPat();loopLanes().forEach(l=>{if(s.steps[l.id])p.steps[l.id]=s.steps[l.id]});edDone()}
+	 function edLane(id,fn){const a=id&&edPat()?.steps[id];if(!a)return;edPush();fn(a,st.loop.bars*LOOP_TICKS_PER_BAR);edWarm(id);edDone()}
+	 function edShift(d){const {stride}=edView();edLane(lnId,(a,n)=>{const old=a.slice(0,n);for(let i=0;i<n;i++)a[(i+d*stride+n)%n]=old[i]})}
+	 // a track that had no notes when playback started has not loaded its sample yet
+	 const edWarm=id=>loop.playing&&st.loop.lanes[id]?.sampleName?loopLoadSample(id).catch(()=>null):null;
+	 async function edPreview(id){
+	  if(loop.playing||loop.starting){edWarm(id);return}unlockAudio();if(!actx)return;const ctx=actx;
+	  try{if(ctx.state!=="running")await ctx.resume();if(st.loop.lanes[id]?.sampleName)await loopLoadSample(id,ctx)}catch(e){}
+	  if(ctx===actx&&ctx.state==="running"&&!loop.playing&&st.loop.lanes[id]){loopEnsureGraph();loopHit(id,ctx.currentTime+.01)}
+	 }
+	 function paintEdHeadbar(){
+	  if(!loopEditorOpen)return;const k=edKey(),run=loop.playing&&loop.current===k,b=$("loopEditorPlay");
+	  $("loopEditorTitle").textContent=st.loop.patternNames[k]||k;$("edCard").style.setProperty("--c",`var(--c-${COLORS.includes(st.loop.patternColorNames[k])?st.loop.patternColorNames[k]:"amber"})`);
+	  $("edCardPos").textContent=(st.loop.patternOrder.indexOf(k)+1)+" / "+st.loop.patternOrder.length;$("edBpm").textContent=String(st.loop.bpm);
+	  b.classList.toggle("running",run);b.textContent=loop.starting?"…":run?"■ หยุด":loop.queued===k?"รอคิว…":loop.playing?"▶ เล่นใบนี้":"▶ เล่น";b.setAttribute("aria-label",run?"หยุด Loop":"เล่นการ์ดที่กำลังแก้");
+	  $("edUndo").disabled=!edUndo.length;$("edRedo").disabled=!edRedo.length;
+	 }
+	 function paintEdHead(n){
+	  if(!edCols.length)return;let col=-1;
+	  if(n>=0&&loop.playing&&loop.current===edKey()){const v=edView(),abs=Math.floor(n/v.stride),pg=Math.floor(abs/v.cells);col=pg===edPage?abs-v.first:-1;[...$("edPages").children].forEach((b,i)=>b.classList.toggle("live",i===pg))}
+	  if(col===edCol)return;edCols[edCol]?.forEach(c=>c.classList.remove("head"));edCol=col;edCols[col]?.forEach(c=>c.classList.add("head"));
+	 }
+	 function renderLoopGrid(){
+	  const box=$("loopGrid");if(!box||!loopEditorOpen||!edPat())return;const p=edPat(),v=edView(),beat=v.res/4,top=box.scrollTop;
+	  paintEdHeadbar();paintSeg("loopResolution","r",v.res);
+	  const pg=$("edPages");pg.innerHTML="";
+	  for(let i=0;i<v.pages;i++){const bar=Math.floor(i/v.perBar)+1,part=i%v.perBar,b=el("button",i===edPage?"on":"","ห้อง "+bar);b.type="button";if(v.pages>4)b.textContent=String(bar);
+	   if(v.perBar>1){const f=part*4/v.perBar+1;b.setAttribute("aria-label","ห้อง "+bar+" จังหวะ "+f);b.append(el("small","",f+(4/v.perBar>1?"–"+(f+4/v.perBar-1):"")))}b.setAttribute("aria-pressed",String(i===edPage));b.onclick=()=>{edPage=i;renderLoopGrid()};pg.append(b)}
+	  {const b=pg.children[edPage];if(b&&(b.offsetLeft-pg.offsetLeft<pg.scrollLeft||b.offsetLeft-pg.offsetLeft+b.offsetWidth>pg.scrollLeft+pg.clientWidth))pg.scrollLeft=b.offsetLeft-pg.offsetLeft-20}
+	  $("edAddBar").hidden=st.loop.bars>=4;$("edCopy").hidden=st.loop.bars<2;
+	  box.innerHTML="";box.style.setProperty("--n",v.cells);edCols=Array.from({length:v.cells},()=>[]);edCol=-1;
+	  const rul=el("div","ed-row ed-rul");rul.append(el("span","ed-corner","แตะชื่อ = ฟัง"));
+	  for(let c=0;c<v.cells;c++){const i=(v.first+c)%v.res,s=el("span",i%beat===0?"b":"",i%beat===0?String(i/beat+1):i%(beat/2)===0?"&":"");rul.append(s);edCols[c].push(s)}box.append(rul);
+	  let any=false;const solo=loopLanes().some(l=>st.loop.lanes[l.id]?.solo);
 	  loopLanes().forEach(l=>{
-	   const cfg=st.loop.lanes[l.id],row=el("div","loop-lane");row.style.setProperty("--lane-color",l.color);
-		    const head=el("div","loop-lane-name");head.title=l.hint+(cfg.sampleName?" · "+cfg.sampleName:" · เสียงในตัว");
-	   const audition=el("button","loop-lane-play");audition.type="button";audition.title="ฟังเสียงแทร็ก "+loopLaneName(l.id);audition.setAttribute("aria-label",audition.title);audition.append(el("span","em",l.icon),el("span","nm",loopLaneName(l.id)));audition.onclick=()=>loopAudition(l.id);head.append(audition);
-	   if(cfg.sampleName)head.append(el("small","loop-lane-sample-name",cfg.sampleName));
-		   const gear=el("button","loop-lane-action loop-lane-rename","⚙");gear.type="button";gear.title="ตั้งค่าเสียง · Sample · ความดัง · EQ · "+loopLaneName(l.id);gear.setAttribute("aria-label",gear.title);gear.onclick=()=>openLaneSheet(l.id);head.append(gear);row.append(head);
-	   for(let i=0;i<total;i++){
-		    const tick=i*stride,c=el("button","loop-step"+(p.steps[l.id]?.[tick]?" on":"")+(i%resolution===0?" bar-start":""));c.type="button";c.dataset.step=tick;c.title=l.hint+" · "+(resolution===32?"1/32":"1/16")+" · ขั้นที่ "+(i+1);c.setAttribute("aria-label",c.title);
-	    if(loop.playing&&Math.floor(loop.visualStep/stride)*stride===tick)c.classList.add("playhead");
-	    c.onclick=()=>{p.steps[l.id][tick]=!p.steps[l.id][tick];c.classList.toggle("on",p.steps[l.id][tick]);save();renderLoopPatternButtons()};row.append(c);
-	   }
+	   const cfg=st.loop.lanes[l.id],a=p.steps[l.id];if(!cfg||!a)return;const quiet=cfg.mute||solo&&!cfg.solo,row=el("div","ed-row"+(quiet?" quiet":""));row.dataset.lane=l.id;row.style.setProperty("--lane-color",l.color);
+	   const head=el("div","ed-lane"),play=el("button","ed-name"),more=el("button","ed-more");play.type=more.type="button";
+	   play.append(el("span","em",l.icon),el("span","nm",loopLaneName(l.id)));play.setAttribute("aria-label","ฟังเสียง "+loopLaneName(l.id)+(quiet?" (ปิดเสียงอยู่)":""));play.onclick=()=>loopAudition(l.id);
+	   more.innerHTML=ico(quiet?"off":"dots");more.setAttribute("aria-label","ตั้งค่าแทร็ก "+loopLaneName(l.id));more.onclick=()=>openLaneSheet(l.id);head.append(play,more);row.append(head);
+	   for(let c=0;c<v.cells;c++){const i=v.first+c,on=!!a[i*v.stride],bt=Math.floor(i%v.res/beat),b=el("button","ed-cell"+(on?" on":"")+(i%beat===0?" b":"")+(bt%2?" alt":""));any=any||on;b.type="button";b.dataset.c=c;b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",loopLaneName(l.id)+" ห้อง "+(Math.floor(i/v.res)+1)+" จังหวะ "+(bt+1)+" ช่อง "+(i%beat+1));row.append(b);edCols[c].push(b)}
 	   box.append(row);
 	  });
+	  const add=el("button","ed-add","＋ เพิ่มแทร็ก");add.type="button";add.onclick=addLoopLane;const foot=el("div","ed-foot");foot.append(add);
+	  foot.append(el("span","",any?"แตะ = ใส่ / ลบ · ลากไปทางขวา = ใส่หลายช่อง":"ยังว่างอยู่ · แตะช่องเพื่อใส่เสียง หรือกด “จังหวะสำเร็จรูป”"));box.append(foot);box.scrollTop=top;
+	  if(loop.playing)paintEdHead(loop.visualStep);
 	 }
+	 const edRowSet=(lane,col,val)=>{const v=edView(),a=edPat()?.steps[lane];if(!a||col<0||col>=v.cells)return;a[(v.first+col)*v.stride]=val;const cell=document.querySelector('#loopGrid [data-lane="'+CSS.escape(lane)+'"] [data-c="'+col+'"]');if(cell){cell.classList.toggle("on",val);cell.setAttribute("aria-pressed",String(val))}};
+	 {const g=$("loopGrid");
+	  g.addEventListener("pointerdown",e=>{const c=e.target.closest(".ed-cell");if(!c||!e.isPrimary||e.button||edStroke)return;
+	   const row=c.parentNode,cs=row.querySelectorAll(".ed-cell"),x0=cs[0].getBoundingClientRect().left,x1=cs[cs.length-1].getBoundingClientRect().right,lane=row.dataset.lane,col=+c.dataset.c,val=!c.classList.contains("on");
+	   edPush();edStroke={id:e.pointerId,lane,col,val,x0,w:(x1-x0)/cs.length,n:cs.length};edRowSet(lane,col,val);if(val)edPreview(lane);try{g.setPointerCapture(e.pointerId)}catch(_){}});
+	  g.addEventListener("pointermove",e=>{const s=edStroke;if(!s||s.id!==e.pointerId)return;const col=clamp(Math.floor((e.clientX-s.x0)/s.w),0,s.n-1);if(col===s.col)return;const d=Math.sign(col-s.col);while(s.col!==col){s.col+=d;edRowSet(s.lane,s.col,s.val)}});
+	  g.addEventListener("pointerup",e=>{if(edStroke?.id!==e.pointerId)return;edStroke=null;save();paintEdHeadbar()});
+	  // the finger turned out to be scrolling the track list: take the note back
+	  g.addEventListener("pointercancel",e=>{if(edStroke?.id!==e.pointerId)return;edStroke=null;const s=edUndo.pop(),p=edPat();if(s&&s.key===edKey())p.steps=s.steps;edDone()});
+	  g.addEventListener("keydown",e=>{const c=e.target.closest(".ed-cell");if(!c||e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();e.stopPropagation();const val=!c.classList.contains("on"),lane=c.parentNode.dataset.lane;edPush();edRowSet(lane,+c.dataset.c,val);if(val)edPreview(lane);save();paintEdHeadbar()});
+	 }
+	 function edGo(d){const o=st.loop.patternOrder;openLoopEditor(o[(o.indexOf(edKey())+d+o.length)%o.length])}
+	 function edPlay(){
+	  if(!hasPerm("loop"))return;const k=edKey();if(loop.starting||loop.playing&&loop.current===k){stopLoop();return}
+	  if(loop.playing){loop.stopAtStep=null;clearTimeout(loop.stopTimer);loop.stopTimer=0;loop.queued=loop.queued===k?null:k;loopTransportPaint();return}
+	  st.loop.selected=k;loop.current=k;save();startLoop();
+	 }
+	 $("edPrev").onclick=()=>edGo(-1);$("edNext").onclick=()=>edGo(1);$("edCard").onclick=()=>openLoopCardSheet(edKey());
+	 $("edUndo").onclick=()=>edSwap(edUndo,edRedo);$("edRedo").onclick=()=>edSwap(edRedo,edUndo);
+	 $("edAddBar").onclick=()=>{const old=st.loop.bars;setLoopBars(old*2);edPage=old*edView().perBar;renderLoopGrid()};
+	 $("edCopy").onclick=()=>{const v=edView(),bar=Math.floor(edPage/v.perBar)*LOOP_TICKS_PER_BAR,p=edPat();edPush();loopLanes().forEach(l=>{const a=p.steps[l.id],src=a.slice(bar,bar+LOOP_TICKS_PER_BAR);for(let i=0;i<st.loop.bars*LOOP_TICKS_PER_BAR;i++)a[i]=src[i%LOOP_TICKS_PER_BAR]});edDone();toast("คัดลอกห้อง "+(bar/LOOP_TICKS_PER_BAR+1)+" ไปทุกห้องแล้ว")};
+	 [...$("loopResolution").children].forEach(b=>b.onclick=()=>setLoopResolution(b.dataset.r));
+	 document.addEventListener("keydown",e=>{if(!loopEditorOpen||!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=="z"||document.querySelector(".modal.show"))return;e.preventDefault();(e.shiftKey?$("edRedo"):$("edUndo")).click()});
+	 /* ready-made beats (positions are 1/16 steps of a 4/4 bar) */
+	 const EV=[0,2,4,6,8,10,12,14],LOOP_BEATS=[
+	  ["ร็อก",{kick:[0,8],snare:[4,12],hat:EV}],["ป๊อป",{kick:[0,7,8],snare:[4,12],hat:[0,2,4,6,8,10,12],open:[14]}],["บัลลาด",{kick:[0,10],snare:[8],hat:EV}],
+	  ["ดิสโก้",{kick:[0,4,8,12],snare:[4,12],hat:[0,4,8,12],open:[2,6,10,14]}],["ฮิปฮอป",{kick:[0,3,10],snare:[4,12],hat:EV}],["ฟังก์",{kick:[0,2,10],snare:[4,7,9,12],hat:EV}],
+	  ["เร็กเก้",{kick:[8],snare:[8],hat:EV}],["แทรป",{kick:[0,6,10],clap:[8],hat:[...Array(16).keys()]}],["เมทัล",{kick:[...Array(16).keys()],snare:[4,12],hat:[0,4,8,12]}],["ฟิลส่งท่อน",{kick:[0,4,8,12],snare:[4,5,6,7,8,9],tom:[10,11,12,13,14,15]}]];
+	 LOOP_BEATS.forEach(([name,h])=>{const b=el("button","beat-card");b.type="button";const col=id=>LOOP_LANES.find(l=>l.id===id).color;
+	  b.append(el("b","",name),miniSteps([[[...(h.hat||[]),...(h.open||[]),...(h.tom||[])],h.tom?col("tom"):col("hat")],[h.snare||h.clap||[],h.snare?col("snare"):col("clap")],[h.kick||[],col("kick")]]));
+	  b.onclick=()=>{const p=edPat(),v=edView(),all=edScope==="all"||st.loop.bars<2,from=all?0:Math.floor(edPage/v.perBar)*LOOP_TICKS_PER_BAR,to=all?st.loop.bars*LOOP_TICKS_PER_BAR:from+LOOP_TICKS_PER_BAR;if(!p)return;
+	   edPush();LOOP_LANES.forEach(l=>{const a=p.steps[l.id];if(!a||!loopLaneDef(l.id))return;for(let i=from;i<to;i++)a[i]=i%2===0&&!!h[l.id]?.includes(i/2%16);edWarm(l.id)});edDone();
+	   [...$("beatList").children].forEach(x=>x.classList.toggle("on",x===b))};$("beatList").append(b)});
+	 [...$("beatScope").children].forEach(b=>b.onclick=()=>{edScope=b.dataset.v;paintSeg("beatScope","v",edScope)});
+	 const paintBeatPlay=()=>{$("beatPlay").textContent=loop.playing&&loop.current===edKey()?"■ หยุด":"▶ ฟัง"};
+	 $("edBeats").onclick=()=>{$("beatScope").hidden=st.loop.bars<2;paintSeg("beatScope","v",edScope);[...$("beatList").children].forEach(x=>x.classList.remove("on"));paintBeatPlay();openM("beatModal")};
+	 $("beatPlay").onclick=edPlay;
 	 function renderLoopMixer(){
-	  const box=$("loopMixList");if(!box)return;box.innerHTML="";
-	  const commit=()=>{save();loopApplyMix();renderLoopMixer()},live=()=>{loopApplyMix();saveSoon()};
-	  loopLanes().forEach(l=>{
-	   const cfg=st.loop.lanes[l.id];if(!cfg)return;
-	   const gear=el("button","btn sm","⚙");gear.type="button";gear.setAttribute("aria-label","ตั้งค่าแทร็ก "+loopLaneName(l.id));gear.onclick=()=>openLaneSheet(l.id);
-	   const eq=el("button","btn sm eqb"+(cfg.eq?.enabled!==false&&cfg.eq?.bands?.some(b=>Math.abs(b.gain)>.05)?" on":""),"EQ");eq.type="button";eq.onclick=()=>openLoopLaneFx(l.id);
-	   const solo=el("button","mute solo"+(cfg.solo?" on":""),"SOLO");solo.type="button";solo.setAttribute("aria-pressed",String(cfg.solo));solo.onclick=()=>{cfg.solo=!cfg.solo;commit()};
-	   box.append(mixStrip({e:l.icon,n:loopLaneName(l.id),d:cfg.sampleName||"เสียงในตัว",muted:()=>cfg.mute,setMute:v=>{cfg.mute=v},
-	    pan:{get:()=>cfg.pan,set:v=>{cfg.pan=v}},vol:{min:0,max:1.5,get:()=>cfg.vol,set:v=>{cfg.vol=v}},test:()=>loopAudition(l.id),testLabel:"▶",extra:[gear,eq],commit,live,after:solo}));
-	   box.lastChild.querySelector(".ch").append(solo);
+	  const box=$("loopMixList");if(!box)return;box.innerHTML="";box.append(loopMasterRow());
+	  loopLanes().forEach(l=>{const cfg=st.loop.lanes[l.id];if(!cfg)return;
+	   box.append(mixRow({id:"lane-"+l.id,e:l.icon,color:l.color,n:loopLaneName(l.id),muted:()=>cfg.mute,setMute:v=>{cfg.mute=v;renderLoopGrid()},solo:{get:()=>cfg.solo,set:v=>{cfg.solo=v;renderLoopGrid()}},
+	    pan:{get:()=>cfg.pan,set:v=>{cfg.pan=v}},vol:{max:1.5,def:1,get:()=>cfg.vol,set:v=>{cfg.vol=v}},test:()=>loopAudition(l.id),
+	    eq:{on:cfg.eq?.enabled!==false&&(cfg.eq?.lowCut?.enabled||cfg.eq?.bands?.some(b=>Math.abs(b.gain)>.05)),open:()=>openLoopLaneFx(l.id)},gear:()=>openLaneSheet(l.id,"sound")}));
 	  });
 	  if(!loopLanes().length)box.append(el("p","empty","ยังไม่มีแทร็ก"));
 	 }
  function renderLoopUI(){
-	  $("loopTempoReadout").textContent=String(st.loop.bpm);$("loopBars").value=String(st.loop.bars);$("loopResolution").value=String(st.loop.resolution);
-  if($("loopSettingsGrid"))$("loopSettingsGrid").value=st.loop.grid||"4x3";if($("loopSettingsText"))$("loopSettingsText").value=st.loop.textSize||"m";if($("loopSettingsWeight"))$("loopSettingsWeight").value=String(st.loop.textWeight||500);if($("loopSettingsBars"))$("loopSettingsBars").value=String(st.loop.bars);
+	  $("loopTempoReadout").textContent=String(st.loop.bpm);
+  if($("loopSettingsGrid"))$("loopSettingsGrid").value=st.loop.grid||"4x3";if($("loopSettingsText"))$("loopSettingsText").value=st.loop.textSize||"m";if($("loopSettingsWeight"))$("loopSettingsWeight").value=String(st.loop.textWeight||500);if($("loopSettingsBars"))$("loopSettingsBars").value=String(st.loop.bars);paintSelectSegs();
   renderLoopTempoSlots();renderLoopPatternButtons();renderLoopGrid();loopTransportPaint();
  }
 		 function loopPatternHits(k){const p=st.loop.patterns[k];return loopLanes().reduce((n,l)=>n+(p.steps[l.id]?.slice(0,st.loop.bars*LOOP_TICKS_PER_BAR).filter(Boolean).length||0),0)}
@@ -3939,7 +3924,12 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   if(loop.starting){if(k===loop.queued)loop.queued=null;else loop.queued=k;renderLoopPatternButtons();return}
   loop.current=k;loop.queued=null;st.loop.selected=k;save();renderLoopPatternButtons();renderLoopGrid();startLoop();
  }
-	 function openLoopEditor(k){loopEditorPattern=k;loopEditorOpen=true;$("loopEditorTitle").textContent="แก้ MIDI · "+(st.loop.patternNames[k]||k);paintMode();renderLoopGrid()}
+	 function openLoopEditor(k){
+	  const p=st.loop.patterns[k];if(!p||!hasPerm("loop"))return;loopEditorPattern=k;loopEditorOpen=true;edPage=0;edUndo=[];edRedo=[];
+	  // nothing sits between the 1/16 steps: show the simpler grid
+	  if(p.resolution===32&&!Object.values(p.steps).some(a=>a.some((v,i)=>v&&i%2))){p.resolution=16;save()}
+	  paintMode();renderLoopGrid();
+	 }
 	 function closeLoopEditor(){loopEditorOpen=false;paintMode();renderLoopPatternButtons()}
 	 function openLoopView(){if(!hasPerm("loop"))return;loopViewOpen=true;loopEditorOpen=false;paintMode();renderLoopUI()}
 	 function closeLoopView(){if(!loopViewOpen)return;loopEditorOpen=false;loopViewOpen=false;paintMode()}
@@ -3982,44 +3972,52 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 const eqFreqLabel=f=>f>=1000?(f/1000).toFixed(f>=10000?0:1).replace(/\.0$/ ,"")+" kHz":Math.round(f)+" Hz";
 	 const eqGainLabel=g=>(g>0?"+":"")+g.toFixed(1)+" dB";
 	 const eqLowCutToDial=f=>1000*Math.log(clamp(f,20,1000)/20)/Math.log(50),eqDialToLowCut=v=>20*Math.pow(50,clamp(v,0,1000)/1000);
-	 function eqKnob(label,min,max,step,val,fmtFn,onInput,dragPixels=420){
-	  const row=el("div","eq-control-row"),name=el("span","eq-knob-label",label),knob=el("div","eq-knob"),out=el("output","",fmtFn(val));let current=+val,startY=0,startValue=0,dragging=false;
-	  knob.tabIndex=0;knob.setAttribute("role","slider");knob.setAttribute("aria-label",label);knob.setAttribute("aria-valuemin",String(min));knob.setAttribute("aria-valuemax",String(max));
+	 /* Rotary control: drag left ↔ right anywhere on its card, double tap = default. */
+	 function eqKnob(label,min,max,step,val,def,fmtFn,onInput){
+	  const row=el("div","knob"),dial=el("i","knob-dial"),tx=el("span","knob-tx"),out=el("output"),bi=min<0;let cur=+val,drag=null,last=0;tx.append(el("small","",label),out);row.append(dial,tx);
+	  row.tabIndex=0;row.setAttribute("role","slider");row.setAttribute("aria-label",label);row.setAttribute("aria-valuemin",min);row.setAttribute("aria-valuemax",max);
 	  const decimals=(String(step).split(".")[1]||"").length;
-	  const paint=(v,notify=false)=>{current=clamp(+v,min,max);if(notify)current=Number((min+Math.round((current-min)/step)*step).toFixed(decimals));const ratio=(current-min)/(max-min);knob.style.setProperty("--knob-angle",(-135+ratio*270)+"deg");knob.setAttribute("aria-valuenow",String(current));knob.setAttribute("aria-valuetext",fmtFn(current));out.textContent=fmtFn(current);if(notify)onInput(current)};
-	  knob.setValue=v=>paint(v,false);knob.setDisabled=disabled=>{knob.setAttribute("aria-disabled",String(!!disabled));knob.tabIndex=disabled?-1:0};
-	  knob.addEventListener("pointerdown",e=>{if(knob.getAttribute("aria-disabled")==="true"||e.button!==undefined&&e.button!==0)return;dragging=true;startY=e.clientY;startValue=current;knob.classList.add("dragging");knob.setPointerCapture?.(e.pointerId);e.preventDefault()});
-	  knob.addEventListener("pointermove",e=>{if(!dragging)return;const fine=e.shiftKey?.15:1;paint(startValue-(e.clientY-startY)*(max-min)/dragPixels*fine,true);e.preventDefault()});
-	  const finish=e=>{if(!dragging)return;dragging=false;knob.classList.remove("dragging");try{knob.releasePointerCapture?.(e.pointerId)}catch(_){}save()};knob.addEventListener("pointerup",finish);knob.addEventListener("pointercancel",finish);
-	  knob.addEventListener("keydown",e=>{const unit=e.shiftKey?step:Math.max(step,(max-min)/100);let next=current;if(e.key==="ArrowUp"||e.key==="ArrowRight")next+=unit;else if(e.key==="ArrowDown"||e.key==="ArrowLeft")next-=unit;else if(e.key==="PageUp")next+=unit*10;else if(e.key==="PageDown")next-=unit*10;else if(e.key==="Home")next=min;else if(e.key==="End")next=max;else return;e.preventDefault();paint(next,true);saveSoon()});	  paint(val);row.append(name,knob,out);return row
+	  const paint=(v,notify)=>{cur=clamp(+v,min,max);if(notify)cur=+(min+Math.round((cur-min)/step)*step).toFixed(decimals);const a=(cur-min)/(max-min)*270,z=bi?-min/(max-min)*270:0;
+	   dial.style.setProperty("--a",(a-135)+"deg");dial.style.setProperty("--from",Math.min(a,z)+"deg");dial.style.setProperty("--to",Math.max(a,z)+"deg");out.textContent=fmtFn(cur);row.setAttribute("aria-valuenow",cur);row.setAttribute("aria-valuetext",fmtFn(cur));if(notify)onInput(cur)};
+	  row.setValue=v=>paint(v,false);
+	  row.addEventListener("pointerdown",e=>{if(e.button)return;drag={x:e.clientX,v:cur,moved:false};row.classList.add("drag");row.setPointerCapture?.(e.pointerId)});
+	  row.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<3)return;drag.moved=true;paint(drag.v+dx*(max-min)/280*(e.shiftKey?.15:1),true)});
+	  const end=e=>{if(!drag)return;const d=drag;drag=null;row.classList.remove("drag");if(d.moved){last=0;save();return}if(e.type==="pointercancel")return;const now=performance.now();if(now-last<380){last=0;paint(def,true);save()}else last=now};
+	  row.addEventListener("pointerup",end);row.addEventListener("pointercancel",end);
+	  row.addEventListener("keydown",e=>{const u=e.shiftKey?step:Math.max(step,(max-min)/100),d={ArrowRight:u,ArrowUp:u,ArrowLeft:-u,ArrowDown:-u,PageUp:u*10,PageDown:-u*10}[e.key];if(d)paint(cur+d,true);else if(e.key==="Home")paint(min,true);else if(e.key==="End")paint(max,true);else return;e.preventDefault();e.stopPropagation();saveSoon()});
+	  paint(cur,false);return row;
 	 }
+	 const EQ_LC=5,EQ_THAI=["ตุ้บลึก","อุ่น หนา","เนื้อเสียง","คมชัด","ใส แวว"];
+	 const EQ_TONES={flat:["ปกติ (รีเซ็ตทั้งหมด)",[0,0,0,0,0],0],fat:["หนา มีน้ำหนัก",[4,2.5,-2,0,0],0],clear:["คมชัดขึ้น",[0,-2.5,0,4,2],0],air:["ใสขึ้น",[0,0,-1,1.5,5],0],warm:["อุ่น นุ่ม",[1.5,3,0,-3,-2],0],thin:["ตัดเบส ไม่ให้บวม",[0,-3,0,1,0],120]};
+	 Object.entries(EQ_TONES).forEach(([k,[t]])=>{const o=el("option","",t);o.value=k;$("eqTone").append(o)});
+	 $("eqTone").onchange=()=>{const cfg=st.loop.lanes[loopFxLane],t=EQ_TONES[$("eqTone").value];$("eqTone").value="";if(!cfg||!t)return;cfg.eq=defaultLaneEq();cfg.eq.bands.forEach((b,i)=>{b.gain=t[1][i]});if(t[2])cfg.eq.lowCut={enabled:true,freq:t[2],q:.71};save();loopApplyMix();paintLoopLaneFx();toast("โทน: "+t[0])};
+	 const eqCfg=()=>loopFxLane&&st.loop.lanes[loopFxLane]?.eq;
+	 loopEqDefs.concat({label:"ตัดเบส"}).forEach((d,i)=>{const b=el("button","");b.type="button";b.append(el("b","",i===EQ_LC?"ตัดเสียงต่ำ":EQ_THAI[i]),el("small"));b.onclick=()=>{loopEqBand=i;paintLoopLaneFx()};$("eqBands").append(b)});
 	 function syncLoopEqControls(){
-	  if(!loopFxLane)return;const bands=st.loop.lanes[loopFxLane]?.eq?.bands||[];
-	  const band=bands[loopEqBand];if(!band)return;const controls=$("loopEqControls"),knobs=controls.querySelectorAll(".eq-knob");
-	  knobs[0]?.setValue(eqFreqToSlider(band.freq));knobs[1]?.setValue(band.gain);knobs[2]?.setValue(band.q);
-	  const label=$("loopEqSelectedLabel"),read=$("loopEqSelectedReadout");if(label)label.textContent="กำลังปรับ · "+loopEqDefs[loopEqBand].label;if(read)read.textContent=eqFreqLabel(band.freq)+" · "+eqGainLabel(band.gain)+" · Q "+band.q.toFixed(2)
+	  const eq=eqCfg();if(!eq)return;const lc=loopEqBand===EQ_LC,kn=$("eqKnobs").querySelectorAll(".knob");
+	  if(lc){kn[0]?.setValue(eqLowCutToDial(eq.lowCut.freq));kn[1]?.setValue(eq.lowCut.q)}else{const b=eq.bands[loopEqBand];kn[0]?.setValue(eqFreqToSlider(b.freq));kn[1]?.setValue(b.gain);kn[2]?.setValue(b.q)}
+	  [...$("eqBands").children].forEach((n,i)=>{n.classList.toggle("on",i===loopEqBand);n.setAttribute("aria-pressed",String(i===loopEqBand));n.lastChild.textContent=i===EQ_LC?(eq.lowCut.enabled?"ต่ำกว่า "+eqFreqLabel(eq.lowCut.freq):"ปิดอยู่"):eqGainLabel(eq.bands[i].gain);n.classList.toggle("used",i===EQ_LC?eq.lowCut.enabled:Math.abs(eq.bands[i].gain)>.05)});
 	 }
 	 function paintLoopLaneFx(){
-	  const id=loopFxLane,cfg=st.loop.lanes[id],lane=loop.graph?.lanes[id];if(!cfg)return;
-	  if(!cfg.eq?.bands)cfg.eq=cleanLaneEq(cfg.eq);
-	  $("loopFxLaneName").textContent=loopLaneName(id)+" · "+(cfg.sampleName||"เสียงในตัว");
-	  $("loopFxSampleName").textContent=cfg.sampleName||"เสียงสังเคราะห์ในตัว · ใช้ EQ และ RTA ได้";
-	  const eqOn=$("loopEqEnabled");eqOn.checked=cfg.eq.enabled!==false;eqOn.onchange=()=>{cfg.eq.enabled=eqOn.checked;loopApplyMix();save();paintLoopLaneFx()};
-	  loopEqBand=clamp(loopEqBand,0,loopEqDefs.length-1);
-	  const band=cfg.eq.bands[loopEqBand],controls=$("loopEqControls");controls.innerHTML="";
-	  const fr=eqKnob("FREQ",0,1000,1,eqFreqToSlider(band.freq),v=>eqFreqLabel(eqSliderToFreq(v)),v=>{band.freq=eqSliderToFreq(v);syncLoopEqControls();queueLoopEqApply();saveSoon()},1200);
-	  const gr=eqKnob("GAIN",-12,12,.1,band.gain,eqGainLabel,v=>{band.gain=v;syncLoopEqControls();queueLoopEqApply();saveSoon()},360);
-	  const qr=eqKnob("Q",.35,5,.01,band.q,v=>"Q "+Number(v).toFixed(2),v=>{band.q=v;syncLoopEqControls();queueLoopEqApply();saveSoon()},480);controls.append(fr,gr,qr);
-	  const resetAll=el("button","loop-eq-reset loop-eq-reset-all","รีเซ็ต EQ ทั้งหมด");resetAll.type="button";resetAll.onclick=()=>{cfg.eq=defaultLaneEq();save();paintLoopLaneFx()};controls.append(resetAll);
-	  const lc=cfg.eq.lowCut,lcOn=$("loopLowCutEnabled"),lcFreqBox=$("loopLowCutFreqControl"),lcQBox=$("loopLowCutQControl");lcOn.checked=!!lc.enabled;$("loopLowCutFreqReadout").textContent=eqFreqLabel(lc.freq);lcFreqBox.innerHTML="";lcQBox.innerHTML="";
-	  const lcFreqRow=eqKnob("LOW CUT FREQ",0,1000,1,eqLowCutToDial(lc.freq),v=>eqFreqLabel(eqDialToLowCut(v)),v=>{lc.freq=eqDialToLowCut(v);$("loopLowCutFreqReadout").textContent=eqFreqLabel(lc.freq);loopApplyMix();saveSoon()},1200),lcQRow=eqKnob("LOW CUT Q",.5,1.4,.01,lc.q,v=>"Q "+Number(v).toFixed(2),v=>{lc.q=v;loopApplyMix();saveSoon()},400);lcFreqBox.append(lcFreqRow);lcQBox.append(lcQRow);lcFreqRow.querySelector(".eq-knob").setDisabled(!lc.enabled);lcQRow.querySelector(".eq-knob").setDisabled(!lc.enabled);
-	  lcOn.onchange=()=>{lc.enabled=lcOn.checked;loopApplyMix();save();paintLoopLaneFx()};
-	  $("loopFxAudition").onclick=()=>loop.auditionLane===id?stopLoopAudition():loopAudition(id);$("loopFxAudition").textContent=loop.auditionLane===id?"■ หยุดฟัง":"▶ ฟังเดี่ยว";
-  syncLoopEqControls();paintLoopEqSelection();if(lane)loopApplyMix()
- }
-	 function paintLoopEqSelection(){
-	  syncLoopEqControls();
- }
+	  const id=loopFxLane,cfg=st.loop.lanes[id];if(!cfg)return;if(!cfg.eq?.bands)cfg.eq=cleanLaneEq(cfg.eq);
+	  $("loopLaneFxTitle").textContent="EQ · "+loopLaneName(id);const on=$("loopEqEnabled");on.classList.toggle("on",cfg.eq.enabled!==false);on.setAttribute("aria-pressed",String(cfg.eq.enabled!==false));
+	  $("loopFxAudition").textContent=loop.auditionLane===id?"■ หยุด":"▶ ฟัง";
+	  const box=$("eqKnobs"),live=fn=>v=>{const eq=eqCfg();if(!eq)return;fn(eq,v);syncLoopEqControls();queueLoopEqApply();saveSoon()};box.innerHTML="";
+	  if(loopEqBand===EQ_LC){
+	   const lc=cfg.eq.lowCut,t=el("button","eq-lc"+(lc.enabled?" on":""));t.type="button";t.setAttribute("aria-pressed",String(lc.enabled));t.append(el("span","tog"+(lc.enabled?" on":"")),el("span","",lc.enabled?"เปิดอยู่":"แตะเพื่อเปิด"));t.onclick=()=>{const eq=eqCfg();eq.lowCut.enabled=!eq.lowCut.enabled;save();loopApplyMix();paintLoopLaneFx()};
+	   const touch=eq=>{if(!eq.lowCut.enabled){eq.lowCut.enabled=true;t.classList.add("on");t.firstChild.classList.add("on");t.lastChild.textContent="เปิดอยู่";t.setAttribute("aria-pressed","true")}};
+	   box.append(eqKnob("ตัดต่ำกว่า",0,1000,1,eqLowCutToDial(lc.freq),eqLowCutToDial(35),v=>eqFreqLabel(eqDialToLowCut(v)),live((eq,v)=>{eq.lowCut.freq=eqDialToLowCut(v);touch(eq)})),t,
+	    eqKnob("ความชัน (Q)",.5,1.4,.01,lc.q,.71,v=>v.toFixed(2),live((eq,v)=>{eq.lowCut.q=v;touch(eq)})));
+	  }else{
+	   const i=loopEqBand,b=cfg.eq.bands[i],d=defaultLaneEq().bands[i];
+	   box.append(eqKnob("ย่านเสียง (Freq)",0,1000,1,eqFreqToSlider(b.freq),eqFreqToSlider(d.freq),v=>eqFreqLabel(eqSliderToFreq(v)),live((eq,v)=>{eq.bands[i].freq=eqSliderToFreq(v)})),
+	    eqKnob("เพิ่ม / ลด (Gain)",-12,12,.1,b.gain,0,eqGainLabel,live((eq,v)=>{eq.bands[i].gain=v})),
+	    eqKnob("กว้าง / แคบ (Q)",.35,5,.01,b.q,d.q,v=>v.toFixed(2),live((eq,v)=>{eq.bands[i].q=v})));
+	  }
+	  syncLoopEqControls();loopApplyMix();
+	 }
+	 $("loopEqEnabled").onclick=()=>{const eq=eqCfg();if(!eq)return;eq.enabled=eq.enabled===false;save();paintLoopLaneFx()};
+	 $("loopFxAudition").onclick=()=>{const id=loopFxLane;if(id)loop.auditionLane===id?stopLoopAudition():loopAudition(id)};
  function queueLoopEqApply(){if(loopEqApplyRAF)return;loopEqApplyRAF=requestAnimationFrame(()=>{loopEqApplyRAF=0;loopApplyMix()})}
 	 function stopLoopAudition(){
 	  clearTimeout(loop.auditionTimer);loop.auditionTimer=0;const src=loop.auditionSource;loop.auditionSource=null;const id=loop.auditionLane;loop.auditionLane=null;
@@ -4046,15 +4044,16 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 const eqFreqToX=(f,left,width)=>left+Math.log10(clamp(f,20,20000)/20)/3*width,eqXToFreq=(x,left,width)=>20*Math.pow(10,clamp((x-left)/width,0,1)*3);
 	 function eqCanvasMetrics(canvas){const r=canvas.getBoundingClientRect(),pad={l:35,r:40,t:10,b:24};return{rect:r,pad,pw:Math.max(1,r.width-pad.l-pad.r),ph:Math.max(1,r.height-pad.t-pad.b)}}
 	 let loopEqDrag=-1,loopEqPointer=null,loopEqLastTap=null;
-	 function resetLoopEqBand(index){const cfg=loopFxLane&&st.loop.lanes[loopFxLane],band=cfg?.eq?.bands?.[index],d=defaultLaneEq().bands[index];if(!band||!d)return;band.freq=d.freq;band.gain=0;band.q=d.q;paintLoopLaneFx();save();toast("รีเซ็ตย่าน "+loopEqDefs[index].label+" แล้ว")}
+	 function resetLoopEqBand(index){const cfg=loopFxLane&&st.loop.lanes[loopFxLane],band=cfg?.eq?.bands?.[index],d=defaultLaneEq().bands[index];if(!band||!d)return;band.freq=d.freq;band.gain=0;band.q=d.q;paintLoopLaneFx();save();toast("รีเซ็ต “"+EQ_THAI[index]+"” แล้ว")}
 	 function loopEqPointerDown(e){
 		  if(!loopFxLane||loopEqPointer||e.button!==undefined&&e.button!==0)return;const canvas=$("loopEqCanvas"),m=eqCanvasMetrics(canvas),bands=st.loop.lanes[loopFxLane]?.eq?.bands||[],x=e.clientX-m.rect.left,y=e.clientY-m.rect.top;
 		  const xOf=f=>eqFreqToX(f,m.pad.l,m.pw),yOf=g=>m.pad.t+(12-g)/24*m.ph;let best=-1,dist=46;
-	  bands.forEach((b,i)=>{const d=Math.hypot(x-xOf(b.freq),y-yOf(b.gain));if(d<dist){dist=d;best=i}});if(best<0)return;
+	  bands.forEach((b,i)=>{const d=Math.hypot(x-xOf(b.freq),y-yOf(b.gain));if(d<dist){dist=d;best=i}});const lcut=eqCfg()?.lowCut;if(lcut?.enabled&&Math.hypot(x-xOf(lcut.freq),y-yOf(-7))<Math.min(dist,34))best=EQ_LC;if(best<0)return;
 	  loopEqBand=best;paintLoopLaneFx();loopEqPointer={band:best,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};loopEqDrag=-1;canvas.setPointerCapture?.(e.pointerId);e.preventDefault()
 	 }
 	 function loopEqPointerMove(e){
-	  const p=loopEqPointer;if(!p||p.pointerId!==e.pointerId||!loopFxLane)return;if(!p.moved&&Math.hypot(e.clientX-p.startX,e.clientY-p.startY)<9)return;if(!p.moved){p.moved=true;loopEqLastTap=null;loopEqDrag=p.band}if(loopEqDrag<0)return;const canvas=$("loopEqCanvas"),m=eqCanvasMetrics(canvas),b=st.loop.lanes[loopFxLane].eq.bands[p.band],x=clamp(e.clientX-m.rect.left,m.pad.l,m.pad.l+m.pw),y=clamp(e.clientY-m.rect.top,m.pad.t,m.pad.t+m.ph);
+	  const p=loopEqPointer;if(!p||p.pointerId!==e.pointerId||!loopFxLane)return;if(!p.moved&&Math.hypot(e.clientX-p.startX,e.clientY-p.startY)<9)return;if(!p.moved){p.moved=true;loopEqLastTap=null;loopEqDrag=p.band}if(loopEqDrag<0)return;const canvas=$("loopEqCanvas"),m=eqCanvasMetrics(canvas),eq=st.loop.lanes[loopFxLane].eq,b=eq.bands[p.band],x=clamp(e.clientX-m.rect.left,m.pad.l,m.pad.l+m.pw),y=clamp(e.clientY-m.rect.top,m.pad.t,m.pad.t+m.ph);
+	  if(p.band===EQ_LC){eq.lowCut.freq=clamp(eqXToFreq(x,m.pad.l,m.pw),20,1000);queueLoopEqApply();syncLoopEqControls();e.preventDefault();return}
 	  b.freq=eqXToFreq(x,m.pad.l,m.pw);b.gain=clamp(12-(y-m.pad.t)/m.ph*24,-12,12);queueLoopEqApply();syncLoopEqControls();e.preventDefault()
 	 }
 	 function loopEqPointerUp(e){const p=loopEqPointer;if(!p||p.pointerId!==e.pointerId)return;loopEqPointer=null;loopEqDrag=-1;try{$("loopEqCanvas").releasePointerCapture?.(e.pointerId)}catch(_){}if(e.type==="pointercancel"){loopEqLastTap=null;if(p.moved){if(loopEqApplyRAF){cancelAnimationFrame(loopEqApplyRAF);loopEqApplyRAF=0}loopApplyMix();save()}return}if(p.moved){if(loopEqApplyRAF){cancelAnimationFrame(loopEqApplyRAF);loopEqApplyRAF=0}loopApplyMix();save();return}const now=performance.now(),last=loopEqLastTap,doubleTap=!!last&&last.band===p.band&&now-last.time<=420&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<=42;if(doubleTap){loopEqLastTap=null;resetLoopEqBand(p.band)}else loopEqLastTap={band:p.band,time:now,x:e.clientX,y:e.clientY}}
@@ -4062,7 +4061,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 function drawLoopFxCanvas(canvas){
 	  if(!canvas)return;const rect=canvas.getBoundingClientRect();if(rect.width<20)return;const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
 	  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}const c=canvas.getContext("2d");if(!c)return;c.setTransform(dpr,0,0,dpr,0,0);const W=rect.width,H=rect.height,pad={l:35,r:40,t:10,b:24},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
-	  c.clearRect(0,0,W,H);c.fillStyle="#0d0d0c";c.fillRect(0,0,W,H);c.font="9px sans-serif";c.textBaseline="middle";
+	  c.clearRect(0,0,W,H);c.fillStyle="#0d0d0c";c.fillRect(0,0,W,H);c.font="10.5px sans-serif";c.textBaseline="middle";
 		  const xOf=f=>eqFreqToX(f,pad.l,pw),gainY=g=>pad.t+(12-g)/24*ph,rtaY=db=>pad.t+(-12-clamp(db,-90,-12))/78*ph,freqs=pw<180?[20,200,1000,5000,20000]:pw<480?[20,63,125,250,500,1000,2000,4000,8000,20000]:[20,31.5,63,125,250,500,1000,2000,4000,8000,10000,20000],freqLabel=f=>f>=1000?(f/1000)+"k":String(f);
   [-12,-6,0,6,12].forEach(db=>{const y=gainY(db);c.strokeStyle=db===0?"#514e42":"#252522";c.lineWidth=1;c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();c.fillStyle="#85847b";c.textAlign="right";c.fillText((db>0?"+":"")+db,pad.l-5,y)});
 	  freqs.forEach(f=>{const x=xOf(f);c.strokeStyle="#20201d";c.beginPath();c.moveTo(x,pad.t);c.lineTo(x,H-pad.b);c.stroke();c.fillStyle="#85847b";c.textAlign="center";c.fillText(freqLabel(f),x,H-10)});
@@ -4080,17 +4079,17 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	   if(cfg.eq.enabled)lane.filters.forEach(f=>{f.getFrequencyResponse(ff,mag,phase);responses.push(Array.from(mag,v=>20*Math.log10(Math.max(1e-5,v))))});
    c.beginPath();for(let i=0;i<n;i++){const db=responses.reduce((sum,r)=>sum+r[i],0),x=pad.l+i/(n-1)*pw,y=gainY(clamp(db,-12,12));if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.strokeStyle="#ffd60a";c.lineWidth=2.2;c.stroke();
    let peak=-99;for(let i=0;i<n;i++){const db=responses.reduce((sum,r)=>sum+r[i],0);if(db>peak)peak=db}
-   if(peak>.5){c.font="600 10px sans-serif";c.textAlign="right";c.fillStyle=peak>12?"#ff6b5e":peak>6?"#ffb238":"#f2d75c";c.fillText("บูสต์รวม +"+peak.toFixed(1)+" dB"+(peak>12?" · เสี่ยงแตก":""),W-pad.r-4,pad.t+8)}
-	   if(cfg.eq.enabled&&cfg.eq.lowCut.enabled){const x=xOf(cfg.eq.lowCut.freq);c.strokeStyle="#58d6a0aa";c.setLineDash([4,3]);c.beginPath();c.moveTo(x,pad.t);c.lineTo(x,H-pad.b);c.stroke();c.setLineDash([]);c.fillStyle="#58d6a0";c.textAlign="left";c.fillText("LC",Math.min(W-pad.r-12,x+3),pad.t+7)}
-	   cfg.eq.bands.forEach((b,i)=>{const x=xOf(b.freq),y=gainY(b.gain),r=i===loopEqBand?10:7,label=loopEqDefs[i]?.label||"EQ";c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle="#0d0d0c";c.fill();c.lineWidth=i===loopEqBand?3:2;c.strokeStyle=i===loopEqBand?"#fff4b5":"#ffd60a";c.stroke();c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fillStyle="#fff4b5";c.fill();c.font="700 9px sans-serif";c.textAlign="center";c.strokeStyle="#0d0d0c";c.lineWidth=3;c.strokeText(label,x,y-16);c.fillStyle=i===loopEqBand?"#fff4b5":"#f2d75c";c.fillText(label,x,y-16)})
+   if(peak>.5){c.font='600 11px "IBM Plex Sans Thai",sans-serif';c.textAlign="right";c.fillStyle=peak>12?"#ff6b5e":peak>6?"#ffb238":"#f2d75c";c.fillText("บูสต์รวม +"+peak.toFixed(1)+" dB"+(peak>12?" · เสี่ยงแตก":""),W-pad.r-4,pad.t+8)}
+	   if(cfg.eq.enabled&&cfg.eq.lowCut.enabled){const x=xOf(cfg.eq.lowCut.freq);c.strokeStyle="#58d6a0aa";c.setLineDash([4,3]);c.beginPath();c.moveTo(x,pad.t);c.lineTo(x,H-pad.b);c.stroke();c.setLineDash([]);c.fillStyle="#58d6a0";c.textAlign="left";const y=gainY(-7),sel=loopEqBand===EQ_LC;c.beginPath();c.arc(x,y,sel?10:7,0,Math.PI*2);c.fillStyle="#0d0d0c";c.fill();c.lineWidth=sel?3:2;c.strokeStyle="#58d6a0";c.stroke();c.fillStyle="#58d6a0";c.font='600 11px "IBM Plex Sans Thai",sans-serif';c.fillText("ตัดเสียงต่ำ",x+14,y)}
+	   cfg.eq.bands.forEach((b,i)=>{const x=xOf(b.freq),y=gainY(b.gain),r=i===loopEqBand?10:7,label=EQ_THAI[i];c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle="#0d0d0c";c.fill();c.lineWidth=i===loopEqBand?3:2;c.strokeStyle=i===loopEqBand?"#fff4b5":"#ffd60a";c.stroke();c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fillStyle="#fff4b5";c.fill();c.font='600 11px "IBM Plex Sans Thai",sans-serif';c.textAlign="center";c.strokeStyle="#0d0d0c";c.lineWidth=3;c.strokeText(label,x,y-16);c.fillStyle=i===loopEqBand?"#fff4b5":"#f2d75c";c.fillText(label,x,y-16)})
   }
  }
 	 let loopFxLast=0;function loopFxFrame(ts){if(!$("loopLaneFxModal").classList.contains("show")){loopFxRAF=0;return}if(!(ts-loopFxLast<32)){loopFxLast=ts||0;drawLoopFxCanvas($("loopEqCanvas"))}loopFxRAF=requestAnimationFrame(loopFxFrame)}
-	 function openLoopLaneFx(id){loopFxLane=id;loopEqBand=0;$("loopLaneFxTitle").textContent="ปรับ EQ · "+loopLaneName(id);unlockAudio();loopEnsureGraph();paintLoopLaneFx();openM("loopLaneFxModal");if(!loopFxRAF)loopFxRAF=requestAnimationFrame(loopFxFrame)}
+	 function openLoopLaneFx(id){loopFxLane=id;loopEqBand=0;unlockAudio();loopEnsureGraph();paintLoopLaneFx();openM("loopLaneFxModal");if(!loopFxRAF)loopFxRAF=requestAnimationFrame(loopFxFrame)}
 	 $("loopLaneFxModal").addEventListener("click",e=>{if(e.target===e.currentTarget||e.target.closest("[data-close]"))stopLoopAudition()});
 	 const openLoopMixer=()=>openMixer("loop");
  
-			 $("loopPlay").onclick=toggleLoop;$("loopEditorPlay").onclick=toggleLoop;$("loopRestart").onclick=restartLoop;$("loopMixer").onclick=openLoopMixer;$("loopEditorMixer").onclick=openLoopMixer;$("loopBack").onclick=closeLoopEditor;
+			 $("loopPlay").onclick=toggleLoop;$("loopEditorPlay").onclick=edPlay;$("loopWrite").onclick=()=>openLoopEditor(loop.playing?loop.current:st.loop.selected);$("loopRestart").onclick=restartLoop;$("loopMixer").onclick=openLoopMixer;$("loopEditorMixer").onclick=openLoopMixer;$("loopBack").onclick=closeLoopEditor;
 			 const MIDI_MAP_KEY="bananacue_midi_map_v1";
 			 let midiAccess=null,midiPendingAction=null;
 			 let midiMappings=(()=>{try{const v=JSON.parse(localStorage.getItem(MIDI_MAP_KEY)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(_){return{}}})();
@@ -4199,22 +4198,29 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 
 		 renderMidiMapActions();
 		 $("loopAddPattern").onclick=addLoopPattern;
-	 $("loopEditToggle").onclick=()=>{if(loopEditorOpen)closeLoopEditor();loopEditMode=!loopEditMode;const b=$("loopEditToggle");b.classList.toggle("on",loopEditMode);b.setAttribute("aria-pressed",String(loopEditMode));b.innerHTML=loopEditMode?'✓<span class="lb"> เสร็จ</span>':'✎<span class="lb"> แก้ไข</span>';b.title=loopEditMode?"เสร็จสิ้นการแก้ไข Loop":"แก้ไข Loop";loopTempoEditMode=loopEditMode;renderLoopPatternButtons();renderLoopTempoSlots();if(loopEditMode)toast("แตะการ์ดเพื่อแก้ step ชื่อ สี · แตะ BPM เพื่อแก้ · ลากเพื่อเรียง")};
+	 $("loopEditToggle").onclick=()=>{if(loopEditorOpen)closeLoopEditor();loopEditMode=!loopEditMode;const b=$("loopEditToggle");b.classList.toggle("on",loopEditMode);b.setAttribute("aria-pressed",String(loopEditMode));b.innerHTML=loopEditMode?'✓<span class="lb"> เสร็จ</span>':'✎<span class="lb"> จัดการ</span>';b.title=loopEditMode?"เสร็จสิ้นการแก้ไข Loop":"แก้ไข Loop";loopTempoEditMode=loopEditMode;renderLoopPatternButtons();renderLoopTempoSlots();if(loopEditMode)toast("แตะการ์ด = เขียนจังหวะ · ลาก = เรียงใหม่ · แตะ BPM = แก้")};
  const setLoopGrid=v=>{st.loop.grid=LOOP_GRIDS.includes(v)?v:"4x3";loopPage=0;save();renderLoopUI()};
  $("loopSettingsGrid").onchange=()=>setLoopGrid($("loopSettingsGrid").value);
  $("loopSettingsWeight").onchange=()=>{const v=+$("loopSettingsWeight").value;st.loop.textWeight=LOOP_TEXT_WEIGHTS.includes(v)?v:500;save();renderLoopPatternButtons()};
  $("loopSettingsText").onchange=()=>{const v=$("loopSettingsText").value;st.loop.textSize=LOOP_TEXT_SIZES.includes(v)?v:"m";save();renderLoopPatternButtons()};
-	 const setLoopBars=v=>{st.loop.bars=[1,2,4].includes(+v)?+v:1;save();renderLoopUI()};
-	 const setLoopResolution=v=>{const next=+v===16?16:32,key=loopEditorPattern||st.loop.selected,p=st.loop.patterns[key];if(!p||p.resolution===next)return;p.resolution=next;save();renderLoopGrid();renderLoopPatternButtons();toast("Loop "+(st.loop.patternNames[key]||key)+" ใช้ความละเอียด "+(next===32?"1/32":"1/16")+" · โน้ตเดิมยังเก็บไว้")};
-	 $("loopResolution").onchange=e=>setLoopResolution(e.target.value);
- $("loopBars").onchange=e=>setLoopBars(e.target.value);$("loopSettingsBars").onchange=e=>setLoopBars(e.target.value);
+	 // Longer loop: cards whose new bars are still empty repeat what they already have, so they do not go silent.
+	 const setLoopBars=v=>{
+	  const next=[1,2,4].includes(+v)?+v:1,T=LOOP_TICKS_PER_BAR,from=st.loop.bars*T,to=next*T;
+	  if(to>from){if(loopEditorOpen)edPush();Object.values(st.loop.patterns).forEach(p=>{const rows=Object.values(p.steps);if(rows.some(a=>a.slice(from,to).some(Boolean)))return;rows.forEach(a=>{for(let i=from;i<to;i++)a[i]=!!a[i%from]})})}
+	  st.loop.bars=next;if(loop.stopAtStep!==null)loop.stopAtStep=Math.min(loop.stopAtStep,to);if(loop.restartAtStep!==null&&loop.restartAtStep>=to)loop.restartAtStep=T/2;
+	  save();renderLoopUI();if(loop.playing)loopLanes().forEach(l=>edWarm(l.id));
+	 };
+	 const setLoopResolution=v=>{const next=+v===16?16:32,key=loopEditorPattern||st.loop.selected,p=st.loop.patterns[key];if(!p||p.resolution===next)return;p.resolution=next;edPage=Math.floor(edPage*(next===32?2:.5));save();renderLoopGrid();renderLoopPatternButtons();if(next===16&&Object.values(p.steps).some(a=>a.some((v,i)=>v&&i%2)))toast("โน้ตที่อยู่ระหว่างช่องจะไม่ดัง · กด “ถี่ ×2” เพื่อเอากลับมา")};
+ $("loopSettingsBars").onchange=e=>setLoopBars(e.target.value);
  $("loopPagePrev").onclick=()=>{loopPage=Math.max(0,loopPage-1);renderLoopPatternButtons()};$("loopPageNext").onclick=()=>{loopPage=Math.min(Math.ceil(st.loop.patternOrder.length/loopPageSize())-1,loopPage+1);renderLoopPatternButtons()};
- window.addEventListener("resize",()=>{if(loopViewOpen)renderLoopPatternButtons()});
-  const setLoopBpm=(v,{feedback=true}={})=>{st.loop.bpm=clamp(Math.round(v),30,300);saveSoon();$("loopTempoReadout").textContent=String(st.loop.bpm);renderLoopTempoSlots();if(feedback)sendMidiTempoFeedback()};
+ window.addEventListener("resize",()=>{if(loopViewOpen){renderLoopPatternButtons();if(!edStroke)renderLoopGrid()}});
+  const setLoopBpm=(v,{feedback=true}={})=>{st.loop.bpm=clamp(Math.round(v),30,300);saveSoon();$("loopTempoReadout").textContent=$("edBpm").textContent=String(st.loop.bpm);renderLoopTempoSlots();if(feedback)sendMidiTempoFeedback()};
  hold($("loopBpmDown"),()=>setLoopBpm(st.loop.bpm-1));
   hold($("loopBpmUp"),()=>setLoopBpm(st.loop.bpm+1));
+ hold($("edBpmDown"),()=>setLoopBpm(st.loop.bpm-1));hold($("edBpmUp"),()=>setLoopBpm(st.loop.bpm+1));$("edTap").onclick=()=>{const v=tapTempo(loop.taps);if(v)setLoopBpm(v)};
+ document.querySelectorAll("[data-ico]").forEach(b=>b.insertAdjacentHTML("afterbegin",ico(b.dataset.ico)));
 	 $("loopTapTempo").onclick=()=>{const v=tapTempo(loop.taps),b=$("loopTapTempo");b.classList.add("tap");setTimeout(()=>b.classList.remove("tap"),110);if(v)setLoopBpm(v)};
-		 $("loopClear").onclick=()=>{const k=loopEditorPattern;if(confirm("ล้างทุกจังหวะในแพตเทิร์น "+k+"?")){st.loop.patterns[k]=loopPatternForState();save();renderLoopGrid();renderLoopPatternButtons();toast("ล้างแพตเทิร์น "+k+" แล้ว")}};
+		 $("loopClear").onclick=()=>{const p=edPat();if(!p)return;edPush();loopLanes().forEach(l=>p.steps[l.id]?.fill(false));edDone();toast("ล้างทั้งการ์ดแล้ว · กด ↶ เพื่อย้อนกลับ")};
 	 let pendingLoopSample=null,pendingLoopSamples=[],loopSamplePreviewSource=null,loopSamplePreviewGain=null,loopSampleLoadToken=0;
 	 function stopLoopSamplePreview(){const src=loopSamplePreviewSource,gain=loopSamplePreviewGain;loopSamplePreviewSource=null;loopSamplePreviewGain=null;if(src){src.onended=null;try{src.stop()}catch(e){}try{src.disconnect()}catch(e){}}if(gain)try{gain.disconnect()}catch(e){}$("loopSamplePreviewPlay").textContent="▶ ฟังเสียงนี้";$("loopSamplePreviewPlay").disabled=false}
 	 function clearPendingLoopSamples(){loopSampleLoadToken++;stopLoopSamplePreview();pendingLoopSample=null;pendingLoopSamples=[];$("loopSampleChoices").replaceChildren();$("loopSampleChoices").hidden=true}
@@ -4232,7 +4238,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 };
 	 $("loopSampleConfirm").onclick=async()=>{
 	  if(!hasPerm("loop"))return;const p=pendingLoopSample;if(!p)return;const btn=$("loopSampleConfirm");btn.disabled=true;
-	  try{if(!p.bytes)p.bytes=await p.file.arrayBuffer();if(!actx)throw new Error("audio context unavailable");if(!p.buffer||p.ctx!==actx){const ctx=actx;const buf=await decode(p.bytes.slice(0));if(ctx!==actx)throw new Error("ระบบเสียงเปลี่ยนระหว่างนำเข้า");p.buffer=buf;p.ctx=ctx}if(!hasPerm("loop"))return;await idb.put(loopSampleKey(p.id),p.bytes);const cfg=st.loop.lanes[p.id];if(!cfg)throw new Error("ไม่พบแทร็กปลายทาง");cfg.sampleName=p.file.name.slice(0,100);loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=p.buffer;save();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();if(lnId===p.id&&$("lnmodal").classList.contains("show")){$("lnSampleName").textContent=cfg.sampleName;$("lnSampleHelp").textContent="เสียง Sample ที่ใช้อยู่ · กดฟังเพื่อตรวจสอบ";$("lnSampleClear").hidden=false;$("lnSampleLoad").textContent="เปลี่ยน Sample"}const importedName=cfg.sampleName;clearPendingLoopSamples();closeM("loopSamplePreviewModal");toast("เพิ่ม "+importedName+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
+	  try{if(!p.bytes)p.bytes=await p.file.arrayBuffer();if(!actx)throw new Error("audio context unavailable");if(!p.buffer||p.ctx!==actx){const ctx=actx;const buf=await decode(p.bytes.slice(0));if(ctx!==actx)throw new Error("ระบบเสียงเปลี่ยนระหว่างนำเข้า");p.buffer=buf;p.ctx=ctx}if(!hasPerm("loop"))return;await idb.put(loopSampleKey(p.id),p.bytes);const cfg=st.loop.lanes[p.id];if(!cfg)throw new Error("ไม่พบแทร็กปลายทาง");cfg.sampleName=p.file.name.slice(0,100);loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=p.buffer;save();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();if(lnId===p.id&&$("lnmodal").classList.contains("show")){paintLaneSheet()}const importedName=cfg.sampleName;clearPendingLoopSamples();closeM("loopSamplePreviewModal");toast("เพิ่ม "+importedName+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
 	  catch(err){toast(err?.name==="QuotaExceededError"?"พื้นที่เก็บไฟล์ในเครื่องไม่พอ":err?.message==="ระบบเสียงเปลี่ยนระหว่างนำเข้า"?err.message:"บันทึก Sample ไม่สำเร็จ · Sample เดิมยังอยู่")}
 	  finally{btn.disabled=false}
 	 };
@@ -4892,7 +4898,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  $("dFix").onclick=()=>rebuildAudio(false);
  $("dReset").onclick=()=>{rebuildAudio(false);setTimeout(paintAudioHealth,500)};
  $("xReset").onclick=()=>{rebuildAudio(false);setTimeout(paintAudioHealth,500)};
- $("slHealth").onclick=e=>{e.stopPropagation();openMixer("main")};
+ $("slHealth").onclick=e=>{e.stopPropagation();openMixer("sys")};
  paintAudioHealth();
  $("dMenu").onclick=()=>{paintInstall();renderLoopUI();openM("menu")};
  $("dEdit").onclick=()=>{dEditing=!dEditing;$("dEdit").classList.toggle("on",dEditing);$("dEdit").querySelector("small").textContent=dEditing?"เสร็จ":"แก้ไข";renderData();if(dEditing)toast("แตะเพลงเพื่อแก้ไข · กดค้าง ⠿ แล้วลากเพื่อเรียง · ✕ ลบ")};
@@ -4903,7 +4909,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 /* ---------- keyboard & Bluetooth page-turner pedals ---------- */
 	 document.addEventListener("keydown",e=>{
 	  const open=[...document.querySelectorAll(".modal.show")];
-		  if(e.key==="Escape"){if(open.length)closeM(open.pop().id);else if(dataOpen())dStop();else if(loop.playing||loop.starting)stopLoop();else if(loopViewOpen)closeLoopView();else if(met.on)metStop();return}
+		  if(e.key==="Escape"){if(open.length)closeM(open.pop().id);else if(dataOpen())dStop();else if(loop.playing||loop.starting)stopLoop();else if(loopEditorOpen)closeLoopEditor();else if(loopViewOpen)closeLoopView();else if(met.on)metStop();return}
 	  if(open.length||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.("input,textarea,select"))return;
 	  const k=e.code;
 	  if(k==="KeyR"&&loopViewOpen&&!loopEditorOpen&&hasPerm("loop")){e.preventDefault();restartLoop();return}
@@ -4924,7 +4930,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
    else if(k==="BracketRight"){const v=ptOf(DT());setPT(v.semi,v.tempo+1)}
    return;
   }
-	  if(k==="Space"){e.preventDefault();if(loopViewOpen||loop.playing||loop.starting){if(hasPerm("loop"))toggleLoop();else if(loop.playing||loop.starting)stopLoop()}else if(hasPerm("metronome"))metToggle()}
+	  if(k==="Space"){e.preventDefault();if(loopEditorOpen)edPlay();else if(loopViewOpen||loop.playing||loop.starting){if(hasPerm("loop"))toggleLoop();else if(loop.playing||loop.starting)stopLoop()}else if(hasPerm("metronome"))metToggle()}
 	  else if((k==="ArrowRight"||k==="PageDown")&&hasPerm("metronome")){e.preventDefault();goPage(page+1)}
 	  else if((k==="ArrowLeft"||k==="PageUp")&&hasPerm("metronome")){e.preventDefault();goPage(page-1)}
 	  else if(k==="ArrowDown"&&hasPerm("metronome")){e.preventDefault();goPage(page+1)}
@@ -5015,7 +5021,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 function firstGuide(){try{if(localStorage.getItem(GUIDE_KEY))return}catch(e){return}if(authProfile&&hasPerm("metronome")&&!audioBusy()&&!dataOpen()&&!document.querySelector(".modal.show")){try{localStorage.setItem(GUIDE_KEY,"1")}catch(e){}openGuide("quick")}}
 	 $("guideBtn").onclick=()=>openGuide();$("guideBack").onclick=$("guideAll").onclick=()=>guideHome();
 	 [...$("guideTabs").children].forEach(b=>b.onclick=()=>guideHome(b.dataset.g));
-	 const GUIDE_ACTS={mixer:()=>openMixer("main"),mixloop:()=>openMixer("loop"),
+	 const GUIDE_ACTS={write:()=>{if(dataOpen())closeData();openLoopView();openLoopEditor(st.loop.selected)},mixer:()=>openMixer("main"),mixloop:()=>openMixer("loop"),
 	  loop:()=>{if(dataOpen())closeData();openLoopView()},data:()=>{closeLoopView();openData()},
 	  track:()=>{if(!dataOpen()){closeLoopView();openData()}if(DT())openTrackSet(D.cur);else toast("เพิ่มเพลงก่อน")}};
 	 document.addEventListener("click",e=>{

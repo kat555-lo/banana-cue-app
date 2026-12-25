@@ -25,6 +25,10 @@
 - `met.x2` (the ×2 button, not persisted) doubles the card's own subdivision through `effSub()`, capped at 20 hits per second. Subdivision changes always switch on a full beat; `met.plan` entries keep their own `sub`/`dur` for this.
 - `st.subSound` sets how subdivided hits sound: `same` (default, identical to the beat), `soft` or `low` (both use `subVol`). Bar and 6/8, 12/8 group accents are kept in every mode.
 - Synced metronome fields must be listed in both `SYNC_FIELD_PERMISSIONS` (client) and `STATE_FIELDS` (server). After a sync, `relinkCard` points `met.src` at the new card object.
+- Loop step editor (`#loopEditor`, `renderLoopGrid`, `ed*` helpers) fills the screen and shows one bar per page (half a bar at 1/32), so it never scrolls sideways. Cells use `touch-action: pan-y`: sideways drag paints, vertical drag scrolls and undoes the first note. Read patterns through `edPat()`; cloud sync can replace `st.loop` at any time. Call `edPush()` before every pattern change so undo works.
+- `st.loop.bars` is shared by all cards. `setLoopBars` repeats existing notes into bars that are still empty.
+- Levels use `fader()` and EQ parameters use `eqKnob()`: both drag left ↔ right, relative to the finger, and double tap resets. Do not add vertical-drag knobs. `mixRow()` builds every mixer row.
+- The settings drawer is split into tabs from its `.sec` headings (`menuTab`). Icons in new controls come from `ICO`/`ico()`.
 - User-facing text calls metronome pads "การ์ด". The guide (`#guideModal`) opens its `quick` topic once per device (`bananacue_guide_v5`).
 - Guide topics are `<article data-t data-g data-ic data-title data-sub>` in `#guideBody`; the tabs, topic list and "next" button are generated from them. `data-guide="<topic>"` on any button opens a topic, `data-gact` runs a `GUIDE_ACTS` shortcut. Keep the texts in step with button labels, limits and defaults when those change. `#guideModal` must stay after the other sheets so it opens on top.
 - "คลิก L / เพลง R" on the data waveform is the side inside the file (`clickCh`, per song). Output side is the mixer pan (`D.ch.*.pan`, all songs; default click R, music and Loop L).
