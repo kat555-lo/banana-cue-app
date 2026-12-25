@@ -4230,6 +4230,23 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 
 	 const PPS=100; // waveform bins per second
 	 const dp={buf:null,id:"",src:null,volNode:null,clickVolNode:null,musicVolNode:null,playing:false,t0:0,off:0,pk:null,loading:"",nodes:null,fading:0,fadeIv:0,locked:false,drag:null,raf:0,queued:-1,queuedT:0,loop:null,wantResume:false,sec:-2,lastDraw:0,proc:null,job:null,ptT:0,live:null,bs:1,rate:1,wantPlay:false};
+	 const dataBufferCache=new Map(),dataDecodeJobs=new Map();let dataCacheBytes=0,dataPreloadToken=0,dataPreloading=false;
+	 const dataCacheLimit=Math.min(512,Math.max(192,(navigator.deviceMemory||4)*64))*1024*1024;
+	 function cacheDataBuffer(id,buf,pk){
+	  const bytes=buf.numberOfChannels*buf.length*4;if(bytes>dataCacheLimit)return null;
+	  const old=dataBufferCache.get(id);if(old)dataCacheBytes-=old.bytes;
+	  const entry={buf,pk:pk||old?.pk||null,bytes};dataBufferCache.delete(id);dataBufferCache.set(id,entry);dataCacheBytes+=bytes;
+	  while(dataCacheBytes>dataCacheLimit){const key=[...dataBufferCache.keys()].find(k=>k!==id&&k!==dp.id);if(key==null){dataBufferCache.delete(id);dataCacheBytes-=bytes;return null}const gone=dataBufferCache.get(key);dataBufferCache.delete(key);dataCacheBytes-=gone.bytes}
+	  return entry;
+	 }
+	 function cachedDataBuffer(id){const entry=dataBufferCache.get(id);if(!entry)return null;dataBufferCache.delete(id);dataBufferCache.set(id,entry);return entry}
+	 function forgetDataBuffer(id){const entry=dataBufferCache.get(id);if(entry){dataCacheBytes-=entry.bytes;dataBufferCache.delete(id)}}
+	 async function getDataBuffer(id){
+	  const cached=cachedDataBuffer(id);if(cached)return cached;
+	  if(dataDecodeJobs.has(id))return dataDecodeJobs.get(id);
+	  const job=(async()=>{const ab=await idb.get(id);if(!ab)throw new Error("missing");const buf=await decode(ab.slice?ab.slice(0):ab);return cacheDataBuffer(id,buf)||{buf,pk:null,bytes:0}})();
+	  dataDecodeJobs.set(id,job);try{return await job}finally{if(dataDecodeJobs.get(id)===job)dataDecodeJobs.delete(id)}
+	 }
 	 function dataPlaying(){return !!dp.playing}
 	 /* ---------- key & speed: WSOLA time-stretch + cubic resample, run off the main thread ----------
 	    tempo T, pitch ratio r=2^(semi/12): stretch by r/T (keeps pitch) then resample by r,
@@ -4443,21 +4460,30 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   }
   return{clickCh,bpm};
  }
- async function loadTrack(i,{play=false}={}){
-	  if(!hasPerm("data"))return;
-	  const t=D.tracks[i];if(!t)return;
-  if(dp.id===t.id&&dp.buf){if(play)dPlay();return}
-  dStop(true);ptCancel();dp.wantPlay=false;dp.proc=null;dp.live=null;D.cur=i;syncDataMetronome();save();dp.loop=null;dp.sec=-2;dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
-  unlockAudio();
-  try{
-   const ab=await idb.get(t.id);if(!ab)throw new Error("missing");
-   const buf=await decode(ab.slice?ab.slice(0):ab);
-   if(dp.loading!==t.id||!hasPerm("data")){if(dp.loading===t.id)dp.loading="";return}
-	   dp.buf=buf;dp.pk=peaksOf(buf);t.dur=buf.duration;save();
-  }catch(e){if(dp.loading===t.id){dp.id="";toast("เปิดไฟล์นี้ไม่ได้ · ลองลบแล้วเพิ่มใหม่")}}
-	  if(dp.loading===t.id)dp.loading="";
-	  renderData();if(dp.buf&&dp.id===t.id)ptStart();if(play&&dp.buf)dPlay();
- }
+	 async function loadTrack(i,{play=false}={}){
+		  if(!hasPerm("data"))return;
+		  const t=D.tracks[i];if(!t)return;
+	  if(dp.id===t.id&&dp.buf){if(play)dPlay();return}
+	  dStop(true);ptCancel();dp.wantPlay=false;dp.proc=null;dp.live=null;D.cur=i;syncDataMetronome();save();dp.loop=null;dp.sec=-2;dp.buf=null;dp.pk=null;dp.off=0;dp.id=t.id;dp.loading=t.id;renderData();
+	  unlockAudio();
+	  try{
+	   const entry=await getDataBuffer(t.id),buf=entry.buf;
+	   if(dp.loading!==t.id||!hasPerm("data")){if(dp.loading===t.id)dp.loading="";return}
+		   dp.buf=buf;dp.pk=entry.pk||peaksOf(buf);if(!entry.pk&&entry.bytes)cacheDataBuffer(t.id,buf,dp.pk);t.dur=buf.duration;save();
+	  }catch(e){if(dp.loading===t.id){dp.id="";toast("เปิดไฟล์นี้ไม่ได้ · ลองลบแล้วเพิ่มใหม่")}}
+		  if(dp.loading===t.id)dp.loading="";
+		  renderData();if(dp.buf&&dp.id===t.id)ptStart();if(play&&dp.buf)dPlay();
+	 }
+	 async function preloadDataTracks(){
+	  if(dataPreloading||!hasPerm("data")||!D.tracks.length)return;dataPreloading=true;const token=++dataPreloadToken,cur=D.cur,next=D.tracks[cur+1]?.id;
+	  const ids=D.tracks.map(t=>t.id).filter(id=>id!==dp.id&&id!==next).concat(next?[next]:[]);
+	  for(const id of ids){
+	   if(token!==dataPreloadToken||!hasPerm("data"))break;
+	   if(dataBufferCache.has(id))continue;
+	   try{const entry=await getDataBuffer(id);if(entry.bytes&&dataBufferCache.has(id)&&!entry.pk){await new Promise(r=>setTimeout(r,0));const pk=peaksOf(entry.buf);cacheDataBuffer(id,entry.buf,pk)}}catch(e){}
+	  }
+	  if(token===dataPreloadToken)dataPreloading=false;
+	 }
  function dPlay(cont,swapAt){
   if(!hasPerm("data"))return;
   unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
@@ -4696,10 +4722,10 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   }
   dp.queued=-1;loadTrack(i);
  }
- async function delTrack(i){
-  const t=D.tracks[i];if(!t||!confirm("ลบ “"+t.title+"” ออกจากเครื่อง?"))return;
-  if(dp.id===t.id){dStop();ptCancel();dp.proc=null;dp.live=null;dp.buf=null;dp.pk=null;dp.id=""}
-  D.tracks.splice(i,1);if(D.cur>i||D.cur>=D.tracks.length)D.cur=Math.max(0,D.cur-1);save();
+	 async function delTrack(i){
+	  const t=D.tracks[i];if(!t||!confirm("ลบ “"+t.title+"” ออกจากเครื่อง?"))return;
+	  if(dp.id===t.id){dStop();ptCancel();dp.proc=null;dp.live=null;dp.buf=null;dp.pk=null;dp.id=""}
+	  forgetDataBuffer(t.id);D.tracks.splice(i,1);if(D.cur>i||D.cur>=D.tracks.length)D.cur=Math.max(0,D.cur-1);save();
   idb.del(t.id).catch(()=>{});renderData();
   if(DT()&&!dp.buf)loadTrack(D.cur);
  }
@@ -4744,10 +4770,10 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
    toast("กำลังเพิ่ม “"+f.name+"”…");
    try{
     const ab=await f.arrayBuffer(),buf=await decode(ab.slice(0)),pk=peaksOf(buf),a=buf.numberOfChannels>=2?analyse(pk):{clickCh:0,bpm:0};
-    const id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    await idb.put(id,ab);
-    const title=f.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim().slice(0,60)||"เพลง";
-    D.tracks.push({id,title,bpm:a.bpm,key:"",dur:buf.duration,clickCh:a.clickCh,marks:[],vol:1});save();added++;
+	   const id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+	   await idb.put(id,ab);
+	   const title=f.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim().slice(0,60)||"เพลง";
+	   cacheDataBuffer(id,buf,pk);D.tracks.push({id,title,bpm:a.bpm,key:"",dur:buf.duration,clickCh:a.clickCh,marks:[],vol:1});save();added++;
     if(buf.numberOfChannels<2)toast("“"+title+"” เป็นโมโน · เล่นได้แต่แยกคลิกไม่ได้");
     if(!dp.buf&&!dp.playing){ptCancel();dp.proc=null;dp.live=null;D.cur=D.tracks.length-1;dp.buf=buf;dp.pk=pk;dp.id=id;dp.off=0;dp.loop=null;dp.loading=""} // also cancel a load still running, or it would replace this file
     renderData();
@@ -4863,12 +4889,12 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  $("dMix").onclick=()=>openMixer("main");
 
  /* open / close + transport */
- function openData(){
+	 function openData(){
   if(!hasPerm("data"))return;
   dataMetActive=true;syncDataMetronome();
   const v=$("dview");v.classList.add("show");v.setAttribute("aria-hidden","false");
   paintZoom();renderData();loopData();tickDClock();
-  if(DT()&&!dp.buf&&!dp.loading)loadTrack(D.cur);
+	  if(DT()&&!dp.buf&&!dp.loading)loadTrack(D.cur);preloadDataTracks();
  }
  function closeData(){const v=$("dview");v.classList.remove("show");v.setAttribute("aria-hidden","true");dataMetActive=false;dataMetBpm=null;if(met.on&&met.ready)schedule();paintBpm();cancelAnimationFrame(dp.raf);if(dEditing){dEditing=false;$("dview").classList.remove("dedit")}}
  const dataOpen=()=>$("dview").classList.contains("show");
