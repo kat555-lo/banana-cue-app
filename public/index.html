@@ -3963,7 +3963,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  row.addEventListener("keydown",e=>{const u=e.shiftKey?step:Math.max(step,(max-min)/100),d={ArrowRight:u,ArrowUp:u,ArrowLeft:-u,ArrowDown:-u,PageUp:u*10,PageDown:-u*10}[e.key];if(d)paint(cur+d,true);else if(e.key==="Home")paint(min,true);else if(e.key==="End")paint(max,true);else return;e.preventDefault();e.stopPropagation();saveSoon()});
 	  paint(cur,false);return row;
 	 }
-	 const EQ_LC=5,EQ_BAND_LABELS=loopEqDefs.map(d=>eqFreqLabel(d.freq));
+	 const EQ_LC=5,EQ_BAND_LABELS=loopEqDefs.map((_,i)=>String(i+1));
 	 const eqCfg=()=>loopFxLane&&st.loop.lanes[loopFxLane]?.eq;
 	 loopEqDefs.concat({label:"ตัดเบส"}).forEach((d,i)=>{const b=el("button","");b.type="button";b.append(el("b","",i===EQ_LC?"ตัดเสียงต่ำ":EQ_BAND_LABELS[i]),el("small"));b.onclick=()=>{loopEqBand=i;paintLoopLaneFx()};$("eqBands").append(b)});
 	 function syncLoopEqControls(){
