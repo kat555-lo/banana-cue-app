@@ -1310,13 +1310,9 @@ details.bulk[open]{display:grid;gap:10px}
 
 /* loop sheets */
 #lcmodal .head h3,#lnmodal .head h3{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.beat-sheet{width:min(100%,860px)}
-.beat-sheet .head .seg{flex:none}.beat-sheet .head .seg button{padding:8px 12px}
-.beat-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.beat-card,.ln-fill{display:grid;gap:8px;padding:10px;border:1px solid var(--edge2);border-radius:12px;background:#111110;text-align:left}
-.beat-card b,.ln-fill b{font-size:14px;font-weight:600}
-.beat-card.on{border-color:var(--amber);background:rgb(var(--acc) / .12)}
-.beat-card:active,.ln-fill:active{border-color:var(--amber)}
+.ln-fill{display:grid;gap:8px;padding:10px;border:1px solid var(--edge2);border-radius:12px;background:#111110;text-align:left}
+.ln-fill b{font-size:14px;font-weight:600}
+.ln-fill:active{border-color:var(--amber)}
 .mini{display:grid;gap:3px}
 .mini>span{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}
 .mini i{height:7px;border-radius:2px;background:#ffffff14}.mini i.on{background:var(--k)}
@@ -1394,10 +1390,9 @@ details.bulk[open]{display:grid;gap:10px}
 
 /* settings drawer tabs */
 #menuTabs{position:sticky;top:0;z-index:3;min-height:42px}
-.ed-res button,#beatScope button,#mixTabs button{white-space:nowrap}
+.ed-res button,#mixTabs button{white-space:nowrap}
 .mt-off{display:none!important}
 .loop-toolbar-tools #loopWrite{height:30px;padding:0 13px;border-radius:99px;background:var(--amber);border-color:var(--amber);color:var(--on-acc);font-size:12.5px;font-weight:700}
-#beatModal{z-index:45}
 </style>
 </head>
 <body>
@@ -1486,7 +1481,6 @@ details.bulk[open]{display:grid;gap:10px}
      <button class="ed-b" id="edAddBar" type="button">＋ ห้อง</button>
      <div class="seg ed-res" id="loopResolution" role="group" aria-label="ความถี่ของช่อง"><button data-r="16" type="button">ปกติ</button><button data-r="32" type="button">ถี่ ×2</button></div>
      <span class="ed-gap"></span>
-     <button class="ed-b hi" id="edBeats" type="button" data-ico="wand"><span>จังหวะสำเร็จรูป</span></button>
      <button class="ed-b" id="edCopy" type="button" data-ico="copy" aria-label="คัดลอกห้องนี้ไปทุกห้อง"><span>ใช้ทุกห้อง</span></button>
      <button class="ed-b sq" id="loopClear" type="button" data-ico="trash" aria-label="ล้างทั้งการ์ด"></button>
      <button class="ed-b sq" id="edUndo" type="button" data-ico="undo" aria-label="ย้อนกลับ"></button>
@@ -1517,15 +1511,6 @@ details.bulk[open]{display:grid;gap:10px}
  </div>
 </div>
 
-<!-- ready-made beats -->
-<div class="modal" id="beatModal" role="dialog" aria-modal="true" aria-labelledby="beatTitle">
- <div class="sheet beat-sheet">
-  <div class="head"><h3 id="beatTitle">จังหวะสำเร็จรูป</h3><div class="seg" id="beatScope" role="group" aria-label="ใส่ที่ไหน"><button data-v="all" type="button">ทุกห้อง</button><button data-v="bar" type="button">ห้องนี้</button></div><span class="ed-gap"></span><button class="btn" id="beatPlay" type="button">▶ ฟัง</button><button class="btn go" data-close type="button">เสร็จ</button></div>
-  <div class="beat-list" id="beatList"></div>
-  <p class="hint">แตะเพื่อใส่ทันที แล้วแก้ต่อเองได้ · แทนที่โน้ตเดิมของกลองในตัว · ไม่ชอบกด ↶ ย้อนกลับ</p>
- </div>
-</div>
-
 <!-- loop lane (track) sheet -->
 <div class="modal" id="lnmodal" role="dialog" aria-modal="true" aria-labelledby="lnTitle">
  <div class="sheet lane-sheet">
@@ -1553,7 +1538,7 @@ details.bulk[open]{display:grid;gap:10px}
 
 <div class="modal" id="loopLaneFxModal" role="dialog" aria-modal="true" aria-labelledby="loopLaneFxTitle">
  <div class="sheet eq-sheet">
-  <div class="head"><h3 id="loopLaneFxTitle">EQ</h3><button class="tog" id="loopEqEnabled" type="button" aria-label="เปิดหรือปิด EQ"></button><span class="ed-gap"></span><select id="eqTone" aria-label="โทนสำเร็จรูป"><option value="" selected>โทนสำเร็จรูป…</option></select><button class="btn" id="loopFxAudition" type="button">▶ ฟัง</button><button class="x" data-close aria-label="ปิด">✕</button></div>
+  <div class="head"><h3 id="loopLaneFxTitle">EQ</h3><button class="tog" id="loopEqEnabled" type="button" aria-label="เปิดหรือปิด EQ"></button><span class="ed-gap"></span><button class="btn" id="loopFxAudition" type="button">▶ ฟัง</button><button class="x" data-close aria-label="ปิด">✕</button></div>
   <div class="eq-plot"><canvas id="loopEqCanvas" aria-label="กราฟ EQ ลากจุดซ้ายขวาเพื่อเปลี่ยนย่าน ขึ้นลงเพื่อเพิ่มหรือลด แตะสองครั้งเพื่อรีเซ็ตจุด"></canvas></div>
   <div class="eq-bands" id="eqBands" role="group" aria-label="เลือกย่านเสียง"></div>
   <div class="eq-knobs" id="eqKnobs"></div>
@@ -1961,7 +1946,6 @@ details.bulk[open]{display:grid;gap:10px}
    <article hidden data-t="loop-edit" data-g="loop" data-ic="▦" data-title="สร้างและแก้จังหวะ" data-sub="ใส่กระเดื่อง สแนร์ ไฮแฮต ทีละช่อง">
     <ol class="gsteps">
      <li>ในหน้า Loop กด <kbd>▦ เขียนจังหวะ</kbd> จะเปิดการ์ดที่เลือกอยู่ทันที เปลี่ยนใบด้วย <kbd>‹</kbd> <kbd>›</kbd></li>
-     <li>ถ้าไม่อยากเริ่มจากศูนย์ กด <kbd>จังหวะสำเร็จรูป</kbd> แล้วเลือกแนวที่ใกล้เคียง</li>
      <li>แตะช่องเพื่อใส่เสียง แตะซ้ำเพื่อเอาออก ลากไปด้านข้างเพื่อใส่หลายช่องรวดเดียว</li>
      <li>กด <kbd>▶ เล่น</kbd> ฟังไปแก้ไปได้ พลาดก็กด <kbd>↶</kbd></li>
      <li>กด <kbd>‹ เสร็จ</kbd> แอปบันทึกให้เองตลอด</li>
@@ -2003,7 +1987,7 @@ details.bulk[open]{display:grid;gap:10px}
      <dt><kbd>L</kbd> <kbd>C</kbd> <kbd>R</kbd></dt><dd>วางแทร็กซ้าย กลาง ขวา ใช้เมื่อ Loop รวมอยู่ตรงกลาง</dd>
      <dt>รูปลำโพง</dt><dd>ปิด/เปิดเสียงแทร็กนั้น สีแดง = ปิดอยู่</dd>
      <dt><kbd>เดี่ยว</kbd></dt><dd>ฟังเฉพาะแทร็กนั้น อย่าลืมปิดก่อนเล่นจริง</dd>
-     <dt><kbd>EQ</kbd></dt><dd>เลือกย่านเสียง แล้วลากปุ่มหมุนไปทางขวา = เพิ่ม ทางซ้าย = ลด หรือลากจุดบนกราฟ มี <b>โทนสำเร็จรูป</b> ให้เลือกด้วย</dd>
+     <dt><kbd>EQ</kbd></dt><dd>เลือกย่านเสียง แล้วลากปุ่มหมุนไปทางขวา = เพิ่ม ทางซ้าย = ลด หรือลากจุดบนกราฟ แล้วแตะปุ่มหมุนสองครั้งเพื่อรีเซ็ตย่านนั้น</dd>
     </dl>
     <p class="gtip"><b>ความดังรวมของ Loop</b>อยู่แถวบนสุด “Loop รวม”</p>
     <button class="btn go" data-gact="mixloop" type="button">เปิดมิกซ์ Loop</button>
@@ -3522,17 +3506,22 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 const loop={playing:false,starting:false,locked:false,wantResume:false,token:0,timer:0,raf:0,current:"A",queued:null,stopAtStep:null,restartAtStep:null,stopTimer:0,step:0,nextAt:0,q:[],visualStep:-1,
 	  graph:null,sources:new Set(),sampleBuffers:{},sampleCtx:null,noise:null,noiseCtx:null,taps:[],auditionSource:null,auditionLane:null,auditionTimer:0};
 	 const loopSampleKey=id=>"loop-sample:"+id;
-	 function createLoopLaneNode(l,master){
-	  const input=actx.createGain(),lowCut=actx.createBiquadFilter(),filters=Array.from({length:5},()=>actx.createBiquadFilter()),analyser=actx.createAnalyser(),gain=actx.createGain(),audition=actx.createGain();let pan=null;
-	  lowCut.type="highpass";lowCut.frequency.value=10;lowCut.Q.value=.71;
-	  filters.forEach(f=>{f.type="peaking";f.frequency.value=1000;f.Q.value=1;f.gain.value=0});
+ /* ▶ ฟัง preview level at mixer volume 1 (a little under full playback, so a preview never sounds louder than the Loop) */
+ const LOOP_AUD_LEVEL=.85;
+ function createLoopLaneNode(l,master){
+  const input=actx.createGain(),lowCut=actx.createBiquadFilter(),filters=Array.from({length:5},()=>actx.createBiquadFilter()),analyser=actx.createAnalyser(),gain=actx.createGain(),audition=actx.createGain();let pan=null,auditionPan=null;
+  lowCut.type="highpass";lowCut.frequency.value=10;lowCut.Q.value=.71;
+  filters.forEach(f=>{f.type="peaking";f.frequency.value=1000;f.Q.value=1;f.gain.value=0});
   analyser.fftSize=2048;analyser.smoothingTimeConstant=.2;analyser.minDecibels=-90;analyser.maxDecibels=-12;audition.gain.value=0;
-	  input.connect(lowCut);let tail=lowCut;filters.forEach(f=>{tail.connect(f);tail=f});tail.connect(analyser);analyser.connect(gain);analyser.connect(audition);audition.connect(master);
-	  try{pan=actx.createStereoPanner()}catch(e){}
-	  if(pan){gain.connect(pan);pan.connect(master)}else gain.connect(master);
-	  const rtaLevels=new Float32Array(180);rtaLevels.fill(-90);
-	  return{input,lowCut,filters,analyser,gain,audition,pan,rtaData:new Float32Array(analyser.frequencyBinCount),rtaLevels};
-	 }
+  /* the ▶ ฟัง preview passes the EQ but is level/pan/mute/solo'd exactly like playback (audition.gain = vol × LOOP_AUD_LEVEL) */
+  input.connect(lowCut);let tail=lowCut;filters.forEach(f=>{tail.connect(f);tail=f});tail.connect(analyser);analyser.connect(gain);analyser.connect(audition);
+  try{pan=actx.createStereoPanner()}catch(e){}
+  try{auditionPan=actx.createStereoPanner()}catch(e){}
+  if(auditionPan){audition.connect(auditionPan);auditionPan.connect(master)}else audition.connect(master);
+  if(pan){gain.connect(pan);pan.connect(master)}else gain.connect(master);
+  const rtaLevels=new Float32Array(180);rtaLevels.fill(-90);
+  return{input,lowCut,filters,analyser,gain,audition,auditionPan,pan,rtaData:new Float32Array(analyser.frequencyBinCount),rtaLevels};
+ }
 	 function loopEnsureGraph(){
 	  if(!actx)return null;if(loop.graph?.ctx===actx){let added=false;loopLanes().forEach(l=>{if(!loop.graph.lanes[l.id]){loop.graph.lanes[l.id]=createLoopLaneNode(l,loop.graph.master);added=true}});if(added)loopApplyMix();return loop.graph}
 	  const master=actx.createGain(),comp=actx.createDynamicsCompressor();
@@ -3546,7 +3535,8 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  if(!actx||!loop.graph||loop.graph.ctx!==actx)return;
 	  const t=actx.currentTime,anySolo=loopLanes().some(l=>st.loop.lanes[l.id].solo);
 	  loopLanes().forEach(l=>{const cfg=st.loop.lanes[l.id],node=loop.graph.lanes[l.id],eq=cfg.eq||defaultLaneEq();if(!node)return;
-	   const audible=!cfg.mute&&(!anySolo||cfg.solo);node.gain.gain.setTargetAtTime(audible?cfg.vol:0,t,.012);
+	   const audible=!cfg.mute&&(!anySolo||cfg.solo),level=audible?clamp(cfg.vol,0,1.5):0;node.gain.gain.setTargetAtTime(level,t,.012);
+	   node.audition.gain.setTargetAtTime(level*LOOP_AUD_LEVEL,t,.012);if(node.auditionPan)node.auditionPan.pan.setTargetAtTime(clamp(cfg.pan||0,-1,1),t,.012);
 	   eq.bands.forEach((b,i)=>{const f=node.filters[i];if(!f)return;f.frequency.setTargetAtTime(clamp(b.freq,20,Math.min(20000,actx.sampleRate*.45)),t,.012);f.Q.setTargetAtTime(clamp(b.q,.35,5),t,.012);f.gain.setTargetAtTime(eq.enabled?clamp(b.gain,-12,12):0,t,.012)});
 	   node.lowCut.frequency.setTargetAtTime(eq.enabled&&eq.lowCut.enabled?clamp(eq.lowCut.freq,20,1000):10,t,.012);node.lowCut.Q.setTargetAtTime(eq.lowCut.q||.71,t,.012);
    if(node.pan)node.pan.pan.setTargetAtTime(cfg.pan,t,.012);
@@ -3643,7 +3633,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	   else if(loop.stopAtStep!==null)chip.append(document.createTextNode(" · หยุดเมื่อจบห้อง"));
 	   else if(rq)chip.append(document.createTextNode(" · เริ่มใหม่ที่จังหวะ 1"));
 	   chip.append(document.createTextNode(" · "+st.loop.bars+" ห้อง"));}
-	  paintEdHeadbar();paintBeatPlay();
+	  paintEdHeadbar();
 	  paintStageCheck();
 	 }
 	 function addLoopPattern(){
@@ -3786,7 +3776,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 /* ---------- step editor ----------
 	  * One screen shows one bar (half a bar at 1/32), so notes never need sideways scrolling and a horizontal drag paints.
 	  * Patterns are always looked up fresh because a cloud sync can replace st.loop while the editor is open. */
-	 let edPage=0,edUndo=[],edRedo=[],edStroke=null,edCols=[],edCol=-1,edScope="all";
+	 let edPage=0,edUndo=[],edRedo=[],edStroke=null,edCols=[],edCol=-1;
 	 const edKey=()=>st.loop.patterns[loopEditorPattern]?loopEditorPattern:st.loop.selected,edPat=()=>st.loop.patterns[edKey()];
 	 function edView(){const res=edPat()?.resolution===16?16:32,cells=Math.min(res,window.innerWidth<560?8:16),total=st.loop.bars*res,pages=Math.max(1,total/cells);edPage=clamp(edPage,0,pages-1);return{res,cells,total,pages,stride:LOOP_TICKS_PER_BAR/res,first:edPage*cells,perBar:res/cells}}
 	 const edSnap=()=>({key:edKey(),steps:clone(edPat().steps)});
@@ -3835,7 +3825,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	   box.append(row);
 	  });
 	  const add=el("button","ed-add","＋ เพิ่มแทร็ก");add.type="button";add.onclick=addLoopLane;const foot=el("div","ed-foot");foot.append(add);
-	  foot.append(el("span","",any?"แตะ = ใส่ / ลบ · ลากไปทางขวา = ใส่หลายช่อง":"ยังว่างอยู่ · แตะช่องเพื่อใส่เสียง หรือกด “จังหวะสำเร็จรูป”"));box.append(foot);box.scrollTop=top;
+	  foot.append(el("span","",any?"แตะ = ใส่ / ลบ · ลากไปทางขวา = ใส่หลายช่อง":"ยังว่างอยู่ · แตะช่องเพื่อใส่เสียง"));box.append(foot);box.scrollTop=top;
 	  if(loop.playing)paintEdHead(loop.visualStep);
 	 }
 	 const edRowSet=(lane,col,val)=>{const v=edView(),a=edPat()?.steps[lane];if(!a||col<0||col>=v.cells)return;a[(v.first+col)*v.stride]=val;const cell=document.querySelector('#loopGrid [data-lane="'+CSS.escape(lane)+'"] [data-c="'+col+'"]');if(cell){cell.classList.toggle("on",val);cell.setAttribute("aria-pressed",String(val))}};
@@ -3861,21 +3851,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 $("edCopy").onclick=()=>{const v=edView(),bar=Math.floor(edPage/v.perBar)*LOOP_TICKS_PER_BAR,p=edPat();edPush();loopLanes().forEach(l=>{const a=p.steps[l.id],src=a.slice(bar,bar+LOOP_TICKS_PER_BAR);for(let i=0;i<st.loop.bars*LOOP_TICKS_PER_BAR;i++)a[i]=src[i%LOOP_TICKS_PER_BAR]});edDone();toast("คัดลอกห้อง "+(bar/LOOP_TICKS_PER_BAR+1)+" ไปทุกห้องแล้ว")};
 	 [...$("loopResolution").children].forEach(b=>b.onclick=()=>setLoopResolution(b.dataset.r));
 	 document.addEventListener("keydown",e=>{if(!loopEditorOpen||!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=="z"||document.querySelector(".modal.show"))return;e.preventDefault();(e.shiftKey?$("edRedo"):$("edUndo")).click()});
-	 /* ready-made beats (positions are 1/16 steps of a 4/4 bar) */
-	 const EV=[0,2,4,6,8,10,12,14],LOOP_BEATS=[
-	  ["ร็อก",{kick:[0,8],snare:[4,12],hat:EV}],["ป๊อป",{kick:[0,7,8],snare:[4,12],hat:[0,2,4,6,8,10,12],open:[14]}],["บัลลาด",{kick:[0,10],snare:[8],hat:EV}],
-	  ["ดิสโก้",{kick:[0,4,8,12],snare:[4,12],hat:[0,4,8,12],open:[2,6,10,14]}],["ฮิปฮอป",{kick:[0,3,10],snare:[4,12],hat:EV}],["ฟังก์",{kick:[0,2,10],snare:[4,7,9,12],hat:EV}],
-	  ["เร็กเก้",{kick:[8],snare:[8],hat:EV}],["แทรป",{kick:[0,6,10],clap:[8],hat:[...Array(16).keys()]}],["เมทัล",{kick:[...Array(16).keys()],snare:[4,12],hat:[0,4,8,12]}],["ฟิลส่งท่อน",{kick:[0,4,8,12],snare:[4,5,6,7,8,9],tom:[10,11,12,13,14,15]}]];
-	 LOOP_BEATS.forEach(([name,h])=>{const b=el("button","beat-card");b.type="button";const col=id=>LOOP_LANES.find(l=>l.id===id).color;
-	  b.append(el("b","",name),miniSteps([[[...(h.hat||[]),...(h.open||[]),...(h.tom||[])],h.tom?col("tom"):col("hat")],[h.snare||h.clap||[],h.snare?col("snare"):col("clap")],[h.kick||[],col("kick")]]));
-	  b.onclick=()=>{const p=edPat(),v=edView(),all=edScope==="all"||st.loop.bars<2,from=all?0:Math.floor(edPage/v.perBar)*LOOP_TICKS_PER_BAR,to=all?st.loop.bars*LOOP_TICKS_PER_BAR:from+LOOP_TICKS_PER_BAR;if(!p)return;
-	   edPush();LOOP_LANES.forEach(l=>{const a=p.steps[l.id];if(!a||!loopLaneDef(l.id))return;for(let i=from;i<to;i++)a[i]=i%2===0&&!!h[l.id]?.includes(i/2%16);edWarm(l.id)});edDone();
-	   [...$("beatList").children].forEach(x=>x.classList.toggle("on",x===b))};$("beatList").append(b)});
-	 [...$("beatScope").children].forEach(b=>b.onclick=()=>{edScope=b.dataset.v;paintSeg("beatScope","v",edScope)});
-	 const paintBeatPlay=()=>{$("beatPlay").textContent=loop.playing&&loop.current===edKey()?"■ หยุด":"▶ ฟัง"};
-	 $("edBeats").onclick=()=>{$("beatScope").hidden=st.loop.bars<2;paintSeg("beatScope","v",edScope);[...$("beatList").children].forEach(x=>x.classList.remove("on"));paintBeatPlay();openM("beatModal")};
-	 $("beatPlay").onclick=edPlay;
-	 function renderLoopMixer(){
+		 function renderLoopMixer(){
 	  const box=$("loopMixList");if(!box)return;box.innerHTML="";box.append(loopMasterRow());
 	  loopLanes().forEach(l=>{const cfg=st.loop.lanes[l.id];if(!cfg)return;
 	   box.append(mixRow({id:"lane-"+l.id,e:l.icon,color:l.color,n:loopLaneName(l.id),muted:()=>cfg.mute,setMute:v=>{cfg.mute=v;renderLoopGrid()},solo:{get:()=>cfg.solo,set:v=>{cfg.solo=v;renderLoopGrid()}},
@@ -3987,12 +3963,9 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  row.addEventListener("keydown",e=>{const u=e.shiftKey?step:Math.max(step,(max-min)/100),d={ArrowRight:u,ArrowUp:u,ArrowLeft:-u,ArrowDown:-u,PageUp:u*10,PageDown:-u*10}[e.key];if(d)paint(cur+d,true);else if(e.key==="Home")paint(min,true);else if(e.key==="End")paint(max,true);else return;e.preventDefault();e.stopPropagation();saveSoon()});
 	  paint(cur,false);return row;
 	 }
-	 const EQ_LC=5,EQ_THAI=["ตุ้บลึก","อุ่น หนา","เนื้อเสียง","คมชัด","ใส แวว"];
-	 const EQ_TONES={flat:["ปกติ (รีเซ็ตทั้งหมด)",[0,0,0,0,0],0],fat:["หนา มีน้ำหนัก",[4,2.5,-2,0,0],0],clear:["คมชัดขึ้น",[0,-2.5,0,4,2],0],air:["ใสขึ้น",[0,0,-1,1.5,5],0],warm:["อุ่น นุ่ม",[1.5,3,0,-3,-2],0],thin:["ตัดเบส ไม่ให้บวม",[0,-3,0,1,0],120]};
-	 Object.entries(EQ_TONES).forEach(([k,[t]])=>{const o=el("option","",t);o.value=k;$("eqTone").append(o)});
-	 $("eqTone").onchange=()=>{const cfg=st.loop.lanes[loopFxLane],t=EQ_TONES[$("eqTone").value];$("eqTone").value="";if(!cfg||!t)return;cfg.eq=defaultLaneEq();cfg.eq.bands.forEach((b,i)=>{b.gain=t[1][i]});if(t[2])cfg.eq.lowCut={enabled:true,freq:t[2],q:.71};save();loopApplyMix();paintLoopLaneFx();toast("โทน: "+t[0])};
+	 const EQ_LC=5,EQ_BAND_LABELS=loopEqDefs.map(d=>eqFreqLabel(d.freq));
 	 const eqCfg=()=>loopFxLane&&st.loop.lanes[loopFxLane]?.eq;
-	 loopEqDefs.concat({label:"ตัดเบส"}).forEach((d,i)=>{const b=el("button","");b.type="button";b.append(el("b","",i===EQ_LC?"ตัดเสียงต่ำ":EQ_THAI[i]),el("small"));b.onclick=()=>{loopEqBand=i;paintLoopLaneFx()};$("eqBands").append(b)});
+	 loopEqDefs.concat({label:"ตัดเบส"}).forEach((d,i)=>{const b=el("button","");b.type="button";b.append(el("b","",i===EQ_LC?"ตัดเสียงต่ำ":EQ_BAND_LABELS[i]),el("small"));b.onclick=()=>{loopEqBand=i;paintLoopLaneFx()};$("eqBands").append(b)});
 	 function syncLoopEqControls(){
 	  const eq=eqCfg();if(!eq)return;const lc=loopEqBand===EQ_LC,kn=$("eqKnobs").querySelectorAll(".knob");
 	  if(lc){kn[0]?.setValue(eqLowCutToDial(eq.lowCut.freq));kn[1]?.setValue(eq.lowCut.q)}else{const b=eq.bands[loopEqBand];kn[0]?.setValue(eqFreqToSlider(b.freq));kn[1]?.setValue(b.gain);kn[2]?.setValue(b.q)}
@@ -4033,18 +4006,25 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  try{if(cfg.sampleName){buf=await loopLoadSample(id,ctx);if(!buf)throw new Error("sample missing")}}
 	  catch(e){toast("โหลด sample ไม่สำเร็จ · ลองนำเข้าไฟล์นี้อีกครั้ง");return}
 	  if(ctx!==actx||!hasPerm("loop"))return;const lane=g?.lanes[id];if(!lane)return;
-	  if(loop.playing){loopHit(id,ctx.currentTime+.03);toast("ฟัง · "+loopLaneName(id));return}
+	  if(loop.playing){loopHit(id,ctx.currentTime+.03);toast("ฟัง · "+loopLaneName(id)+loopAuditionHint(id));return}
 	  stopLoopAudition();loop.auditionLane=id;const at=ctx.currentTime+.035;
-	  lane.gain.gain.cancelScheduledValues(ctx.currentTime);lane.gain.gain.setTargetAtTime(0,ctx.currentTime,.006);lane.audition.gain.cancelScheduledValues(ctx.currentTime);lane.audition.gain.setTargetAtTime(.85,ctx.currentTime,.008);
+	  /* same level, pan, mute and solo as the mixer: the preview sounds like the track will play in the Loop */
+	  lane.gain.gain.cancelScheduledValues(ctx.currentTime);lane.gain.gain.setTargetAtTime(0,ctx.currentTime,.006);loopApplyMix();
 	  const finish=()=>{if(loop.auditionLane!==id||ctx!==actx)return;clearTimeout(loop.auditionTimer);loop.auditionTimer=0;loop.auditionSource=null;loop.auditionLane=null;lane.audition.gain.setTargetAtTime(0,ctx.currentTime,.012);loopApplyMix();if($("loopLaneFxModal").classList.contains("show")&&loopFxLane===id)paintLoopLaneFx()};
-	  if(buf){const src=ctx.createBufferSource();src.buffer=buf;src.connect(lane.input);loop.sources.add(src);loop.auditionSource=src;src.onended=()=>{loop.sources.delete(src);try{src.disconnect()}catch(e){}finish()};src.start(at);if(cfg.cutEnabled)src.stop(at+Math.min(buf.duration,Math.max(.02,cfg.cutMs/1000)))}
-	  else{loopHit(id,at);loop.auditionTimer=setTimeout(finish,850)}
-		  if($("loopLaneFxModal").classList.contains("show")&&loopFxLane===id)paintLoopLaneFx();toast("ฟังเดี่ยว · "+loopLaneName(id));
+		  if(buf){const src=ctx.createBufferSource();src.buffer=buf;src.connect(lane.input);loop.sources.add(src);loop.auditionSource=src;src.onended=()=>{loop.sources.delete(src);try{src.disconnect()}catch(e){}finish()};src.start(at);if(cfg.cutEnabled)src.stop(at+Math.min(buf.duration,Math.max(.02,cfg.cutMs/1000)))}
+		  else{loopHit(id,at);loop.auditionTimer=setTimeout(finish,850)}
+			  if($("loopLaneFxModal").classList.contains("show")&&loopFxLane===id)paintLoopLaneFx();toast("ฟังเดี่ยว · "+loopLaneName(id)+loopAuditionHint(id));
+	 }
+	 /* the preview follows the mixer, so say why a muted (or solo-filtered) track stays quiet */
+	 function loopAuditionHint(id){
+	  const cfg=st.loop.lanes[id];if(!cfg)return"";if(cfg.mute)return" · ปิดเสียงอยู่ในมิก";
+	  const anySolo=loopLanes().some(l=>st.loop.lanes[l.id].solo);if(anySolo&&!cfg.solo)return" · แทร็กอื่นฟังเฉพาะ (Solo) อยู่";
+	  if(!(cfg.vol>0))return" · ความดัง 0 ในมิก";return""
 	 }
 	 const eqFreqToX=(f,left,width)=>left+Math.log10(clamp(f,20,20000)/20)/3*width,eqXToFreq=(x,left,width)=>20*Math.pow(10,clamp((x-left)/width,0,1)*3);
 	 function eqCanvasMetrics(canvas){const r=canvas.getBoundingClientRect(),pad={l:35,r:40,t:10,b:24};return{rect:r,pad,pw:Math.max(1,r.width-pad.l-pad.r),ph:Math.max(1,r.height-pad.t-pad.b)}}
 	 let loopEqDrag=-1,loopEqPointer=null,loopEqLastTap=null;
-	 function resetLoopEqBand(index){const cfg=loopFxLane&&st.loop.lanes[loopFxLane],band=cfg?.eq?.bands?.[index],d=defaultLaneEq().bands[index];if(!band||!d)return;band.freq=d.freq;band.gain=0;band.q=d.q;paintLoopLaneFx();save();toast("รีเซ็ต “"+EQ_THAI[index]+"” แล้ว")}
+	 function resetLoopEqBand(index){const cfg=loopFxLane&&st.loop.lanes[loopFxLane],band=cfg?.eq?.bands?.[index],d=defaultLaneEq().bands[index];if(!band||!d)return;band.freq=d.freq;band.gain=0;band.q=d.q;paintLoopLaneFx();save();toast("รีเซ็ตย่าน "+EQ_BAND_LABELS[index]+" แล้ว")}
 	 function loopEqPointerDown(e){
 		  if(!loopFxLane||loopEqPointer||e.button!==undefined&&e.button!==0)return;const canvas=$("loopEqCanvas"),m=eqCanvasMetrics(canvas),bands=st.loop.lanes[loopFxLane]?.eq?.bands||[],x=e.clientX-m.rect.left,y=e.clientY-m.rect.top;
 		  const xOf=f=>eqFreqToX(f,m.pad.l,m.pw),yOf=g=>m.pad.t+(12-g)/24*m.ph;let best=-1,dist=46;
@@ -4081,7 +4061,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
    let peak=-99;for(let i=0;i<n;i++){const db=responses.reduce((sum,r)=>sum+r[i],0);if(db>peak)peak=db}
    if(peak>.5){c.font='600 11px "IBM Plex Sans Thai",sans-serif';c.textAlign="right";c.fillStyle=peak>12?"#ff6b5e":peak>6?"#ffb238":"#f2d75c";c.fillText("บูสต์รวม +"+peak.toFixed(1)+" dB"+(peak>12?" · เสี่ยงแตก":""),W-pad.r-4,pad.t+8)}
 	   if(cfg.eq.enabled&&cfg.eq.lowCut.enabled){const x=xOf(cfg.eq.lowCut.freq);c.strokeStyle="#58d6a0aa";c.setLineDash([4,3]);c.beginPath();c.moveTo(x,pad.t);c.lineTo(x,H-pad.b);c.stroke();c.setLineDash([]);c.fillStyle="#58d6a0";c.textAlign="left";const y=gainY(-7),sel=loopEqBand===EQ_LC;c.beginPath();c.arc(x,y,sel?10:7,0,Math.PI*2);c.fillStyle="#0d0d0c";c.fill();c.lineWidth=sel?3:2;c.strokeStyle="#58d6a0";c.stroke();c.fillStyle="#58d6a0";c.font='600 11px "IBM Plex Sans Thai",sans-serif';c.fillText("ตัดเสียงต่ำ",x+14,y)}
-	   cfg.eq.bands.forEach((b,i)=>{const x=xOf(b.freq),y=gainY(b.gain),r=i===loopEqBand?10:7,label=EQ_THAI[i];c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle="#0d0d0c";c.fill();c.lineWidth=i===loopEqBand?3:2;c.strokeStyle=i===loopEqBand?"#fff4b5":"#ffd60a";c.stroke();c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fillStyle="#fff4b5";c.fill();c.font='600 11px "IBM Plex Sans Thai",sans-serif';c.textAlign="center";c.strokeStyle="#0d0d0c";c.lineWidth=3;c.strokeText(label,x,y-16);c.fillStyle=i===loopEqBand?"#fff4b5":"#f2d75c";c.fillText(label,x,y-16)})
+	   cfg.eq.bands.forEach((b,i)=>{const x=xOf(b.freq),y=gainY(b.gain),r=i===loopEqBand?10:7,label=EQ_BAND_LABELS[i];c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle="#0d0d0c";c.fill();c.lineWidth=i===loopEqBand?3:2;c.strokeStyle=i===loopEqBand?"#fff4b5":"#ffd60a";c.stroke();c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fillStyle="#fff4b5";c.fill();c.font='600 11px "IBM Plex Sans Thai",sans-serif';c.textAlign="center";c.strokeStyle="#0d0d0c";c.lineWidth=3;c.strokeText(label,x,y-16);c.fillStyle=i===loopEqBand?"#fff4b5":"#f2d75c";c.fillText(label,x,y-16)})
   }
  }
 	 let loopFxLast=0;function loopFxFrame(ts){if(!$("loopLaneFxModal").classList.contains("show")){loopFxRAF=0;return}if(!(ts-loopFxLast<32)){loopFxLast=ts||0;drawLoopFxCanvas($("loopEqCanvas"))}loopFxRAF=requestAnimationFrame(loopFxFrame)}
