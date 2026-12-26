@@ -4234,10 +4234,11 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 const PPS=100; // waveform bins per second
 	 const dp={buf:null,id:"",src:null,volNode:null,clickVolNode:null,musicVolNode:null,playing:false,t0:0,off:0,pk:null,loading:"",nodes:null,fading:0,fadeIv:0,locked:false,drag:null,raf:0,queued:-1,queuedT:0,loop:null,wantResume:false,sec:-2,lastDraw:0,proc:null,job:null,ptT:0,live:null,bs:1,rate:1,wantPlay:false,bufferIsProcessed:false};
 	 const dataBufferCache=new Map(),dataDecodeJobs=new Map();let dataCacheBytes=0,dataWorkingBytes=0,dataPreloadToken=0,dataPreloading=false;
-	 const dataCacheLimit=Math.min(512,Math.max(192,(navigator.deviceMemory||6)*64))*1024*1024;
+	 const reportedDeviceMemory=Number(navigator.deviceMemory),dataCacheLimit=Math.min(512,Math.max(192,(Number.isFinite(reportedDeviceMemory)&&reportedDeviceMemory>0?reportedDeviceMemory:4)*64))*1024*1024;
 	 const dataMainThreadWorkLimit=Math.min(48*1024*1024,dataCacheLimit*.125);
 	 const dataPinnedIds=new Set(),dataWarmIds=new Set(D.tracks.map(t=>t.id));let dataPriorityIds=[];
-	 let dataPreloadProgress={done:0,total:0,missed:0};
+	 let dataPreloadProgress={done:0,total:0,missed:0},dataAdaptiveWarmDepth=3,dataLastWarmWindowKey="";
+	 const dataInitialQueue=[];let dataInitialRunning=false,dataInitialTimer=0;
 	 dataWarmIds.forEach(id=>dataPinnedIds.add(id));
 	 const dataAudioBufferBytes=buf=>buf?buf.numberOfChannels*buf.length*4:0;
 	 function dataLiveAudioBytes(extra=[]){const seen=new Set(),buffers=[...Array.from(dataBufferCache.values(),e=>e.buf),dp.buf,dp.proc?.buf,dp.live?.buf,dp.src?.buffer,dp.job?.buf,...extra];let bytes=0;for(const buf of buffers)if(buf&&!seen.has(buf)){seen.add(buf);bytes+=dataAudioBufferBytes(buf)}return bytes}
@@ -4514,10 +4515,10 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  return{clickCh,bpm};
 	 }
 	 function analyzeDataEntry(track,entry){
-	  if(entry.pk)return entry;const pk=peaksOf(entry.buf),a=entry.buf.numberOfChannels>=2?analyse(pk):{clickCh:0,bpm:0};entry.pk=pk;
-	  const changed=track.clickCh!==a.clickCh||track.bpm!==a.bpm;track.clickCh=a.clickCh;track.bpm=a.bpm;
+	  if(entry.pk){if(!track.firstLoadChecked){track.firstLoadChecked=true;track.firstLoadError="";save()}return entry}const pk=peaksOf(entry.buf),a=entry.buf.numberOfChannels>=2?analyse(pk):{clickCh:0,bpm:0};entry.pk=pk;
+	  const changed=track.clickCh!==a.clickCh||track.bpm!==a.bpm,unchecked=!track.firstLoadChecked;track.clickCh=a.clickCh;track.bpm=a.bpm;track.firstLoadChecked=true;track.firstLoadError="";
 	  if(dataBufferCache.get(track.id)===entry)cacheDataBuffer(track.id,entry.buf,pk,entry.version,entry.buf);
-	  if(changed){save();if(dp.id===track.id)renderData()}
+	  if(changed||unchecked)save();if(changed&&dp.id===track.id)renderData();
 	  return entry;
 	 }
 		 async function loadTrack(i,{play=false}={}){
@@ -4535,26 +4536,41 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 		  if(dp.loading===t.id)dp.loading="";
 	  renderData();if(dp.buf&&dp.id===t.id)ptStart();if(play&&dp.buf)dPlay();if(dp.buf&&dp.id===t.id)setTimeout(()=>{if(dp.buf&&dp.id===t.id&&!dp.loading)preloadDataTracks()},180);
 	 }
-	 function dataWarmWindow(){const ix=D.cur,slots=ix===0?[ix+1,ix+2,ix+3]:[ix+1,ix+2,ix-1];return slots.filter(i=>i>=0&&i<D.tracks.length&&dataWarmIds.has(D.tracks[i].id)).map(i=>D.tracks[i])}
+	 function dataWarmCandidates(){const ix=D.cur,slots=ix===0?[ix+1,ix+2,ix+3]:[ix+1,ix+2,ix-1];return slots.filter(i=>i>=0&&i<D.tracks.length&&dataWarmIds.has(D.tracks[i].id)).map(i=>D.tracks[i])}
+	 function dataWarmWindow(){return dataWarmCandidates().slice(0,dataAdaptiveWarmDepth)}
 	 function trimDataCache(keep){for(const [id,entry] of [...dataBufferCache])if(!keep.has(id)){dataBufferCache.delete(id);dataCacheBytes-=entry.bytes}}
+	 function scheduleDataInitialChecks(delay=0){if(!dataInitialQueue.length||dataInitialRunning)return;clearTimeout(dataInitialTimer);dataInitialTimer=setTimeout(runDataInitialChecks,delay)}
+	 async function runDataInitialChecks(){
+	  if(dataInitialRunning||!dataInitialQueue.length)return;if(!hasPerm("data")||dp.playing||dp.loading||dataPreloading){scheduleDataInitialChecks(1500);return}
+	  dataInitialRunning=true;let failures=0;
+	  while(dataInitialQueue.length&&!dp.playing&&!dp.loading&&!dataPreloading&&hasPerm("data")){
+	   const id=dataInitialQueue.shift(),track=D.tracks.find(t=>t.id===id);if(!track||track.firstLoadChecked)continue;
+	   try{const entry=dataBufferCache.get(id)||await getDataBuffer(id);if(!entry?.buf)throw new Error("อ่านไฟล์ไม่สำเร็จ");analyzeDataEntry(track,entry);track.firstLoadChecked=true;track.firstLoadError="";save();if(dp.id!==id&&!dataWarmCandidates().some(t=>t.id===id))forgetDataBuffer(id)}
+	   catch(e){track.firstLoadError=e?.message||"ตรวจไฟล์ไม่สำเร็จ";save();failures++}
+	   await new Promise(r=>setTimeout(r,0));
+	  }
+	  dataInitialRunning=false;if(dataInitialQueue.length)scheduleDataInitialChecks(1500);else if(failures)toast("ตรวจไฟล์นำเข้าไม่สำเร็จบางเพลง · เลือกเพลงนั้นเพื่อทดลองเปิด");
+	 }
+	 function startDataBackgroundWork(){if(!hasPerm("data"))return;for(const track of D.tracks)if(!track.firstLoadChecked&&!dataInitialQueue.includes(track.id))dataInitialQueue.push(track.id);setTimeout(()=>{if(hasPerm("data")){preloadDataTracks();scheduleDataInitialChecks(0)}},0)}
 	 function paintDataWarmBadge(){
 	  const badge=$("dAutoCache");if(!badge)return;const windowTracks=dataWarmWindow(),ready=windowTracks.filter(t=>{const e=dataBufferCache.get(t.id);return e&&e.version===dataVersionKey(t)}).length;
 	  badge.classList.toggle("busy",dataPreloading);$("dAutoCacheSummary").textContent=dataPreloading?"กำลังโหลด "+dataPreloadProgress.done+"/"+dataPreloadProgress.total:windowTracks.length?ready+"/"+windowTracks.length+" เพลงใกล้เคียง":"ไม่มีเพลงใกล้เคียง";
 	 }
 	 async function preloadDataTracks(){
 	  if(!hasPerm("data")||!D.tracks.length)return;if(dataPreloading){dataPreloadToken++;dataPreloading=false}
-	  const windowTracks=dataWarmWindow(),keep=new Set([...(dp.id?[dp.id]:[]),...windowTracks.map(t=>t.id)]);
+	  const candidates=dataWarmCandidates(),windowKey=candidates.map(t=>t.id).join("|"),windowChanged=windowKey!==dataLastWarmWindowKey;dataLastWarmWindowKey=windowKey;
+	  const windowTracks=candidates.slice(0,dataAdaptiveWarmDepth),keep=new Set([...(dp.id?[dp.id]:[]),...windowTracks.map(t=>t.id)]);
 	  dataPriorityIds=windowTracks.map(t=>t.id);dataPinnedIds.clear();keep.forEach(id=>dataPinnedIds.add(id));trimDataCache(keep);
 	  const todo=windowTracks.filter(t=>{const e=dataBufferCache.get(t.id);return !e||e.version!==dataVersionKey(t)});
-	  if(!todo.length){dataPreloadProgress={done:windowTracks.length,total:windowTracks.length,missed:0,error:""};dataPreloading=false;paintDataWarmBadge();return}
-	  dataPreloading=true;dataPreloadProgress={done:0,total:todo.length,missed:0,error:""};const token=++dataPreloadToken;paintDataWarmBadge();
+	  if(!todo.length){dataPreloadProgress={done:windowTracks.length,total:windowTracks.length,missed:0,error:""};dataPreloading=false;paintDataWarmBadge();if(windowChanged&&dataAdaptiveWarmDepth<3){dataAdaptiveWarmDepth++;setTimeout(preloadDataTracks,0)}else scheduleDataInitialChecks(0);return}
+	  dataPreloading=true;dataPreloadProgress={done:0,total:todo.length,missed:0,error:"",memoryPressure:false};const token=++dataPreloadToken;paintDataWarmBadge();
 	  for(const track of todo){
 	   if(token!==dataPreloadToken||!hasPerm("data"))break;
-	   try{let entry=dataBufferCache.get(track.id);if(entry){dataBufferCache.delete(track.id);dataBufferCache.set(track.id,entry)}else entry=await getDataBuffer(track.id,{preloadToken:token});if(token!==dataPreloadToken)break;analyzeDataEntry(track,entry);const ready=await prepareDataTrackVersion(track,entry,token);if(!ready){if(token!==dataPreloadToken)break;dataPreloadProgress.missed++;if(!dataPreloadProgress.error)dataPreloadProgress.error="สร้างแคชเพลงไม่สำเร็จ"}}catch(e){dataPreloadProgress.missed++;if(!dataPreloadProgress.error)dataPreloadProgress.error=e?.message||"อ่านไฟล์ไม่สำเร็จ"}
+	   try{let entry=dataBufferCache.get(track.id);if(entry){dataBufferCache.delete(track.id);dataBufferCache.set(track.id,entry)}else entry=await getDataBuffer(track.id,{preloadToken:token});if(token!==dataPreloadToken)break;analyzeDataEntry(track,entry);const ready=await prepareDataTrackVersion(track,entry,token);if(!ready){if(token!==dataPreloadToken)break;dataPreloadProgress.missed++;if(!dataPreloadProgress.error)dataPreloadProgress.error="สร้างแคชเพลงไม่สำเร็จ"}}catch(e){const message=e?.message||"อ่านไฟล์ไม่สำเร็จ";dataPreloadProgress.missed++;if(!dataPreloadProgress.error)dataPreloadProgress.error=message;if(/หน่วยความจำ|RAM|memory|เกินงบ|ไม่พอ/i.test(message))dataPreloadProgress.memoryPressure=true}
 	   dataPreloadProgress.done++;paintDataWarmBadge();await new Promise(r=>setTimeout(r,0));
 	  }
-	  if(token===dataPreloadToken){dataPreloading=false;paintDataWarmBadge();if(dataPreloadProgress.missed)toast("โหลดเพลงใกล้เคียงไม่ครบ · "+(dataPreloadProgress.error||"จะลองใหม่เมื่อคิวเปลี่ยน"))}
-	 }
+	  if(token===dataPreloadToken){dataPreloading=false;paintDataWarmBadge();if(dataPreloadProgress.memoryPressure&&dataAdaptiveWarmDepth>1){dataAdaptiveWarmDepth--;toast("RAM มีจำกัด · ลดคิวโหลดล่วงหน้าเหลือ "+dataAdaptiveWarmDepth+" เพลง");setTimeout(preloadDataTracks,0);return}if(dataPreloadProgress.missed)toast("โหลดเพลงใกล้เคียงไม่ครบ · "+(dataPreloadProgress.error||"จะลองใหม่เมื่อคิวเปลี่ยน"));else if(windowChanged&&dataAdaptiveWarmDepth<3){dataAdaptiveWarmDepth++;setTimeout(preloadDataTracks,0);return}scheduleDataInitialChecks(0)}
+	  }
 	 function dPlay(cont,swapAt){
   if(!hasPerm("data"))return;
   unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
@@ -4838,7 +4854,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 async function importFiles(files){
 	  unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
 	  try{navigator.storage?.persist?.()}catch(e){}
-	  let added=0,initialTrackNeedsLoad=false;
+	  let added=0,initialTrackNeedsLoad=false;const firstLoadIds=[];
 	  for(const f of files){
 	   if(D.tracks.length>=60){toast("เก็บได้สูงสุด 60 เพลง");break}
 	   toast("กำลังเพิ่ม “"+f.name+"”…");
@@ -4846,12 +4862,12 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 		    const duration=await readAudioFileDuration(f),ab=await f.arrayBuffer(),id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 		    await idb.put(id,ab);
 		    const title=f.name.replace(/\.[^.]+$/ ,"").replace(/[_]+/g," ").trim().slice(0,60)||"เพลง";
-		    dataWarmIds.add(id);D.tracks.push({id,title,bpm:0,key:"",dur:duration,clickCh:0,marks:[],vol:1});save();added++;
+	    dataWarmIds.add(id);D.tracks.push({id,title,bpm:0,key:"",dur:duration,clickCh:0,marks:[],vol:1});firstLoadIds.push(id);save();added++;
 		    if(!dp.buf&&!dp.loading&&!dp.playing&&!initialTrackNeedsLoad){D.cur=D.tracks.length-1;dp.off=0;dp.loop=null;initialTrackNeedsLoad=true}
 		    renderData();
 		   }catch(e){toast(e&&e.name==="QuotaExceededError"?"พื้นที่ในเครื่องเต็ม · ลบเพลงที่ไม่ใช้ก่อน":e?.message?.includes("หน่วยความจำ")||e?.message?.includes("ใหญ่เกิน")?e.message:"เปิด “"+f.name+"” ไม่ได้ · ใช้ไฟล์ MP3 / WAV / M4A")}
 	  }
-		  if(added){toast("เพิ่มแล้ว "+added+" เพลง · โหลดล่วงหน้าอัตโนมัติ");if(initialTrackNeedsLoad)loadTrack(D.cur);else setTimeout(preloadDataTracks,0)}
+	  if(added){dataInitialQueue.push(...firstLoadIds);toast("เพิ่มแล้ว "+added+" เพลง · กำลังตรวจและโหลดล่วงหน้า");if(initialTrackNeedsLoad)loadTrack(D.cur);else setTimeout(preloadDataTracks,0);scheduleDataInitialChecks(1000)}
 	 }
  $("dFile").onchange=e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)importFiles(fs)};
  $("dAdd").onclick=()=>$("dFile").click();
@@ -5136,7 +5152,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  const stage=document.querySelector(".stage");if(stage)stage.hidden=!canMet&&!canLoop;
 	  if(authProfile&&!canMet){if(canLoop)openLoopView();else if(canData)openData()}
 	 }
-	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;loopBaseProfileId=profile?.id||"";try{const raw=loopBaseProfileId&&localStorage.getItem(loopSyncBaseKey(loopBaseProfileId));loopSyncBase=raw?cleanLoop(JSON.parse(raw)):null}catch(_){loopSyncBase=null}localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
+	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;loopBaseProfileId=profile?.id||"";try{const raw=loopBaseProfileId&&localStorage.getItem(loopSyncBaseKey(loopBaseProfileId));loopSyncBase=raw?cleanLoop(JSON.parse(raw)):null}catch(_){loopSyncBase=null}localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();startDataBackgroundWork();setTimeout(firstGuide,500)}
 	 function localSyncSnapshot(){
   const x=clone(st);delete x.data;
   if(x.mix&&typeof x.mix==="object"){
