@@ -4494,12 +4494,12 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   if(out.length===1)out.push(out[0]);
 	  return out;
 	 }
-	 function scheduleDataPeaks(id,buf){
-	  const run=()=>{if(!hasPerm("data"))return;let pk;try{pk=peaksOf(buf)}catch(e){return}const entry=dataBufferCache.get(id);if(entry?.buf===buf)cacheDataBuffer(id,buf,pk);if(dp.id===id&&dp.buf===buf){dp.pk=pk;renderData()}};
-	  if(window.requestIdleCallback)requestIdleCallback(run,{timeout:1200});else setTimeout(run,120);
-	 }
- // Guess which side is the click (mostly silence between short hits) and its tempo.
- function analyse(pk){
+		 function scheduleDataPeaks(id,buf){
+		  const run=()=>{if(!hasPerm("data"))return;const track=D.tracks.find(t=>t.id===id);if(!track)return;let entry=dataBufferCache.get(id)||{buf,pk:null,version:null};try{analyzeDataEntry(track,entry)}catch(e){return}if(dp.id===id&&dp.buf===buf){dp.pk=entry.pk;renderData()}};
+		  if(window.requestIdleCallback)requestIdleCallback(run,{timeout:1200});else setTimeout(run,120);
+		 }
+	 // Guess which side is the click (mostly silence between short hits) and its tempo.
+	 function analyse(pk){
   const stat=a=>{let mx=0;for(const v of a)if(v>mx)mx=v;let q=0;for(const v of a)if(v<mx*.06)q++;return{mx,quiet:q/a.length}};
   const s=pk.map(stat);
   const clickCh=s[1].quiet>s[0].quiet+.1?1:0;
@@ -4511,9 +4511,16 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
    const med=[...iv].sort((x,y)=>x-y)[iv.length>>1],ok=iv.filter(x=>Math.abs(x-med)<med*.12);
    if(ok.length>=4){bpm=60/(ok.reduce((x,y)=>x+y,0)/ok.length);while(bpm>220)bpm/=2;while(bpm<45)bpm*=2;bpm=Math.round(bpm)}
   }
-  return{clickCh,bpm};
- }
-	 async function loadTrack(i,{play=false}={}){
+	  return{clickCh,bpm};
+	 }
+	 function analyzeDataEntry(track,entry){
+	  if(entry.pk)return entry;const pk=peaksOf(entry.buf),a=entry.buf.numberOfChannels>=2?analyse(pk):{clickCh:0,bpm:0};entry.pk=pk;
+	  const changed=track.clickCh!==a.clickCh||track.bpm!==a.bpm;track.clickCh=a.clickCh;track.bpm=a.bpm;
+	  if(dataBufferCache.get(track.id)===entry)cacheDataBuffer(track.id,entry.buf,pk,entry.version,entry.buf);
+	  if(changed){save();if(dp.id===track.id)renderData()}
+	  return entry;
+	 }
+		 async function loadTrack(i,{play=false}={}){
 		  if(!hasPerm("data"))return;
 		  const t=D.tracks[i];if(!t)return;
 	  if(dp.id===t.id&&dp.buf){if(play)dPlay();return}
@@ -4523,7 +4530,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  try{
 	   const entry=await getDataBuffer(t.id),buf=entry.buf;
 	   if(dp.loading!==t.id||!hasPerm("data")){if(dp.loading===t.id)dp.loading="";return}
-	   dp.buf=buf;dp.pk=entry.pk||null;dp.bufferIsProcessed=!!entry.version;if(entry.version)dp.proc={key:ptKey(t),buf};else dp.proc=null;if(!entry.pk&&!entry.version)scheduleDataPeaks(t.id,buf);if(!entry.version){t.dur=buf.duration;save()}
+	   dp.buf=buf;dp.pk=entry.pk||null;dp.bufferIsProcessed=!!entry.version;if(entry.version)dp.proc={key:ptKey(t),buf};else dp.proc=null;if(!entry.pk)scheduleDataPeaks(t.id,buf);if(!entry.version){t.dur=buf.duration;save()}
 	  }catch(e){if(dp.loading===t.id){dp.id="";toast("เปิดไฟล์นี้ไม่ได้ · ลองลบแล้วเพิ่มใหม่")}}
 		  if(dp.loading===t.id)dp.loading="";
 	  renderData();if(dp.buf&&dp.id===t.id)ptStart();if(play&&dp.buf)dPlay();if(dp.buf&&dp.id===t.id)setTimeout(()=>{if(dp.buf&&dp.id===t.id&&!dp.loading)preloadDataTracks()},180);
@@ -4539,16 +4546,16 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  const windowTracks=dataWarmWindow(),keep=new Set([...(dp.id?[dp.id]:[]),...windowTracks.map(t=>t.id)]);
 	  dataPriorityIds=windowTracks.map(t=>t.id);dataPinnedIds.clear();keep.forEach(id=>dataPinnedIds.add(id));trimDataCache(keep);
 	  const todo=windowTracks.filter(t=>{const e=dataBufferCache.get(t.id);return !e||e.version!==dataVersionKey(t)});
-	  if(!todo.length){dataPreloadProgress={done:windowTracks.length,total:windowTracks.length,missed:0};dataPreloading=false;paintDataWarmBadge();return}
-	  dataPreloading=true;dataPreloadProgress={done:0,total:todo.length,missed:0};const token=++dataPreloadToken;paintDataWarmBadge();
+	  if(!todo.length){dataPreloadProgress={done:windowTracks.length,total:windowTracks.length,missed:0,error:""};dataPreloading=false;paintDataWarmBadge();return}
+	  dataPreloading=true;dataPreloadProgress={done:0,total:todo.length,missed:0,error:""};const token=++dataPreloadToken;paintDataWarmBadge();
 	  for(const track of todo){
 	   if(token!==dataPreloadToken||!hasPerm("data"))break;
-	   try{let entry=dataBufferCache.get(track.id);if(entry){dataBufferCache.delete(track.id);dataBufferCache.set(track.id,entry)}else entry=await getDataBuffer(track.id,{preloadToken:token});if(token!==dataPreloadToken)break;const ready=await prepareDataTrackVersion(track,entry,token);if(!ready){if(token!==dataPreloadToken)break;dataPreloadProgress.missed++}}catch(e){dataPreloadProgress.missed++}
+	   try{let entry=dataBufferCache.get(track.id);if(entry){dataBufferCache.delete(track.id);dataBufferCache.set(track.id,entry)}else entry=await getDataBuffer(track.id,{preloadToken:token});if(token!==dataPreloadToken)break;analyzeDataEntry(track,entry);const ready=await prepareDataTrackVersion(track,entry,token);if(!ready){if(token!==dataPreloadToken)break;dataPreloadProgress.missed++;if(!dataPreloadProgress.error)dataPreloadProgress.error="สร้างแคชเพลงไม่สำเร็จ"}}catch(e){dataPreloadProgress.missed++;if(!dataPreloadProgress.error)dataPreloadProgress.error=e?.message||"อ่านไฟล์ไม่สำเร็จ"}
 	   dataPreloadProgress.done++;paintDataWarmBadge();await new Promise(r=>setTimeout(r,0));
 	  }
-	  if(token===dataPreloadToken){dataPreloading=false;paintDataWarmBadge();if(dataPreloadProgress.missed)toast("โหลดเพลงใกล้เคียงได้ไม่ครบ · จะลองอีกครั้งเมื่อคิวเปลี่ยน")}
+	  if(token===dataPreloadToken){dataPreloading=false;paintDataWarmBadge();if(dataPreloadProgress.missed)toast("โหลดเพลงใกล้เคียงไม่ครบ · "+(dataPreloadProgress.error||"จะลองใหม่เมื่อคิวเปลี่ยน"))}
 	 }
- function dPlay(cont,swapAt){
+	 function dPlay(cont,swapAt){
   if(!hasPerm("data"))return;
   unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
   if(!dp.buf){if(DT())loadTrack(D.cur,{play:true});return}
@@ -4829,26 +4836,23 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  return new Promise((resolve,reject)=>{const audio=new Audio(),url=URL.createObjectURL(file);let timer;const finish=(err,value)=>{clearTimeout(timer);audio.onloadedmetadata=null;audio.onerror=null;audio.removeAttribute("src");try{audio.load()}catch(e){}URL.revokeObjectURL(url);err?reject(err):resolve(value)};audio.preload="metadata";audio.onloadedmetadata=()=>Number.isFinite(audio.duration)&&audio.duration>0?finish(null,audio.duration):finish(new Error("อ่านระยะเวลาไฟล์ไม่ได้"));audio.onerror=()=>finish(new Error("อ่านข้อมูลเสียงไม่สำเร็จ"));timer=setTimeout(()=>finish(new Error("อ่านข้อมูลเสียงหมดเวลา")),10000);audio.src=url;audio.load()})
 	 }
 	 async function importFiles(files){
-  unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
-  try{navigator.storage?.persist?.()}catch(e){}
-  let added=0;
-  for(const f of files){
-   if(D.tracks.length>=60){toast("เก็บได้สูงสุด 60 เพลง");break}
-   toast("กำลังเพิ่ม “"+f.name+"”…");
-	   let reserved=0;try{
-	    const duration=await readAudioFileDuration(f),frames=Math.ceil(duration*48000),decodeReserve=frames*2*4*2;if(!reserveDataWork(decodeReserve))throw new Error("หน่วยความจำไม่พอสำหรับเตรียมไฟล์นี้ · ลองไฟล์ที่สั้นหรือเล็กกว่า");reserved=decodeReserve;
-	    const ab=await f.arrayBuffer(),buf=await decode(ab.slice(0));if(dataAudioBufferBytes(buf)>dataCacheLimit||dataAudioBufferBytes(buf)>Math.ceil(duration*96000)*2*4)throw new Error("ไฟล์เสียงนี้ใหญ่เกินเพดานหน่วยความจำที่ปลอดภัย");const pk=peaksOf(buf),a=buf.numberOfChannels>=2?analyse(pk):{clickCh:0,bpm:0};
-		   const id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-		   await idb.put(id,ab);
-		   const title=f.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim().slice(0,60)||"เพลง";
-			   releaseDataWork(reserved);reserved=0;dataWarmIds.add(id);dataPinnedIds.add(id);cacheDataBuffer(id,buf,pk,null,buf);D.tracks.push({id,title,bpm:a.bpm,key:"",dur:buf.duration,clickCh:a.clickCh,marks:[],vol:1});save();added++;
-	    if(buf.numberOfChannels<2)toast("“"+title+"” เป็นโมโน · เล่นได้แต่แยกคลิกไม่ได้");
-	    if(!dp.buf&&!dp.playing){ptCancel();dp.proc=null;dp.live=null;D.cur=D.tracks.length-1;dp.buf=buf;dp.pk=pk;dp.id=id;dp.off=0;dp.loop=null;dp.loading=""} // also cancel a load still running, or it would replace this file
-	    renderData();
-	   }catch(e){toast(e&&e.name==="QuotaExceededError"?"พื้นที่ในเครื่องเต็ม · ลบเพลงที่ไม่ใช้ก่อน":e?.message?.includes("หน่วยความจำ")||e?.message?.includes("ใหญ่เกิน")?e.message:"เปิด “"+f.name+"” ไม่ได้ · ใช้ไฟล์ MP3 / WAV / M4A")}finally{if(reserved)releaseDataWork(reserved)}
-  }
-	  if(added){toast("เพิ่มแล้ว "+added+" เพลง"+(added===1&&DT()?.bpm?" · ตรวจพบ "+DT().bpm+" BPM":""));setTimeout(preloadDataTracks,0)}
- }
+	  unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
+	  try{navigator.storage?.persist?.()}catch(e){}
+	  let added=0,initialTrackNeedsLoad=false;
+	  for(const f of files){
+	   if(D.tracks.length>=60){toast("เก็บได้สูงสุด 60 เพลง");break}
+	   toast("กำลังเพิ่ม “"+f.name+"”…");
+		   try{
+		    const duration=await readAudioFileDuration(f),ab=await f.arrayBuffer(),id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+		    await idb.put(id,ab);
+		    const title=f.name.replace(/\.[^.]+$/ ,"").replace(/[_]+/g," ").trim().slice(0,60)||"เพลง";
+		    dataWarmIds.add(id);D.tracks.push({id,title,bpm:0,key:"",dur:duration,clickCh:0,marks:[],vol:1});save();added++;
+		    if(!dp.buf&&!dp.loading&&!dp.playing&&!initialTrackNeedsLoad){D.cur=D.tracks.length-1;dp.off=0;dp.loop=null;initialTrackNeedsLoad=true}
+		    renderData();
+		   }catch(e){toast(e&&e.name==="QuotaExceededError"?"พื้นที่ในเครื่องเต็ม · ลบเพลงที่ไม่ใช้ก่อน":e?.message?.includes("หน่วยความจำ")||e?.message?.includes("ใหญ่เกิน")?e.message:"เปิด “"+f.name+"” ไม่ได้ · ใช้ไฟล์ MP3 / WAV / M4A")}
+	  }
+		  if(added){toast("เพิ่มแล้ว "+added+" เพลง · โหลดล่วงหน้าอัตโนมัติ");if(initialTrackNeedsLoad)loadTrack(D.cur);else setTimeout(preloadDataTracks,0)}
+	 }
  $("dFile").onchange=e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)importFiles(fs)};
  $("dAdd").onclick=()=>$("dFile").click();
 
