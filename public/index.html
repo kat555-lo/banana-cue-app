@@ -589,8 +589,8 @@ details.bulk[open]{display:grid;gap:10px}
 .dadd b{color:var(--amber);font-size:20px;line-height:1}
 .dadd small{font:500 10.5px var(--display);color:var(--dim)}
 .dadd:active{background:var(--metal2)}
-.dauto-status{flex:none;width:clamp(78px,9vw,96px);border-radius:12px;border:1px solid rgb(var(--acc) / .28);background:linear-gradient(145deg,rgb(var(--acc) / .09),#111110 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text);font-weight:600;font-size:12px}
-.dauto-status b{color:var(--amber);font:700 20px/1 var(--display)}.dauto-status small{font:500 9px var(--display);color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dauto-status{flex:none;width:clamp(78px,9vw,96px);border-radius:12px;border:1px solid rgb(var(--acc) / .28);background:linear-gradient(145deg,rgb(var(--acc) / .09),#111110 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text);font-weight:600;font-size:12px;line-height:1.05}
+.dauto-status>b{color:var(--amber);font:700 20px/1 var(--display)}.dauto-status>span{font-size:10px;line-height:1.05;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.dauto-status small{font:500 9px/1.05 var(--display);color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .dauto-status small.dmemory{font-size:8px;color:var(--dim);letter-spacing:-.02em}
 .dauto-status small.ddevice{font-size:8px;color:var(--muted);letter-spacing:-.02em}
 .dauto-status:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -715,7 +715,7 @@ details.bulk[open]{display:grid;gap:10px}
 .dpt.off .ptg{opacity:.45}
 @media (max-width:900px){.ptb{width:28px}.ptv{min-width:50px;padding:0 3px}.ptv b{font-size:15px}.ptv em{max-width:56px;font-size:8.5px}.dbtn{font-size:18px}.dbtn small{font-size:8.5px;letter-spacing:0}.dtime{width:clamp(100px,13vw,148px);padding:0 7px}.dtime span{font-size:10.5px;white-space:nowrap;gap:3px}}
 @media (max-width:900px) and (orientation:landscape){.dtop .modes .lb{display:none}.dtop .modes button{padding:0 11px}.dloop span{display:none}}
-@media (max-height:370px){.dtracks{height:74px}.dbar{height:54px}.dtop{height:38px}.dsecs{height:30px}.dcard{padding:6px 9px 6px 13px}}
+@media (max-height:370px){.dtracks{height:74px}.dauto-status{gap:1px;line-height:1}.dauto-status>b{font-size:16px}.dauto-status>span{font-size:9px;line-height:1}.dauto-status>small{font-size:7px;line-height:1}.dauto-status>small.dmemory,.dauto-status>small.ddevice{font-size:7px;letter-spacing:-.03em}.dbar{height:54px}.dtop{height:38px}.dsecs{height:30px}.dcard{padding:6px 9px 6px 13px}}
 @media (orientation:portrait){.dtop .modes .lb{display:inline}.dtop{flex-wrap:wrap;height:auto}.dtop .modes{flex-basis:100%;height:38px}.dtop .modes button{flex:1;justify-content:center}.dtop>*{min-height:42px}.dtop .clock,.dtop .onair{display:none}
  .dtracks{height:96px}.dbar{flex-wrap:wrap;height:auto}.dbar>*{height:54px}.dtime{width:100%;height:auto;padding:8px 10px}.dpt{flex-basis:100%}.dpt .ptg{flex:1}.dpt .ptv{flex:1}}
 /* ---------- v19: centered clock, compact stage check, single-row loop controls ---------- */
