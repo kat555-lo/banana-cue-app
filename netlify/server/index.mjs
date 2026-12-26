@@ -7,6 +7,9 @@ const keyStore = getStore({ name: "banana-cue-keys", consistency: "strong" });
 const sessionStore = getStore({ name: "banana-cue-sessions", consistency: "strong" });
 const accountStore = getStore({ name: "banana-cue-accounts", consistency: "strong" });
 const accountAssetStore = getStore({ name: "banana-cue-account-assets", consistency: "strong" });
+const limitStore = getStore({ name: "preset-share-limits", consistency: "strong" });
+const SHARE_LIMIT = 10;
+const SHARE_WINDOW_MS = 60 * 60 * 1000;
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const COLORS = new Set(["amber", "red", "green", "blue", "violet"]);
 const SIGS = new Set(["2/4", "3/4", "4/4", "5/4", "6/8", "7/8", "12/8"]);
@@ -419,7 +422,21 @@ function sanitize(raw) {
 }
 const assetKey = (code, id, index) => `${code}:${id}:${index}`;
 
-export default async req => {
+// Rolling one-hour limit on new share codes per IP. Conditional writes stop parallel requests from overshooting.
+async function reserveShareSlot(ip) {
+  const key = await hashText(`share-limit:${process.env.BANANA_CUE_OWNER_KEY || ""}:${ip}`);
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const now = Date.now();
+    const entry = await limitStore.getWithMetadata(key, { type: "json" });
+    const used = (entry?.data?.used || []).filter(t => now - t < SHARE_WINDOW_MS);
+    if (used.length >= SHARE_LIMIT) return { retryAfter: Math.ceil((used[0] + SHARE_WINDOW_MS - now) / 1000) };
+    const result = await limitStore.setJSON(key, { used: [...used, now] }, entry ? { onlyIfMatch: entry.etag } : { onlyIfNew: true });
+    if (result.modified) return { ok: true };
+  }
+  return { retryAfter: 60, busy: true };
+}
+
+export default async (req, context) => {
   const parts = new URL(req.url).pathname.replace(/\/+$/, "").split("/").filter(Boolean);
   if (parts[0] === "api" && parts[1] === "auth") return handleAuth(req, parts);
   if (parts[0] !== "api" || parts[1] !== "presets") return json({ error: "Not found" }, 404);
@@ -431,6 +448,11 @@ export default async req => {
     let raw; try { raw = JSON.parse(body); } catch { return json({ error: "ข้อมูลไม่ถูกต้อง" }, 400); }
     const preset = sanitize(raw);
     if (!preset) return json({ error: "พรีเซ็ทไม่มีข้อมูลที่แชร์ได้ หรือมีไฟล์เสียงเกินขนาดรวม 25 MB" }, 400);
+    const slot = await reserveShareSlot(context?.ip || "unknown");
+    if (!slot.ok) {
+      const error = slot.busy ? "มีคำขอแชร์พร้อมกันมากเกินไป กรุณาลองใหม่อีกครั้ง" : "สร้างรหัสแชร์ครบ 10 ครั้งต่อชั่วโมงแล้ว กรุณาลองใหม่ภายหลัง";
+      return json({ error }, 429, { "retry-after": String(slot.retryAfter) });
+    }
     for (let attempt = 0; attempt < 5; attempt++) {
       const code = newCode();
       if (await store.get(code)) continue;
