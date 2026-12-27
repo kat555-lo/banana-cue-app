@@ -3531,7 +3531,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	   q.onsuccess=()=>{
 	    const keep=new Set((st.data?.tracks||[]).map(x=>x&&x.id).filter(Boolean)),laneIds=new Set(LOOP_LANES.map(l=>l.id));
 	    const addLoop=l=>{if(!l||typeof l!=="object")return;Object.keys(l.lanes||{}).forEach(id=>laneIds.add(id));(l.extraLanes||[]).forEach(x=>x&&x.id&&laneIds.add(x.id))};
-	    addLoop(st.loop);(st.presets||[]).forEach(p=>addLoop(p&&p.loop));laneIds.forEach(id=>keep.add(loopSampleKey(id)));(st.data?.tracks||[]).forEach(x=>x&&x.id&&keep.add("peaks:"+x.id));
+	    addLoop(st.loop);(st.presets||[]).forEach(p=>addLoop(p&&p.loop));laneIds.forEach(id=>keep.add(loopSampleKey(id)));(st.data?.tracks||[]).forEach(x=>x&&x.id&&keep.add("peaks:"+x.id));(st.data?.tracks||[]).forEach(x=>x&&x.ptFile&&keep.add(x.ptFile));
 	    for(const k of q.result||[])if(typeof k==="string"&&!keep.has(k))store.delete(k);
 	   };
 	   t.oncomplete=t.onerror=t.onabort=()=>db.close();
@@ -4418,6 +4418,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 // the buffer that matches the current song's key/speed, or null while it is still being made
 	 function dSpec(){
 	  const t=DT();if(!dp.buf||!t||t.id!==dp.id)return null;const v=ptOf(t);
+  if(dp.buf.stream)return dp.buf.version===dataVersionKey(t)?{buf:dp.buf,bs:100/v.tempo,rate:v.tempo/100}:null;
 	  if(!v.semi&&v.tempo===100&&!dp.bufferIsProcessed)return{buf:dp.buf,bs:1,rate:1};
 	  if(dp.proc&&dp.proc.key===ptKey(t))return{buf:dp.proc.buf,bs:100/v.tempo,rate:v.tempo/100};
 	  return null;
@@ -4431,7 +4432,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 function ptCancel(){if(dp.job){releaseDataWork(dp.job.reservedBytes);dp.job.reservedBytes=0;try{dp.job.w&&dp.job.w.terminate()}catch(e){}dp.job=null}clearTimeout(dp.ptT);paintPT()}
 	 async function ptStart(){
 	  const t=DT();if(!t||!dp.buf||dSpec()){if(dp.job)ptCancel();return}
-	  if(dp.buf.stream){const was=dp.playing;dp.id="";dp.buf=null;loadTrack(D.cur,{play:was});return}
+	  if(dp.buf.stream){streamVersion(t);return}
 	  const key=ptKey(t);if(dp.job&&dp.job.key===key)return;
 	  ptCancel();
 	  const v=ptOf(t),trackId=t.id,channelsN=Math.min(2,dp.buf.numberOfChannels),sr0=dp.buf.sampleRate,frames0=(t.dur||dp.buf.duration)*sr0,sourceBytes=Math.ceil(frames0)*channelsN*4,needsOriginal=dp.bufferIsProcessed,workBytes=dataProcessWorkBytes(frames0,sr0,channelsN,v.semi,v.tempo,false)+(needsOriginal?sourceBytes:0),job={key,w:null,p:0,buf:null,reservedBytes:0};
@@ -4494,7 +4495,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   const o=ptOf(t);semi=clamp(semi,-12,12);tempo=clamp(Math.round(tempo),50,150);if(semi===o.semi&&tempo===o.tempo)return;
   t.semi=semi;t.tempo=tempo;syncDataMetronome();saveSoon();paintPT();paintDataT();
   // wait for taps to settle, then build the new version; the current one keeps playing meanwhile
-  clearTimeout(dp.ptT);dp.ptT=setTimeout(()=>{if(!dp.buf)return;if(dSpec()){if(dp.job)ptCancel();if(dp.playing)dSwap();else if(dp.wantPlay){dp.wantPlay=false;dPlay()}}else ptStart();paintPT()},350);
+  clearTimeout(dp.ptT);dp.ptT=setTimeout(()=>{if(!dp.buf)return;if(dSpec()){if(dp.job)ptCancel();if(dp.playing&&!dp.buf.stream)dSwap();else if(dp.wantPlay){dp.wantPlay=false;dPlay()}}else ptStart();paintPT()},350);
  }
  $("dKeyDn").onclick=()=>setPT(ptOf(DT()).semi-1,ptOf(DT()).tempo);
  $("dKeyUp").onclick=()=>setPT(ptOf(DT()).semi+1,ptOf(DT()).tempo);
@@ -4506,7 +4507,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  function dPos(){
   if(dp.drag)return dp.drag.t;
   if(!dp.playing||!actx)return dp.off;
-  if(dp.src?.stream)return clamp(dp.src.el?dp.src.el.currentTime:dp.off,0,dDur());
+  if(dp.src?.stream)return clamp(dp.src.el?dp.src.el.currentTime/(dp.bs||1):dp.off,0,dDur());
   const raw=dp.off+Math.max(0,actx.currentTime-dp.t0)*(dp.rate||1),L=dp.loop;
   // a looping source plays off → b once, then a → b forever
   if(L&&dp.src&&dp.src.loop&&raw>=L.b)return L.a+((raw-L.b)%(L.b-L.a));
@@ -4596,20 +4597,93 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  }
  const trackBytes=async id=>{const v=await idb.get(id);return v instanceof Blob?v.arrayBuffer():v};
  const peaksKey=id=>"peaks:"+id;
+ /* Key/speed for streamed WAV: process the file a few seconds at a time and save the result as a
+    16-bit WAV, so memory stays flat on any phone. Each version is made once per song. */
+ const ptFileKey=track=>{const v=dataVersionKey(track);return v?"pt:"+v:null};
+ function wavSamples(view,info){
+  const bytes=info.bits/8,float=info.format===3,count=Math.floor(view.byteLength/info.align),out=[];
+  for(let c=0;c<Math.min(2,info.channels);c++){const a=new Float32Array(count);for(let i=0;i<count;i++){const o=i*info.align+c*bytes;a[i]=float?view.getFloat32(o,true):bytes===2?view.getInt16(o,true)/32768:bytes===3?(view.getUint8(o)|(view.getUint8(o+1)<<8)|(view.getInt8(o+2)<<16))/8388608:view.getInt32(o,true)/2147483648}out.push(a)}
+  return out;
+ }
+ function wavHeader(rate,channels,frames){
+  const h=new DataView(new ArrayBuffer(44)),text=(o,x)=>{for(let i=0;i<4;i++)h.setUint8(o+i,x.charCodeAt(i))},size=frames*channels*2;
+  text(0,"RIFF");h.setUint32(4,36+size,true);text(8,"WAVE");text(12,"fmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,channels,true);h.setUint32(24,rate,true);h.setUint32(28,rate*channels*2,true);h.setUint16(32,channels*2,true);h.setUint16(34,16,true);text(36,"data");h.setUint32(40,size,true);
+  return h.buffer;
+ }
+ async function renderWavVersion(track,source,job){
+  const{blob,info}=source,v=ptOf(track),T=v.tempo/100,sr=info.rate,total=Math.floor(info.size/info.align),C=Math.min(2,info.channels),ck=C>1?(track.clickCh===1?1:0):-1;
+  const step=sr*15,pad=Math.round(sr*.5),fade=Math.round(sr*.012),parts=[];let tail=null,frames=0;
+  if(!ptWorkerURL)ptWorkerURL=URL.createObjectURL(new Blob([ptWorkerSrc],{type:"text/javascript"}));
+  const w=new Worker(ptWorkerURL);job.w=w;
+  try{
+   for(let a=0;a<total;a+=step){
+    const b=Math.min(total,a+step),from=Math.max(0,a-pad),to=Math.min(total,b+pad);
+    const ch=wavSamples(new DataView(await blob.slice(info.start+from*info.align,info.start+to*info.align).arrayBuffer()),info);
+    if(dp.job!==job)return null;
+    const out=await new Promise((resolve,reject)=>{
+     w.onmessage=e=>{const d=e.data;if(d.p!=null)return;d.err?reject(new Error(d.err)):resolve(d.out)};w.onerror=()=>reject(new Error("worker failed"));
+     w.postMessage({ch,sr,semi:v.semi,tempo:v.tempo,ck},ch.map(x=>x.buffer));
+    });
+    if(dp.job!==job)return null;
+    const offset=Math.round(a/T)-Math.round(from/T),length=Math.round(b/T)-Math.round(a/T),pcm=new Int16Array(length*C),next=[];
+    for(let c=0;c<C;c++){
+     const x=out[c];
+     for(let i=0;i<length;i++){let y=x[offset+i]||0;if(tail&&i<fade){const g=i/fade;y=y*g+tail[c][i]*(1-g)}pcm[i*C+c]=y<-1?-32768:y>1?32767:Math.round(y*32767)}
+     next.push(x.slice(offset+length,offset+length+fade));
+    }
+    tail=next;parts.push(new Blob([pcm]));frames+=length;job.p=b/total;paintPTBar();
+   }
+   return new Blob([wavHeader(sr,C,frames),...parts],{type:"audio/wav"});
+  }finally{w.terminate();if(job.w===w)job.w=null}
+ }
+ async function savedVersion(track){
+  const key=ptFileKey(track);if(!key)return null;
+  const blob=await idb.get(key).catch(()=>null);if(!blob)return null;
+  const info=await wavInfo(blob);return info?{blob,info}:null;
+ }
+ const streamBuf=(source,file,version)=>({stream:true,blob:file.blob,info:file.info,source,version,duration:file.info.duration,sourceDuration:source.info.duration,numberOfChannels:Math.min(2,file.info.channels),length:0});
+ // Put the newly made (or already saved) version under the player without losing the position.
+ function useStream(buf){
+  const playing=dp.playing,pos=playing?dPos():dp.off;
+  if(playing){const s=dp.src;dp.src=null;dp.playing=false;s.stop()}
+  dp.buf=buf;dp.off=pos;
+  if(playing)dPlay(true);else{setPlayerSong(buf);if(dp.wantPlay){dp.wantPlay=false;dPlay()}}
+  paintPT();paintDataT();
+ }
+ async function streamVersion(track){
+  const key=dataVersionKey(track),current=dp.buf,source=current.source;
+  if(dp.job&&dp.job.key===key)return;
+  ptCancel();
+  const job={key,w:null,p:0,reservedBytes:0};dp.job=job;paintPT();
+  try{
+   let file=key?await savedVersion(track):source;
+   if(dp.job!==job)return;
+   if(!file){
+    const blob=await renderWavVersion(track,source,job);if(!blob||dp.job!==job)return;
+    file={blob,info:await wavInfo(blob)};
+    // one saved version per song keeps storage use predictable
+    const old=track.ptFile;try{await idb.put(ptFileKey(track),blob);track.ptFile="pt:"+key;save();if(old&&old!==track.ptFile)idb.del(old).catch(()=>{})}catch(e){toast("พื้นที่เครื่องเต็ม · ใช้คีย์นี้ได้แต่ไม่ได้บันทึกไว้")}
+    if(dp.job!==job)return;
+   }
+   dp.job=null;useStream(streamBuf(source,file,key));
+  }catch(e){if(dp.job===job){dp.job=null;dp.wantPlay=false;toast("ปรับคีย์/ความเร็วไม่สำเร็จ · เพลงเดิมยังเล่นได้");paintPT();paintDataT()}}
+ }
+
  // Returns null when the file has to be decoded instead.
  async function openStream(track){
-  if(dataVersionKey(track))return null;
   let v=await idb.get(track.id);if(!v)throw new Error("missing");
   const blob=v instanceof Blob?v:new Blob([v],{type:"audio/wav"}),info=await wavInfo(blob);
-  if(!info||!new Audio().canPlayType("audio/wav"))return null;
+  const pcm=info&&((info.format===3&&info.bits===32)||(info.format===1&&[16,24,32].includes(info.bits)));
+  if(!pcm||!new Audio().canPlayType("audio/wav"))return null;
   // Songs imported before streaming are stored as ArrayBuffer; a Blob opens without reading the whole file.
   if(!(v instanceof Blob))idb.put(track.id,blob).catch(()=>{});v=null;
-  return{stream:true,blob,info,duration:info.duration,numberOfChannels:Math.min(2,info.channels),length:0};
+  const source={blob,info},saved=await savedVersion(track);
+  return streamBuf(source,saved||source,saved?dataVersionKey(track):null);
  }
  async function streamPeaks(track,buf){
   let pk=await idb.get(peaksKey(track.id)).catch(()=>null);
-  if(!pk){pk=await wavPeaks(buf.blob,buf.info);if(!pk)return null;if(D.tracks.includes(track))idb.put(peaksKey(track.id),pk).catch(()=>{})}
-  if(!track.firstLoadChecked){const a=buf.info.channels>=2?analyse(pk):{clickCh:0,bpm:0};track.clickCh=a.clickCh;track.bpm=a.bpm;track.firstLoadChecked=true;track.firstLoadError="";save()}
+  if(!pk){pk=await wavPeaks(buf.source.blob,buf.source.info);if(!pk)return null;if(D.tracks.includes(track))idb.put(peaksKey(track.id),pk).catch(()=>{})}
+  if(!track.firstLoadChecked){const a=buf.source.info.channels>=2?analyse(pk):{clickCh:0,bpm:0};track.clickCh=a.clickCh;track.bpm=a.bpm;track.firstLoadChecked=true;track.firstLoadError="";save()}
   return pk;
  }
  // One media element per audio context, reused for every song (iOS keeps it unlocked after the first tap).
@@ -4659,7 +4733,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
    const stream=await openStream(t);
    const entry=stream?{buf:stream,pk:null,version:null}:await getDataBuffer(t.id),buf=entry.buf;
 	   if(dp.loading!==t.id||!hasPerm("data")){if(dp.loading===t.id)dp.loading="";return}
-	   dp.buf=buf;dp.pk=entry.pk||null;dp.bufferIsProcessed=!!entry.version;if(entry.version)dp.proc={key:ptKey(t),buf};else dp.proc=null;if(stream){setPlayerSong(buf);streamPeaks(t,buf).then(pk=>{if(pk&&dp.buf===buf){dp.pk=pk;renderData()}}).catch(()=>{})}else if(!entry.pk)scheduleDataPeaks(t.id,buf);if(!entry.version){t.dur=buf.duration;save()}
+	   dp.buf=buf;dp.pk=entry.pk||null;dp.bufferIsProcessed=!!entry.version;if(entry.version)dp.proc={key:ptKey(t),buf};else dp.proc=null;if(stream){setPlayerSong(buf);streamPeaks(t,buf).then(pk=>{if(pk&&dp.buf===buf){dp.pk=pk;renderData()}}).catch(()=>{})}else if(!entry.pk)scheduleDataPeaks(t.id,buf);if(!entry.version){t.dur=buf.sourceDuration||buf.duration;save()}
 	  }catch(e){if(dp.loading===t.id){dp.id="";toast("เปิดไฟล์นี้ไม่ได้ · ลองลบแล้วเพิ่มใหม่")}}
 		  if(dp.loading===t.id)dp.loading="";
 	  renderData();if(dp.buf&&dp.id===t.id)ptStart();if(play&&dp.buf)dPlay();if(dp.buf&&dp.id===t.id)setTimeout(()=>{if(dp.buf&&dp.id===t.id&&!dp.loading)preloadDataTracks()},180);
@@ -4966,7 +5040,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 			  const t=D.tracks[i];if(!t||!confirm("ลบ “"+t.title+"” ออกจากเครื่อง?"))return;
 			  if(dp.id===t.id){dStop();ptCancel();dp.proc=null;dp.live=null;dp.buf=null;dp.pk=null;dp.id=""}
 			  forgetDataBuffer(t.id);dataWarmIds.delete(t.id);dataExcludedIds.delete(t.id);dataPinnedIds.delete(t.id);D.tracks.splice(i,1);if(D.cur>i||D.cur>=D.tracks.length)D.cur=Math.max(0,D.cur-1);save();saveDataPreloadPrefs();paintDataWarmBadge();paintDataPreloadSettings();
-	  idb.del(t.id).catch(()=>{});idb.del(peaksKey(t.id)).catch(()=>{});renderData();
+	  idb.del(t.id).catch(()=>{});idb.del(peaksKey(t.id)).catch(()=>{});if(t.ptFile)idb.del(t.ptFile).catch(()=>{});renderData();
 	  if(DT()&&!dp.buf)loadTrack(D.cur);else setTimeout(preloadDataTracks,0);
 	 }
 	 function moveTrack(from,to){

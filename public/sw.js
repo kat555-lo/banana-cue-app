@@ -1,5 +1,5 @@
 // Offline cache so the app keeps working at venues with no signal.
-const CACHE = "bananacue-v77-stream";
+const CACHE = "bananacue-v78-stream";
 const CACHE_MAX_ENTRIES = 24;
 const CORE = [
   "/", "/index.html", "/manifest.webmanifest", "/favicon.png", "/apple-touch-icon.png", "/icon-192.png",
