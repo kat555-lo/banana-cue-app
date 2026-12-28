@@ -38,6 +38,7 @@
 - The top-bar clock toggles between local time and the show timer. The audio health badge opens the mixer and recovery controls.
 - Data songs are cards (`.dcard`) on sideways pages of 2 or 3 rows (`st.data.rows`; landscape grid is fixed at 2×3 or 3×4, rows × columns); each track has a `color` from `COLORS`. `pickTrack`: one tap on another card cues it (`dp.queued` = track id, warmed first), a later tap switches, a double tap (<380 ms) plays. A cued song takes priority for ⏭ and auto-next.
 - Data markers can be used to jump to sections. Loop playback uses the source's native loop points.
+- Data audio is never preloaded or analysed in the background: only the opened or tapped (cued) song is decoded, one decode at a time. Opened songs stay in an LRU cache bounded by the RAM budget (`bananacue_preload_v1.budgetMiB`), trimmed to 256 MiB when hidden. `bananacue_audio_busy` left over at startup limits that session to 256 MiB. Do not add neighbour preloading.
 - Presets can be shared with the Netlify API, imported from JSON, or saved locally. The API accepts setlist and/or metronome-pad data only.
 
 ## Run locally
