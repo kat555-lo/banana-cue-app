@@ -2172,7 +2172,7 @@ details.bulk[open]{display:grid;gap:10px}
       <dt>แตะการ์ดเพลงอื่น 1 ครั้ง</dt><dd>โหลดเพลงนั้นรอไว้ (กรอบประสีขาว) เพลงที่เล่นอยู่ไม่หยุด แตะการ์ดเพลงปัจจุบันเพื่อยกเลิก</dd>
       <dt>แตะอีกครั้ง</dt><dd>เปลี่ยนไปเพลงนั้น แล้วรอให้กด ▶</dd>
       <dt>แตะ 2 ครั้งเร็วๆ</dt><dd>เล่นเพลงนั้นทันที</dd>
-      <dt><kbd>2 แถว</kbd> <kbd>3 แถว</kbd></dt><dd>ปรับขนาดการ์ด ปัดซ้ายขวาหรือกด ‹ › เพื่อเปลี่ยนหน้า</dd>
+      <dt><kbd>2 แถว</kbd> <kbd>3 แถว</kbd></dt><dd>2 แถวได้ 2×3 การ์ด, 3 แถวได้ 3×4 การ์ด (แนวนอน) ปัดซ้ายขวาหรือกด ‹ › เพื่อเปลี่ยนหน้า</dd>
      </dl>
    </article>
 
@@ -4841,7 +4841,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  const keepInView=(box,item)=>{if(!item)return;const br=box.getBoundingClientRect(),cr=item.getBoundingClientRect();
   if(cr.left<br.left)box.scrollLeft+=cr.left-br.left-8;else if(cr.right>br.right)box.scrollLeft+=cr.right-br.right+8};
  const curState=t=>dp.loading===t.id?"⏳ กำลังเปิด":dp.playing?"▶ กำลังเล่น":"● พร้อม";
- // cards per page follow the list width; rows are the user's 2/3 choice (two more when held upright)
+ // landscape pages are a fixed 3×4 or 2×3 (rows × columns, the user's 2/3 choice); upright adds two rows and fits columns to the width
  let dPerPage=12,dShownCur="";
  const dPageW=box=>box.clientWidth+6;
  const dPage=box=>box.clientWidth?Math.round(box.scrollLeft/dPageW(box)):0;
@@ -4871,7 +4871,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  function renderData(){
   fixCur();
   const box=$("dList"),sl=box.scrollLeft;box.innerHTML="";$("dview").classList.toggle("dedit",dEditing);
-  const upright=innerHeight>innerWidth,R=D.rows+(upright?2:0),C=clamp(Math.floor((box.clientWidth+6)/(upright?150:170)),2,6);
+  const upright=innerHeight>innerWidth,R=D.rows+(upright?2:0),C=upright?clamp(Math.floor((box.clientWidth+6)/150),2,6):R===3?4:3;
   dPerPage=C*R;box.style.setProperty("--C",C);box.style.setProperty("--R",R);
   [...$("dRows").children].forEach(b=>{const on=+b.dataset.r===D.rows;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
   const n=D.tracks.length;
