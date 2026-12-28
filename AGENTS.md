@@ -36,6 +36,7 @@
 - The `met` bus connects straight to the destination. Do not route it through the shared limiter (`outNode`), which changes click level when music is loud.
 - Web Audio has separate `met` and `track` buses. The data player splits click and music channels and routes them through its own channel mixer.
 - The top-bar clock toggles between local time and the show timer. The audio health badge opens the mixer and recovery controls.
+- Data songs are cards (`.dcard`) on sideways pages of 2 or 3 rows (`st.data.rows`); each track has a `color` from `COLORS`. `pickTrack`: one tap on another card cues it (`dp.queued` = track id, warmed first), a later tap switches, a double tap (<380 ms) plays. A cued song takes priority for ⏭ and auto-next.
 - Data markers can be used to jump to sections. Loop playback uses the source's native loop points.
 - Presets can be shared with the Netlify API, imported from JSON, or saved locally. The API accepts setlist and/or metronome-pad data only.
 
