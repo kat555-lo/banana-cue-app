@@ -958,6 +958,7 @@ details.bulk[open]{display:grid;gap:10px}
 .key-list{display:grid;gap:8px;margin-top:10px}
 .key-row{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:8px;padding:10px;border:1px solid var(--edge);border-radius:11px;background:#111110}
 .key-row-head{display:flex;align-items:center;gap:7px;min-width:0}.key-row-head input{min-width:0;height:36px}.key-row-head small{flex:none;color:var(--muted);font-size:10px}
+.key-row-presence{grid-column:1/-1;min-width:0;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}.key-row-presence.online{color:#70df98}
 .key-online-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#62635f;box-shadow:inset 0 0 0 1px #ffffff20;opacity:.8}
 .key-online-dot.online{background:#45d77b;box-shadow:0 0 0 3px rgb(69 215 123 / .14),0 0 10px rgb(69 215 123 / .62);opacity:1}
 .key-online-dot.offline{background:#62635f;box-shadow:inset 0 0 0 1px #ffffff20;opacity:.65}
@@ -5356,9 +5357,17 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  $("keyLogout").onclick=async()=>{try{await authFetch("logout",{method:"POST",body:"{}"})}catch(_){}showKeyGate()};
  function keyExpiryLocal(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16):""}
  let keyPresenceTimer=0,keyPresenceBusy=false;
+ function keyPresenceLabel(online,lastSeenAt){
+  if(online)return{label:"ออนไลน์ตอนนี้",title:"ออนไลน์อยู่ในขณะนี้"};
+  const time=Date.parse(lastSeenAt||"");if(!Number.isFinite(time))return{label:"ยังไม่มีประวัติออนไลน์",title:"คีย์นี้ยังไม่เคยออนไลน์ หรือไม่มีข้อมูลเวลาเดิม"};
+  const elapsed=Math.max(0,Date.now()-time),seconds=Math.floor(elapsed/1000);let ago;
+  if(seconds<60)ago="ไม่ถึง 1 นาที";else if(seconds<3600)ago=Math.floor(seconds/60)+" นาที";else if(seconds<86400)ago=Math.floor(seconds/3600)+" ชั่วโมง";else if(seconds<86400*30)ago=Math.floor(seconds/86400)+" วัน";else if(seconds<86400*365)ago=Math.floor(seconds/(86400*30))+" เดือน";else ago=Math.floor(seconds/(86400*365))+" ปี";
+  return{label:"ออนไลน์ล่าสุด "+ago+"ที่แล้ว",title:new Date(time).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})};
+ }
+ function updateKeyPresenceText(row,online,lastSeenAt){const status=row.querySelector(".key-row-presence");if(!status)return;const item=keyPresenceLabel(online,lastSeenAt);status.textContent=item.label;status.title=item.title;status.classList.toggle("online",online);status.dataset.lastSeenAt=lastSeenAt||"";status.dataset.online=online?"1":"0"}
  async function refreshKeyPresence(){
   if(keyPresenceBusy||!authProfile?.owner||!navigator.onLine||!$("keyManagerModal").classList.contains("show"))return;keyPresenceBusy=true;
-  try{const {body}=await authFetch("keys/presence"),byId=new Map(body.keys.map(item=>[item.id,!!item.online]));$("keyList").querySelectorAll(".key-online-dot").forEach(dot=>{if(!byId.has(dot.dataset.keyId))return;const online=byId.get(dot.dataset.keyId);dot.classList.toggle("online",online);dot.classList.toggle("offline",!online);dot.setAttribute("aria-label",online?"ออนไลน์":"ออฟไลน์")})}catch(_){}finally{keyPresenceBusy=false}
+  try{const {body}=await authFetch("keys/presence"),byId=new Map(body.keys.map(item=>[item.id,item]));$("keyList").querySelectorAll(".key-online-dot").forEach(dot=>{if(!byId.has(dot.dataset.keyId))return;const info=byId.get(dot.dataset.keyId),online=!!info.online;dot.classList.toggle("online",online);dot.classList.toggle("offline",!online);dot.setAttribute("aria-label",online?"ออนไลน์":"ออฟไลน์");updateKeyPresenceText(dot.closest(".key-row"),online,info.lastSeenAt)})}catch(_){}finally{keyPresenceBusy=false}
  }
  function startKeyPresencePolling(){clearInterval(keyPresenceTimer);keyPresenceTimer=setInterval(()=>{if(!$("keyManagerModal").classList.contains("show")){clearInterval(keyPresenceTimer);keyPresenceTimer=0;return}refreshKeyPresence()},SYNC_INTERVAL)}
  new MutationObserver(()=>{if(!$("keyManagerModal").classList.contains("show")&&keyPresenceTimer){clearInterval(keyPresenceTimer);keyPresenceTimer=0}}).observe($("keyManagerModal"),{attributes:true,attributeFilter:["class"]});
@@ -5368,7 +5377,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   try{
    const {body}=await authFetch("keys");box.innerHTML="";
    for(const info of body.keys){
-    const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input"),dot=el("span","key-online-dot"+(info.online?" online":" offline"));name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");dot.dataset.keyId=info.id;dot.setAttribute("role","img");dot.setAttribute("aria-label",info.online?"ออนไลน์":"ออฟไลน์");
+    const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input"),dot=el("span","key-online-dot"+(info.online?" online":" offline")),presence=el("div","key-row-presence");name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");dot.dataset.keyId=info.id;dot.setAttribute("role","img");dot.setAttribute("aria-label",info.online?"ออนไลน์":"ออฟไลน์");
     head.append(name,dot);if(info.owner)head.append(el("small","","OWNER"));
     const rights=el("div","key-row-rights");
     for(const [perm,label] of Object.entries(PERM_LABELS)){const l=el("label"),cb=el("input");cb.type="checkbox";cb.checked=info.owner||info.permissions?.[perm]===true;cb.disabled=info.owner;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));rights.append(l)}
@@ -5387,7 +5396,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
     const actions=el("div","key-row-actions"),saveBtn=el("button","","บันทึก"),delBtn=el("button","danger","ลบ");saveBtn.type=delBtn.type="button";saveBtn.disabled=info.owner;
     saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const expiresAt=expiry?.value?new Date(expiry.value).toISOString():null;await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions,expiresAt})});toast("บันทึกคีย์และวันหมดอายุแล้ว");renderKeyManager()}catch(err){toast(err.message)}};
     delBtn.disabled=info.owner;delBtn.onclick=async()=>{if(!confirm("ลบคีย์ “"+info.name+"” และข้อมูล cloud ของคีย์นี้ใช่ไหม?"))return;try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"DELETE"});toast("ลบคีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};
-    actions.append(saveBtn,delBtn);row.append(head,actions,rights);if(expiryLabel)row.append(expiryLabel);if(secretRow)row.append(secretRow);box.append(row);
+    actions.append(saveBtn,delBtn);row.append(head,actions,presence,rights);updateKeyPresenceText(row,!!info.online,info.lastSeenAt);if(expiryLabel)row.append(expiryLabel);if(secretRow)row.append(secretRow);box.append(row);
    }
    if(!body.keys.length)box.append(el("p","hint","ยังไม่มีคีย์ผู้ใช้"));
   }catch(err){box.textContent=err.message}

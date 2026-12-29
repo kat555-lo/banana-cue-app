@@ -132,7 +132,7 @@ async function sessionContext(req) {
   const record = await keyStore.get(keyBlob(session.keyHash), { type: "json" });
   if (!record || record.revokedAt || record.activeSessionHash !== tokenHash) return null;
   if (record.expiresAt && (!Number.isFinite(Date.parse(record.expiresAt)) || Date.parse(record.expiresAt) <= Date.now())) {
-    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = ""; record.lastSeenAt = null;
+    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = "";
     await keyStore.setJSON(keyBlob(record.keyHash), record);
     return null;
   }
@@ -196,7 +196,7 @@ async function handleAuth(req, parts) {
   if (route[0] === "logout" && route.length === 1 && method === "POST") {
     const ctx = await sessionContext(req);
     if (ctx) {
-      ctx.record.activeSessionHash = null; ctx.record.activeDeviceId = ""; ctx.record.activeDeviceLabel = ""; ctx.record.lastSeenAt = null;
+      ctx.record.activeSessionHash = null; ctx.record.activeDeviceId = ""; ctx.record.activeDeviceLabel = "";
       await keyStore.setJSON(keyBlob(ctx.record.keyHash), ctx.record);
       await sessionStore.delete(`session:${ctx.tokenHash}`);
     }
@@ -217,14 +217,14 @@ async function handleAuth(req, parts) {
     if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
     const listing = await keyStore.list({ prefix: "key:" });
     const rows = await Promise.all(listing.blobs.map(x => keyStore.get(x.key, { type: "json" })));
-    return json({ keys: rows.filter(x => x && !x.revokedAt).map(record => ({ id: record.id, online: keyOnline(record) })) });
+    return json({ keys: rows.filter(x => x && !x.revokedAt).map(record => ({ id: record.id, online: keyOnline(record), lastSeenAt: record.lastSeenAt || null })) });
   }
 
   if (route[0] === "keys" && route.length === 1 && method === "GET") {
     if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
     const listing = await keyStore.list({ prefix: "key:" });
     const rows = await Promise.all(listing.blobs.map(x => keyStore.get(x.key, { type: "json" })));
-    const keys = await Promise.all(rows.filter(x => x && !x.revokedAt).map(async record => ({ ...publicKeyInfo(record), key: await decryptKey(record.keyCipher) })));
+    const keys = await Promise.all(rows.filter(x => x && !x.revokedAt).map(async record => ({ ...publicKeyInfo(record), lastSeenAt: record.lastSeenAt || null, key: await decryptKey(record.keyCipher) })));
     return json({ keys: keys.sort((a, b) => Number(b.owner) - Number(a.owner) || a.name.localeCompare(b.name, "th")) });
   }
   if (route[0] === "keys" && route.length === 1 && method === "POST") {
@@ -267,7 +267,7 @@ async function handleAuth(req, parts) {
     let keyCipher; try { keyCipher = await encryptKey(plaintext); } catch { return json({ error: "เข้ารหัสคีย์ไม่สำเร็จ · ตรวจค่ากุญแจเซิร์ฟเวอร์" }, 503); }
     const oldHash = record.keyHash, oldSessionHash = record.activeSessionHash;
     record.keyHash = newHash; record.keyCipher = keyCipher;
-    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = ""; record.lastSeenAt = null;
+    record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = "";
     await keyStore.setJSON(keyBlob(newHash), record);
     await keyStore.setJSON(`id:${record.id}`, { keyHash: newHash });
     await keyStore.delete(keyBlob(oldHash));
@@ -288,7 +288,7 @@ async function handleAuth(req, parts) {
         const expiration = Date.parse(value);
         if (!Number.isFinite(expiration)) return json({ error: "วันหมดอายุไม่ถูกต้อง" }, 400);
         record.expiresAt = new Date(expiration).toISOString();
-        if (expiration <= Date.now()) { record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = ""; record.lastSeenAt = null; }
+        if (expiration <= Date.now()) { record.activeSessionHash = null; record.activeDeviceId = ""; record.activeDeviceLabel = ""; }
       }
     }
     await keyStore.setJSON(keyBlob(record.keyHash), record);
