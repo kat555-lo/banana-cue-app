@@ -826,13 +826,13 @@ details.bulk[open]{display:grid;gap:10px}
 .loop-toolbar-tools #loopAddPattern{display:none!important}
 .loop-toolbar-tools #loopEditToggle{height:34px;min-width:38px;font-size:16px}
 @media(max-height:450px) and (orientation:landscape){
- .stagecheck{flex:1.35;min-height:145px;padding:9px;gap:7px;justify-content:space-between;overflow:visible}
- .stagecheck .sc-head{gap:8px}.stagecheck .sc-icon{width:30px;height:30px;font-size:15px}
+ .stagecheck{flex:1.35;min-height:145px;padding:6px 8px;gap:4px;justify-content:space-between;overflow:visible}
+ .stagecheck .sc-head{gap:8px}.stagecheck .sc-icon{width:22px;height:22px;font-size:12px}
  .stagecheck .sc-title b{font-size:12px}.stagecheck .sc-title small{display:block;font-size:9px}
- .stagecheck .sc-routes{gap:5px}.stagecheck .sc-route{padding:6px 7px;gap:2px}
+ .stagecheck .sc-routes{gap:5px}.stagecheck .sc-route{padding:4px 6px;gap:1px}
  .stagecheck .sc-route small{font-size:8px}.stagecheck .sc-route b{font-size:10px}
 	 .stagecheck .sc-tests{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-	 .stagecheck .sc-test{min-height:38px;padding:0 7px;font-size:10px;gap:4px}
+	 .stagecheck .sc-test{min-height:31px;padding:0 7px;font-size:10px;gap:4px}
 	 .stagecheck #stageTestClick small,.stagecheck #stageTestMusic small{display:none}
 	 .stagecheck #stageTestCenter{grid-column:1/-1}
  .stagecheck .sc-test small{display:block;font-size:8px}.stagecheck .sc-note{min-height:24px;padding:5px 7px;font-size:9px}
@@ -943,29 +943,39 @@ details.bulk[open]{display:grid;gap:10px}
 .key-gate-card button:active{filter:brightness(1.12);transform:translateY(1px)}
 .key-gate.has-error .key-gate-card input{border-color:var(--red);box-shadow:0 0 0 3px #ff4b3e22;animation:keyShake .24s ease-in-out 2}
 @keyframes keyShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.key-manager-sheet{width:min(100%,760px);max-height:94dvh;overflow:auto}
+.key-manager-sheet{grid-template-columns:minmax(0,1fr);box-sizing:border-box;min-width:0;width:min(100%,760px);max-height:94dvh;overflow:auto;align-content:start}
 .key-account-row{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--edge);border-radius:9px;color:var(--muted);font-size:12px}.key-account-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.key-account-row button{padding:6px 9px;border:1px solid var(--edge2);border-radius:7px;color:var(--amber);font-size:11px}
-.key-create-form{display:grid;gap:8px;padding:10px;border:1px solid var(--edge);border-radius:12px;background:#111110}
-.key-create-form .field{padding:0;border:0}.key-create-form .field label,.key-create-form label>span{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
-.key-create-form .field>input{box-sizing:border-box;width:100%;height:56px;padding:0 14px;border:1px solid var(--edge2);border-radius:9px;background:#090908;color:var(--text);font:600 16px var(--display)}
-.key-create-form .field>input::placeholder{color:var(--muted);font:500 13px var(--body);letter-spacing:0}
-#keyCreateValue{height:60px;font-size:18px;letter-spacing:.04em}
-.key-rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.key-right{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 9px;border:1px solid var(--edge);border-radius:8px;background:#0d0d0c;color:var(--text);font-size:12px}
-.key-right input{width:18px;height:18px;margin:0;accent-color:var(--amber)}
-.key-created{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:10px;border:1px solid rgb(var(--acc) / .45);border-radius:10px;background:rgb(var(--acc) / .08)}
-.key-created[hidden]{display:none}.key-created b{grid-column:1/-1;font-size:12px}.key-created code{overflow-wrap:anywhere;color:var(--amber);font:700 14px var(--display);letter-spacing:.08em}
-.key-list{display:grid;gap:8px;margin-top:10px}
-.key-row{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:8px;padding:10px;border:1px solid var(--edge);border-radius:11px;background:#111110}
-.key-row-head{display:flex;align-items:center;gap:7px;min-width:0}.key-row-head input{min-width:0;height:36px}.key-row-head small{flex:none;color:var(--muted);font-size:10px}
-.key-row-presence{grid-column:1/-1;min-width:0;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}.key-row-presence.online{color:#70df98}
-.key-online-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#62635f;box-shadow:inset 0 0 0 1px #ffffff20;opacity:.8}
-.key-online-dot.online{background:#45d77b;box-shadow:0 0 0 3px rgb(69 215 123 / .14),0 0 10px rgb(69 215 123 / .62);opacity:1}
-.key-online-dot.offline{background:#62635f;box-shadow:inset 0 0 0 1px #ffffff20;opacity:.65}
-.key-row-rights{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 10px}.key-row-rights label{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:10px}.key-row-rights input{width:15px;height:15px;margin:0;accent-color:var(--amber)}
-.key-row-actions{display:flex;align-items:center;gap:5px}.key-row-actions button{padding:6px 8px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:10px}.key-row-actions .danger{color:var(--red)}
-.key-row-expiry{grid-column:1/-1;display:grid;gap:5px;color:var(--muted);font-size:11px}.key-row-expiry input{width:100%;min-height:38px;padding:7px 9px;font-size:14px}.key-secret-row{grid-column:1/-1;display:flex;align-items:center;gap:7px;min-width:0}.key-secret-row code{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--amber);font:600 12px var(--display)}.key-secret-row button{padding:6px 9px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:11px}
-.key-secret-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:8px;border:1px solid var(--edge);border-radius:8px;background:#0c0c0b}.key-secret-row code{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--amber);font:700 13px var(--display);letter-spacing:.05em}.key-secret-row small{flex:1;min-width:180px;color:var(--muted);font-size:11px}.key-secret-row button{min-height:34px;padding:5px 10px;border:1px solid var(--edge2);border-radius:7px;background:#171715;color:var(--text);font-size:11px}
+.km-bar{display:flex;gap:8px}.km-bar input{flex:1;min-width:0;height:42px;padding:0 14px;border:1px solid var(--edge2);border-radius:11px;background:#0b0b0a;color:var(--text);font:500 15px var(--body)}.km-bar .btn{flex:none;min-height:42px}
+.km-summary{margin:0;color:var(--muted);font-size:12px}
+.key-create-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:12px;border:1px solid rgb(var(--acc) / .35);border-radius:14px;background:#111110}
+.key-create-form[hidden]{display:none}.km-wide{grid-column:1/-1}
+.key-create-form .field{padding:0;border:0}.key-create-form .field label,.key-create-form label>span,.km-label{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
+.key-create-form .field>input,.key-create-form .field>select{box-sizing:border-box;width:100%;height:44px;padding:0 12px;border:1px solid var(--edge2);border-radius:9px;background:#090908;color:var(--text);font:600 15px var(--display)}
+.key-create-form .field>input::placeholder{color:var(--dim);font:500 13px var(--body);letter-spacing:0}
+.key-rights,.key-row-rights{display:flex;flex-wrap:wrap;gap:6px}
+.key-right,.key-row-rights label{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--edge2);border-radius:99px;background:#0d0d0c;color:var(--muted);font-size:12px;cursor:pointer}
+.key-right:has(input:checked),.key-row-rights label:has(input:checked){border-color:rgb(var(--acc) / .55);background:rgb(var(--acc) / .1);color:var(--text)}
+.key-right input,.key-row-rights input{width:16px;height:16px;margin:0;accent-color:var(--amber)}
+.key-created{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:12px;border:1px solid rgb(var(--acc) / .55);border-radius:14px;background:rgb(var(--acc) / .09)}
+.key-created[hidden]{display:none}.key-created b{grid-column:1/-1;font-size:12px}.key-created code{overflow-wrap:anywhere;color:var(--amber);font:700 16px var(--display);letter-spacing:.06em}
+.key-list{display:grid;gap:8px}
+.key-row{border:1px solid var(--edge);border-radius:14px;background:#111110;overflow:hidden}.key-row[hidden]{display:none}.key-row.open{border-color:rgb(var(--acc) / .4)}
+.key-row-top{display:flex;align-items:center;gap:8px;padding-right:10px}
+.key-row-head{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;min-height:60px;padding:8px 12px;text-align:left;color:var(--text)}
+.key-row-name{display:flex;align-items:center;gap:7px;min-width:0;font:600 15px var(--display)}.key-row-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.key-row-name small{flex:none;padding:1px 7px;border-radius:99px;background:rgb(var(--acc) / .16);color:var(--amber);font:600 9px var(--display);letter-spacing:.08em}
+.key-row-meta{grid-column:2;display:flex;flex-wrap:wrap;gap:0 10px;color:var(--muted);font-size:11.5px}.key-row-presence.online{color:#70df98}.key-row-meta .warn{color:var(--red)}
+.key-row-total{grid-column:3;grid-row:1/3;display:grid;justify-items:end;gap:1px}.key-row-total b{font:700 14px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}.key-row-total small{color:var(--dim);font-size:9.5px}
+.key-online-dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:#62635f}
+.key-online-dot.online{background:#45d77b;box-shadow:0 0 0 3px rgb(69 215 123 / .14),0 0 10px rgb(69 215 123 / .62)}
+.key-copy{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--edge2);border-radius:9px;background:#171715;color:var(--text);font-size:12px}
+.key-row-body{display:grid;gap:10px;padding:12px;border-top:1px solid var(--edge);background:#0d0d0c}.key-row-body[hidden]{display:none}
+.key-row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.key-row-fields label{display:grid;gap:4px;color:var(--muted);font-size:11px}
+.key-row-fields input{box-sizing:border-box;width:100%;height:40px;padding:0 10px;border:1px solid var(--edge2);border-radius:9px;background:#090908;color:var(--text);font:500 14px var(--body)}
+.key-secret-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.key-secret-row code{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--amber);font:700 14px var(--display);letter-spacing:.05em}.key-secret-row small{flex:1;min-width:180px;color:var(--muted);font-size:11px}
+.key-secret-row button,.key-row-actions button{min-height:36px;padding:0 14px;border:1px solid var(--edge2);border-radius:9px;background:#171715;color:var(--text);font-size:12px}
+.key-row-actions{display:flex;gap:7px}.key-row-actions .danger{margin-left:auto;color:var(--red)}.key-row-actions .save{border-color:transparent;background:rgb(var(--acc));color:var(--on-acc);font-weight:700}
+.starter-card[hidden]{display:none}
 .loop-color-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .loop-color-choice{min-height:58px;display:grid;place-items:center;gap:3px;border:1px solid var(--edge2);border-radius:11px;background:#111110;color:var(--muted);font-size:10px}
 .loop-color-choice i{width:22px;height:22px;border:2px solid #ffffff66;border-radius:50%;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
@@ -1427,7 +1437,7 @@ details.bulk[open]{display:grid;gap:10px}
 <body>
 <div class="key-gate" id="keyGate">
  <form class="key-gate-card" id="keyGateForm" autocomplete="on">
-  <input id="keyGateInput" type="text" placeholder="กรอกคีย์" aria-label="กรอกคีย์" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false">
+  <input id="keyGateInput" type="text" placeholder="กรอกคีย์" aria-label="กรอกคีย์" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false">
   <button type="submit">ยืนยัน</button>
 </form>
 </div>
@@ -1588,15 +1598,20 @@ details.bulk[open]{display:grid;gap:10px}
 <div class="modal" id="keyManagerModal" role="dialog" aria-modal="true" aria-labelledby="keyManagerTitle">
  <div class="sheet key-manager-sheet">
   <div class="head"><h3 id="keyManagerTitle">จัดการคีย์</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
-  <form id="keyCreateForm" class="key-create-form">
-   <label class="field"><span>ชื่อคีย์</span><input id="keyCreateName" maxlength="60" placeholder="เช่น มือกลอง / ห้องซ้อม"></label>
-   <label class="field"><span>กำหนดคีย์เอง (ตั้งแต่ 1 ตัว · เว้นว่างให้สุ่ม)</span><input id="keyCreateValue" maxlength="80" placeholder="เช่น BC1 หรือ my-key · สูงสุด 80 ตัว" autocapitalize="characters" spellcheck="false"></label>
+  <div class="km-bar">
+   <input id="keySearch" type="search" placeholder="ค้นหาชื่อ" aria-label="ค้นหาชื่อคีย์" autocomplete="off">
+   <button class="btn go" id="keyNewBtn" type="button" aria-expanded="false" aria-controls="keyCreateForm">＋ สร้างคีย์</button>
+  </div>
+  <p class="km-summary" id="keySummary"></p>
+  <form id="keyCreateForm" class="key-create-form" hidden>
+   <label class="field"><span>ชื่อลูกค้า / ผู้ใช้</span><input id="keyCreateName" maxlength="60" placeholder="เช่น ร้านพี่ต้น / มือกลอง"></label>
+   <label class="field"><span>ตั้งคีย์เอง (เว้นว่าง = สุ่มให้)</span><input id="keyCreateValue" maxlength="80" placeholder="เช่น BC1 หรือ my-key" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
    <div class="field"><label for="keyCreateExpiry">อายุคีย์</label><select id="keyCreateExpiry"><option value="never">ถาวร · ไม่หมดอายุ</option><option value="3600000">1 ชั่วโมง</option><option value="86400000">1 วัน</option><option value="604800000">7 วัน</option><option value="2592000000">30 วัน</option><option value="7776000000">90 วัน</option><option value="custom">กำหนดวันและเวลาเอง</option></select></div>
    <div class="field" id="keyCreateExpiryCustomWrap" hidden><label for="keyCreateExpiryCustom">หมดอายุวันที่และเวลา</label><input id="keyCreateExpiryCustom" type="datetime-local"></div>
-   <div class="key-rights" id="keyCreateRights"></div>
-   <button class="btn go wide" type="submit">＋ สร้างคีย์</button>
+   <div class="km-wide"><span class="km-label">ใช้งานอะไรได้บ้าง</span><div class="key-rights" id="keyCreateRights"></div></div>
+   <button class="btn go wide km-wide" type="submit">สร้างคีย์</button>
   </form>
-  <div class="key-created" id="keyCreated" hidden><b>คีย์ใหม่ · แสดงและคัดลอกได้จากรายการด้านล่าง</b><code id="keyCreatedValue"></code><button class="btn" id="keyCopyCreated" type="button">คัดลอกคีย์</button></div>
+  <div class="key-created" id="keyCreated" hidden><b>สร้างแล้ว · ส่งคีย์นี้ให้ผู้ใช้</b><code id="keyCreatedValue"></code><button class="btn go" id="keyCopyCreated" type="button">คัดลอกคีย์</button></div>
   <div class="key-list" id="keyList"></div>
  </div>
 </div>
@@ -1783,10 +1798,12 @@ details.bulk[open]{display:grid;gap:10px}
     <div class="btnrow"><button class="btn go" id="pShare" style="flex:1">ส่งลิงก์…</button><button class="btn" id="pCopyLink" style="flex:1">คัดลอกลิงก์</button></div>
    </div>
    <p class="status" id="pSendStatus"></p>
+   <div class="card starter-card" id="starterOwner" hidden><h4>⭐ ชุดเริ่มต้นสำหรับลูกค้า</h4><p class="hint">คีย์ใหม่จะได้การ์ดเมโทรนอม Loop และเสียงชุดนี้ตั้งแต่เข้าใช้ครั้งแรก แล้วปรับต่อเองได้</p><p class="hint" id="starterOwnerInfo"></p><div class="btnrow"><button class="btn go" id="starterSet" type="button" style="flex:1">ตั้งชุดปัจจุบันเป็นชุดเริ่มต้น</button><button class="btn" id="starterClear" type="button" hidden>ยกเลิก</button></div><p class="status" id="starterStatus"></p></div>
    <div class="card"><h4>ไม่มีอินเทอร์เน็ต?</h4><p class="hint">ส่งทั้งแพตเทิร์นและ sample เป็นไฟล์ผ่าน AirDrop / LINE ได้</p><button class="btn" id="pExport">💾 ส่งเป็นไฟล์ .zip</button><details class="preset-file-help"><summary>วิธีส่งพรีเซ็ทเป็นไฟล์</summary><p>กด “ส่งเป็นไฟล์ .zip” แล้วส่งไฟล์ที่ได้ผ่าน AirDrop, LINE หรือช่องทางอื่น ผู้รับเปิดพรีเซ็ท → แท็บ “โหลด” → “เปิดจากไฟล์พรีเซ็ท” แล้วเลือกไฟล์เพื่อดูตัวอย่างและกดโหลด ไฟล์นี้มีทั้งการ์ดเมโทรนอม แพตเทิร์น Loop และ Sample ที่แนบอยู่ หาก Sample รวมเกิน 25 MB ต้องลดขนาดก่อนส่ง</p></details></div>
   </div>
 
   <div class="ppane" data-pane="load">
+   <div class="card starter-card" id="starterLoadCard" hidden><h4>⭐ ชุดเริ่มต้น</h4><p class="hint" id="starterLoadInfo"></p><button class="btn go wide" id="starterLoad" type="button">โหลดชุดเริ่มต้นใหม่</button></div>
    <div class="field"><label for="pCodeIn">รหัสหรือลิงก์พรีเซ็ท</label>
     <div class="inline"><input type="text" id="pCodeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="เช่น K7Q2MX หรือวางลิงก์"><button class="btn go" id="pFetch">ค้นหา</button></div></div>
 	   <button class="btn" id="pFileBtn">📂 เปิดจากไฟล์พรีเซ็ท</button><input type="file" id="pFile" accept="application/json,.json,.zip,application/zip,.bananacue" hidden>
@@ -2978,13 +2995,6 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
    e.classList.toggle("live",on&&met.on);e.classList.toggle("sel",on&&!met.on);if(!(on&&met.on))e.classList.remove("beat","beat1")});
   paintSubs();
  }
- function importSetlist(){
-  const songs=curSL().songs;let added=0;
-  if(!songs.length){toast("เซ็ตลิสต์นี้ยังไม่มีเพลง");return}
-  songs.forEach(s=>{if(st.metPads.length>=60||st.metPads.some(p=>p.label===s.title&&p.bpm===s.bpm&&p.sig===s.sig))return;st.metPads.push(cleanMetPad({label:s.title,bpm:s.bpm,sig:s.sig,sub:1,color:"amber"}));added++});
-  save();renderPads();toast(added?"เพิ่ม "+added+" การ์ดจากเซ็ตลิสต์แล้ว":"มีการ์ดของทุกเพลงอยู่แล้ว");
- }
-
  /* metronome pad editor */
  let mEdit=null,mColor="amber",mSigPick="4/4",mSubPick=1,mTaps=[],mTrial=null;
  SIGS.forEach(s=>{const b=el("button","",s);b.dataset.s=s;b.onclick=()=>{mSigPick=s;paintSeg("mSig","s",s)};$("mSig").append(b)});
@@ -3356,7 +3366,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const status=(id,t,kind)=>{const e=$(id);e.textContent=t||"";e.className="status"+(kind?" "+kind:"")};
  const linkFor=code=>location.origin+"/?preset="+code;
  const openPresets=tab=>{
-  closeM("menu");
+  closeM("menu");paintStarter();
   $("pName").value=st.presetName;$("pMetCount").textContent=st.metPads.length;
   showTab(tab||"send");renderMine();openM("pmodal");refreshPresetSampleSize();
  };
@@ -3387,23 +3397,52 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 }
 	 async function collectLoopAssets(){const assets=[];let total=0;for(const l of loopLanes()){const cfg=st.loop.lanes[l.id];if(!cfg?.sampleName)continue;const raw=await idb.get(loopSampleKey(l.id));if(!raw)throw new Error("ไม่พบไฟล์ sample ของแทร็ก "+loopLaneName(l.id)+" ในเครื่อง");const bytes=raw instanceof Uint8Array?raw:new Uint8Array(raw);total+=bytes.byteLength;if(total>PRESET_SAMPLE_LIMIT)throw new Error("sample รวมกันเกิน 25 MB · ลดขนาดหรือเอา sample บางแทร็กออกก่อน");assets.push({id:l.id,name:cfg.sampleName,type:"application/octet-stream",size:bytes.byteLength,chunks:Math.ceil(bytes.byteLength/(256*1024)),bytes})}return assets}
 	 let sentCode="";
+	 async function publishPreset(onStatus){
+   const audio=await collectLoopAssets(),data=snapshot();data.assets=audio.map(({id,name,type,size,chunks})=>({id,name,type,size,chunks}));
+	   const r=await fetch("/api/presets",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
+	   const j=await r.json().catch(()=>({}));
+	   if(!r.ok)throw new Error(j.error||"ส่งไม่สำเร็จ ("+r.status+")");
+	   let sent=0;for(const a of audio){for(let i=0;i<a.chunks;i++){const part=a.bytes.slice(i*256*1024,Math.min(a.bytes.length,(i+1)*256*1024));onStatus("กำลังส่ง sample "+a.name+" · "+(++sent)+"/"+audio.reduce((n,x)=>n+x.chunks,0));const up=await fetch("/api/presets/"+j.code+"/assets/"+encodeURIComponent(a.id)+"/"+i,{method:"PUT",headers:{"content-type":"application/octet-stream"},body:part});const uj=await up.json().catch(()=>({}));if(!up.ok)throw new Error(uj.error||"ส่ง sample ไม่สำเร็จ ("+up.status+")")}}
+	   if(audio.length){const done=await fetch("/api/presets/"+j.code+"/complete",{method:"POST"});const dj=await done.json().catch(()=>({}));if(!done.ok)throw new Error(dj.error||"ส่ง sample ไม่ครบ")}
+	   return j.code;
+ };
 	 $("pSend").onclick=async()=>{
 	  if(!st.metPads.length&&!st.loop?.patternOrder?.length){status("pSendStatus","ไม่มีการ์ดเมโทรนอม หรือแพตเทิร์น Loop ให้แชร์","err");return}
   st.presetName=$("pName").value.trim().slice(0,60);save();
   const btn=$("pSend");btn.disabled=true;status("pSendStatus","กำลังสร้างรหัส…");
   try{
-	   const audio=await collectLoopAssets(),data=snapshot();data.assets=audio.map(({id,name,type,size,chunks})=>({id,name,type,size,chunks}));
-	   const r=await fetch("/api/presets",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
-	   const j=await r.json().catch(()=>({}));
-	   if(!r.ok)throw new Error(j.error||"ส่งไม่สำเร็จ ("+r.status+")");
-	   let sent=0;for(const a of audio){for(let i=0;i<a.chunks;i++){const part=a.bytes.slice(i*256*1024,Math.min(a.bytes.length,(i+1)*256*1024));status("pSendStatus","กำลังส่ง sample "+a.name+" · "+(++sent)+"/"+audio.reduce((n,x)=>n+x.chunks,0));const up=await fetch("/api/presets/"+j.code+"/assets/"+encodeURIComponent(a.id)+"/"+i,{method:"PUT",headers:{"content-type":"application/octet-stream"},body:part});const uj=await up.json().catch(()=>({}));if(!up.ok)throw new Error(uj.error||"ส่ง sample ไม่สำเร็จ ("+up.status+")")}}
-	   if(audio.length){const done=await fetch("/api/presets/"+j.code+"/complete",{method:"POST"});const dj=await done.json().catch(()=>({}));if(!done.ok)throw new Error(dj.error||"ส่ง sample ไม่ครบ")}
-	   sentCode=j.code;$("pCode").textContent=sentCode;$("pResult").hidden=false;
+	   const code=await publishPreset(t=>status("pSendStatus",t));
+   sentCode=code;$("pCode").textContent=sentCode;$("pResult").hidden=false;
    status("pSendStatus","พร้อมส่ง! ให้เพื่อนเปิดลิงก์ หรือกรอกรหัสในแท็บ “โหลด”","ok");
   }catch(e){
    status("pSendStatus",navigator.onLine?e.message:"ไม่มีอินเทอร์เน็ต · ลองส่งเป็นไฟล์ด้านล่างแทน","err");
   }finally{btn.disabled=false}
  };
+ let starterInfo=null;
+ async function paintStarter(){
+  const owner=!!authProfile?.owner;$("starterOwner").hidden=!owner;
+  try{starterInfo=(await authFetch("starter")).body.starter}catch(e){starterInfo=null}
+  const when=starterInfo?"“"+starterInfo.name+"” · อัปเดต "+new Date(starterInfo.updatedAt).toLocaleDateString("th-TH",{dateStyle:"medium"}):"";
+  $("starterOwnerInfo").textContent=starterInfo?"ตอนนี้ใช้: "+when:"ยังไม่ได้ตั้ง";$("starterClear").hidden=!starterInfo;
+  $("starterLoadCard").hidden=!starterInfo;$("starterLoadInfo").textContent=when;
+ }
+ async function loadStarter(){
+  const info=(await authFetch("starter")).body.starter;if(!info)return false;
+  const r=await fetch("/api/presets/"+info.code);if(!r.ok)throw new Error("โหลดชุดเริ่มต้นไม่สำเร็จ");
+  const p=clean(await r.json());p.code=info.code;await applyPreset(p,{metPads:hasPerm("metronome"),loop:hasPerm("loop")});return true;
+ }
+ // a brand-new key on a device that has not been set up yet starts from the owner's set
+ async function applyStarterIfNew(){
+  if(authProfile?.owner||loopIsCustomized(st.loop)||!sameSyncValue(st.metPads,clone(DEFAULT_METPADS).map(cleanMetPad)))return;
+  try{if(await loadStarter())toast("โหลดชุดเริ่มต้นให้แล้ว · ปรับต่อได้ตามใจ")}catch(e){toast(e.message)}
+ }
+ $("starterSet").onclick=async()=>{
+  const btn=$("starterSet");btn.disabled=true;
+  try{st.presetName=$("pName").value.trim().slice(0,60)||"ชุดเริ่มต้น";save();const code=await publishPreset(t=>status("starterStatus",t));await authFetch("starter",{method:"PUT",body:JSON.stringify({code})});await paintStarter();status("starterStatus","ตั้งเป็นชุดเริ่มต้นแล้ว","ok")}
+  catch(e){status("starterStatus",e.message,"err")}finally{btn.disabled=false}
+ };
+ $("starterClear").onclick=async()=>{if(!confirm("เลิกใช้ชุดเริ่มต้น? ลูกค้าที่โหลดไปแล้วไม่ได้รับผลกระทบ"))return;try{await authFetch("starter",{method:"DELETE"});await paintStarter();status("starterStatus","")}catch(e){status("starterStatus",e.message,"err")}};
+ $("starterLoad").onclick=async()=>{if(!confirm("แทนการ์ดเมโทรนอมและ Loop ปัจจุบันด้วยชุดเริ่มต้น?"))return;const btn=$("starterLoad");btn.disabled=true;try{status("pLoadStatus","กำลังโหลดชุดเริ่มต้น…");await loadStarter();status("pLoadStatus","");closePresets();toast("โหลดชุดเริ่มต้นแล้ว")}catch(e){status("pLoadStatus",e.message,"err")}finally{btn.disabled=false}};
  const copy=async t=>{try{await navigator.clipboard.writeText(t);toast("คัดลอกแล้ว")}catch(e){prompt("คัดลอกข้อความนี้",t)}};
  $("pCopyCode").onclick=()=>sentCode&&copy(sentCode);
  $("pCopyLink").onclick=()=>sentCode&&copy(linkFor(sentCode));
@@ -3456,7 +3495,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	 async function presetAssetBytes(p){const result={};for(const a of p.assets||[]){if(p.assetBytes?.[a.id]){result[a.id]=new Uint8Array(p.assetBytes[a.id]);continue}if(!p.code)throw new Error("ไฟล์นี้ไม่มีข้อมูล sample "+a.name);const bytes=new Uint8Array(a.size);for(let i=0;i<a.chunks;i++){const r=await fetch("/api/presets/"+p.code+"/assets/"+encodeURIComponent(a.id)+"/"+i);if(!r.ok)throw new Error("ดาวน์โหลด sample "+a.name+" ไม่สำเร็จ");const part=new Uint8Array(await r.arrayBuffer());bytes.set(part,i*256*1024)}if(bytes.byteLength!==a.size)throw new Error("ขนาด sample ไม่ครบ: "+a.name);result[a.id]=bytes}return result}
 	 async function applyPreset(p,{metPads=true,loop=true}={}){
 	  if(metPads){if(met.src&&met.on)metStop();met.src=null;met.liveBpm=null;if(p.metPads?.length)st.metPads=clone(p.metPads);if(p.settings)Object.assign(st,{bpm:p.settings.bpm,metSig:p.settings.metSig,metSound:p.settings.metSound,metVol:p.settings.metVol,subVol:p.settings.subVol,subSound:p.settings.subSound||st.subSound,metSub:p.settings.metSub,metAccent:p.settings.metAccent,metFlash:p.settings.metFlash,countBars:p.settings.countBars,countKeep:p.settings.countKeep})}
-  if(loop&&p.loop){if(loop.playing||loop.starting)stopLoop();const bytes=await presetAssetBytes(p);st.loop=cleanLoop(p.loop);for(const id of Object.keys(loop.graph?.lanes||{})){if(!st.loop.lanes[id]){const node=loop.graph.lanes[id];Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(_){}});delete loop.graph.lanes[id]}}loop.sampleBuffers={};loop.sampleCtx=actx;for(const l of loopLanes()){const asset=(p.assets||[]).find(a=>a.id===l.id),data=bytes[l.id];if(data&&asset){await idb.put(loopSampleKey(l.id),data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength));st.loop.lanes[l.id].sampleName=asset.name}else if(st.loop.lanes[l.id].sampleName&&!await idb.get(loopSampleKey(l.id))){st.loop.lanes[l.id].sampleName=""}}loopEnsureGraph();renderLoopUI()}
+  if(loop&&p.loop){if(loop.playing||loop.starting)stopLoop();const bytes=await presetAssetBytes(p);st.loop=cleanLoop(p.loop);for(const id of Object.keys(loop.graph?.lanes||{})){if(!st.loop.lanes[id]){const node=loop.graph.lanes[id];Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(_){}});delete loop.graph.lanes[id]}}loop.sampleBuffers={};loop.sampleCtx=actx;for(const l of loopLanes()){const asset=(p.assets||[]).find(a=>a.id===l.id),data=bytes[l.id];if(data&&asset){await idb.put(loopSampleKey(l.id),data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength));st.loop.lanes[l.id].sampleName=asset.name;sampleChanged(l.id)}else if(st.loop.lanes[l.id].sampleName&&!await idb.get(loopSampleKey(l.id))){st.loop.lanes[l.id].sampleName=""}if(!st.loop.lanes[l.id].sampleName)sampleRemoved(l.id)}loopEnsureGraph();renderLoopUI()}
   st.presetName=p.name||st.presetName;page=0;st.mode=metPads?"met":(loop&&p.loop?"loop":"met");
   save();renderPads(true);syncSettings();renderSong();paintMet();renderLoopUI();paintMode();
   refreshPresetSampleSize();
@@ -3772,7 +3811,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  st.loop.patternOrder.forEach(k=>{const p=st.loop.patterns[k];if(p&&!p.steps[id])p.steps[id]=Array(LOOP_STEPS).fill(false)});
 	  if(actx)loopEnsureGraph();save();renderLoopUI();renderLoopMixer();toast("เพิ่มแทร็ก "+name+" แล้ว");return id;
 	 }
-	 async function deleteLoopLane(id){if(!loopLaneDef(id))return;if(loop.playing||loop.starting){toast("หยุด Loop ก่อนลบแทร็ก");return}if(!confirm("ลบแทร็ก "+loopLaneName(id)+" และ sample ที่แนบไว้ใช่ไหม?"))return;if(loop.auditionLane===id)stopLoopAudition();try{await idb.del(loopSampleKey(id))}catch(e){}delete st.loop.lanes[id];delete loop.sampleBuffers[id];st.loop.extraLanes=st.loop.extraLanes.filter(l=>l.id!==id);if(LOOP_LANES.some(l=>l.id===id)){st.loop.hiddenLanes=st.loop.hiddenLanes||[];if(!st.loop.hiddenLanes.includes(id))st.loop.hiddenLanes.push(id)}st.loop.patternOrder.forEach(k=>{delete st.loop.patterns[k]?.steps[id]});const node=loop.graph?.lanes[id];if(node)Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(e){}});if(loop.graph?.lanes)delete loop.graph.lanes[id];if(loopFxLane===id)loopFxLane=null;save();renderLoopUI();renderLoopMixer();refreshPresetSampleSize();toast("ลบแทร็กแล้ว");return true}
+	 async function deleteLoopLane(id){if(!loopLaneDef(id))return;if(loop.playing||loop.starting){toast("หยุด Loop ก่อนลบแทร็ก");return}if(!confirm("ลบแทร็ก "+loopLaneName(id)+" และ sample ที่แนบไว้ใช่ไหม?"))return;if(loop.auditionLane===id)stopLoopAudition();try{await idb.del(loopSampleKey(id))}catch(e){}sampleRemoved(id);delete st.loop.lanes[id];delete loop.sampleBuffers[id];st.loop.extraLanes=st.loop.extraLanes.filter(l=>l.id!==id);if(LOOP_LANES.some(l=>l.id===id)){st.loop.hiddenLanes=st.loop.hiddenLanes||[];if(!st.loop.hiddenLanes.includes(id))st.loop.hiddenLanes.push(id)}st.loop.patternOrder.forEach(k=>{delete st.loop.patterns[k]?.steps[id]});const node=loop.graph?.lanes[id];if(node)Object.values(node).forEach(n=>{if(n&&typeof n.disconnect==="function")try{n.disconnect()}catch(e){}});if(loop.graph?.lanes)delete loop.graph.lanes[id];if(loopFxLane===id)loopFxLane=null;save();renderLoopUI();renderLoopMixer();refreshPresetSampleSize();toast("ลบแทร็กแล้ว");return true}
 
  /* loop card sheet: name · colour · length, applied as you go */
 	 let lcKey=null;
@@ -3831,7 +3870,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
 	  const id=createLoopLane(name,Array.from($("lnIcon").value.trim()).slice(0,3).join("")||"♫");openLaneSheet(id,"sound");
 	 };
 	 $("lnSampleLoad").onclick=()=>{if(!lnId)return;$("loopSampleFile").dataset.lane=lnId;$("loopSampleFile").click()};
-	 $("lnSampleClear").onclick=async()=>{const id=lnId,cfg=id&&st.loop.lanes[id];if(!cfg)return;try{await idb.del(loopSampleKey(id))}catch(e){}cfg.sampleName="";delete loop.sampleBuffers[id];save();if(lnId===id)paintLaneSheet();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();toast("กลับไปใช้เสียงในตัวแล้ว")};
+	 $("lnSampleClear").onclick=async()=>{const id=lnId,cfg=id&&st.loop.lanes[id];if(!cfg)return;try{await idb.del(loopSampleKey(id))}catch(e){}sampleRemoved(id);cfg.sampleName="";delete loop.sampleBuffers[id];save();if(lnId===id)paintLaneSheet();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();toast("กลับไปใช้เสียงในตัวแล้ว")};
 	 $("lnTry").onclick=()=>{if(lnId)loopAudition(lnId)};
 	 $("lnEq").onclick=()=>{const id=lnId;if(!id)return;closeM("lnmodal");openLoopLaneFx(id)};
 	 $("lnDelete").onclick=async()=>{const id=lnId;if(id&&await deleteLoopLane(id))closeM("lnmodal")};
@@ -4281,7 +4320,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 };
 	 $("loopSampleConfirm").onclick=async()=>{
 	  if(!hasPerm("loop"))return;const p=pendingLoopSample;if(!p)return;const btn=$("loopSampleConfirm");btn.disabled=true;
-	  try{if(!p.bytes)p.bytes=await p.file.arrayBuffer();if(!actx)throw new Error("audio context unavailable");if(!p.buffer||p.ctx!==actx){const ctx=actx;const buf=await decode(p.bytes.slice(0));if(ctx!==actx)throw new Error("ระบบเสียงเปลี่ยนระหว่างนำเข้า");p.buffer=buf;p.ctx=ctx}if(!hasPerm("loop"))return;await idb.put(loopSampleKey(p.id),p.bytes);const cfg=st.loop.lanes[p.id];if(!cfg)throw new Error("ไม่พบแทร็กปลายทาง");cfg.sampleName=p.file.name.slice(0,100);loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=p.buffer;save();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();if(lnId===p.id&&$("lnmodal").classList.contains("show")){paintLaneSheet()}const importedName=cfg.sampleName;clearPendingLoopSamples();closeM("loopSamplePreviewModal");toast("เพิ่ม "+importedName+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
+	  try{if(!p.bytes)p.bytes=await p.file.arrayBuffer();if(!actx)throw new Error("audio context unavailable");if(!p.buffer||p.ctx!==actx){const ctx=actx;const buf=await decode(p.bytes.slice(0));if(ctx!==actx)throw new Error("ระบบเสียงเปลี่ยนระหว่างนำเข้า");p.buffer=buf;p.ctx=ctx}if(!hasPerm("loop"))return;await idb.put(loopSampleKey(p.id),p.bytes);sampleChanged(p.id);const cfg=st.loop.lanes[p.id];if(!cfg)throw new Error("ไม่พบแทร็กปลายทาง");cfg.sampleName=p.file.name.slice(0,100);loop.sampleCtx=p.ctx;loop.sampleBuffers[p.id]=p.buffer;save();renderLoopGrid();renderLoopMixer();refreshPresetSampleSize();if(lnId===p.id&&$("lnmodal").classList.contains("show")){paintLaneSheet()}const importedName=cfg.sampleName;clearPendingLoopSamples();closeM("loopSamplePreviewModal");toast("เพิ่ม "+importedName+" ในแทร็ก "+(loopLaneDef(p.id)?.hint||p.id)+" แล้ว")}
 	  catch(err){toast(err?.name==="QuotaExceededError"?"พื้นที่เก็บไฟล์ในเครื่องไม่พอ":err?.message==="ระบบเสียงเปลี่ยนระหว่างนำเข้า"?err.message:"บันทึก Sample ไม่สำเร็จ · Sample เดิมยังอยู่")}
 	  finally{btn.disabled=false}
 	 };
@@ -4762,10 +4801,6 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 
  /* track list */
  let dEditing=false;
- function miniWave(canvas,pk){
-  if(!pk)return;const W=canvas.width=120,H=canvas.height=30,c=canvas.getContext("2d"),a=pk,n=a.length;
-  c.fillStyle="#6f8aa6";for(let x=0;x<W;x++){let v=0;for(let i=Math.floor(x*n/W);i<Math.floor((x+1)*n/W);i++)if(a[i]>v)v=a[i];c.fillRect(x,H-v*H,1,v*H)}
- }
  // keep a horizontal strip's scroll position across a re-render and bring the active item into view
  // (scrollIntoView could also scroll the fixed page on iOS)
  const keepInView=(box,item)=>{if(!item)return;const br=box.getBoundingClientRect(),cr=item.getBoundingClientRect();
@@ -5048,7 +5083,6 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 
  /* data mixer */
  const DCH=[["click","🥁","คลิก (ช่องนอม)","ส่งเข้าหูวง / มอนิเตอร์"],["music","🎵","เพลง","ส่งออกลำโพงหน้าเวที"]];
- function renderDMix(){if(xOpen())renderMixer();paintStageCheck()}
  let stageTestBusy=false,stageTestTimer=0,stageTestKind="";const stageTestSources=new Set();
  function stopStageTestAudio(){clearTimeout(stageTestTimer);stageTestTimer=0;stageTestBusy=false;stageTestKind="";for(const src of [...stageTestSources])try{src.stop()}catch(e){}stageTestSources.clear();if($("stageTestNote")){$("stageTestNote").textContent="เสียงใช้ระดับ/แพนที่ตั้งไว้";$("stageTestNote").classList.remove("live")}if($("stageCheck"))paintStageCheck()}
  const stageSide=k=>Math.abs(D.ch[k].pan)<.02?"C":D.ch[k].pan<0?"L":"R";
@@ -5057,7 +5091,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   if(c.mute)return "ปิดเสียงช่อง";
   if(st.mix.track.mute)return "ปิดเสียงมาสเตอร์";
   if(c.vol<=.001||st.mix.track.vol<=.001)return "VOL 0%";
-  return panTxt(c.pan)+" · "+Math.round(clamp(c.vol,0,1.5)*100)+"%";
+  return panTxt(c.pan).replace(" 100","")+" · "+Math.round(clamp(c.vol,0,1.5)*100)+"%";
  }
  function paintStageCheck(){
   if(!$('stageCheck')||!D?.ch)return;
@@ -5257,7 +5291,17 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 const authFetch=async(path,options={})=>{const res=await fetch("/api/auth/"+path,{...options,credentials:"include",headers:{...(options.body&&!(options.body instanceof ArrayBuffer)?{"content-type":"application/json"}:{}),...(options.headers||{})}});let body={};try{body=await res.json()}catch(e){}if(res.status===401)throw Object.assign(new Error(body.error||"ต้องกรอกคีย์ใหม่"),{status:401});if(!res.ok)throw Object.assign(new Error(body.error||"คำขอไม่สำเร็จ ("+res.status+")"),{status:res.status,body});return{res,body}};
 	 const authSetBusy=busy=>{const b=$("keyGateForm").querySelector("button");b.disabled=busy;b.textContent=busy?"กำลังตรวจคีย์…":"ยืนยัน"};
 	 function showKeyGate(message=""){authProfile=null;localStorage.removeItem(AUTH_PROFILE_KEY);$("keyGate").hidden=false;$("keyGate").classList.toggle("has-error",!!message);if(message)toast(message);if(loop.playing||loop.starting)stopLoop();if(loop.auditionLane)stopLoopAudition();if(loopSamplePreviewSource)stopLoopSamplePreview();if(met.on)metStop();if(dp?.playing)dStop();stopStageTestAudio();updateMediaSessionHandlers();$("keyGateInput").value="";setTimeout(()=>$ ("keyGateInput").focus(),50)}
-	 function paintPermissions(){
+	 let reloginSince=0;
+ const RELOGIN_QUIET_MS=120000;
+ // a session lost during playback: keep playing, and show the key screen only after two quiet minutes
+ function sessionLost(){
+  const message="เซสชันนี้ถูกย้ายหรือยกเลิก · กรุณากรอกคีย์ใหม่";
+  if(!authProfile)return showKeyGate(message);
+  if(audioBusy()){if(!reloginSince)toast("การซิงก์หยุดชั่วคราว · เล่นต่อได้ตามปกติ");reloginSince=Date.now();return}
+  if(reloginSince&&Date.now()-reloginSince<RELOGIN_QUIET_MS)return;
+  reloginSince=0;showKeyGate(message);
+ }
+ function paintPermissions(){
 	  const owner=!!authProfile?.owner,canMet=hasPerm("metronome"),canLoop=hasPerm("loop"),canData=hasPerm("data"),app=document.querySelector(".app");
 	  if(app){app.classList.toggle("auth-data-only",!canMet&&!canLoop&&canData);app.classList.toggle("auth-no-met",!canMet);app.classList.toggle("auth-no-loop",!canLoop)}
 	  document.querySelectorAll('#modes button[data-m]').forEach(b=>{const p=b.dataset.m==="met"?"metronome":b.dataset.m;b.hidden=!hasPerm(p);b.disabled=!hasPerm(p)});
@@ -5273,7 +5317,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  const stage=document.querySelector(".stage");if(stage)stage.hidden=!canMet&&!canLoop;
 	  if(authProfile&&!canMet){if(canLoop)openLoopView();else if(canData)openData()}
 	 }
-	 function unlockApp(profile,{offline=false}={}){authProfile=profile;authOffline=offline;loopBaseProfileId=profile?.id||"";try{const raw=loopBaseProfileId&&localStorage.getItem(loopSyncBaseKey(loopBaseProfileId));loopSyncBase=raw?cleanLoop(JSON.parse(raw)):null}catch(_){loopSyncBase=null}localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
+	 function unlockApp(profile,{offline=false}={}){reloginSince=0;authProfile=profile;authOffline=offline;loopBaseProfileId=profile?.id||"";try{const raw=loopBaseProfileId&&localStorage.getItem(loopSyncBaseKey(loopBaseProfileId));loopSyncBase=raw?cleanLoop(JSON.parse(raw)):null}catch(_){loopSyncBase=null}localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
 	 function localSyncSnapshot(){
   const x=clone(st);delete x.data;
   if(x.mix&&typeof x.mix==="object"){
@@ -5286,7 +5330,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
  }
 	 const sameSyncValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 	 function saveLoopSyncBase(profileId,value){if(!profileId||!value)return;try{localStorage.setItem(loopSyncBaseKey(profileId),JSON.stringify(value));if(profileId===loopBaseProfileId)loopSyncBase=cleanLoop(value)}catch(e){console.warn("Could not persist Loop sync baseline",e)}}
-	 function loopIsCustomized(value){return !!value&&!sameSyncValue(cleanLoop(value),makeLoopState())}
+	 function loopIsCustomized(value){return !!value&&!sameSyncValue(cleanLoop(value),cleanLoop(makeLoopState()))}
 	 function resolveInitialLoop(localLoop,remoteLoop){
 	  const local=cleanLoop(localLoop),remote=remoteLoop&&typeof remoteLoop==="object"?cleanLoop(remoteLoop):makeLoopState();
 	  if(sameSyncValue(local,remote))return{loop:remote,conflict:false,canSaveBase:true};
@@ -5294,7 +5338,13 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  if(hadStoredState&&loopIsCustomized(local))return{loop:local,conflict:true,canSaveBase:false};
 	  return{loop:remote,conflict:false,canSaveBase:true}
 	 }
-	 function readSyncBase(){try{return JSON.parse(lastPushed||"{}")||{}}catch(e){return{}}}
+	 function chooseLoop(choice,remoteRaw){
+  const remote=cleanLoop(remoteRaw);if(!loopIsCustomized(remote))return; // nothing on the cloud worth keeping
+  const useCloud=confirm("Loop ในเครื่องนี้ไม่ตรงกับบนคลาวด์\n\nตกลง = ใช้ของบนคลาวด์ (แนะนำ)\nยกเลิก = ใช้ของเครื่องนี้แทน");
+  if(useCloud){try{localStorage.setItem("bc_loop_backup_v1",JSON.stringify(st.loop))}catch(e){}choice.loop=remote;choice.canSaveBase=true;try{localStorage.removeItem(SAMPLE_DIRTY_KEY)}catch(e){}}
+  else activeLoopSamples().forEach(x=>sampleChanged(x.id));
+ }
+ function readSyncBase(){try{return JSON.parse(lastPushed||"{}")||{}}catch(e){return{}}}
 	 function cloudBaseline(remote,local=localSyncSnapshot()){
 	  const baseline=clone(local);
 	  for(const [perm,fields] of Object.entries(SYNC_FIELD_PERMISSIONS))if(hasPerm(perm))for(const key of fields){if(Object.hasOwn(remote||{},key))baseline[key]=clone(remote[key]);else delete baseline[key]}
@@ -5329,9 +5379,22 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   await authFetch("assets/"+encodeURIComponent(sample.id)+"/complete",{method:"POST",body:"{}"});
  }
  async function downloadLoopAsset(remote,sample){const chunkBytes=256*1024,out=new Uint8Array(remote.size);for(let i=0;i<remote.chunks;i++){const {res}=await authFetch("assets/"+encodeURIComponent(remote.id)+"/"+i);const part=new Uint8Array(await res.arrayBuffer());out.set(part,i*chunkBytes)}if(out.byteLength!==remote.size||await sha256Hex(out)!==remote.sha256)throw new Error("ตรวจความถูกต้อง sample "+remote.name+" ไม่ผ่าน");await idb.put(sample.key,out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength));st.loop.lanes[sample.id].sampleName=remote.name;delete loop.sampleBuffers[sample.id];save()}
+ const SAMPLE_DIRTY_KEY="bc_sample_dirty_v1",SAMPLE_REMOVED_KEY="bc_sample_removed_v1";
+ const sampleMarks=key=>{try{return new Set(JSON.parse(localStorage.getItem(key)||"[]"))}catch(e){return new Set()}};
+ const setSampleMark=(key,id,on)=>{const set=sampleMarks(key);on?set.add(id):set.delete(id);try{localStorage.setItem(key,JSON.stringify([...set]))}catch(e){}};
+ // changed: a new file was put on this device and must go up. removed: the user took the file away.
+ const sampleChanged=id=>{setSampleMark(SAMPLE_DIRTY_KEY,id,true);setSampleMark(SAMPLE_REMOVED_KEY,id,false)};
+ const sampleRemoved=id=>{setSampleMark(SAMPLE_REMOVED_KEY,id,true);setSampleMark(SAMPLE_DIRTY_KEY,id,false)};
  async function syncLoopAssets(remoteAssets=[]){if(!hasPerm("loop"))return;const samples=activeLoopSamples(),byId=new Map(remoteAssets.map(a=>[a.id,a]));
-  for(const sample of samples){const remote=byId.get(sample.id),local=await idb.get(sample.key).catch(()=>null);if(remote&&remote.complete!==false){if(!local||await sha256Hex(local)!==remote.sha256||st.loop.lanes[sample.id].sampleName!==remote.name)await downloadLoopAsset(remote,sample);byId.delete(sample.id)}else if(local){await uploadLoopAsset(sample,local,remote);byId.delete(sample.id)}}
-  const active=new Set(samples.map(x=>x.id));for(const asset of byId.values())if(!active.has(asset.id))await authFetch("assets/"+encodeURIComponent(asset.id),{method:"DELETE"});refreshPresetSampleSize();
+  const dirty=sampleMarks(SAMPLE_DIRTY_KEY),removed=sampleMarks(SAMPLE_REMOVED_KEY);
+  for(const sample of samples){
+   const remote=byId.get(sample.id),local=await idb.get(sample.key).catch(()=>null),ready=remote&&remote.complete!==false;
+   if(local&&(dirty.has(sample.id)||!ready)){await uploadLoopAsset(sample,local,remote);setSampleMark(SAMPLE_DIRTY_KEY,sample.id,false)}
+   else if(ready&&(!local||await sha256Hex(local)!==remote.sha256||st.loop.lanes[sample.id].sampleName!==remote.name))await downloadLoopAsset(remote,sample);
+  }
+  const active=new Set(samples.map(x=>x.id));
+  for(const id of removed){if(!active.has(id)&&byId.has(id))await authFetch("assets/"+encodeURIComponent(id),{method:"DELETE"});setSampleMark(SAMPLE_REMOVED_KEY,id,false)}
+  refreshPresetSampleSize();
  }
 	 async function pushCloudState(retries=1){
 	  if(!hasStatePerm()||authOffline)return;
@@ -5342,7 +5405,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 async function fetchCloudState({initial=false}={}){
 	  if(!hasStatePerm()){lastPushed=JSON.stringify(localSyncSnapshot());return{assets:[]}}
 	  const {body}=await authFetch("state?since="+(initial?-1:cloudRevision)),changed=body.revision!==cloudRevision;cloudRevision=body.revision||0;
-	  if(initial){if(body.state){const loopChoice=hasPerm("loop")?resolveInitialLoop(st.loop,body.state.loop):null;mergeCloudState(body.state);if(loopChoice){st.loop=loopChoice.loop;save();renderLoopUI();if(loopChoice.canSaveBase)saveLoopSyncBase(authProfile?.id,loopChoice.loop)}lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()));if(loopChoice?.conflict)notifySyncConflicts(["loop"])}else{lastPushed="";await pushCloudState()}}
+	  if(initial){if(body.state){const loopChoice=hasPerm("loop")?resolveInitialLoop(st.loop,body.state.loop):null;if(loopChoice?.conflict&&body.state.loop)chooseLoop(loopChoice,body.state.loop);mergeCloudState(body.state);if(loopChoice){st.loop=loopChoice.loop;save();renderLoopUI();if(loopChoice.canSaveBase)saveLoopSyncBase(authProfile?.id,loopChoice.loop)}lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()));}else{await applyStarterIfNew();lastPushed="";await pushCloudState()}}
 	  else if(changed&&body.state){const local=localSyncSnapshot();if(JSON.stringify(local)===lastPushed){const merged=mergeConcurrentState(readSyncBase(),local,body.state);mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(body.state,localSyncSnapshot()))}else{const merged=mergeConcurrentState(readSyncBase(),local,body.state);mergeCloudState(merged.state,{deleted:merged.deleted});lastPushed=JSON.stringify(cloudBaseline(body.state,local));notifySyncConflicts(merged.conflicts)}}
 	  if(!initial&&changed&&body.state&&hasPerm("loop")&&body.state.loop&&sameSyncValue(st.loop,cleanLoop(body.state.loop)))saveLoopSyncBase(authProfile?.id,st.loop);
 	  return{assets:body.assets||[]}
@@ -5350,12 +5413,12 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	 async function authSyncCycle(initial=false){
 	  if(syncBusy)return;if(!navigator.onLine){restoreOfflineProfile();return}syncBusy=true;
 	  try{const {body}=await authFetch("profile");if(!authProfile||body.profile.id!==authProfile.id){unlockApp(body.profile)}else{authProfile=body.profile;authOffline=false;localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(authProfile));paintPermissions()}let assets=[];if(hasStatePerm())assets=(await fetchCloudState({initial})).assets;else if(hasPerm("loop")){const r=await authFetch("assets");assets=r.body.assets||[]}if(hasPerm("loop"))await syncLoopAssets(assets);if(hasStatePerm())await pushCloudState();authOffline=false;$("keyAccountName").textContent=authProfile?(authProfile.owner?"เจ้าของ":"คีย์: "+(authProfile.name||"ผู้ใช้")):""}
-	  catch(e){if(e.status===401)showKeyGate("เซสชันนี้ถูกย้ายหรือยกเลิก · กรุณากรอกคีย์ใหม่");else if(!navigator.onLine||e instanceof TypeError)restoreOfflineProfile();else toast(e.message||"ซิงก์ไม่สำเร็จ")}
+	  catch(e){if(e.status===401)sessionLost();else if(!navigator.onLine||e instanceof TypeError)restoreOfflineProfile();else toast(e.message||"ซิงก์ไม่สำเร็จ")}
 	  finally{syncBusy=false}
 	 }
  $("keyGateForm").addEventListener("submit",async e=>{e.preventDefault();const key=$("keyGateInput").value.trim();if(!key){$("keyGate").classList.add("has-error");return}authSetBusy(true);try{const {body}=await authFetch("login",{method:"POST",body:JSON.stringify({key,deviceId,deviceLabel:navigator.userAgent.includes("iPhone")?"iPhone":"อุปกรณ์ที่ลงชื่อเข้าใช้"})});cloudRevision=0;lastPushed="";unlockApp(body.profile);await authSyncCycle(true);renderLoopUI();toast("เข้าสู่ระบบแล้ว · ข้อมูล Data ยังคงอยู่ในเครื่องนี้")}catch(err){if(err.status===401)showKeyGate(err.message||"คีย์ไม่ถูกต้องหรือถูกยกเลิก");else toast(err.message||"เข้าสู่ระบบไม่ได้ · ตรวจอินเทอร์เน็ต")}finally{authSetBusy(false)}});
  $("keyLogout").onclick=async()=>{try{await authFetch("logout",{method:"POST",body:"{}"})}catch(_){}showKeyGate()};
- function keyExpiryLocal(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16):""}
+ function keyExpiryLocal(value){if(!value)return"";const date=new Date(value);return Number.isFinite(date.getTime())?new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16):""}
  let keyPresenceTimer=0,keyPresenceBusy=false;
  function keyPresenceLabel(online,lastSeenAt){
   if(online)return{label:"ออนไลน์ตอนนี้",title:"ออนไลน์อยู่ในขณะนี้"};
@@ -5364,46 +5427,63 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   if(seconds<60)ago="ไม่ถึง 1 นาที";else if(seconds<3600)ago=Math.floor(seconds/60)+" นาที";else if(seconds<86400)ago=Math.floor(seconds/3600)+" ชั่วโมง";else if(seconds<86400*30)ago=Math.floor(seconds/86400)+" วัน";else if(seconds<86400*365)ago=Math.floor(seconds/(86400*30))+" เดือน";else ago=Math.floor(seconds/(86400*365))+" ปี";
   return{label:"ออนไลน์ล่าสุด "+ago+"ที่แล้ว",title:new Date(time).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})};
  }
+ const formatOnlineTime=ms=>{const m=Math.floor(Math.max(0,Number(ms)||0)/60000),h=Math.floor(m/60);return h?h+" ชม. "+(m%60)+" นาที":m+" นาที"};
+ function paintKeySummary(){const rows=[...$("keyList").querySelectorAll(".key-row")];$("keySummary").textContent=rows.length?rows.length+" คีย์ · ออนไลน์ตอนนี้ "+rows.filter(r=>r.querySelector(".key-online-dot.online")).length:""}
+ function filterKeyRows(){const q=$("keySearch").value.trim().toLowerCase();$("keyList").querySelectorAll(".key-row").forEach(r=>r.hidden=!!q&&!r.dataset.name.includes(q))}
  function updateKeyPresenceText(row,online,lastSeenAt){const status=row.querySelector(".key-row-presence");if(!status)return;const item=keyPresenceLabel(online,lastSeenAt);status.textContent=item.label;status.title=item.title;status.classList.toggle("online",online);status.dataset.lastSeenAt=lastSeenAt||"";status.dataset.online=online?"1":"0"}
  async function refreshKeyPresence(){
   if(keyPresenceBusy||!authProfile?.owner||!navigator.onLine||!$("keyManagerModal").classList.contains("show"))return;keyPresenceBusy=true;
-  try{const {body}=await authFetch("keys/presence"),byId=new Map(body.keys.map(item=>[item.id,item]));$("keyList").querySelectorAll(".key-online-dot").forEach(dot=>{if(!byId.has(dot.dataset.keyId))return;const info=byId.get(dot.dataset.keyId),online=!!info.online;dot.classList.toggle("online",online);dot.classList.toggle("offline",!online);dot.setAttribute("aria-label",online?"ออนไลน์":"ออฟไลน์");updateKeyPresenceText(dot.closest(".key-row"),online,info.lastSeenAt)})}catch(_){}finally{keyPresenceBusy=false}
+  try{const {body}=await authFetch("keys/presence"),byId=new Map(body.keys.map(item=>[item.id,item]));$("keyList").querySelectorAll(".key-online-dot").forEach(dot=>{if(!byId.has(dot.dataset.keyId))return;const info=byId.get(dot.dataset.keyId),online=!!info.online;dot.classList.toggle("online",online);dot.classList.toggle("offline",!online);dot.setAttribute("aria-label",online?"ออนไลน์":"ออฟไลน์");updateKeyPresenceText(dot.closest(".key-row"),online,info.lastSeenAt);dot.closest(".key-row").querySelector(".key-row-total b").textContent=formatOnlineTime(info.onlineMs)});paintKeySummary()}catch(_){}finally{keyPresenceBusy=false}
  }
  function startKeyPresencePolling(){clearInterval(keyPresenceTimer);keyPresenceTimer=setInterval(()=>{if(!$("keyManagerModal").classList.contains("show")){clearInterval(keyPresenceTimer);keyPresenceTimer=0;return}refreshKeyPresence()},SYNC_INTERVAL)}
  new MutationObserver(()=>{if(!$("keyManagerModal").classList.contains("show")&&keyPresenceTimer){clearInterval(keyPresenceTimer);keyPresenceTimer=0}}).observe($("keyManagerModal"),{attributes:true,attributeFilter:["class"]});
+ const openKeyRows=new Set();
+ function buildKeyRow(info){
+  const row=el("section","key-row"),top=el("div","key-row-top"),head=el("button","key-row-head"),dot=el("span","key-online-dot "+(info.online?"online":"offline")),nameLine=el("span","key-row-name"),meta=el("span","key-row-meta"),presence=el("span","key-row-presence"),total=el("span","key-row-total"),body=el("div","key-row-body");
+  head.type="button";row.dataset.name=String(info.name||"").toLowerCase();dot.dataset.keyId=info.id;dot.setAttribute("role","img");dot.setAttribute("aria-label",info.online?"ออนไลน์":"ออฟไลน์");
+  nameLine.append(el("span","",info.name));if(info.owner)nameLine.append(el("small","","เจ้าของ"));
+  meta.append(presence);
+  if(info.expiresAt){const at=Date.parse(info.expiresAt),gone=at<=Date.now();meta.append(el("span",gone?"warn":"",(gone?"หมดอายุแล้ว ":"หมดอายุ ")+new Date(at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})))}
+  total.append(el("b","",formatOnlineTime(info.onlineMs)),el("small","","ออนไลน์สะสม"));
+  head.append(dot,nameLine,total,meta);top.append(head);
+  if(info.key&&!info.owner){const quick=el("button","key-copy","คัดลอกคีย์");quick.type="button";quick.onclick=()=>copy(info.key);top.append(quick)}
+  const setOpen=open=>{body.hidden=!open;row.classList.toggle("open",open);head.setAttribute("aria-expanded",String(open));open?openKeyRows.add(info.id):openKeyRows.delete(info.id)};
+  head.onclick=()=>setOpen(body.hidden);
+  if(info.owner){body.append(el("p","hint","คีย์เจ้าของใช้ได้ทุกเมนู · เปลี่ยนคีย์ได้ที่การตั้งค่าเซิร์ฟเวอร์ใน Netlify"))}else{
+   const fields=el("div","key-row-fields"),nameLabel=el("label","","ชื่อ"),name=el("input"),expiryLabel=el("label","","วันหมดอายุ (เว้นว่าง = ไม่หมดอายุ)"),expiry=el("input");
+   name.type="text";name.maxLength=60;name.value=info.name;expiry.type="datetime-local";expiry.value=keyExpiryLocal(info.expiresAt);nameLabel.append(name);expiryLabel.append(expiry);fields.append(nameLabel,expiryLabel);
+   const rights=el("div","key-row-rights");
+   for(const [perm,label] of Object.entries(PERM_LABELS)){const l=el("label"),cb=el("input");cb.type="checkbox";cb.checked=info.permissions?.[perm]===true;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));rights.append(l)}
+   const secretRow=el("div","key-secret-row");
+   if(info.key){
+    const secret=el("code","","••••••••"),reveal=el("button","","แสดงคีย์");let shown=false;reveal.type="button";reveal.onclick=()=>{shown=!shown;secret.textContent=shown?info.key:"••••••••";reveal.textContent=shown?"ซ่อนคีย์":"แสดงคีย์"};secretRow.append(secret,reveal);
+   }else{
+    secretRow.append(el("small","","ดูคีย์เดิมไม่ได้แล้ว · ออกคีย์ใหม่ถ้าต้องการส่งให้ผู้ใช้อีกครั้ง"));
+    const rotate=el("button","","ออกคีย์ใหม่");rotate.type="button";rotate.onclick=async()=>{if(!confirm("คีย์เดิมจะใช้เข้าสู่ระบบไม่ได้ และอุปกรณ์ที่ใช้อยู่ต้องกรอกคีย์ใหม่ ยืนยันหรือไม่?"))return;try{const {body:rotated}=await authFetch("keys/"+encodeURIComponent(info.id)+"/rotate",{method:"POST"});$("keyCreatedValue").textContent=rotated.key;$("keyCreated").hidden=false;await renderKeyManager({keepCreated:true});toast("ออกคีย์ใหม่แล้ว · คัดลอกคีย์ใหม่ให้ผู้ใช้")}catch(err){toast(err.message)}};secretRow.append(rotate);
+   }
+   const actions=el("div","key-row-actions"),saveBtn=el("button","save","บันทึก"),delBtn=el("button","danger","ลบคีย์");saveBtn.type=delBtn.type="button";
+   saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const expiresAt=expiry.value?new Date(expiry.value).toISOString():null;await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions,expiresAt})});toast("บันทึกแล้ว");renderKeyManager()}catch(err){toast(err.message)}};
+   delBtn.onclick=async()=>{if(!confirm("ลบคีย์ “"+info.name+"” และข้อมูล cloud ของคีย์นี้ใช่ไหม?"))return;try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"DELETE"});openKeyRows.delete(info.id);toast("ลบคีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};
+   actions.append(saveBtn,delBtn);body.append(fields,rights,secretRow,actions);
+  }
+  row.append(top,body);setOpen(openKeyRows.has(info.id));updateKeyPresenceText(row,!!info.online,info.lastSeenAt);return row;
+ }
  async function renderKeyManager({keepCreated=false}={}){
   if(!authProfile?.owner)return;
-  const box=$("keyList");box.innerHTML="กำลังโหลด…";if(!keepCreated)$("keyCreated").hidden=true;
+  const box=$("keyList");if(!box.querySelector(".key-row"))box.textContent="กำลังโหลด…";if(!keepCreated)$("keyCreated").hidden=true;
   try{
-   const {body}=await authFetch("keys");box.innerHTML="";
-   for(const info of body.keys){
-    const row=el("section","key-row"),head=el("div","key-row-head"),name=el("input"),dot=el("span","key-online-dot"+(info.online?" online":" offline")),presence=el("div","key-row-presence");name.type="text";name.maxLength=60;name.value=info.name;name.setAttribute("aria-label","ชื่อคีย์");dot.dataset.keyId=info.id;dot.setAttribute("role","img");dot.setAttribute("aria-label",info.online?"ออนไลน์":"ออฟไลน์");
-    head.append(name,dot);if(info.owner)head.append(el("small","","OWNER"));
-    const rights=el("div","key-row-rights");
-    for(const [perm,label] of Object.entries(PERM_LABELS)){const l=el("label"),cb=el("input");cb.type="checkbox";cb.checked=info.owner||info.permissions?.[perm]===true;cb.disabled=info.owner;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));rights.append(l)}
-    let expiry=null,expiryLabel=null,secretRow=null;
-    if(!info.owner){
-     expiryLabel=el("label","key-row-expiry");const expiryText=el("span","","วันหมดอายุ · เว้นว่างเพื่อไม่หมดอายุ");expiry=el("input");expiry.type="datetime-local";expiry.value=keyExpiryLocal(info.expiresAt);expiry.setAttribute("aria-label","วันและเวลาหมดอายุของคีย์");expiryLabel.append(expiryText,expiry);
-     secretRow=el("div","key-secret-row");
-     if(info.key){
-      const secret=el("code","", "••••••••"),reveal=el("button","","แสดง"),copyBtn=el("button","","คัดลอก");let shown=false;
-      reveal.type=copyBtn.type="button";reveal.onclick=()=>{shown=!shown;secret.textContent=shown?info.key:"••••••••";reveal.textContent=shown?"ซ่อน":"แสดง"};copyBtn.onclick=()=>copy(info.key);secretRow.append(secret,reveal,copyBtn);
-     }else{
-      secretRow.append(el("small","key-legacy-note","คีย์เดิมกู้คืนไม่ได้จากข้อมูลที่มี"));
-      const rotate=el("button","","ออกคีย์ใหม่");rotate.type="button";rotate.onclick=async()=>{if(!confirm("คีย์เดิมนี้กู้คืนไม่ได้ การออกคีย์ใหม่จะทำให้คีย์เดิมใช้เข้าสู่ระบบไม่ได้ และอุปกรณ์ที่ใช้อยู่ต้องกรอกคีย์ใหม่ ยืนยันหรือไม่?"))return;try{const {body:rotated}=await authFetch("keys/"+encodeURIComponent(info.id)+"/rotate",{method:"POST"});$("keyCreatedValue").textContent=rotated.key;$("keyCreated").hidden=false;await renderKeyManager({keepCreated:true});toast("ออกคีย์ใหม่แล้ว · คัดลอกคีย์ใหม่ให้ผู้ใช้") }catch(err){toast(err.message)}};secretRow.append(rotate);
-     }
-    }
-    const actions=el("div","key-row-actions"),saveBtn=el("button","","บันทึก"),delBtn=el("button","danger","ลบ");saveBtn.type=delBtn.type="button";saveBtn.disabled=info.owner;
-    saveBtn.onclick=async()=>{const permissions={};rights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const expiresAt=expiry?.value?new Date(expiry.value).toISOString():null;await authFetch("keys/"+encodeURIComponent(info.id),{method:"PATCH",body:JSON.stringify({name:name.value,permissions,expiresAt})});toast("บันทึกคีย์และวันหมดอายุแล้ว");renderKeyManager()}catch(err){toast(err.message)}};
-    delBtn.disabled=info.owner;delBtn.onclick=async()=>{if(!confirm("ลบคีย์ “"+info.name+"” และข้อมูล cloud ของคีย์นี้ใช่ไหม?"))return;try{await authFetch("keys/"+encodeURIComponent(info.id),{method:"DELETE"});toast("ลบคีย์แล้ว");renderKeyManager()}catch(err){toast(err.message)}};
-    actions.append(saveBtn,delBtn);row.append(head,actions,presence,rights);updateKeyPresenceText(row,!!info.online,info.lastSeenAt);if(expiryLabel)row.append(expiryLabel);if(secretRow)row.append(secretRow);box.append(row);
-   }
+   const {body}=await authFetch("keys");box.textContent="";
+   body.keys.forEach(info=>box.append(buildKeyRow(info)));
    if(!body.keys.length)box.append(el("p","hint","ยังไม่มีคีย์ผู้ใช้"));
+   paintKeySummary();filterKeyRows();
   }catch(err){box.textContent=err.message}
  }
+ function showKeyForm(open){$("keyCreateForm").hidden=!open;$("keyNewBtn").setAttribute("aria-expanded",String(open));$("keyNewBtn").textContent=open?"ปิดฟอร์ม":"＋ สร้างคีย์"}
+ $("keyNewBtn").onclick=()=>{const open=$("keyCreateForm").hidden;showKeyForm(open);if(open)$("keyCreateName").focus()};
+ $("keySearch").addEventListener("input",filterKeyRows);
  const keyCreateRights=$("keyCreateRights");Object.entries(PERM_LABELS).forEach(([perm,label])=>{const l=el("label","key-right"),cb=el("input");cb.type="checkbox";cb.checked=true;cb.dataset.permission=perm;l.append(cb,document.createTextNode(label));keyCreateRights.append(l)});
- $("keyCreateForm").addEventListener("submit",async e=>{e.preventDefault();if(!authProfile?.owner)return;const name=$("keyCreateName").value.trim(),custom=$("keyCreateValue").value.trim(),permissions={};keyCreateRights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const duration=$("keyCreateExpiry").value;let expiresAt=null;if(duration==="custom"){const at=Date.parse($("keyCreateExpiryCustom").value);if(!Number.isFinite(at)||at<=Date.now())throw new Error("กำหนดวันหมดอายุในอนาคต");expiresAt=new Date(at).toISOString()}else if(duration!=="never")expiresAt=new Date(Date.now()+Number(duration)).toISOString();const {body}=await authFetch("keys",{method:"POST",body:JSON.stringify({name,key:custom||undefined,permissions,expiresAt})});$("keyCreatedValue").textContent=body.key;$("keyCreated").hidden=false;$("keyCreateName").value="";$("keyCreateValue").value="";$("keyCreateExpiry").value="never";$("keyCreateExpiryCustomWrap").hidden=true;$("keyCreateExpiryCustom").value="";toast("สร้างคีย์แล้ว · ดูหรือคัดลอกได้จากรายการ");renderKeyManager({keepCreated:true})}catch(err){toast(err.message)}});
- $("keyCopyCreated").onclick=()=>copy($("keyCreatedValue").textContent);$("keyManageBtn").onclick=()=>{closeM("menu");renderKeyManager();openM("keyManagerModal");startKeyPresencePolling()};
+ $("keyCreateForm").addEventListener("submit",async e=>{e.preventDefault();if(!authProfile?.owner)return;const name=$("keyCreateName").value.trim(),custom=$("keyCreateValue").value.trim(),permissions={};keyCreateRights.querySelectorAll("input").forEach(cb=>permissions[cb.dataset.permission]=cb.checked);try{const duration=$("keyCreateExpiry").value;let expiresAt=null;if(duration==="custom"){const at=Date.parse($("keyCreateExpiryCustom").value);if(!Number.isFinite(at)||at<=Date.now())throw new Error("กำหนดวันหมดอายุในอนาคต");expiresAt=new Date(at).toISOString()}else if(duration!=="never")expiresAt=new Date(Date.now()+Number(duration)).toISOString();const {body}=await authFetch("keys",{method:"POST",body:JSON.stringify({name,key:custom||undefined,permissions,expiresAt})});$("keyCreatedValue").textContent=body.key;$("keyCreated").hidden=false;$("keyCreateName").value="";$("keyCreateValue").value="";$("keyCreateExpiry").value="never";$("keyCreateExpiryCustomWrap").hidden=true;$("keyCreateExpiryCustom").value="";showKeyForm(false);toast("สร้างคีย์แล้ว");renderKeyManager({keepCreated:true})}catch(err){toast(err.message)}});
+ $("keyCopyCreated").onclick=()=>copy($("keyCreatedValue").textContent);$("keyManageBtn").onclick=()=>{closeM("menu");showKeyForm(false);$("keySearch").value="";renderKeyManager();openM("keyManagerModal");startKeyPresencePolling()};
  $("keyCreateExpiry").onchange=()=>{$("keyCreateExpiryCustomWrap").hidden=$("keyCreateExpiry").value!=="custom"};
  document.addEventListener("click",e=>{const target=e.target.closest("#presetBtn,#menuBtn,[data-m='met'],[data-m='loop'],[data-m='data']");if(!target)return;const p=target.id==="presetBtn"?"presets":target.id==="menuBtn"?"settings":target.dataset.m==="met"?"metronome":target.dataset.m;if(!hasPerm(p)){e.preventDefault();e.stopImmediatePropagation();toast("คีย์นี้ยังไม่ได้รับสิทธิ์ "+(PERM_LABELS[p]||p));return}},{capture:true});
  $("keyGate").hidden=false;authSyncCycle(true);syncTimer=setInterval(()=>authSyncCycle(false),SYNC_INTERVAL);window.addEventListener("online",()=>authSyncCycle(false));
