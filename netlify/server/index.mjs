@@ -8,8 +8,12 @@ const sessionStore = getStore({ name: "banana-cue-sessions", consistency: "stron
 const accountStore = getStore({ name: "banana-cue-accounts", consistency: "strong" });
 const accountAssetStore = getStore({ name: "banana-cue-account-assets", consistency: "strong" });
 const limitStore = getStore({ name: "preset-share-limits", consistency: "strong" });
+const configStore = getStore({ name: "banana-cue-config", consistency: "strong" });
 const SHARE_LIMIT = 10;
 const SHARE_WINDOW_MS = 60 * 60 * 1000;
+const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
+// Heartbeats arrive every 20 s (about 1/min from a background tab). Longer gaps mean the app was closed.
+const ONLINE_GAP_MS = 90 * 1000;
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const COLORS = new Set(["amber", "red", "green", "blue", "violet"]);
 const SIGS = new Set(["2/4", "3/4", "4/4", "5/4", "6/8", "7/8", "12/8"]);
@@ -80,10 +84,15 @@ const keyOnline = record => {
   const last = Date.parse(record.lastSeenAt || ""), expiry = record.expiresAt ? Date.parse(record.expiresAt) : Infinity;
   return !!record.activeSessionHash && Number.isFinite(last) && last <= Date.now() + 10000 && Date.now() - last < 70000 && expiry > Date.now();
 };
+const addOnlineTime = (record, now) => {
+  const gap = now - Date.parse(record.lastSeenAt || "");
+  if (gap > 0 && gap <= ONLINE_GAP_MS) record.onlineMs = (record.onlineMs || 0) + gap;
+  record.lastSeenAt = new Date(now).toISOString();
+};
 const publicKeyInfo = record => ({ id: record.id, name: record.name, owner: !!record.owner,
   permissions: record.owner ? { ...ALL_PERMISSIONS } : cleanPermissions(record.permissions),
   active: !!record.activeSessionHash, online: keyOnline(record), expiresAt: record.expiresAt || null,
-  device: record.activeDeviceLabel || "", createdAt: record.createdAt });
+  device: record.activeDeviceLabel || "", createdAt: record.createdAt, onlineMs: record.onlineMs || 0 });
 const assetPrefix = accountId => `asset:${accountId}:`;
 const sessionCookie = (token, req, clear = false) => {
   const secure = new URL(req.url).protocol === "https:" ? "; Secure" : "";
@@ -151,7 +160,7 @@ async function ensureOwnerSeed() {
   const oldHash = meta?.keyHash;
   const old = oldHash ? await keyStore.get(keyBlob(oldHash), { type: "json" }) : null;
   const owner = { id: "owner", accountId: old?.accountId || "owner", keyHash: hash, name: "เจ้าของ",
-    owner: true, permissions: { ...ALL_PERMISSIONS }, createdAt: old?.createdAt || new Date().toISOString(),
+    owner: true, permissions: { ...ALL_PERMISSIONS }, createdAt: old?.createdAt || new Date().toISOString(), onlineMs: old?.onlineMs || 0,
     activeSessionHash: null, activeDeviceId: "", activeDeviceLabel: "" };
   await keyStore.setJSON(keyBlob(hash), owner);
   await keyStore.setJSON("meta:owner", { keyHash: hash });
@@ -179,11 +188,16 @@ async function handleAuth(req, parts) {
     const rawKey = str(parsed.value?.key, 160), deviceId = str(parsed.value?.deviceId, 80), deviceLabel = str(parsed.value?.deviceLabel, 60);
     if (!rawKey || !/^[a-z0-9_-]{12,80}$/i.test(deviceId)) return json({ error: "คีย์ไม่ถูกต้อง" }, 400);
     await ensureOwnerSeed();
-    const keyHash = await hashText(rawKey);
-    const record = await keyStore.get(keyBlob(keyHash), { type: "json" });
+    // Generated keys are upper case and custom keys are often typed lower case, so forgive the caps lock.
+    let keyHash = "", record = null;
+    for (const candidate of new Set([rawKey, rawKey.toUpperCase(), rawKey.toLowerCase()])) {
+      keyHash = await hashText(candidate);
+      record = await keyStore.get(keyBlob(keyHash), { type: "json" });
+      if (record) break;
+    }
     if (!record || record.revokedAt) return json({ error: "คีย์ไม่ถูกต้อง" }, 401);
     if (record.expiresAt && (!Number.isFinite(Date.parse(record.expiresAt)) || Date.parse(record.expiresAt) <= Date.now())) return json({ error: "คีย์นี้หมดอายุแล้ว" }, 401);
-    const token = randomToken(32), tokenHash = await hashText(token), expiresAt = Date.now() + 30 * 24 * 60 * 60 * 1000;
+    const token = randomToken(32), tokenHash = await hashText(token), expiresAt = Date.now() + SESSION_MS;
     record.activeSessionHash = tokenHash; record.activeDeviceId = deviceId;
     record.activeDeviceLabel = deviceLabel.slice(0, 60) || "อุปกรณ์ที่ลงชื่อเข้าใช้";
     record.lastLoginAt = new Date().toISOString(); record.lastSeenAt = record.lastLoginAt;
@@ -196,6 +210,7 @@ async function handleAuth(req, parts) {
   if (route[0] === "logout" && route.length === 1 && method === "POST") {
     const ctx = await sessionContext(req);
     if (ctx) {
+      addOnlineTime(ctx.record, Date.now());
       ctx.record.activeSessionHash = null; ctx.record.activeDeviceId = ""; ctx.record.activeDeviceLabel = "";
       await keyStore.setJSON(keyBlob(ctx.record.keyHash), ctx.record);
       await sessionStore.delete(`session:${ctx.tokenHash}`);
@@ -208,16 +223,28 @@ async function handleAuth(req, parts) {
   const accountId = ctx.record.accountId;
 
   if (route[0] === "profile" && route.length === 1 && method === "GET") {
-    ctx.record.lastSeenAt = new Date().toISOString();
-    await keyStore.setJSON(keyBlob(ctx.record.keyHash), ctx.record);
-    return json({ profile: publicKeyInfo(ctx.record) });
+    // Conditional write: a heartbeat must not undo an edit or deletion the owner made at the same moment.
+    let record = ctx.record;
+    const latest = await keyStore.getWithMetadata(keyBlob(record.keyHash), { type: "json" });
+    if (latest?.data?.activeSessionHash === ctx.tokenHash) {
+      record = latest.data;
+      addOnlineTime(record, Date.now());
+      await keyStore.setJSON(keyBlob(record.keyHash), record, { onlyIfMatch: latest.etag });
+    }
+    // Using the app keeps the device signed in: push the 30-day window forward about once a day.
+    let headers = {};
+    if (ctx.session.expiresAt - Date.now() < SESSION_MS - 24 * 60 * 60 * 1000) {
+      await sessionStore.setJSON(`session:${ctx.tokenHash}`, { ...ctx.session, expiresAt: Date.now() + SESSION_MS });
+      headers = { "set-cookie": sessionCookie(cookieValue(req, "bc_session"), req) };
+    }
+    return json({ profile: publicKeyInfo(record) }, 200, headers);
   }
 
   if (route[0] === "keys" && route.length === 2 && route[1] === "presence" && method === "GET") {
     if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
     const listing = await keyStore.list({ prefix: "key:" });
     const rows = await Promise.all(listing.blobs.map(x => keyStore.get(x.key, { type: "json" })));
-    return json({ keys: rows.filter(x => x && !x.revokedAt).map(record => ({ id: record.id, online: keyOnline(record), lastSeenAt: record.lastSeenAt || null })) });
+    return json({ keys: rows.filter(x => x && !x.revokedAt).map(record => ({ id: record.id, online: keyOnline(record), lastSeenAt: record.lastSeenAt || null, onlineMs: record.onlineMs || 0 })) });
   }
 
   if (route[0] === "keys" && route.length === 1 && method === "GET") {
@@ -306,6 +333,23 @@ async function handleAuth(req, parts) {
     const chunks = await accountAssetStore.list({ prefix: `${record.accountId}:` });
     for (const blob of chunks.blobs) await accountAssetStore.delete(blob.key);
     return json({ ok: true });
+  }
+
+  // The owner's starter set: an ordinary shared preset that new keys receive on first sign-in.
+  if (route[0] === "starter" && route.length === 1) {
+    if (method === "GET") return json({ starter: await configStore.get("starter", { type: "json" }) || null });
+    if (!ctx.record.owner) return json({ error: "ไม่มีสิทธิ์" }, 403);
+    if (method === "DELETE") { await configStore.delete("starter"); return json({ starter: null }); }
+    if (method === "PUT") {
+      const parsed = await readJson(req, 1024); if (parsed.error) return parsed.error;
+      const code = str(parsed.value?.code, 12).toUpperCase();
+      const preset = /^[A-Z0-9]{4,12}$/.test(code) ? await store.get(code, { type: "json" }) : null;
+      if (!preset || !preset.uploadComplete) return json({ error: "ไม่พบชุดที่อัปโหลดครบ" }, 404);
+      const starter = { code, name: preset.name, updatedAt: new Date().toISOString() };
+      await configStore.setJSON("starter", starter);
+      return json({ starter });
+    }
+    return json({ error: "Method not allowed" }, 405, { allow: "GET, PUT, DELETE" });
   }
 
   if (route[0] === "state" && route.length === 1 && method === "GET") {

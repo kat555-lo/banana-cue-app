@@ -49,3 +49,11 @@ npx netlify dev --port 8889
 ```
 
 Open `http://localhost:8889` in a browser. The Netlify Server preset API needs the Netlify development environment and Blobs support.
+
+## Accounts, samples and the starter set
+
+- A session is renewed while the app is in use. A 401 during playback must never stop the sound (`sessionLost`).
+- `record.onlineMs` adds up the time between profile heartbeats that are at most 90 s apart. It is shown in the key manager.
+- A cloud Loop sample is deleted only after the user removed it on a device (`bc_sample_removed_v1`), never because a device lacks it.
+- The starter set is a normal shared preset whose code is stored in the `banana-cue-config` blob store (`/api/auth/starter`, owner-only writes). A new key receives it on its first sign-in.
+- Login tries the key as typed, then upper case, then lower case.
