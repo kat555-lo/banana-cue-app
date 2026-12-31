@@ -57,3 +57,10 @@ Open `http://localhost:8889` in a browser. The Netlify Server preset API needs t
 - A cloud Loop sample is deleted only after the user removed it on a device (`bc_sample_removed_v1`), never because a device lacks it.
 - The starter set is a normal shared preset whose code is stored in the `banana-cue-config` blob store (`/api/auth/starter`, owner-only writes). A new key receives it on its first sign-in.
 - Login tries the key as typed, then upper case, then lower case.
+
+## Prepared key/speed versions and click side
+
+- A song with a changed key or speed is rendered once and kept as 16-bit WAV in IndexedDB under `ver:<trackId>` (`track.saved` = `id|semi|tempo`). One version per song. Call `dropVersion` when the file or click side changes. `pruneLocalFiles` must keep these keys.
+- A prepared version plays through the WAV stream path (`buf.saved`); leaving it reloads the original first.
+- "⚡ เตรียมคีย์" renders all pending songs one at a time, only on the user's tap.
+- `analyse` picks the click side from how briefly each side is loud within every second that has sound. It runs at import.
