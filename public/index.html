@@ -1972,7 +1972,7 @@ details.bulk[open]{display:grid;gap:10px}
   <div class="head"><button class="gback" id="guideBack" type="button" hidden>‹ หัวข้อ</button><h3 id="guideTitle">วิธีใช้ Banana Cue</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
   <div class="gbody" id="guideBody">
    <div id="guideHome">
-    <div class="seg gtabs" id="guideTabs" aria-label="หมวดวิธีใช้"><button data-g="loop" type="button">Loop</button><button data-g="data" type="button">ดาต้า</button><button data-g="pan" type="button">แพน · ต่อสาย</button><button data-g="met" type="button">เมโทรนอม</button><button data-g="midi" type="button">MIDI Map</button></div>
+    <div class="seg gtabs" id="guideTabs" aria-label="หมวดวิธีใช้"><button data-g="loop" type="button">Loop</button><button data-g="data" type="button">ดาต้า</button><button data-g="pan" type="button">แพน · ต่อสาย</button><button data-g="met" type="button">เมโทรนอม</button><button data-g="midi" type="button">MIDI Map</button><button data-g="app" type="button">คีย์ · พรีเซ็ท</button></div>
     <div class="gtopics" id="guideTopics"></div>
    </div>
 
@@ -2119,6 +2119,7 @@ details.bulk[open]{display:grid;gap:10px}
      <li>ที่ <b>ข้างที่เป็นคลิก</b> เปลี่ยนเป็นอีกข้าง</li>
      <li>กด <kbd>บันทึก</kbd> ทำทีละเพลง และทำระหว่างเล่นได้</li>
     </ol>
+    <p>หรือให้แอปเดาใหม่: ใน <kbd>⚙ ตั้งค่าเพลง</kbd> กด <kbd>ตรวจเพลงนี้ใหม่</kbd> หรือ <kbd>ตรวจใหม่ทุกเพลง</kbd> (ข้างที่เคยเลือกเองจะถูกแทนที่)</p>
     <button class="btn go" data-gact="track" type="button">ตั้งค่าเพลงนี้</button>
     <h4>แบบที่ 2 · เวฟถูก แต่เสียงออกผิดลำโพง</h4>
     <p class="glive" data-glive></p>
@@ -2137,6 +2138,7 @@ details.bulk[open]{display:grid;gap:10px}
      <li>เปิดแท็บ <kbd>🎵 ดาต้า</kbd> แล้วกด <kbd>⊕ เพิ่มดาต้า</kbd></li>
      <li>เลือกไฟล์ เลือกพร้อมกันหลายเพลงได้</li>
      <li>รอจนขึ้น “เพิ่มแล้ว” แอปหาข้างที่เป็นคลิกและ BPM ให้</li>
+     <li>ดูป้ายบนการ์ด เช่น <b>01 · คลิก R</b> ถ้ามี <b>?</b> ต่อท้าย แปลว่าแอปไม่แน่ใจ ให้เช็กก่อนใช้</li>
      <li>ดูเวฟว่าแถวบนเป็นคลิก แล้วกด <kbd>▶</kbd></li>
     </ol>
     <dl class="gdl">
@@ -2148,7 +2150,7 @@ details.bulk[open]{display:grid;gap:10px}
    </article>
 
    <article hidden data-t="data-preload" data-g="data" data-ic="◌" data-title="งบ RAM เสียง" data-sub="ตั้งงบและดูเพลงในแคช">
-    <p>แตะการ์ด <kbd>แคชเสียง</kbd> ด้านบนหน้า Data เพื่อเปิดตั้งค่า</p>
+    <p>แตะปุ่ม <kbd>◌ ในแคช … เพลง</kbd> คอลัมน์ซ้ายของหน้าดาต้า เพื่อเปิดตั้งค่า</p>
     <dl class="gdl"><dt>RAM เครื่อง</dt><dd>เป็นค่าประมาณที่เบราว์เซอร์รายงาน ไม่ใช่ RAM ว่าง iPhone จะแสดงว่าไม่เปิดเผย</dd><dt>งบเสียง</dt><dd>เพลงที่เคยเปิดจะค้างในแคชตามงบ เมื่อเต็มจะเอาเพลงที่ไม่ได้ใช้นานที่สุดออก งบสูงขึ้นเก็บได้มากขึ้น แต่เสี่ยงแอปถูกปิดมากขึ้น</dd><dt>พับแอป</dt><dd>เมื่อสลับไปแอปอื่น จะลดแคชเหลือประมาณ 256 MiB</dd><dt>โหมดปลอดภัย</dt><dd>ถ้าแอปปิดไประหว่างเตรียมเสียง ครั้งถัดไปจะจำกัดงบไว้ 256 MiB เลือกงบใหม่เพื่อยกเลิก</dd></dl>
     <p class="gtip"><b>ไม่โหลดเพลงอื่นเอง</b>แตะการ์ด 1 ครั้งเพื่อโหลดรอเฉพาะเพลงนั้น ใช้ไฟล์ WAV จะใช้ RAM น้อยที่สุด</p>
     <button class="btn go" data-gact="data" type="button">เปิดหน้าดาต้า</button>
@@ -2164,6 +2166,9 @@ details.bulk[open]{display:grid;gap:10px}
      <dt>BPM</dt><dd>ตัวเลขไว้ดูเท่านั้น แก้แล้วเพลงไม่เร็วขึ้น ถ้าจะเปลี่ยนความเร็วใช้ปุ่ม SPEED</dd>
      <dt>คีย์</dt><dd>ไว้ดูเช่นกัน ใส่แล้วแอปบอกคีย์ใหม่ให้เมื่อกดปุ่ม KEY</dd>
      <dt>ข้างที่เป็นคลิก</dt><dd>เปลี่ยนเมื่อคลิกกับเพลงสลับกันในเวฟ</dd>
+     <dt><kbd>ตรวจเพลงนี้ใหม่</kbd> <kbd>ตรวจใหม่ทุกเพลง</kbd></dt><dd>ให้แอปเดาข้างคลิกอีกรอบ</dd>
+     <dt><kbd>＋ บันทึก … เป็นการ์ดใหม่</kbd></dt><dd>มีเมื่อปรับ KEY หรือ SPEED ไว้ ได้เพลงคีย์นั้นแยกอีกการ์ด ส่วนการ์ดเดิมกลับเป็นคีย์เดิม</dd>
+     <dt>ลบเพลง</dt><dd>ลบเพลงนี้ออกจากเครื่อง</dd>
     </dl>
     <p class="gtip"><b>อย่าลืมกดบันทึก</b>มีแค่ความดังที่บันทึกให้เอง</p>
     <button class="btn go" data-gact="track" type="button">ตั้งค่าเพลงนี้</button>
@@ -2186,6 +2191,8 @@ details.bulk[open]{display:grid;gap:10px}
       <dt>แตะการ์ดเพลงอื่น 1 ครั้ง</dt><dd>โหลดเพลงนั้นรอไว้ (กรอบประสีขาว) เพลงที่เล่นอยู่ไม่หยุด แตะการ์ดเพลงปัจจุบันเพื่อยกเลิก</dd>
       <dt>แตะอีกครั้ง</dt><dd>เปลี่ยนไปเพลงนั้น แล้วรอให้กด ▶</dd>
       <dt>แตะ 2 ครั้งเร็วๆ</dt><dd>เล่นเพลงนั้นทันที</dd>
+      <dt>คลิก L / คลิก R</dt><dd>ข้างในไฟล์ที่แอปถือว่าเป็นคลิก มี <b>?</b> = ไม่แน่ใจ ควรเช็ก</dd>
+      <dt>✓ / ⚡ ข้างคีย์</dt><dd>✓ = คีย์นี้เตรียมเก็บไว้แล้ว ⚡ = ยังไม่ได้เตรียม</dd>
       <dt><kbd>2 แถว</kbd> <kbd>3 แถว</kbd></dt><dd>2 แถวได้ 2×3 การ์ด, 3 แถวได้ 3×4 การ์ด (แนวนอน) ปัดซ้ายขวาหรือกด ‹ › เพื่อเปลี่ยนหน้า</dd>
      </dl>
    </article>
@@ -2200,13 +2207,24 @@ details.bulk[open]{display:grid;gap:10px}
     <p class="gtip"><b>ยังไม่ได้มาร์ก</b>ปุ่มวนท่อนจะวนทั้งเพลง</p>
    </article>
 
-   <article hidden data-t="data-key" data-g="data" data-ic="♯♭" data-title="เปลี่ยนคีย์และความเร็ว" data-sub="KEY และ SPEED มุมขวาล่าง">
+   <article hidden data-t="data-key" data-g="data" data-ic="♯♭" data-title="เปลี่ยนคีย์และความเร็ว" data-sub="KEY SPEED และเตรียมคีย์ก่อนขึ้นเวที">
     <dl class="gdl">
      <dt><kbd>♭−</kbd> <kbd>♯+</kbd> KEY</dt><dd>ลดหรือเพิ่มทีละครึ่งเสียง สูงสุด 12 ความเร็วเท่าเดิม และเสียงคลิกไม่เพี้ยนตาม</dd>
      <dt><kbd>−</kbd> <kbd>+</kbd> SPEED</dt><dd>ช้าลงหรือเร็วขึ้นทีละ 1% ตั้งแต่ 50–150% คีย์เท่าเดิม</dd>
      <dt>แตะตัวเลขตรงกลาง</dt><dd>กลับคีย์เดิม หรือกลับ 100%</dd>
     </dl>
-    <p class="gtip"><b>ขึ้น “กำลังปรับ…” ให้รอสักครู่</b>แอปทำเสียงใหม่ทั้งเพลง ตั้งให้เสร็จก่อนขึ้นเวที ค่าจะจำแยกแต่ละเพลง</p>
+    <h4>ไม่ต้องรอโหลดตอนเล่นจริง</h4>
+    <p>แอปจำคีย์และความเร็วแยกแต่ละเพลง เมื่อทำเสียงเสร็จครั้งหนึ่งแล้วจะเก็บไว้ในเครื่อง ครั้งต่อไปเปิดได้เลย</p>
+    <ol class="gsteps">
+     <li>ตั้งคีย์ของทุกเพลงในโชว์ให้เรียบร้อย</li>
+     <li>หยุดเพลง แล้วกด <kbd>⚡ เตรียมคีย์ … เพลง</kbd> ในหน้าดาต้า (ปุ่มนี้ขึ้นเมื่อมีเพลงที่ยังไม่ได้เตรียม)</li>
+     <li>เปิดแอปค้างไว้จนขึ้น “พร้อมเล่นแล้ว” และการ์ดขึ้น ✓</li>
+    </ol>
+    <dl class="gdl">
+     <dt>เพลงเดียวใช้หลายคีย์</dt><dd>ปรับคีย์ แล้วกด <kbd>⚙</kbd> › <kbd>＋ บันทึก … เป็นการ์ดใหม่</kbd> จะได้คนละการ์ด เลือกเล่นได้ทันที</dd>
+     <dt>พื้นที่เครื่อง</dt><dd>คีย์ที่เตรียมไว้ใช้พื้นที่เพิ่ม ถ้าเครื่องเต็มให้ลบเพลงที่ไม่ใช้</dd>
+    </dl>
+    <p class="gtip"><b>ขึ้น “กำลังปรับ…” ให้รอสักครู่</b>แอปกำลังทำเสียงใหม่ทั้งเพลง ควรทำให้เสร็จก่อนขึ้นเวที</p>
    </article>
 
    <article hidden data-t="data-list" data-g="data" data-ic="≡" data-title="เรียงเพลงและเล่นต่อเนื่อง" data-sub="ลำดับโชว์ ลบเพลง เพลงถัดไป">
@@ -2276,6 +2294,73 @@ details.bulk[open]{display:grid;gap:10px}
      <dt>ไม่มีเสียงเลย</dt><dd>เพิ่มเสียงโทรศัพท์ ปิดโหมดเงียบ แล้วแตะชื่อเสียงในมิกซ์เพื่อทดสอบ</dd>
     </dl>
     <button class="btn go" data-gact="mixer" type="button">เปิดมิกเซอร์</button>
+   </article>
+
+   <!-- key, presets and app -->
+   <article hidden data-t="app-key" data-g="app" data-ic="🔑" data-title="คีย์เข้าใช้แอป" data-sub="เข้าใช้ เปลี่ยนคีย์ ใช้ตอนไม่มีเน็ต">
+    <dl class="gdl">
+     <dt>เข้าใช้ครั้งแรก</dt><dd>ใส่คีย์ที่ได้จากเจ้าของแอป พิมพ์ตัวเล็กหรือตัวใหญ่ก็ได้</dd>
+     <dt>1 คีย์ ใช้ได้ทีละ 1 เครื่อง</dt><dd>ถ้าเอาคีย์ไปเข้าอีกเครื่อง เครื่องเดิมจะหลุดและต้องใส่คีย์ใหม่</dd>
+     <dt>เปลี่ยนคีย์</dt><dd>เมนู ☰ › ทั่วไป › <kbd>เปลี่ยนคีย์</kbd></dd>
+     <dt>ไม่มีเน็ต</dt><dd>เครื่องที่เคยเข้าแล้วยังเปิดใช้ได้ ข้อมูลจะซิงก์เมื่อกลับมามีเน็ต</dd>
+     <dt>คีย์หมดอายุ หรือเมนูหายไป</dt><dd>ติดต่อเจ้าของแอป แต่ละคีย์เปิดสิทธิ์ใช้งานไม่เท่ากัน</dd>
+    </dl>
+   </article>
+
+   <article hidden data-t="app-sync" data-g="app" data-ic="☁" data-title="อะไรตามไปเครื่องอื่น" data-sub="ข้อมูลบนคลาวด์กับข้อมูลในเครื่อง">
+    <dl class="gdl">
+     <dt>ตามคีย์ไปทุกเครื่อง</dt><dd>การ์ดเมโทรนอม การ์ดและแพตเทิร์น Loop เสียง sample ของ Loop พรีเซ็ทในเครื่อง และการตั้งค่า</dd>
+     <dt>อยู่ในเครื่องนี้เท่านั้น</dt><dd>เพลงดาต้าทั้งหมด (รวมมาร์กและคีย์ที่เตรียมไว้) และ MIDI Map</dd>
+     <dt>ถ้าแอปถามว่าจะใช้ Loop ของไหน</dt><dd>ปกติกด <b>ตกลง</b> เพื่อใช้ของบนคลาวด์ ถ้าเพิ่งแก้ในเครื่องนี้และอยากเก็บไว้ ให้กด <b>ยกเลิก</b></dd>
+    </dl>
+    <p class="gtip"><b>เก็บไฟล์เพลงต้นฉบับไว้เสมอ</b>ถ้าลบแอปหรือล้างข้อมูลเบราว์เซอร์ เพลงดาต้าจะหายและกู้จากคลาวด์ไม่ได้</p>
+   </article>
+
+   <article hidden data-t="app-preset" data-g="app" data-perm="presets" data-ic="💾" data-title="ส่งและรับพรีเซ็ท" data-sub="แชร์การ์ดเมโทรนอม Loop และเสียง">
+    <p>เปิดเมนู <kbd>☰</kbd> › ทั่วไป › <kbd>พรีเซ็ท</kbd></p>
+    <h4>ส่งให้คนอื่น (แท็บ ส่ง)</h4>
+    <ol class="gsteps">
+     <li>ตั้งชื่อพรีเซ็ท</li>
+     <li>กด <kbd>📤 สร้างรหัส &amp; ลิงก์สำหรับส่ง</kbd></li>
+     <li>คัดลอกรหัสหรือลิงก์ส่งให้อีกคน แก้อะไรเพิ่มแล้วต้องสร้างรหัสใหม่</li>
+    </ol>
+    <h4>รับจากคนอื่น (แท็บ โหลด)</h4>
+    <ol class="gsteps">
+     <li>ใส่รหัสหรือวางลิงก์ แล้วกด <kbd>ค้นหา</kbd></li>
+     <li>เลือกว่าจะเอาการ์ดเมโทรนอม, Loop หรือทั้งสอง</li>
+     <li>กด <kbd>⬇︎ โหลดพรีเซ็ทนี้</kbd> ของเดิมจะถูกแทนที่</li>
+    </ol>
+    <dl class="gdl">
+     <dt>แท็บ ในเครื่อง</dt><dd>เก็บชุดปัจจุบันไว้ก่อนลองของใหม่ แล้วโหลดกลับได้</dd>
+     <dt>ไม่มีเน็ต</dt><dd>ส่งเป็นไฟล์ .zip ผ่าน AirDrop หรือ LINE แล้วอีกเครื่องกด <kbd>📂 เปิดจากไฟล์พรีเซ็ท</kbd></dd>
+     <dt>⭐ ชุดเริ่มต้น</dt><dd>ถ้าเจ้าของแอปตั้งไว้ กดโหลดใหม่ได้จากแท็บ โหลด</dd>
+    </dl>
+    <p class="gtip"><b>พรีเซ็ทไม่มีเพลงดาต้า</b>ต้องส่งไฟล์เพลงให้กันเอง และเสียง sample รวมได้ไม่เกิน 25 MB</p>
+   </article>
+
+   <article hidden data-t="app-screen" data-g="app" data-ic="⏱" data-title="จอและเวลาโชว์" data-sub="จับเวลา กันจอดับ ธีม ติดตั้งลงเครื่อง">
+    <dl class="gdl">
+     <dt>นาฬิกามุมบน</dt><dd>แตะเพื่อสลับ เวลาจริง / เวลาโชว์ กดค้างเพื่อปิดเวลาโชว์</dd>
+     <dt>กันจอดับ</dt><dd>เมนู ☰ › ทั่วไป</dd>
+     <dt>ธีมสี</dt><dd>เมนู ☰ › ทั่วไป › ธีม &amp; เวลา</dd>
+     <dt>ติดตั้งลงเครื่อง</dt><dd>เมนู ☰ › ทั่วไป › <kbd>📲 ติดตั้งแอปลงเครื่อง</kbd> เปิดเต็มจอและใช้ตอนไม่มีเน็ตได้</dd>
+     <dt>คีย์บอร์ด / แป้นเหยียบบลูทูธ</dt><dd>Space เล่น/หยุด ลูกศร ← → เปลี่ยนหน้าการ์ดหรือเพลง</dd>
+    </dl>
+   </article>
+
+   <article hidden data-t="app-owner" data-g="app" data-owner data-ic="★" data-title="สำหรับเจ้าของแอป" data-sub="สร้างคีย์ เวลาออนไลน์ ชุดเริ่มต้น">
+    <h4>จัดการคีย์ (เมนู ☰ › ทั่วไป)</h4>
+    <dl class="gdl">
+     <dt><kbd>＋ สร้างคีย์</kbd></dt><dd>ใส่ชื่อลูกค้า ตั้งคีย์เองหรือให้สุ่ม เลือกอายุและสิทธิ์ใช้งาน แล้วส่งคีย์ให้เขา</dd>
+     <dt>แตะชื่อในรายการ</dt><dd>แก้สิทธิ์ อายุ หรือลบคีย์ (ลบแล้วข้อมูลบนคลาวด์ของคีย์นั้นหายด้วย)</dd>
+     <dt>จุดออนไลน์ และเวลาสะสม</dt><dd>ดูว่าใครใช้อยู่ ใช้ล่าสุดเมื่อไร และออนไลน์รวมกี่ชั่วโมง</dd>
+    </dl>
+    <h4>ชุดเริ่มต้นสำหรับลูกค้า</h4>
+    <ol class="gsteps">
+     <li>จัดการ์ดเมโทรนอมและ Loop ของคุณให้พร้อม</li>
+     <li>เปิด <kbd>พรีเซ็ท</kbd> › แท็บ ส่ง › <kbd>ตั้งชุดปัจจุบันเป็นชุดเริ่มต้น</kbd></li>
+     <li>คีย์ใหม่จะได้ชุดนี้ตอนเข้าครั้งแรกบนเครื่องที่ยังไม่เคยตั้งค่า แก้ชุดแล้วต้องกดตั้งใหม่</li>
+    </ol>
    </article>
 
    <!-- metronome -->
@@ -5398,19 +5483,20 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  if(hasPerm("loop"))parts.push("Loop → "+side(st.loop.masterPan||0));
 	  document.querySelectorAll("[data-glive]").forEach(p=>{p.innerHTML="";p.append(el("b","","ตอนนี้เครื่องนี้ตั้งไว้"),document.createTextNode(parts.join(" · ")))});
 	 }
-	 function guideHome(tab){
+	 const topicAllowed=a=>guideAllowed(a.dataset.g)&&(!a.dataset.perm||hasPerm(a.dataset.perm))&&(!a.hasAttribute("data-owner")||!!authProfile?.owner);
+ function guideHome(tab){
 	  if(tab)guideTab=tab;const tabs=[...$("guideTabs").children];tabs.forEach(b=>b.hidden=!guideAllowed(b.dataset.g));
 	  if(!guideAllowed(guideTab))guideTab=tabs.find(b=>!b.hidden).dataset.g;
 	  gArts.forEach(a=>a.hidden=true);$("guideHome").hidden=false;$("guideBack").hidden=true;$("guideTitle").textContent="วิธีใช้ Banana Cue";paintSeg("guideTabs","g",guideTab);
 	  const box=$("guideTopics");box.innerHTML="";
-	  gArts.filter(a=>a.dataset.g===guideTab).forEach(a=>{const b=el("button","gtopic"),t=el("span");b.type="button";b.dataset.guide=a.dataset.t;t.append(el("b","",a.dataset.title),el("small","",a.dataset.sub));b.append(el("i","",a.dataset.ic),t,el("em","","›"));box.append(b)});
+	  gArts.filter(a=>a.dataset.g===guideTab&&topicAllowed(a)).forEach(a=>{const b=el("button","gtopic"),t=el("span");b.type="button";b.dataset.guide=a.dataset.t;t.append(el("b","",a.dataset.title),el("small","",a.dataset.sub));b.append(el("i","",a.dataset.ic),t,el("em","","›"));box.append(b)});
 	  $("guideBody").scrollTop=0;
 	 }
 	 function guideTopic(id){
-	  const a=gArts.find(x=>x.dataset.t===id);if(!a||!guideAllowed(a.dataset.g)){guideHome();return}
+	  const a=gArts.find(x=>x.dataset.t===id);if(!a||!topicAllowed(a)){guideHome();return}
 	  guideTab=a.dataset.g;gArts.forEach(x=>x.hidden=x!==a);$("guideHome").hidden=true;$("guideBack").hidden=false;$("guideTitle").textContent=a.dataset.title;paintGuideLive();
-	  const nx=gArts[gArts.indexOf(a)+1];
-	  if(id!=="quick"&&nx&&nx.dataset.g===guideTab&&!a.querySelector(".gnext")){const b=el("button","gnext");b.type="button";b.dataset.guide=nx.dataset.t;b.append(el("span","","ถัดไป: "+nx.dataset.title),el("span","","›"));a.append(b)}
+	  const nx=gArts[gArts.indexOf(a)+1];a.querySelector(".gnext")?.remove();
+	  if(id!=="quick"&&nx&&nx.dataset.g===guideTab&&topicAllowed(nx)){const b=el("button","gnext");b.type="button";b.dataset.guide=nx.dataset.t;b.append(el("span","","ถัดไป: "+nx.dataset.title),el("span","","›"));a.append(b)}
 	  $("guideBody").scrollTop=0;
 	 }
 	 const openGuide=id=>{closeM("menu");openM("guideModal");if(id)guideTopic(id);else guideHome(dataOpen()?"data":"loop")} // shown first: scrollTop is ignored while hidden;
