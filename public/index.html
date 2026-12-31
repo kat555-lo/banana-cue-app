@@ -1434,6 +1434,21 @@ details.bulk[open]{display:grid;gap:10px}
 .ed-res button,#mixTabs button{white-space:nowrap}
 .mt-off{display:none!important}
 .loop-toolbar-tools #loopWrite{height:30px;padding:0 13px;border-radius:99px;background:var(--amber);border-color:var(--amber);color:var(--on-acc);font-size:12.5px;font-weight:700}
+.check-sum{margin:0;padding:11px 13px;border-radius:11px;font-weight:700;border:1px solid var(--edge2)}
+.check-sum.ok{color:#5bd6a0;border-color:#5bd6a066;background:#5bd6a012}.check-sum.warn{color:var(--amber);background:rgb(var(--acc) / .08)}
+.check-list{display:flex;flex-direction:column;gap:7px;flex:none}
+.check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--edge);border-radius:11px;background:#111110}
+.check-row>div{flex:1;min-width:0;display:flex;flex-direction:column}.check-row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check-row small{color:var(--amber);font-size:12px}.check-row small.bad{color:#ff7a6b}
+.dsecs .dtool.wlock{min-width:40px;justify-content:center}
+#dLock[aria-pressed="true"],#lockBtn[aria-pressed="true"]{border-color:var(--amber);background:rgb(var(--acc) / .2)}
+#dLock,#lockBtn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#dLock.holding,#lockBtn.holding{transform:scale(.92);transition:transform .9s linear}
+body.locked :is(#editToggle,#loopEditToggle,#loopWrite,#dEdit,#dAdd,#dSet,#dMark,#dMarks,#dPrep,#tsSave,.tset,.dcard .del,#keyLogout,#presetBtn){opacity:.35}
+.dpreload-sheet>.btnrow:last-child{position:sticky;bottom:0;background:inherit}
+@media (orientation:portrait){.app.loopmode .toolbar{height:auto;flex-wrap:wrap}.app.loopmode .toolbar .modes{flex:1 0 100%}.app.loopmode .toolbar .loop-toolbar-tools{flex:1 0 100%}}
+@media (orientation:portrait){.dsecs{gap:4px}.dsecs .dloop span{display:none}.dsecs .dtool{padding:0 8px}}
+@media (orientation:portrait){.audio-reset-top span+span{display:none}}
 </style>
 </head>
 <body>
@@ -1636,6 +1651,8 @@ details.bulk[open]{display:grid;gap:10px}
    <button class="qbtn" id="midiMapBtn"><span class="e">🎹</span><span>MIDI Map<small>เล่น/หยุด · เลือกการ์ด Loop</small></span></button>
    <button class="qbtn" id="mixBtn" style="grid-column:1/-1"><span class="e">🎚️</span><span>มิกเซอร์ · ความดังและแพนทุกเสียง<small id="qMix">เมโทรนอม · Loop · ดาต้า</small></span></button>
    <button class="qbtn" id="keyManageBtn" hidden><span class="e">🔑</span><span>จัดการคีย์<small>เจ้าของ</small></span></button>
+   <button class="qbtn" id="checkBtn" hidden><span class="e">✅</span><span>เช็กก่อนขึ้นเวที<small>คีย์ · ข้างคลิก · ความดัง</small></span></button>
+   <button class="qbtn" id="lockBtn" type="button" aria-pressed="false"><span class="e" id="lockIcon">🔓</span><span>ล็อกหน้าจอ<small id="lockState">กันลบและแก้โดยไม่ตั้งใจ</small></span></button>
    <button class="qbtn" id="wakeTog"><span class="e">☀︎</span><span>กันจอดับ<small id="wakeState">ปิดอยู่</small></span></button>
    <div class="key-account-row" id="keyAccountRow" hidden><span id="keyAccountName">ยังไม่เข้าสู่ระบบ</span><button id="keyLogout" type="button">เปลี่ยนคีย์</button></div>
   </div>
@@ -1897,6 +1914,8 @@ details.bulk[open]{display:grid;gap:10px}
  <div class="dsecs">
   <button class="dloop" id="dLoop" aria-label="วนท่อนนี้">🔁<span>วนท่อน</span></button>
   <div class="dsec" id="dSecs"></div>
+  <button class="dtool wlock" id="dLock" type="button" aria-pressed="false" aria-label="ล็อกหน้าจอ">🔓</button>
+  <button class="dtool wcheck" id="dCheck" type="button" aria-haspopup="dialog"><b>✅</b>เช็ก</button>
   <button class="dtool wmark" id="dMark"><b>🔖</b>มาร์ก</button>
   <button class="dtool wzoom" id="dZoom" aria-label="ซูมเวฟ">16s</button>
   <button class="dtool wlist" id="dMarks" aria-label="รายการมาร์ก">☰</button>
@@ -1962,6 +1981,17 @@ details.bulk[open]{display:grid;gap:10px}
   <p class="hint">แตะเวลาเพื่อกระโดดไปจุดนั้น · กด <b>🔖 มาร์ก</b> ระหว่างเล่นเพื่อเพิ่มจุดตรงตำแหน่งปัจจุบัน</p>
   <div class="mquick" id="dmQuick"></div>
   <div class="plist" id="dmList"></div>
+ </div>
+</div>
+
+<!-- pre-show check -->
+<div class="modal" id="checkModal" role="dialog" aria-modal="true" aria-labelledby="checkTitle">
+ <div class="sheet check-sheet">
+  <div class="head"><h3 id="checkTitle">เช็กก่อนขึ้นเวที</h3><button class="x" data-close aria-label="ปิด">✕</button></div>
+  <p class="check-sum" id="checkSum" aria-live="polite"></p>
+  <div class="check-list" id="checkList"></div>
+  <div class="btnrow"><button class="btn go" id="checkPrep" type="button" style="flex:1"></button></div>
+  <div class="field"><label>ความดังเพลง <small>ปรับเฉพาะเสียงเพลงให้ใกล้กัน เสียงคลิกเท่าเดิม</small></label><div class="btnrow"><button class="btn" id="levelRun" type="button" style="flex:1">🎚 ปรับความดังทุกเพลงให้ใกล้กัน</button><button class="btn" id="levelOff" type="button">คืนค่าเดิม</button></div></div>
  </div>
 </div>
 
@@ -2227,6 +2257,17 @@ details.bulk[open]{display:grid;gap:10px}
     <p class="gtip"><b>ขึ้น “กำลังปรับ…” ให้รอสักครู่</b>แอปกำลังทำเสียงใหม่ทั้งเพลง ควรทำให้เสร็จก่อนขึ้นเวที</p>
    </article>
 
+   <article hidden data-t="data-check" data-g="data" data-ic="✅" data-title="เช็กก่อนขึ้นเวที" data-sub="ดูเพลงที่ยังไม่พร้อม และปรับความดัง">
+    <p>กด <kbd>✅ เช็ก</kbd> ใต้เวฟ หรือเมนู ☰ › ทั่วไป › <kbd>เช็กก่อนขึ้นเวที</kbd></p>
+    <dl class="gdl">
+     <dt>รายการเพลง</dt><dd>บอกเพลงที่คีย์ยังไม่เตรียม ไม่แน่ใจข้างคลิก ไฟล์โมโน หรือไฟล์หาย กด <kbd>ไปที่เพลง</kbd> เพื่อแก้</dd>
+     <dt><kbd>ฟังแล้วถูก</kbd></dt><dd>ยืนยันว่าข้างคลิกถูกแล้ว จะไม่เตือนอีก</dd>
+     <dt><kbd>🎚 ปรับความดังทุกเพลงให้ใกล้กัน</kbd></dt><dd>ปรับเฉพาะเสียงเพลง เสียงคลิกเท่าเดิม ไฟล์ต้นฉบับไม่ถูกแก้</dd>
+     <dt><kbd>คืนค่าเดิม</kbd></dt><dd>ยกเลิกการปรับความดัง</dd>
+    </dl>
+    <p class="gtip"><b>เพิ่มเพลงใหม่แล้ว</b>กดปรับความดังอีกครั้ง และลองฟังจริงก่อนขึ้นเวที</p>
+   </article>
+
    <article hidden data-t="data-list" data-g="data" data-ic="≡" data-title="เรียงเพลงและเล่นต่อเนื่อง" data-sub="ลำดับโชว์ ลบเพลง เพลงถัดไป">
     <dl class="gdl">
      <dt><kbd>✎ แก้ไข</kbd> มุมขวาบน</dt><dd>เปิดโหมดจัดรายการ กดอีกครั้งเมื่อเสร็จ</dd>
@@ -2301,7 +2342,7 @@ details.bulk[open]{display:grid;gap:10px}
     <dl class="gdl">
      <dt>เข้าใช้ครั้งแรก</dt><dd>ใส่คีย์ที่ได้จากเจ้าของแอป พิมพ์ตัวเล็กหรือตัวใหญ่ก็ได้</dd>
      <dt>1 คีย์ ใช้ได้ทีละ 1 เครื่อง</dt><dd>ถ้าเอาคีย์ไปเข้าอีกเครื่อง เครื่องเดิมจะหลุดและต้องใส่คีย์ใหม่</dd>
-     <dt>เปลี่ยนคีย์</dt><dd>เมนู ☰ › ทั่วไป › <kbd>เปลี่ยนคีย์</kbd></dd>
+     <dt>เปลี่ยนคีย์</dt><dd>เมนู ☰ › ทั่วไป › <kbd>เปลี่ยนคีย์</kbd> ถ้าคีย์ใหม่ยังไม่มีข้อมูล แอปจะถามว่าจะเอาการ์ดเดิมไปด้วยไหม เพลงดาต้าในเครื่องยังอยู่</dd>
      <dt>ไม่มีเน็ต</dt><dd>เครื่องที่เคยเข้าแล้วยังเปิดใช้ได้ ข้อมูลจะซิงก์เมื่อกลับมามีเน็ต</dd>
      <dt>คีย์หมดอายุ หรือเมนูหายไป</dt><dd>ติดต่อเจ้าของแอป แต่ละคีย์เปิดสิทธิ์ใช้งานไม่เท่ากัน</dd>
     </dl>
@@ -2343,6 +2384,7 @@ details.bulk[open]{display:grid;gap:10px}
      <dt>นาฬิกามุมบน</dt><dd>แตะเพื่อสลับ เวลาจริง / เวลาโชว์ กดค้างเพื่อปิดเวลาโชว์</dd>
      <dt>กันจอดับ</dt><dd>เมนู ☰ › ทั่วไป</dd>
      <dt>ธีมสี</dt><dd>เมนู ☰ › ทั่วไป › ธีม &amp; เวลา</dd>
+     <dt>🔓 ล็อกหน้าจอ</dt><dd>กดปุ่ม 🔓 ใต้เวฟ หรือในเมนู ☰ › ทั่วไป กันลบและแก้โดยไม่ตั้งใจ ยังเล่นและเปลี่ยนเพลงได้ ปลดโดย<b>กดค้าง</b>ที่ 🔒</dd>
      <dt>ติดตั้งลงเครื่อง</dt><dd>เมนู ☰ › ทั่วไป › <kbd>📲 ติดตั้งแอปลงเครื่อง</kbd> เปิดเต็มจอและใช้ตอนไม่มีเน็ตได้</dd>
      <dt>คีย์บอร์ด / แป้นเหยียบบลูทูธ</dt><dd>Space เล่น/หยุด ลูกศร ← → เปลี่ยนหน้าการ์ดหรือเพลง</dd>
     </dl>
@@ -2557,7 +2599,17 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  /* ---------- toast & modals ---------- */
  let toastT=0;
  function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2300)}
- const openM=id=>$(id).classList.add("show");
+ // stage lock: playing and switching songs stay available, anything that edits or deletes is blocked
+ const LOCK_KEY="bananacue_lock_v1";
+ let locked=false;try{locked=localStorage.getItem(LOCK_KEY)==="1"}catch(e){}
+ const LOCKED_SHEETS=["dtmodal","mmodal","dmmodal","lnmodal","lcmodal","loopTempoModal","loopLaneFxModal","loopSamplePreviewModal","songModal","pmodal"];
+ const lockedToast=()=>toast("ล็อกหน้าจออยู่ · กดปุ่ม 🔒 ค้างเพื่อปลด");
+ const openM=id=>{
+  if(locked&&LOCKED_SHEETS.includes(id)){lockedToast();return}
+  const m=$(id);if(m.classList.contains("show"))return;
+  m.classList.add("show"); // a reopened sheet starts from the top, not where it was last left
+  m.querySelectorAll(".sheet,.sheet *").forEach(n=>{if(n.scrollTop)n.scrollTop=0});
+ };
  const closeM=id=>$(id).classList.remove("show");
  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))closeM(m.id)}));
 
@@ -3455,7 +3507,9 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  const status=(id,t,kind)=>{const e=$(id);e.textContent=t||"";e.className="status"+(kind?" "+kind:"")};
  const linkFor=code=>location.origin+"/?preset="+code;
  const openPresets=tab=>{
+  if(locked){lockedToast();return}
   closeM("menu");paintStarter();
+  if(!$("pmodal").classList.contains("show")){$("pResult").hidden=true;status("pSendStatus","");$("pCodeIn").value="";status("pLoadStatus","");$("pPreview").hidden=true;pending=null}
   $("pName").value=st.presetName;$("pMetCount").textContent=st.metPads.length;
   showTab(tab||"send");renderMine();openM("pmodal");refreshPresetSampleSize();
  };
@@ -3661,6 +3715,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
  st.data.rows=st.data.rows===2?2:3;
  const D=st.data,DT=()=>D.tracks[D.cur];
  const fixCur=()=>{D.cur=clamp(D.cur|0,0,Math.max(0,D.tracks.length-1))};fixCur();save();
+ const songGain=t=>{const v=+t?.lvl;return v>0?clamp(v,.4,2):1};
  const trackVol=()=>{const v=+DT()?.vol;return Number.isFinite(v)?clamp(v,0,1.5):1};
 
 	  const idb=(()=>{
@@ -4092,6 +4147,7 @@ const KEY="bananacue_v1",OLD_KEY="bandcue_v1";
   loop.current=k;loop.queued=null;st.loop.selected=k;save();renderLoopPatternButtons();renderLoopGrid();startLoop();
  }
 	 function openLoopEditor(k){
+	  if(locked){lockedToast();return}
 	  const p=st.loop.patterns[k];if(!p||!hasPerm("loop"))return;loopEditorPattern=k;loopEditorOpen=true;edPage=0;edUndo=[];edRedo=[];
 	  // nothing sits between the 1/16 steps: show the simpler grid
 	  if(p.resolution===32&&!Object.values(p.steps).some(a=>a.some((v,i)=>v&&i%2))){p.resolution=16;save()}
@@ -4753,7 +4809,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   if(!pk){unlockAudio();const buf=await decode(await blob.arrayBuffer());pk=peaksOf(buf);channels=buf.numberOfChannels}
   const a=channels>=2?analyse(pk):{clickCh:0,bpm:0,sure:true},changed=track.clickCh!==a.clickCh;
   track.clickCh=a.clickCh;track.chSure=a.sure;if(a.bpm&&!track.bpm)track.bpm=a.bpm;track.firstLoadChecked=true;
-  if(changed)dropVersion(track);save();return a;
+  track.mono=channels<2;if(changed){dropVersion(track);delete track.loud;delete track.lvl}save();return a;
  }
  /* prepared key/speed versions: one 16-bit WAV per song in IndexedDB, so it is only computed once */
  const verKey=id=>"ver:"+id;
@@ -4889,8 +4945,8 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   let cg=null,mg=null;
   if(stereo){
    const spl=actx.createChannelSplitter(2);cg=actx.createGain();mg=actx.createGain();vol.connect(spl);
-   const c=t.clickCh===1?1:0;spl.connect(cg,c);cg.connect(n.click.g);spl.connect(mg,1-c);mg.connect(n.music.g);
-   if(cont){cg.gain.setValueAtTime(0,at);cg.gain.linearRampToValueAtTime(1,at+.004);mg.gain.setValueAtTime(0,at);mg.gain.linearRampToValueAtTime(1,at+.07)}else{cg.gain.value=1;mg.gain.value=1}
+   const c=t.clickCh===1?1:0,lv=songGain(t);spl.connect(cg,c);cg.connect(n.click.g);spl.connect(mg,1-c);mg.connect(n.music.g);
+   if(cont){cg.gain.setValueAtTime(0,at);cg.gain.linearRampToValueAtTime(1,at+.004);mg.gain.setValueAtTime(0,at);mg.gain.linearRampToValueAtTime(lv,at+.07)}else{cg.gain.value=1;mg.gain.value=lv}
   }else vol.connect(n.music.g);
   dp.clickVolNode=cg;dp.musicVolNode=mg;
   n.m.gain.cancelScheduledValues(actx.currentTime);n.m.gain.setValueAtTime(masterVol(),actx.currentTime);
@@ -5057,6 +5113,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   dPerPage=C*R;box.style.setProperty("--C",C);box.style.setProperty("--R",R);
   [...$("dRows").children].forEach(b=>{const on=+b.dataset.r===D.rows;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
   const n=D.tracks.length;
+  if(!n&&dEditing){dEditing=false;$("dEdit").classList.remove("on");$("dEdit").querySelector("small").textContent="แก้ไข";$("dview").classList.remove("dedit")}
   for(let start=0;start<n;start+=dPerPage){
    const page=el("div","dpage");
    for(let i=start;i<start+dPerPage;i++){
@@ -5161,7 +5218,8 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   if(dp.cueLoading===t.id){dp.cueLoading="";if(dp.queued===t.id)renderData()}
  }
 			  async function delTrack(i){
-			  const t=D.tracks[i];if(!t||!confirm("ลบ “"+t.title+"” ออกจากเครื่อง?"))return;
+			  if(locked){lockedToast();return}
+		  const t=D.tracks[i];if(!t||!confirm("ลบ “"+t.title+"” ออกจากเครื่อง?"))return;
 			  if(dp.queued===t.id)dp.queued="";
 			  if(dp.id===t.id){dStop();disposeDataStreamPlayer();ptCancel();dp.proc=null;dp.live=null;dp.buf=null;dp.pk=null;dp.id=""}
 			  forgetDataBuffer(t.id);D.tracks.splice(i,1);if(D.cur>i||D.cur>=D.tracks.length)D.cur=Math.max(0,D.cur-1);save();
@@ -5204,6 +5262,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  return new Promise((resolve,reject)=>{const audio=new Audio(),url=URL.createObjectURL(file);let timer;const finish=(err,value)=>{clearTimeout(timer);audio.onloadedmetadata=null;audio.onerror=null;audio.removeAttribute("src");try{audio.load()}catch(e){}URL.revokeObjectURL(url);err?reject(err):resolve(value)};audio.preload="metadata";audio.onloadedmetadata=()=>Number.isFinite(audio.duration)&&audio.duration>0?finish(null,audio.duration):finish(new Error("อ่านระยะเวลาไฟล์ไม่ได้"));audio.onerror=()=>finish(new Error("อ่านข้อมูลเสียงไม่สำเร็จ"));timer=setTimeout(()=>finish(new Error("อ่านข้อมูลเสียงหมดเวลา")),10000);audio.src=url;audio.load()})
 	 }
 	 async function importFiles(files){
+	  if(locked){lockedToast();return}
 	  unlockAudio();if(!actx){toast("เครื่องนี้เล่นเสียงไม่ได้");return}
 	  try{navigator.storage?.persist?.()}catch(e){}
 	  let added=0,initialTrackNeedsLoad=false;
@@ -5247,7 +5306,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
   const t=D.tracks[dtIdx];if(!t)return;
   t.title=$("dtName").value.trim().slice(0,60)||t.title;t.color=dtColor;
   const b=parseInt($("dtBpm").value);if(b||t.clickCh!==dtCh)t.firstLoadChecked=true;t.bpm=b?clamp(b,30,300):0;t.key=$("dtKey").value.trim().slice(0,8);
-  const chg=t.clickCh!==dtCh;t.clickCh=dtCh;if(chg){t.chSure=true;dropVersion(t)}save();closeM("dtmodal");
+  const chg=t.clickCh!==dtCh;t.clickCh=dtCh;if(chg){t.chSure=true;dropVersion(t);delete t.loud;delete t.lvl}save();closeM("dtmodal");
   if(chg&&dp.playing&&dtIdx===D.cur){const p=dPos();dSeek(p)} // rewire the split
   renderData();
  };
@@ -5280,7 +5339,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
    if(dp.id===t.id){dStop();disposeDataStreamPlayer();ptCancel();dp.proc=null;dp.live=null;dp.buf=null;dp.pk=null;dp.id="";dp.loading=""}
    forgetDataBuffer(t.id);dataStreamPeakCache.delete(t.id);
    t.title=$("dtName").value.trim().slice(0,60)||t.title;t.key=$("dtKey").value.trim().slice(0,8);t.color=dtColor;
-   t.dur=duration;t.firstLoadChecked=false;t.firstLoadError="";t.marks=t.marks.filter(m=>m.t<duration);save();closeM("dtmodal");renderData();
+   delete t.loud;delete t.lvl;delete t.mono;t.dur=duration;t.firstLoadChecked=false;t.firstLoadError="";t.marks=t.marks.filter(m=>m.t<duration);save();closeM("dtmodal");renderData();
    toast("เปลี่ยนไฟล์แล้ว · “"+t.title+"”");
    if(current)loadTrack(D.cur);
   }catch(e){toast(e&&e.name==="QuotaExceededError"?"พื้นที่ในเครื่องเต็ม · ลบเพลงที่ไม่ใช้ก่อน":"เปิดไฟล์นี้ไม่ได้ · ใช้ไฟล์ MP3 / WAV / M4A")}
@@ -5420,7 +5479,109 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  else if(k==="KeyX"&&hasPerm("metronome")&&!loopViewOpen)toggleX2();
 	 });
 
- /* ---------- orientation ---------- */
+ /* ---------- stage lock ---------- */
+ const LOCK_BLOCK="#editToggle,#loopEditToggle,#loopWrite,#dEdit,#dAdd,#dSet,#dMark,#dMarks,#dPrep,#tsSave,.tset,.dcard .del,.d-drag-handle,#keyLogout,#presetBtn";
+ function paintLock(){
+  document.body.classList.toggle("locked",locked);
+  $("dLock").textContent=locked?"🔒":"🔓";$("lockIcon").textContent=locked?"🔒":"🔓";
+  for(const id of ["dLock","lockBtn"])$(id).setAttribute("aria-pressed",String(locked));
+  $("lockState").textContent=locked?"ล็อกอยู่ · กดค้างเพื่อปลด":"กันลบและแก้โดยไม่ตั้งใจ";
+ }
+ function setLock(on){
+  if(on){ // leave every edit mode before locking
+   if(dEditing)$("dEdit").click();if(editMode)$("editToggle").click();if(loopEditMode)$("loopEditToggle").click();if(loopEditorOpen)closeLoopEditor();
+   document.querySelectorAll(".modal.show").forEach(m=>{if(LOCKED_SHEETS.includes(m.id))closeM(m.id)});
+  }
+  locked=on;try{localStorage.setItem(LOCK_KEY,on?"1":"0")}catch(e){}
+  paintLock();toast(on?"ล็อกแล้ว · เล่นและเปลี่ยนเพลงได้ตามปกติ":"ปลดล็อกแล้ว");
+ }
+ for(const id of ["dLock","lockBtn"]){
+  const b=$(id);let timer=0,held=false;
+  const stop=()=>{clearTimeout(timer);b.classList.remove("holding")};
+  b.addEventListener("pointerdown",()=>{held=false;if(!locked)return;b.classList.add("holding");timer=setTimeout(()=>{held=true;stop();setLock(false)},900)});
+  ["pointerup","pointerleave","pointercancel"].forEach(n=>b.addEventListener(n,stop));
+  b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.onclick=()=>{if(held){held=false;return}if(locked)lockedToast();else setLock(true)};
+ }
+ document.addEventListener("click",e=>{if(locked&&e.target.closest(LOCK_BLOCK)){e.preventDefault();e.stopImmediatePropagation();lockedToast()}},true);
+ paintLock();
+
+/* ---------- pre-show check and song levels ---------- */
+ let checkRun=0,levelBusy=false;
+ async function trackProblems(t){
+  const out=[];
+  let file=null;try{file=await idb.get(t.id)}catch(e){}
+  if(!file)return[{text:"ไม่พบไฟล์เสียง · ต้องใส่ไฟล์ใหม่",bad:true}];
+  if(t.mono)out.push({text:"ไฟล์โมโน คลิกกับเพลงแยกกันไม่ได้",bad:true});
+  else if(!t.firstLoadChecked)out.push({text:"ยังไม่ได้ตรวจข้างคลิก"});
+  else if(t.chSure===false)out.push({text:"ไม่แน่ใจว่าคลิกอยู่ "+(t.clickCh===1?"R":"L")+" จริงไหม",confirm:true});
+  if(dataVersionKey(t)&&t.saved!==dataVersionKey(t))out.push({text:"คีย์ / ความเร็วยังไม่ได้เตรียม"});
+  if(!t.mono&&!t.lvl&&D.tracks.some(x=>x.lvl))out.push({text:"ยังไม่ได้ปรับความดัง"});
+  return out;
+ }
+ async function paintCheck(){
+  const run=++checkRun,rows=[];
+  $("checkSum").textContent="กำลังตรวจ…";
+  for(const [i,t] of D.tracks.entries()){const issues=await trackProblems(t);if(run!==checkRun)return;if(issues.length)rows.push({i,t,issues})}
+  const box=$("checkList");box.innerHTML="";
+  $("checkSum").className="check-sum"+(rows.length||!D.tracks.length?" warn":" ok");
+  $("checkSum").textContent=!D.tracks.length?"ยังไม่มีเพลงดาต้า":rows.length?"ต้องดู "+rows.length+" จาก "+D.tracks.length+" เพลง":"✓ พร้อมขึ้นเวที · "+D.tracks.length+" เพลง";
+  for(const {i,t,issues} of rows){
+   const row=el("div","check-row"),info=el("div");info.append(el("b","",pad2(i+1)+" "+t.title),el("small",issues.some(x=>x.bad)?"bad":"",issues.map(x=>x.text).join(" · ")));row.append(info);
+   if(issues.some(x=>x.confirm)){const ok=el("button","btn","ฟังแล้วถูก");ok.type="button";ok.onclick=()=>{if(locked){lockedToast();return}t.chSure=true;save();renderData();paintCheck()};row.append(ok)}
+   const go=el("button","btn go","ไปที่เพลง");go.type="button";go.onclick=()=>{closeM("checkModal");if(!dataOpen()){closeLoopView();openData()}if(!dp.playing)loadTrack(i);else toast("หยุดเพลงก่อน แล้วค่อยเปลี่ยนเพลง")};row.append(go);
+   box.append(row);
+  }
+  const n=pendingPrep().length,prep=$("checkPrep");prep.hidden=!n;prep.textContent="⚡ เตรียมคีย์ "+n+" เพลง";
+  $("levelOff").hidden=!D.tracks.some(t=>t.lvl);$("levelRun").disabled=!D.tracks.length||levelBusy;
+ }
+ function openCheck(){if(!hasPerm("data"))return;closeM("menu");openM("checkModal");paintCheck()}
+ $("dCheck").onclick=$("checkBtn").onclick=openCheck;
+ $("checkPrep").onclick=()=>{if(locked){lockedToast();return}if(dp.playing){toast("หยุดเพลงก่อน แล้วค่อยเตรียมคีย์");return}closeM("checkModal");if(!dataOpen()){closeLoopView();openData()}$("dPrep").click()};
+
+ // loudness of the music side: average power of the parts that are actually playing
+ async function measureMusic(t){
+  const value=await idb.get(t.id);if(!value)return null;
+  const blob=value instanceof Blob?value:new Blob([value]),side=t.clickCh===1?0:1,blocks=[];let peak=0;
+  const info=await inspectDataWav(blob),pcm=info&&info.channels>=2&&((info.format===3&&info.bits===32)||(info.format===1&&[16,24,32].includes(info.bits)));
+  let sum=0,count=0,size=1;
+  const add=x=>{const a=Math.abs(x)||0;if(a>peak)peak=a;sum+=a*a;if(++count>=size){blocks.push(sum/count);sum=0;count=0}};
+  if(pcm){
+   const bytes=info.bits/8,frames=Math.floor(info.size/info.align),step=4,chunk=Math.floor((1<<20)/info.align/step)*step;size=Math.max(1,Math.round(info.rate*.4/step));
+   for(let f=0;f<frames;f+=chunk){
+    const n=Math.min(chunk,frames-f),v=new DataView(await blob.slice(info.start+f*info.align,info.start+(f+n)*info.align).arrayBuffer());
+    for(let i=0;i<n;i+=step){const o=i*info.align+side*bytes;add(info.format===3?v.getFloat32(o,true):bytes===2?v.getInt16(o,true)/32768:bytes===3?(v.getUint8(o)|(v.getUint8(o+1)<<8)|(v.getInt8(o+2)<<16))/8388608:v.getInt32(o,true)/2147483648)}
+   }
+  }else{
+   unlockAudio();const buf=await decode(await blob.arrayBuffer());if(buf.numberOfChannels<2)return null;
+   const d=buf.getChannelData(side),step=4;size=Math.max(1,Math.round(buf.sampleRate*.4/step));
+   for(let i=0;i<d.length;i+=step)add(d[i]);
+  }
+  if(count)blocks.push(sum/count);
+  let used=blocks.filter(p=>p>1e-5);if(!used.length)return null;
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,floor=mean(used)/10;used=used.filter(p=>p>=floor);
+  return{db:10*Math.log10(mean(used)),peak};
+ }
+ function applyLiveLevel(){if(dp.musicVolNode&&actx&&DT())dp.musicVolNode.gain.setTargetAtTime(songGain(DT()),actx.currentTime,.05)}
+ $("levelRun").onclick=async()=>{
+  if(locked){lockedToast();return}if(dp.playing){toast("หยุดเพลงก่อน แล้วค่อยปรับความดัง");return}
+  levelBusy=true;const b=$("levelRun"),label=b.textContent;b.disabled=true;const list=[...D.tracks];let done=0,failed=0;
+  for(const t of list){
+   b.textContent="กำลังวัด "+(++done)+"/"+list.length+"…";
+   if(t.mono||t.loud)continue;
+   try{const m=await measureMusic(t);if(m)t.loud=m;else failed++}catch(e){failed++}
+  }
+  const ready=list.filter(t=>t.loud&&!t.mono);
+  if(ready.length>1){
+   const sorted=ready.map(t=>t.loud.db).sort((x,y)=>x-y),h=sorted.length>>1,target=sorted.length%2?sorted[h]:(sorted[h-1]+sorted[h])/2;
+   for(const t of ready){let g=Math.pow(10,(target-t.loud.db)/20);if(g>1&&t.loud.peak>0)g=Math.max(1,Math.min(g,.98/t.loud.peak));t.lvl=Math.round(clamp(g,.4,2)*1000)/1000}
+  }
+  save();levelBusy=false;b.textContent=label;b.disabled=false;applyLiveLevel();paintCheck();
+  toast(ready.length<2?"ต้องมีเพลงสเตอริโออย่างน้อย 2 เพลง":"ปรับความดังแล้ว "+ready.length+" เพลง"+(failed?" · วัดไม่ได้ "+failed:""));
+ };
+ $("levelOff").onclick=()=>{if(locked){lockedToast();return}D.tracks.forEach(t=>delete t.lvl);save();applyLiveLevel();paintCheck();toast("คืนความดังเดิมแล้ว")};
+
+/* ---------- orientation ---------- */
  if(sessionStorage.getItem("bc_portrait_ok"))document.body.classList.add("pok");
  $("portraitOk").onclick=()=>{document.body.classList.add("pok");sessionStorage.setItem("bc_portrait_ok","1")};
 
@@ -5511,7 +5672,23 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  if(go)openGuide(go.dataset.guide);
 	  else if(act){document.querySelectorAll(".modal.show").forEach(m=>closeM(m.id));GUIDE_ACTS[act.dataset.gact]()}
 	 });
-	 const AUTH_PROFILE_KEY="bc_last_profile_v1",DEVICE_KEY="bc_device_id_v1",SYNC_INTERVAL=20000;
+	 const DATA_OWNER_KEY="bc_data_owner_v1";
+ const readDataOwner=()=>{try{return localStorage.getItem(DATA_OWNER_KEY)||""}catch(e){return""}};
+ const hasOwnCards=()=>loopIsCustomized(st.loop)||!!st.presets?.length||!sameSyncValue(st.metPads,clone(DEFAULT_METPADS).map(cleanMetPad));
+ // Another key signed in on this phone. A key with its own cloud data gets that data; a new key is asked.
+ // Songs (IndexedDB) belong to the phone and are never touched.
+ async function switchAccount(){
+  // an old sync baseline for this key would make the reset below look like an edit and overwrite its cloud Loop
+  loopSyncBase=null;try{localStorage.removeItem(loopSyncBaseKey(loopBaseProfileId))}catch(e){}
+  if(!hasStatePerm()||!hasOwnCards())return;
+  let cloud;try{cloud=(await authFetch("state?since=-1")).body.state}catch(e){return}
+  if(!cloud&&confirm("เครื่องนี้มีการ์ดของคีย์ก่อนหน้า เอาไปใช้กับคีย์ใหม่ด้วยไหม?\n\nตกลง = เอาไปด้วย\nยกเลิก = เริ่มใหม่สำหรับคีย์นี้\n(เพลงดาต้าในเครื่องยังอยู่ทั้งสองแบบ)"))return;
+  try{localStorage.setItem("bc_state_backup_v1",JSON.stringify(st));localStorage.removeItem(SAMPLE_DIRTY_KEY);localStorage.removeItem(SAMPLE_REMOVED_KEY)}catch(e){}
+  if(met.on)metStop();met.src=null;met.liveBpm=null;if(loop.playing||loop.starting)stopLoop();loop.sampleBuffers={};
+  Object.assign(st,{metPads:clone(DEFAULT_METPADS).map(cleanMetPad),loop:makeLoopState(),presets:[],presetName:"",bpm:120,metSig:"4/4"});
+  page=0;save();renderPads(true);syncSettings();paintMet();renderLoopUI();
+ }
+ const AUTH_PROFILE_KEY="bc_last_profile_v1",DEVICE_KEY="bc_device_id_v1",SYNC_INTERVAL=20000;
 	 const PERM_LABELS={metronome:"เมโทรนอม",loop:"Loop",data:"Data",presets:"พรีเซ็ท",settings:"ตั้งค่า"};
 	 const SYNC_FIELD_PERMISSIONS={metronome:["setlists","sl","song","bpm","metSig","metStandaloneV1","metSound","metVol","subVol","subSound","metSub","metFlash","metAccent","countBars","countKeep","metWake","grid","metText","metPads"],loop:["loop"],presets:["presets","presetName"],settings:["theme","clockMode","showStart","installHidden","wake"]};
 	 let authProfile=null,cloudRevision=0,lastPushed="",syncBusy=false,authOffline=false,syncTimer=0;
@@ -5538,7 +5715,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  const owner=!!authProfile?.owner,canMet=hasPerm("metronome"),canLoop=hasPerm("loop"),canData=hasPerm("data"),app=document.querySelector(".app");
 	  if(app){app.classList.toggle("auth-data-only",!canMet&&!canLoop&&canData);app.classList.toggle("auth-no-met",!canMet);app.classList.toggle("auth-no-loop",!canLoop)}
 	  document.querySelectorAll('#modes button[data-m]').forEach(b=>{const p=b.dataset.m==="met"?"metronome":b.dataset.m;b.hidden=!hasPerm(p);b.disabled=!hasPerm(p)});
-	  $("presetBtn").hidden=!hasPerm("presets");$("keyManageBtn").hidden=!owner;$("menuBtn").hidden=!hasPerm("settings")&&!owner;
+	  $("presetBtn").hidden=!hasPerm("presets");$("checkBtn").hidden=!canData;$("keyManageBtn").hidden=!owner;$("menuBtn").hidden=!hasPerm("settings")&&!owner;
 	  $("keyAccountRow").hidden=!authProfile;$("keyAccountName").textContent=authProfile?(owner?"เจ้าของ":"คีย์: "+(authProfile.name||"ผู้ใช้"))+(authOffline?" · ออฟไลน์":""):"";
 	  if(!canLoop){if(loop.playing||loop.starting)stopLoop();if(loop.auditionLane)stopLoopAudition();if(loopSamplePreviewSource)stopLoopSamplePreview();if(loopViewOpen)closeLoopView()}
 	  if(!canMet&&met.on)metStop();
@@ -5550,7 +5727,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  const stage=document.querySelector(".stage");if(stage)stage.hidden=!canMet&&!canLoop;
 	  if(authProfile&&!canMet){if(canLoop)openLoopView();else if(canData)openData()}
 	 }
-	 function unlockApp(profile,{offline=false}={}){reloginSince=0;authProfile=profile;authOffline=offline;loopBaseProfileId=profile?.id||"";try{const raw=loopBaseProfileId&&localStorage.getItem(loopSyncBaseKey(loopBaseProfileId));loopSyncBase=raw?cleanLoop(JSON.parse(raw)):null}catch(_){loopSyncBase=null}localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
+	 function unlockApp(profile,{offline=false}={}){reloginSince=0;authProfile=profile;authOffline=offline;loopBaseProfileId=profile?.id||"";if(profile?.id)try{localStorage.setItem(DATA_OWNER_KEY,profile.id)}catch(e){}try{const raw=loopBaseProfileId&&localStorage.getItem(loopSyncBaseKey(loopBaseProfileId));loopSyncBase=raw?cleanLoop(JSON.parse(raw)):null}catch(_){loopSyncBase=null}localStorage.setItem(AUTH_PROFILE_KEY,JSON.stringify(profile));$("keyGate").hidden=true;$("keyGate").classList.remove("has-error");paintPermissions();setTimeout(firstGuide,500)}
 	 function localSyncSnapshot(){
   const x=clone(st);delete x.data;
   if(x.mix&&typeof x.mix==="object"){
@@ -5649,7 +5826,7 @@ $("midiCalReset").onclick=()=>{midiSettings.calibration=null;midiCalibrationPend
 	  catch(e){if(e.status===401)sessionLost();else if(!navigator.onLine||e instanceof TypeError)restoreOfflineProfile();else toast(e.message||"ซิงก์ไม่สำเร็จ")}
 	  finally{syncBusy=false}
 	 }
- $("keyGateForm").addEventListener("submit",async e=>{e.preventDefault();const key=$("keyGateInput").value.trim();if(!key){$("keyGate").classList.add("has-error");return}authSetBusy(true);try{const {body}=await authFetch("login",{method:"POST",body:JSON.stringify({key,deviceId,deviceLabel:navigator.userAgent.includes("iPhone")?"iPhone":"อุปกรณ์ที่ลงชื่อเข้าใช้"})});cloudRevision=0;lastPushed="";unlockApp(body.profile);await authSyncCycle(true);renderLoopUI();toast("เข้าสู่ระบบแล้ว · ข้อมูล Data ยังคงอยู่ในเครื่องนี้")}catch(err){if(err.status===401)showKeyGate(err.message||"คีย์ไม่ถูกต้องหรือถูกยกเลิก");else toast(err.message||"เข้าสู่ระบบไม่ได้ · ตรวจอินเทอร์เน็ต")}finally{authSetBusy(false)}});
+ $("keyGateForm").addEventListener("submit",async e=>{e.preventDefault();const key=$("keyGateInput").value.trim();if(!key){$("keyGate").classList.add("has-error");return}authSetBusy(true);try{const {body}=await authFetch("login",{method:"POST",body:JSON.stringify({key,deviceId,deviceLabel:navigator.userAgent.includes("iPhone")?"iPhone":"อุปกรณ์ที่ลงชื่อเข้าใช้"})});cloudRevision=0;lastPushed="";const prevOwner=readDataOwner();syncBusy=true;try{unlockApp(body.profile);if(prevOwner&&prevOwner!==body.profile.id)await switchAccount()}finally{syncBusy=false}await authSyncCycle(true);renderLoopUI();toast("เข้าสู่ระบบแล้ว · ข้อมูล Data ยังคงอยู่ในเครื่องนี้")}catch(err){if(err.status===401)showKeyGate(err.message||"คีย์ไม่ถูกต้องหรือถูกยกเลิก");else toast(err.message||"เข้าสู่ระบบไม่ได้ · ตรวจอินเทอร์เน็ต")}finally{authSetBusy(false)}});
  $("keyLogout").onclick=async()=>{try{await authFetch("logout",{method:"POST",body:"{}"})}catch(_){}showKeyGate()};
  function keyExpiryLocal(value){if(!value)return"";const date=new Date(value);return Number.isFinite(date.getTime())?new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16):""}
  let keyPresenceTimer=0,keyPresenceBusy=false;
